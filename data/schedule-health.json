@@ -1,16 +1,14 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-29T06:22:39.077618+09:00",
-  "candidateUpdatedAt": "2026-11-29T06:22:38+09:00",
-  "previousEventCount": 194,
+  "generatedAt": "2026-11-29T06:50:34.929683+09:00",
+  "candidateUpdatedAt": "2026-11-29T06:50:34+09:00",
+  "previousEventCount": 188,
   "candidateEventCount": 187,
-  "protectedPreviousCount": 184,
+  "protectedPreviousCount": 179,
   "errorCount": 0,
-  "warningCount": 25,
+  "warningCount": 23,
   "errors": [],
   "warnings": [
-    "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: protected future/active official FC offer disappeared: CANDY TUNE / CANDY TUNE 福山梨乃 生誕祭 2026 / FC先行",
-    "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: protected future/active official FC offer disappeared: FRUITS ZIPPER / FRUITS ZIPPER 早瀬ノエル 生誕祭 2026 / FC先行",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
@@ -35,7 +33,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 - AUTUMN - / 一般発売"
   ],
-  "candidateSha256": "3f045ca8946e900472457b9747317081365bc6ee3ad6bc6bdfa912694ee2ade5",
+  "candidateSha256": "4a54f880f54d8304ee9c189b028ad5063343a2fc0ac189d884ed5c65840c4a37",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -43,7 +41,6 @@
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
     "url:https://candytune.asobisystem.com/news/detail/88212",
     "url:https://candytune.asobisystem.com/news/detail/92278",
-    "url:https://candytune.asobisystem.com/news/detail/92279",
     "url:https://candytune.asobisystem.com/news/detail/93735",
     "url:https://candytune.asobisystem.com/news/detail/95730",
     "url:https://candytune.asobisystem.com/news/detail/96000",
@@ -70,7 +67,6 @@
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46303",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46304",
     "url:https://fruitszipper.asobisystem.com/news/detail/93365",
-    "url:https://fruitszipper.asobisystem.com/news/detail/93430",
     "url:https://fruitszipper.asobisystem.com/news/detail/95999",
     "url:https://fruitszipper.asobisystem.com/news/detail/96781",
     "url:https://hearts-as-one.jp/",
@@ -140,7 +136,6 @@
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
     "url:https://candytune.asobisystem.com/news/detail/88212",
     "url:https://candytune.asobisystem.com/news/detail/92278",
-    "url:https://candytune.asobisystem.com/news/detail/92279",
     "url:https://candytune.asobisystem.com/news/detail/93735",
     "url:https://candytune.asobisystem.com/news/detail/95730",
     "url:https://candytune.asobisystem.com/news/detail/96000",
@@ -167,7 +162,6 @@
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46303",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46304",
     "url:https://fruitszipper.asobisystem.com/news/detail/93365",
-    "url:https://fruitszipper.asobisystem.com/news/detail/93430",
     "url:https://fruitszipper.asobisystem.com/news/detail/95999",
     "url:https://fruitszipper.asobisystem.com/news/detail/96781",
     "url:https://kawaiilab.asobisystem.com/news/detail/87775",
@@ -214,7 +208,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
     "url:https://sweetsteady.asobisystem.com/news/detail/96833"
   ],
-  "reconciledBaseDateMessageCount": 6,
+  "reconciledBaseDateMessageCount": 0,
   "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 23,
   "legacyProtectedErrors": [
@@ -334,13 +328,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "residualLocalIsolationCount": 2,
-  "residualLocalIsolations": [
-    "protected future/active official FC offer disappeared: CANDY TUNE / CANDY TUNE 福山梨乃 生誕祭 2026 / FC先行",
-    "protected future/active official FC offer disappeared: FRUITS ZIPPER / FRUITS ZIPPER 早瀬ノエル 生誕祭 2026 / FC先行"
-  ],
-  "rowFailuresCanBlockRelease": false,
-  "quarantineCount": 24,
+  "quarantineCount": 19,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: CANDY TUNE / CANDY TUNE 村川緋杏 生誕祭 2026 / 一般発売",
@@ -373,11 +361,6 @@
       "restoredPreviousRows": 1
     },
     {
-      "error": "deadline moved earlier for id:87d9708075910821: 2026-12-03T23:59 -> 2026-10-24T10:00 (manual review required)",
-      "action": "restored previous rows for id:87d9708075910821",
-      "restoredPreviousRows": 1
-    },
-    {
       "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
       "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
       "restoredPreviousRows": 6
@@ -391,6 +374,11 @@
       "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
       "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
       "restoredPreviousRows": 6
+    },
+    {
+      "error": "deadline moved earlier for pia:event:2628180:007: 2026-12-03T23:59 -> 2026-10-24T10:00 (manual review required)",
+      "action": "restored previous rows for pia:event:2628180:007",
+      "restoredPreviousRows": 1
     },
     {
       "error": "future performance dates disappeared for url:https://w.pia.jp/v/kls-xmas26upg6/?_normalbrowse_=1: 2026-12-13",
@@ -423,24 +411,9 @@
       "restoredPreviousRows": 2
     },
     {
-      "error": "protected future/active official FC offer disappeared: CANDY TUNE / CANDY TUNE 福山梨乃 生誕祭 2026 / FC先行",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: FRUITS ZIPPER / FRUITS ZIPPER 早瀬ノエル 生誕祭 2026 / FC先行",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: CANDY TUNE / CANDY TUNE 福山梨乃 生誕祭 2026 / FC先行",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: FRUITS ZIPPER / FRUITS ZIPPER 早瀬ノエル 生誕祭 2026 / FC先行",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
+      "error": "active deadline disappeared for url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669827: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 -AUTUMN- CANDY CIRCUS / 一般発売",
+      "action": "restored previous rows for url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669827",
+      "restoredPreviousRows": 4
     },
     {
       "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 / FC先行",
@@ -451,18 +424,9 @@
       "error": "protected future/active official FC offer disappeared: MORE STAR / 2026.11.20 2026年12月14日(月)MORE STAR 1st ANNIVERSARY LIVE開催決定！FC先行受付開始！ / FC先行",
       "action": "last-chance restored implicated previous row",
       "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: CANDY TUNE / CANDY TUNE 福山梨乃 生誕祭 2026 / FC先行",
-      "action": "last-chance restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: FRUITS ZIPPER / FRUITS ZIPPER 早瀬ノエル 生誕祭 2026 / FC先行",
-      "action": "last-chance restored previous row",
-      "restoredPreviousRows": 1
     }
   ],
+  "rowFailuresCanBlockRelease": false,
   "officialIndexReconciledAfterQuarantine": {
     "projectedJointParticipantCount": 0,
     "reassignedCount": 0,
