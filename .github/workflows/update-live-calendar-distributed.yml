@@ -544,6 +544,14 @@ jobs:
           # entity at the final publication boundary.  The physical-event
           # invariant checks that exact candidate without restoring old rows.
           python scripts/prepare_release_candidate.py --previous /tmp/live-events-last-good.json
+          # prepare_release_candidate is the final mutating release boundary.
+          # Reconnect the same-pass official index after it, so a protected
+          # official performance cannot disappear between audit and rendering.
+          python scripts/reconcile_official_schedule_index.py \
+            --data data/live-events.json \
+            --index data/official-schedule-index.json \
+            --source-data /tmp/calendar-core/live-events.json \
+            --report /tmp/final-official-index-reconcile.json
           python scripts/enforce_physical_event_invariant.py --check
           python scripts/build_schedule_snapshot.py
           python scripts/fix_schedule_shell.py
@@ -591,6 +599,7 @@ jobs:
               # Grouped audit is fail-closed and may retain an old row.  The
               # canonical boundary must therefore be the final mutating step.
               python scripts/prepare_release_candidate.py --previous /tmp/calendar-latest-main.json
+              python scripts/reconcile_official_schedule_index.py --source-data /tmp/calendar-core/live-events.json
               python scripts/enforce_physical_event_invariant.py --check
               python scripts/build_schedule_snapshot.py
               python scripts/fix_schedule_shell.py
