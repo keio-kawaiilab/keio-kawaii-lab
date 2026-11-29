@@ -1,0 +1,59 @@
+name: Hotfix public performance visibility
+
+on:
+  push:
+    paths:
+      - ".github/workflows/hotfix-public-performance-visibility.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run visibility regressions
+        working-directory: scripts
+        run: |
+          python -m unittest -v test_build_schedule_snapshot.py test_install_performance_public_view.py
+      - name: Rebuild public performance model from current audited data
+        run: |
+          set -euo pipefail
+          python scripts/install_performance_public_view.py
+          python scripts/normalize_external_event_public_view.py
+          python scripts/audit_discovery_publication.py
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          page=Path("schedule.html").read_text(encoding="utf-8")
+          m=re.search(r'<script id="snapshot-data" type="application/json">([\s\S]*?)</script>',page)
+          assert m, "snapshot missing"
+          snap=json.loads(m.group(1))
+          hits=[e for e in snap.get("events",[]) if e.get("group")=="CANDY TUNE" and str(e.get("eventDate") or "")[:10]=="2026-12-16"]
+          assert len(hits)==1, f"expected one CANDY TUNE 2026-12-16 card, got {len(hits)}"
+          event=hits[0]
+          assert "福山梨乃" in str(event.get("title") or event.get("eventTitle") or ""), event
+          assert "一般発売" in {str(o.get("ticketType") or "") for o in event.get("offers") or []}, event.get("offers")
+          assert page.count('<b>開催日時</b>2026/12/16')==1, "static Fukuyama card missing or duplicated"
+          assert page.count("プレイガイド最速先行")>=10, "5th anniversary fastest presale regressed"
+          print(json.dumps({"fukuyama":event.get("id"),"offers":[o.get("ticketType") for o in event.get("offers") or []]},ensure_ascii=False))
+          PY
+      - name: Commit verified regenerated public model
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live-events.json schedule.html
+          if git diff --cached --quiet; then
+            echo "No generated changes."
+            exit 0
+          fi
+          git commit -m "Fix canonical performance visibility in public calendar"
+          git pull --rebase origin main
+          git push origin HEAD:main
