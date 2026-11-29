@@ -77,6 +77,39 @@ class ScheduleSnapshotTests(unittest.TestCase):
             b.display_title(event),
         )
 
+    def test_canonical_performance_with_pia_and_fc_provenance_stays_visible(self):
+        now = datetime(2026, 11, 29, 23, 30, tzinfo=b.JST)
+        event = {
+            "id": "performance-candy-birthday",
+            "entityType": "performance",
+            "group": "CANDY TUNE",
+            "title": "CANDY TUNE 福山梨乃 生誕祭 2026",
+            "eventDate": "2026-12-16",
+            "eventScope": "kawaii-lab",
+            "ticketType": "FC先行",
+            "url": "https://candytune.asobisystem.com/live_information/detail/45890",
+            "urls": [
+                "https://candytune.asobisystem.com/live_information/detail/45890",
+                "https://t.pia.jp/pia/event/event.do?eventBundleCd=test",
+            ],
+        }
+        self.assertTrue(b.is_pia(event))
+        self.assertTrue(b.official_only(event))
+        self.assertTrue(b.visible_event(event, now.date(), now))
+
+    def test_raw_pia_fc_row_is_still_suppressed(self):
+        now = datetime(2026, 11, 29, 23, 30, tzinfo=b.JST)
+        event = {
+            "id": "raw-ticket-row",
+            "group": "CANDY TUNE",
+            "title": "CANDY TUNE 福山梨乃 生誕祭 2026",
+            "eventDate": "2026-12-16",
+            "eventScope": "kawaii-lab",
+            "ticketType": "FC先行",
+            "urls": ["https://t.pia.jp/pia/event/event.do?eventBundleCd=test"],
+        }
+        self.assertFalse(b.visible_event(event, now.date(), now))
+
     def test_special_card_renders_each_current_offer_instead_of_parent_none(self):
         event = {
             "id": "joint",
