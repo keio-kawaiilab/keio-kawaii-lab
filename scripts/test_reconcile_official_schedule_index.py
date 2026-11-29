@@ -156,6 +156,44 @@ class ReconcileOfficialScheduleIndexTests(unittest.TestCase):
         self.assertEqual(report["reassignedCount"], 0)
         self.assertEqual(report["ambiguousCount"], 1)
 
+    def test_restores_exact_same_pass_core_row_lost_by_downstream_merge(self):
+        official_url = "https://candytune.asobisystem.com/live_information/detail/45890"
+        source_event = {
+            "id": "birthday-core",
+            "group": "CANDY TUNE",
+            "title": "CANDY TUNE 福山梨乃 生誕祭 2026",
+            "eventTitle": "CANDY TUNE 福山梨乃 生誕祭 2026",
+            "eventDate": "2026-12-16",
+            "venue": "SGCホール有明",
+            "openTime": "17:30",
+            "startTime": "19:00",
+            "eventScope": "kawaii-lab",
+            "url": official_url,
+            "urls": [official_url],
+            "sourceType": "pia",
+            "primarySource": "official",
+        }
+        index = {"entries": [{
+            "group": "CANDY TUNE",
+            "date": "2026-12-16",
+            "category": "LIVE",
+            "title": "福山梨乃 生誕祭2026",
+            "url": official_url,
+            "eventScope": "kawaii-lab",
+            "representedBy": "birthday-core",
+        }]}
+
+        data = {"events": []}
+        report = reconcile(data, index, source_data={"events": [source_event]})
+
+        self.assertEqual(1, report["restoredFromSourceSnapshotCount"])
+        self.assertEqual(0, report["unresolvedCount"])
+        self.assertEqual(1, len(data["events"]))
+        self.assertEqual("birthday-core", data["events"][0]["id"])
+        self.assertEqual("SGCホール有明", data["events"][0]["venue"])
+        self.assertEqual("17:30", data["events"][0]["openTime"])
+        self.assertEqual("19:00", data["events"][0]["startTime"])
+
     def test_leaves_missing_row_for_fail_closed_audit(self):
         index = {"entries": [{
             "group": "SWEET STEADY",
