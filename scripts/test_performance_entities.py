@@ -600,7 +600,7 @@ class PerformanceEntitiesTest(unittest.TestCase):
             "applyStart": "2026-11-19T12:00",
             "applyEnd": "2026-11-29T23:59",
             "applicationStatus": "open",
-            "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
+            "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=PER_SHOW_TEST",
             "sourceType": "pia",
             "primarySource": "pia",
         }
