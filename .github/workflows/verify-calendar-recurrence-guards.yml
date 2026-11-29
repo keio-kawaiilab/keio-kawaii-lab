@@ -34,7 +34,7 @@ jobs:
           articles=re.findall(r'<article\b[^>]*>.*?</article>',page,re.S)
           murakawa=[a for a in articles if "村川緋杏 生誕祭 2026" in a]
           fukuyama=[a for a in articles if "福山梨乃 生誕祭 2026" in a]
-          fifth=[a for a in articles if "KAWAII LAB. 5th ANNIVERSARY TOUR" in a]
+          fifth=[a for a in articles if "5th ANNIVERSARY TOUR" in a]
           assert len(murakawa)==1, f"Murakawa duplicate remains: {len(murakawa)}"
           assert "SGCホール有明" in murakawa[0] and "href=\"venue.html?name=%EF%BC%9A\"" not in murakawa[0]
           assert len(fukuyama)==1, f"Fukuyama missing/duplicate: {len(fukuyama)}"
