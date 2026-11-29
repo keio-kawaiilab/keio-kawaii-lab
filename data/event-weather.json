@@ -1,7 +1,7 @@
 {
   "date": "2026-11-29",
   "horizonDays": 7,
-  "generatedAt": "2026-11-29T10:35+09:00",
+  "generatedAt": "2026-11-29T19:56+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -20,12 +20,12 @@
       "areaName": "西部",
       "precision": "mesh5km",
       "label": "くもり",
-      "max": 13.0,
-      "min": 13.0,
-      "pop": "10",
-      "popLabel": "12〜18時",
-      "issuedAt": "2026-11-29T05:00:00+09:00",
-      "meshTime": "18:00",
+      "max": null,
+      "min": null,
+      "pop": "0",
+      "popLabel": "18〜00時",
+      "issuedAt": "2026-11-29T17:00:00+09:00",
+      "meshTime": "21:00",
       "meshTempBand": "5〜9℃",
       "coordinates": {
         "lat": 35.189117,
@@ -33,34 +33,10 @@
       },
       "meshTimeline": [
         {
-          "time": "09:00",
-          "label": "雨",
-          "validAt": "2026-11-29T09:00+09:00",
-          "temp": 9
-        },
-        {
-          "time": "12:00",
-          "label": "晴れ",
-          "validAt": "2026-11-29T12:00+09:00",
-          "temp": 12
-        },
-        {
-          "time": "15:00",
-          "label": "くもり",
-          "validAt": "2026-11-29T15:00+09:00",
-          "temp": 12
-        },
-        {
-          "time": "18:00",
-          "label": "くもり",
-          "validAt": "2026-11-29T18:00+09:00",
-          "temp": 9
-        },
-        {
           "time": "21:00",
-          "label": "晴れ",
+          "label": "くもり",
           "validAt": "2026-11-29T21:00+09:00",
-          "temp": 8
+          "temp": 7
         },
         {
           "time": "24:00",
@@ -71,9 +47,19 @@
       ],
       "hourlyRain": [
         {
-          "time": "18:00",
+          "time": "15:30",
           "rain": false,
-          "validAt": "2026-11-29T18:00+09:00"
+          "validAt": "2026-11-29T15:30+09:00"
+        },
+        {
+          "time": "16:30",
+          "rain": false,
+          "validAt": "2026-11-29T16:30+09:00"
+        },
+        {
+          "time": "17:30",
+          "rain": false,
+          "validAt": "2026-11-29T17:30+09:00"
         }
       ]
     },
@@ -88,42 +74,18 @@
       "areaName": "東京地方",
       "precision": "mesh5km",
       "label": "晴れ",
-      "max": 15.0,
-      "min": 15.0,
-      "pop": "20",
+      "max": null,
+      "min": null,
+      "pop": "0",
       "popLabel": "当日最大",
-      "issuedAt": "2026-11-29T05:00:00+09:00",
-      "meshTime": "15:00",
+      "issuedAt": "2026-11-29T17:00:00+09:00",
+      "meshTime": "21:00",
       "meshTempBand": "10〜14℃",
       "coordinates": {
         "lat": 35.627411,
         "lon": 139.783157
       },
       "meshTimeline": [
-        {
-          "time": "09:00",
-          "label": "くもり",
-          "validAt": "2026-11-29T09:00+09:00",
-          "temp": 12
-        },
-        {
-          "time": "12:00",
-          "label": "晴れ",
-          "validAt": "2026-11-29T12:00+09:00",
-          "temp": 14
-        },
-        {
-          "time": "15:00",
-          "label": "晴れ",
-          "validAt": "2026-11-29T15:00+09:00",
-          "temp": 14
-        },
-        {
-          "time": "18:00",
-          "label": "晴れ",
-          "validAt": "2026-11-29T18:00+09:00",
-          "temp": 11
-        },
         {
           "time": "21:00",
           "label": "晴れ",
@@ -149,42 +111,18 @@
       "areaName": "東京地方",
       "precision": "mesh5km",
       "label": "晴れ",
-      "max": 15.0,
-      "min": 15.0,
-      "pop": "20",
-      "popLabel": "06〜12時",
-      "issuedAt": "2026-11-29T05:00:00+09:00",
-      "meshTime": "12:00",
+      "max": null,
+      "min": null,
+      "pop": "0",
+      "popLabel": "18〜00時",
+      "issuedAt": "2026-11-29T17:00:00+09:00",
+      "meshTime": "21:00",
       "meshTempBand": "10〜14℃",
       "coordinates": {
         "lat": 35.630138,
         "lon": 139.787827
       },
       "meshTimeline": [
-        {
-          "time": "09:00",
-          "label": "くもり",
-          "validAt": "2026-11-29T09:00+09:00",
-          "temp": 12
-        },
-        {
-          "time": "12:00",
-          "label": "晴れ",
-          "validAt": "2026-11-29T12:00+09:00",
-          "temp": 14
-        },
-        {
-          "time": "15:00",
-          "label": "晴れ",
-          "validAt": "2026-11-29T15:00+09:00",
-          "temp": 14
-        },
-        {
-          "time": "18:00",
-          "label": "晴れ",
-          "validAt": "2026-11-29T18:00+09:00",
-          "temp": 11
-        },
         {
           "time": "21:00",
           "label": "晴れ",
@@ -196,6 +134,23 @@
           "label": "晴れ",
           "validAt": "2026-11-30T00:00+09:00",
           "temp": 9
+        }
+      ],
+      "hourlyRain": [
+        {
+          "time": "10:30",
+          "rain": false,
+          "validAt": "2026-11-29T10:30+09:00"
+        },
+        {
+          "time": "11:30",
+          "rain": false,
+          "validAt": "2026-11-29T11:30+09:00"
+        },
+        {
+          "time": "12:30",
+          "rain": false,
+          "validAt": "2026-11-29T12:30+09:00"
         }
       ]
     },
@@ -221,7 +176,7 @@
       "min": 6.0,
       "pop": "0",
       "popLabel": "18〜00時",
-      "issuedAt": "2026-11-29T05:00:00+09:00",
+      "issuedAt": "2026-11-29T17:00:00+09:00",
       "meshTime": "18:00",
       "meshTempBand": "15〜19℃",
       "coordinates": {
@@ -239,13 +194,13 @@
           "time": "09:00",
           "label": "晴れ",
           "validAt": "2026-11-30T09:00+09:00",
-          "temp": 9
+          "temp": 10
         },
         {
           "time": "12:00",
           "label": "晴れ",
           "validAt": "2026-11-30T12:00+09:00",
-          "temp": 15
+          "temp": 14
         },
         {
           "time": "15:00",
@@ -269,7 +224,7 @@
           "time": "24:00",
           "label": "晴れ",
           "validAt": "2026-12-01T00:00+09:00",
-          "temp": 13
+          "temp": 14
         }
       ]
     },
@@ -289,14 +244,14 @@
         "known-candy-lawson-general-20261201"
       ],
       "areaCode": "440010",
-      "areaName": "大分県",
+      "areaName": "中部",
       "precision": "area",
-      "label": "晴れ時々くもり",
-      "max": 21.0,
-      "min": 7.0,
-      "pop": "20",
-      "popLabel": "1日",
-      "issuedAt": "2026-11-28T17:00:00+09:00",
+      "label": "晴れ",
+      "max": null,
+      "min": null,
+      "pop": null,
+      "popLabel": "",
+      "issuedAt": "2026-11-29T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -311,12 +266,12 @@
       "areaCode": "130010",
       "areaName": "東京地方",
       "precision": "area",
-      "label": "晴れ時々くもり",
-      "max": 17.0,
+      "label": "くもり時々晴れ",
+      "max": 18.0,
       "min": 9.0,
-      "pop": "20",
+      "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2026-11-28T17:00:00+09:00",
+      "issuedAt": "2026-11-29T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -331,12 +286,12 @@
       "areaCode": "130010",
       "areaName": "東京地方",
       "precision": "area",
-      "label": "晴れ時々くもり",
-      "max": 17.0,
+      "label": "くもり時々晴れ",
+      "max": 18.0,
       "min": 9.0,
-      "pop": "20",
+      "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2026-11-28T17:00:00+09:00",
+      "issuedAt": "2026-11-29T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -347,6 +302,7 @@
       "venueKey": "フェニーチェ堺",
       "eventIds": [
         "0983d1388634f535",
+        "12300c0f4462bf1a",
         "dbf7e8201a6cac45",
         "known-sweet-winter-presale-20261203",
         "known-sweet-winter-presale2-20261203",
@@ -357,10 +313,10 @@
       "precision": "area",
       "label": "くもり",
       "max": 18.0,
-      "min": 11.0,
+      "min": 12.0,
       "pop": "40",
       "popLabel": "1日",
-      "issuedAt": "2026-11-28T17:00:00+09:00",
+      "issuedAt": "2026-11-29T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -376,11 +332,11 @@
       "areaName": "東京地方",
       "precision": "area",
       "label": "晴れ時々くもり",
-      "max": 18.0,
+      "max": 17.0,
       "min": 9.0,
       "pop": "20",
       "popLabel": "1日",
-      "issuedAt": "2026-11-28T17:00:00+09:00",
+      "issuedAt": "2026-11-29T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -420,42 +376,92 @@
       "min": 13.0,
       "pop": "50",
       "popLabel": "1日",
-      "issuedAt": "2026-11-28T17:00:00+09:00",
+      "issuedAt": "2026-11-29T17:00:00+09:00",
+      "meshTime": null,
+      "meshTempBand": null,
+      "coordinates": null
+    },
+    {
+      "date": "2026-12-06",
+      "venue": "愛知県 Niterra日本特殊陶業市民会館フォレストホール",
+      "venueKey": "niterra日本特殊陶業市民会館フォレストホール",
+      "eventIds": [
+        "dbf7e8201a6cac45",
+        "13f000daa423e5d5",
+        "1ca198022a21882c",
+        "known-sweet-winter-presale-20261206",
+        "known-sweet-winter-presale2-20261206",
+        "known-sweet-winter-upgrade-20261206"
+      ],
+      "areaCode": "150010",
+      "areaName": "新潟県",
+      "precision": "area",
+      "label": "くもり一時雨",
+      "max": 12.0,
+      "min": 6.0,
+      "pop": "50",
+      "popLabel": "1日",
+      "issuedAt": "2026-11-29T17:00:00+09:00",
+      "meshTime": null,
+      "meshTempBand": null,
+      "coordinates": null
+    },
+    {
+      "date": "2026-12-06",
+      "venue": "大阪府 インテックス大阪 3号館",
+      "venueKey": "インテックス大阪3号館",
+      "eventIds": [
+        "special-e81e66fd90da08ca"
+      ],
+      "areaCode": "270000",
+      "areaName": "大阪府",
+      "precision": "area",
+      "label": "くもり一時雨",
+      "max": 17.0,
+      "min": 13.0,
+      "pop": "50",
+      "popLabel": "1日",
+      "issuedAt": "2026-11-29T17:00:00+09:00",
+      "meshTime": null,
+      "meshTempBand": null,
+      "coordinates": null
+    },
+    {
+      "date": "2026-12-06",
+      "venue": "広島グリーンアリーナ",
+      "venueKey": "広島グリーンアリーナ",
+      "eventIds": [
+        "5a222bc34292d95f"
+      ],
+      "areaCode": "340010",
+      "areaName": "南部",
+      "precision": "area",
+      "label": "くもり一時雨",
+      "max": 17.0,
+      "min": 13.0,
+      "pop": "50",
+      "popLabel": "1日",
+      "issuedAt": "2026-11-29T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
     }
   ],
   "stats": {
-    "occurrencesInRange": 59,
+    "occurrencesInRange": 61,
     "uniqueVenueDates": 14,
-    "weatherEntries": 10,
+    "weatherEntries": 13,
     "meshEntries": 4,
-    "failures": 4,
+    "failures": 1,
     "meshTimelineEntries": 4,
-    "meshExactTempSlots": 25,
-    "hourlyRainEntries": 1
+    "meshExactTempSlots": 13,
+    "hourlyRainEntries": 2
   },
   "failures": [
     {
       "date": "2026-12-03",
       "venue": "：",
       "reason": "都道府県を解決できません"
-    },
-    {
-      "date": "2026-12-06",
-      "venue": "愛知県 Niterra日本特殊陶業市民会館フォレストホール",
-      "reason": "開催日の予報がまだありません"
-    },
-    {
-      "date": "2026-12-06",
-      "venue": "大阪府 インテックス大阪 3号館",
-      "reason": "開催日の予報がまだありません"
-    },
-    {
-      "date": "2026-12-06",
-      "venue": "広島グリーンアリーナ",
-      "reason": "開催日の予報がまだありません"
     }
   ]
 }
