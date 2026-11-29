@@ -701,6 +701,12 @@ def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]
             for raw_offer in existing:
                 if not isinstance(raw_offer, dict):
                     continue
+                # A previous public snapshot may already contain a
+                # schedule-only placeholder inside offers. Re-evaluate it at
+                # every canonicalization boundary so stale "未発表" rows
+                # cannot survive as false open receptions.
+                if not _is_offer(raw_offer):
+                    continue
                 offer = deepcopy(raw_offer)
                 offer = repair_candy_oita_eplus_link(offer, base.get("group"), day, start)
                 marker = _offer_key(offer)

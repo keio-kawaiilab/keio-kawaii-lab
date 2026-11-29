@@ -907,6 +907,16 @@ class PerformanceEntitiesTest(unittest.TestCase):
             "applicationStatus": "none",
             "applicationDisplayMode": "schedule-only",
             "url": "https://cutiestreet.asobisystem.com/news/detail/98036",
+            # Re-publication can feed the previous canonical entity back into
+            # this builder. Its stale placeholder must be filtered too.
+            "offers": [{
+                "provider": "official",
+                "ticketType": "受付情報未発表",
+                "applicationStatus": "none",
+                "applicationDisplayMode": "schedule-only",
+                "url": "https://cutiestreet.asobisystem.com/news/detail/98036",
+                "urls": ["https://cutiestreet.asobisystem.com/news/detail/98036"],
+            }],
         }
 
         public, _ = build_public_events([event])
