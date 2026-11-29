@@ -508,6 +508,7 @@ jobs:
           python scripts/reconcile_official_schedule_index.py \
             --data data/live-events.json \
             --index data/official-schedule-index.json \
+            --source-data /tmp/calendar-core/live-events.json \
             --report /tmp/official-index-reconcile.json
           # Reconciliation can restore a thin official-schedule row from the
           # index after its richer special-event entity has already won the
@@ -583,7 +584,7 @@ jobs:
               # used by the first attempt before reconciling the schedule
               # index, so retrying a push cannot bring back duplicate cards.
               python scripts/prepare_release_candidate.py --previous /tmp/calendar-latest-main.json
-              python scripts/reconcile_official_schedule_index.py
+              python scripts/reconcile_official_schedule_index.py --source-data /tmp/calendar-core/live-events.json
               # Audit the reconciled candidate before its fail-closed
               # retention can be resolved at the final release boundary.
               python scripts/audit_schedule_release_grouped.py --previous /tmp/calendar-latest-main.json --candidate data/live-events.json --report data/schedule-health.json
