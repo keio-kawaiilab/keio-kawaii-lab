@@ -8,7 +8,7 @@ import fix_schedule_shell as shell
 
 class ScheduleSnapshotTests(unittest.TestCase):
     def test_fifth_tour_grouping_accepts_current_shell_without_removed_overflow_list(self):
-        page = Path("schedule.html").read_text(encoding="utf-8")
+        page = (Path(__file__).resolve().parents[1] / "schedule.html").read_text(encoding="utf-8")
         self.assertNotIn("providerName(x.event)", page)
         self.assertEqual(page, shell.install_fifth_tour_presale_grouping(page))
 
