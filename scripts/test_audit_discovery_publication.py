@@ -118,6 +118,34 @@ class DiscoveryPublicationTest(unittest.TestCase):
         distinct_window["offers"][0]["applyStart"] = "2098-10-17T12:00"
         self.assertEqual(1, len(audit(state, {"publicEvents": [distinct_window]})["missingOffers"]))
 
+    def test_verified_group_prefixed_fc_label_alias_is_represented(self):
+        source = "https://sweetsteady.asobisystem.com/news/detail/96996"
+        expected = {
+            "group": "SWEET STEADY", "eventDate": "2099-02-28",
+            "startTime": "19:00", "ticketType": "SWEET STEADY FC先行",
+            "applyStart": "2098-11-24T20:00", "applyEnd": "2098-11-30T23:59",
+            "url": source,
+        }
+        state = {"observations": [{"expectedOffers": [expected]}]}
+        entity = {
+            "group": expected["group"], "eventDate": expected["eventDate"],
+            "startTime": expected["startTime"], "urls": [source],
+            "offers": [{
+                "ticketType": "FC先行", "applyStart": expected["applyStart"],
+                "applyEnd": expected["applyEnd"], "url": source,
+            }],
+        }
+        self.assertEqual([], audit(state, {"publicEvents": [entity]})["missingOffers"])
+
+        wrong_source = copy.deepcopy(entity)
+        wrong_source["urls"] = []
+        wrong_source["offers"][0]["url"] = "https://example.com/other"
+        self.assertEqual(1, len(audit(state, {"publicEvents": [wrong_source]})["missingOffers"]))
+
+        distinct_window = copy.deepcopy(entity)
+        distinct_window["offers"][0]["applyEnd"] = "2098-11-29T23:59"
+        self.assertEqual(1, len(audit(state, {"publicEvents": [distinct_window]})["missingOffers"]))
+
     def test_verified_same_day_ticket_detail_is_represented(self):
         source = "https://candytune.asobisystem.com/news/detail/94161"
         expected = {
