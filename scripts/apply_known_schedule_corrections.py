@@ -16,6 +16,12 @@ CUTIE_HAKATA_GOODS = "https://cutiestreet.asobisystem.com/news/detail/90299"
 CUTIE_IG_DAYS = ("2026-11-28", "2026-11-29")
 CUTIE_IG_1128 = "https://cutiestreet.asobisystem.com/live_information/detail/40368"
 CUTIE_IG_1129 = "https://cutiestreet.asobisystem.com/live_information/detail/40369"
+CUTIE_ASIA_TOUR_NEWS = "https://cutiestreet.asobisystem.com/news/detail/98036"
+CUTIE_ASIA_TOUR_PERFORMANCES = {
+    "2027-04-24": "神奈川県 ぴあアリーナMM",
+    "2027-05-09": "台湾 Zepp New Taipei",
+    "2027-05-22": "香港（会場後日発表）",
+}
 SWEET_FC_SECOND_ARTICLE = "https://sweetsteady.asobisystem.com/news/detail/89498"
 SWEETEST_STORY_DECEMBER_NEWS = "https://sweetsteady.asobisystem.com/news/detail/96557"
 SWEETEST_STORY_DECEMBER_SCHEDULE = "https://sweetsteady.asobisystem.com/live_information/detail/47682"
@@ -1916,6 +1922,71 @@ def _dedupe_ticket_rows(events: Iterable[dict]) -> tuple[list[dict], int, list[s
     return result, len(removed_ids), removed_ids
 
 
+
+def _upsert_cutie_asia_tour(events: list[dict]) -> tuple[list[dict], int]:
+    """Keep every officially announced Asia-tour occurrence without inventing times."""
+    original = [deepcopy(event) for event in events]
+    title = "CUTIE STREET 1st ASIA TOUR 2027"
+    by_day: dict[str, list[dict]] = {day: [] for day in CUTIE_ASIA_TOUR_PERFORMANCES}
+    untouched: list[dict] = []
+
+    for event in original:
+        day = _day(event)
+        event_title = str(event.get("eventTitle") or event.get("title") or "")
+        is_match = (
+            event.get("group") == "CUTIE STREET"
+            and day in by_day
+            and (
+                CUTIE_ASIA_TOUR_NEWS in _urls(event)
+                or "ASIA TOUR 2027" in event_title
+            )
+        )
+        if is_match:
+            by_day[day].append(event)
+        else:
+            untouched.append(event)
+
+    rebuilt = untouched
+    for day, venue in CUTIE_ASIA_TOUR_PERFORMANCES.items():
+        matches = by_day[day]
+        event = deepcopy(matches[0]) if matches else {}
+        event.update({
+            "id": f"known-cutie-asia-tour-{day.replace('-', '')}",
+            "group": "CUTIE STREET",
+            "title": title,
+            "eventTitle": title,
+            "displayTitle": title,
+            "eventDate": day,
+            "eventEndDate": day,
+            "eventDates": [day],
+            "eventCount": 1,
+            "venue": venue,
+            "url": CUTIE_ASIA_TOUR_NEWS,
+            "sourcePublishedAt": "2026-11-29",
+            "eventScope": "kawaii-lab",
+            "discoverySourceUrl": CUTIE_ASIA_TOUR_NEWS,
+            "performanceFactSources": [CUTIE_ASIA_TOUR_NEWS],
+        })
+        event["urls"] = list(dict.fromkeys([CUTIE_ASIA_TOUR_NEWS, *_urls(event)]))
+        schedule_row = {"date": day, "venue": venue}
+        if event.get("openTime"):
+            schedule_row["openTime"] = event["openTime"]
+        if event.get("startTime"):
+            schedule_row["startTime"] = event["startTime"]
+        event["schedule"] = [schedule_row]
+        event.setdefault("sourceType", "official")
+        event.setdefault("primarySource", "official")
+        event.setdefault("sourceCandidates", ["official"])
+        event.setdefault("sourceChannel", "known-official-correction")
+        if not event.get("offers") and not event.get("applyStart"):
+            event["ticketType"] = "受付情報未発表"
+            event["applicationStatus"] = "none"
+            event["applicationDisplayMode"] = "schedule-only"
+        rebuilt.append(event)
+
+    return (original, 0) if rebuilt == original else (rebuilt, len(CUTIE_ASIA_TOUR_PERFORMANCES))
+
+
 def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
     source = [deepcopy(event) for event in events if isinstance(event, dict)]
     has_joint_christmas = any(_is_joint_christmas(event) for event in source)
@@ -1980,6 +2051,7 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
         "candyAichiSameDayOfferAdded": 0,
         "cutieFukuokaDoorExchangeOffersAdded": 0,
         "itakuraOfficialResaleFixed": 0,
+        "cutieAsiaTourPerformancesAdded": 0,
     }
 
     for event in source:
@@ -3020,6 +3092,9 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
 
     out, candy_lawson_upserted = _add_candy_kyushu_lawson_sales(out)
     report["candyKyushuLawsonSalesUpserted"] = candy_lawson_upserted
+
+    out, cutie_asia_added = _upsert_cutie_asia_tour(out)
+    report["cutieAsiaTourPerformancesAdded"] = cutie_asia_added
 
     out, removed, removed_ids = _dedupe_ticket_rows(out)
     report["semanticTicketDuplicatesRemoved"] = removed

@@ -1907,6 +1907,28 @@ class PiaNoticeAndSweetWinterUpgradeTests(unittest.TestCase):
         self.assertEqual(0, report["sweetWinterUpgradeOffersAdded"])
 
 
+
+    def test_cutie_asia_tour_occurrences_are_added_once_without_guessed_times(self):
+        corrected, report = apply_known_corrections([])
+        asia = [row for row in corrected if "ASIA TOUR 2027" in row.get("title", "")]
+        self.assertEqual(3, report["cutieAsiaTourPerformancesAdded"])
+        self.assertEqual(
+            ["2027-04-24", "2027-05-09", "2027-05-22"],
+            [row["eventDate"] for row in asia],
+        )
+        self.assertEqual(
+            ["神奈川県 ぴあアリーナMM", "台湾 Zepp New Taipei", "香港（会場後日発表）"],
+            [row["venue"] for row in asia],
+        )
+        self.assertTrue(all("openTime" not in row and "startTime" not in row for row in asia))
+        self.assertTrue(all(row["ticketType"] == "受付情報未発表" for row in asia))
+        self.assertTrue(all(row["applicationDisplayMode"] == "schedule-only" for row in asia))
+
+        again, second_report = apply_known_corrections(corrected)
+        self.assertEqual(corrected, again)
+        self.assertEqual(0, second_report["cutieAsiaTourPerformancesAdded"])
+
+
 class FruitsSynergyOnlineTests(unittest.TestCase):
     def test_two_reception_rounds_are_one_online_event_with_two_offers(self):
         official = "https://fruitszipper.asobisystem.com/live_information/detail/44318"
