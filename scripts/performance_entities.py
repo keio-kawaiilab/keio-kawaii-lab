@@ -78,7 +78,7 @@ def _venue_key(value: Any) -> str:
     # the same physical venue; leaving the compact label in the key splits one
     # performance into a base card and a resale-only card.
     text = re.sub(r"^東京[・･]\s*", "", text)
-    key = re.sub(r"[\s　!！・･|｜\-–—_\[\]()（）『』「」,，.。]", "", text)
+    key = re.sub(r"[\s　!！・･|｜\-–—_\[\]()（）『』「」,，.。:：/／]", "", text)
     # The venue owner uses both names for one physical hall.
     if key in {"sgchallariake", "sgcホール有明"}:
         return "sgcホール有明"
@@ -410,11 +410,12 @@ def _reconcile_occurrence_times(records: list[dict[str, Any]]) -> None:
     for record in records:
         event, occurrence = record["event"], record["occurrence"]
         venue = _text(occurrence.get("venue") or event.get("venue"))
-        if venue:
-            venues.setdefault((_text(event.get("group")), _day(occurrence.get("date"))), {})[_venue_key(venue)] = venue
+        venue_key = _venue_key(venue)
+        if venue and venue_key:
+            venues.setdefault((_text(event.get("group")), _day(occurrence.get("date"))), {})[venue_key] = venue
     for record in records:
         event, occurrence = record["event"], record["occurrence"]
-        if not _text(occurrence.get("venue") or event.get("venue")):
+        if not _venue_key(occurrence.get("venue") or event.get("venue")):
             possible = venues.get((_text(event.get("group")), _day(occurrence.get("date"))), {})
             if len(possible) == 1:
                 occurrence["venue"] = next(iter(possible.values()))
