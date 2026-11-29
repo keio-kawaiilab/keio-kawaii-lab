@@ -43,9 +43,34 @@ jobs:
       - name: Refresh Pia and rebuild public performance view
         run: |
           python scripts/update_pia_events.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def show(stage):
+              p=json.loads(Path("data/live-events.json").read_text(encoding="utf-8"))
+              rows=[]
+              for e in p.get("events", []):
+                  blob=json.dumps(e, ensure_ascii=False)
+                  if "b2672028" in blob or ("5th ANNIVERSARY TOUR" in blob and str(e.get("sourceType") or "").lower()=="pia"):
+                      rows.append(e)
+              print(stage+"="+json.dumps(rows, ensure_ascii=False))
+          show("FIFTH_AFTER_PIA")
+          PY
           python scripts/resolve_source_priority.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("data/live-events.json").read_text(encoding="utf-8"))
+          print("FIFTH_AFTER_PRIORITY="+json.dumps([e for e in p.get("events", []) if "b2672028" in json.dumps(e, ensure_ascii=False)], ensure_ascii=False))
+          PY
           python scripts/enrich_event_metadata.py
           python scripts/apply_event_scopes.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("data/live-events.json").read_text(encoding="utf-8"))
+          print("FIFTH_AFTER_SCOPE="+json.dumps([e for e in p.get("events", []) if "b2672028" in json.dumps(e, ensure_ascii=False)], ensure_ascii=False))
+          PY
           python scripts/install_performance_public_view.py
           node --check /tmp/schedule-inline.js
           git diff --check
