@@ -7,6 +7,7 @@ on:
     paths:
       - scripts/performance_entities.py
       - scripts/test_performance_entities.py
+      - .github/workflows/hotfix-kawaii-fifth-tour-offer.yml
 
 permissions:
   contents: write
@@ -29,6 +30,27 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Diagnose fifth-tour raw acquisition rows
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path("data/live-events.json").read_text(encoding="utf-8"))
+          rows=[]
+          for row in data.get("events", []):
+              text=json.dumps(row, ensure_ascii=False)
+              if ("5th ANNIVERSARY TOUR" in text
+                      or (row.get("group")=="KAWAII LAB.合同"
+                          and str(row.get("sourceType") or row.get("ticketProvider") or "").lower() in {"pia","eplus"})):
+                  rows.append({k:row.get(k) for k in (
+                      "id","group","title","eventTitle","ticketType","ticketProvider",
+                      "applyStart","applyEnd","eventDate","eventEndDate","eventDates",
+                      "venue","openTime","startTime","url","sourceType","primarySource",
+                      "eventScope","applicationStatus"
+                  )})
+          print(json.dumps(rows, ensure_ascii=False, indent=2))
+          PY
 
       - name: Verify performance reconciliation
         run: |
