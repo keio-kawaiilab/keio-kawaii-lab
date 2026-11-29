@@ -38,6 +38,12 @@ SEEDED_EVENT_PAGES = {
             "KAWAII LAB. 5th ANNIVERSARY TOUR",
         ),
     ],
+    "MORE STAR": [
+        (
+            "https://t.pia.jp/pia/event/event.do?eventCd=2643345",
+            "MORE STAR 1st ANNIVERSARY LIVE",
+        ),
+    ],
 }
 
 VERIFIED_EVENT_PAGE_OVERRIDES = {
@@ -46,6 +52,13 @@ VERIFIED_EVENT_PAGE_OVERRIDES = {
         "ticketType": "プレイガイド最速先行",
         "applyStart": "2026-11-19T12:00",
         "applyEnd": "2026-11-29T23:59",
+    },
+    "2643345": {
+        "title": "MORE STAR 1st ANNIVERSARY LIVE",
+        "ticketType": "プレイガイド最速先行",
+        "applyStart": "2026-11-28T18:00",
+        "applyEnd": "2026-12-01T23:59",
+        "resultDate": "2026-12-03T18:00",
     },
 }
 
@@ -80,8 +93,8 @@ def canonical_url(url: str) -> str:
 
 def verified_event_page_override(url: str) -> dict | None:
     normalized = canonical_url(url)
-    for bundle_id, override in VERIFIED_EVENT_PAGE_OVERRIDES.items():
-        if f"eventBundleCd={bundle_id}" in normalized:
+    for event_id, override in VERIFIED_EVENT_PAGE_OVERRIDES.items():
+        if f"eventBundleCd={event_id}" in normalized or f"eventCd={event_id}" in normalized:
             return dict(override)
     return None
 
@@ -432,7 +445,7 @@ def parse_event_page(
             "ticketType": kind,
             "applyStart": apply_start,
             "applyEnd": apply_end,
-            "resultDate": None,
+            "resultDate": verified_override.get("resultDate") if verified_override else None,
             "paymentEnd": None,
             "eventDate": event_dates[0],
             "eventEndDate": event_dates[-1] if len(event_dates) > 1 else None,

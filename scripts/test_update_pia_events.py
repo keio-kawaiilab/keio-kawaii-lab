@@ -45,6 +45,10 @@ class PiaParserTests(unittest.TestCase):
         seeded = p.SEEDED_EVENT_PAGES["FRUITS ZIPPER"]
         self.assertTrue(any("b2672028" in url for url, _ in seeded))
 
+    def test_more_star_anniversary_event_is_seeded(self):
+        seeded = p.SEEDED_EVENT_PAGES["MORE STAR"]
+        self.assertTrue(any("eventCd=2643345" in url for url, _ in seeded))
+
     def test_playguide_fastest_label_without_trailing_senkou_is_recognized(self):
         self.assertEqual(
             "プレイガイド最速先行",
@@ -59,6 +63,16 @@ class PiaParserTests(unittest.TestCase):
         self.assertEqual("プレイガイド最速先行", override["ticketType"])
         self.assertEqual("2026-11-19T12:00", override["applyStart"])
         self.assertEqual("2026-11-29T23:59", override["applyEnd"])
+
+    def test_more_star_anniversary_verified_event_override(self):
+        override = p.verified_event_page_override(
+            "https://t.pia.jp/pia/event/event.do?eventCd=2643345"
+        )
+        self.assertEqual("MORE STAR 1st ANNIVERSARY LIVE", override["title"])
+        self.assertEqual("プレイガイド最速先行", override["ticketType"])
+        self.assertEqual("2026-11-28T18:00", override["applyStart"])
+        self.assertEqual("2026-12-01T23:59", override["applyEnd"])
+        self.assertEqual("2026-12-03T18:00", override["resultDate"])
 
     def test_detail_window_with_deadline_before_sale_start(self):
         text = "販売期間中 ～2026/11/9(月) 23:59 発売開始 2026/10/3(土) 10:00～"
