@@ -9,11 +9,39 @@ from pathlib import Path
 from typing import Any
 
 from schedule_scope import HOSTED, infer_event_scope
-from update_official_schedule import event_days, participants
+
+
+GROUPS = {
+    "FRUITS ZIPPER",
+    "CANDY TUNE",
+    "SWEET STEADY",
+    "CUTIE STREET",
+    "MORE STAR",
+}
 
 
 def _text(value: Any) -> str:
     return str(value or "").strip()
+
+
+def _event_days(event: dict[str, Any]) -> list[str]:
+    values: list[str] = []
+    for row in event.get("schedule") or []:
+        if isinstance(row, dict) and row.get("date"):
+            values.append(str(row["date"])[:10])
+    if not values:
+        values.extend(str(value)[:10] for value in event.get("eventDates") or [] if value)
+    if not values and event.get("eventDate"):
+        values.append(str(event["eventDate"])[:10])
+    return list(dict.fromkeys(values))
+
+
+def _participants(event: dict[str, Any]) -> list[str]:
+    values = [str(value) for value in event.get("participants") or [] if value in GROUPS]
+    group = str(event.get("group") or "")
+    if group in GROUPS and group not in values:
+        values.append(group)
+    return values
 
 
 def _sources(event: dict[str, Any]) -> set[str]:
@@ -43,9 +71,9 @@ def _public_match(event: dict[str, Any], entry: dict[str, Any]) -> bool:
     group = _text(entry.get("group"))
     represented = _text(entry.get("representedBy"))
     official_url = _text(entry.get("url"))
-    if day not in event_days(event):
+    if day not in _event_days(event):
         return False
-    if group not in participants(event):
+    if group not in _participants(event):
         return False
     # Prefer exact provenance linkage. Official URL fallback covers canonical
     # entities whose stable id changed while retaining the official source.
