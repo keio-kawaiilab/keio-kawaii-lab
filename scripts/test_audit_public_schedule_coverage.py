@@ -1,0 +1,88 @@
+import json
+import unittest
+
+from audit_public_schedule_coverage import audit
+
+
+def page(events, cards=True):
+    snapshot = json.dumps({"events": events}, ensure_ascii=False, separators=(",", ":"))
+    articles = ""
+    if cards:
+        articles = "\n".join(
+            f'<article class="card" data-event-id="{event["id"]}"></article>'
+            for event in events
+            if event.get("eventScope") == "kawaii-lab"
+        )
+    return (
+        '<div class="cards" id="cards">' + articles + '</div>'
+        '<script id="snapshot-data" type="application/json">' + snapshot + '</script>'
+    )
+
+
+class PublicScheduleCoverageTests(unittest.TestCase):
+    def fixture(self):
+        official_url = "https://candytune.asobisystem.com/live_information/detail/45890"
+        entry = {
+            "group": "CANDY TUNE",
+            "date": "2026-12-16",
+            "title": "福山梨乃 生誕祭2026",
+            "url": official_url,
+            "eventScope": "kawaii-lab",
+            "representedBy": "raw-birthday",
+        }
+        event = {
+            "id": "performance-candy-2026-12-16",
+            "entityType": "performance",
+            "group": "CANDY TUNE",
+            "participants": ["CANDY TUNE"],
+            "title": "CANDY TUNE 福山梨乃 生誕祭 2026",
+            "eventDate": "2026-12-16",
+            "eventDates": ["2026-12-16"],
+            "eventScope": "kawaii-lab",
+            "sourceRowIds": ["raw-birthday", "pia-general"],
+            "urls": [official_url, "https://t.pia.jp/pia/event/event.do?eventCd=2637488"],
+            "offers": [
+                {"provider": "official", "ticketType": "FC先行"},
+                {"provider": "pia", "ticketType": "一般発売"},
+            ],
+        }
+        return {"publicEvents": [event]}, {"entries": [entry]}, event
+
+    def test_complete_public_chain_passes(self):
+        data, index, event = self.fixture()
+        self.assertEqual([], audit(data, index, page([event])))
+
+    def test_missing_from_snapshot_blocks_even_when_public_model_has_it(self):
+        data, index, _ = self.fixture()
+        self.assertTrue(any(
+            "missing from schedule snapshot" in error
+            for error in audit(data, index, page([]))
+        ))
+
+    def test_missing_from_public_model_blocks(self):
+        data, index, event = self.fixture()
+        data["publicEvents"] = []
+        self.assertTrue(audit(data, index, page([event])))
+
+    def test_missing_static_card_blocks(self):
+        data, index, event = self.fixture()
+        self.assertTrue(any(
+            "missing static card" in error or "snapshot/static-card mismatch" in error
+            for error in audit(data, index, page([event], cards=False))
+        ))
+
+    def test_joint_public_entity_can_represent_participant_schedule_row(self):
+        data, index, event = self.fixture()
+        event["id"] = "performance-joint"
+        event["group"] = "KAWAII LAB.合同"
+        event["participants"] = ["CANDY TUNE", "FRUITS ZIPPER"]
+        self.assertEqual([], audit(data, index, page([event])))
+
+    def test_official_url_fallback_survives_canonical_id_change(self):
+        data, index, event = self.fixture()
+        event["sourceRowIds"] = ["different-id"]
+        self.assertEqual([], audit(data, index, page([event])))
+
+
+if __name__ == "__main__":
+    unittest.main()
