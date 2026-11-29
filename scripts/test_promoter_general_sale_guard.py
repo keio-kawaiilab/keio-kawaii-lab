@@ -168,6 +168,26 @@ class PromoterGeneralSaleGuardTests(unittest.TestCase):
         self.assertEqual(events[0]["applyEnd"], "2026-12-03T23:59")
         self.assertNotIn("https://t.pia.jp/guide/resale-guide.jsp", events[0]["urls"])
 
+    def test_existing_direct_sale_drops_old_help_urls_without_a_guard(self):
+        events, removed = g.deduplicate_promoter_general_sales([{
+            "id": "pia",
+            "group": "CANDY TUNE",
+            "eventDate": "2026-12-09",
+            "startTime": "18:30",
+            "ticketType": "一般発売",
+            "ticketProvider": "pia",
+            "urls": [
+                "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=007",
+                "https://t.pia.jp/guide/resale-guide.jsp",
+                "https://t.pia.jp/help/index.jsp",
+            ],
+            "sourceType": "pia",
+        }])
+        self.assertEqual(removed, 0)
+        self.assertEqual(events[0]["urls"], [
+            "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=007",
+        ])
+
     def test_fresh_detail_identity_removes_legacy_related_show_row(self):
         source = "https://red-hot.ne.jp/play/detail.php?pid=py28689"
         payload = {"events": [{
