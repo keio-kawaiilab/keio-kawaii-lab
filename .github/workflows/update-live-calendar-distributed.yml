@@ -25,6 +25,8 @@ on:
       - "scripts/resolve_source_priority.py"
       - "scripts/reapply_calendar_observations.py"
       - "scripts/audit_discovery_publication.py"
+      - "scripts/audit_public_schedule_coverage.py"
+      - "scripts/test_audit_public_schedule_coverage.py"
       - "scripts/fix_schedule_shell.py"
       - "scripts/test_build_schedule_snapshot.py"
       - "scripts/audit_schedule_release_grouped.py"
@@ -475,7 +477,7 @@ jobs:
         run: |
           set -euo pipefail
           cd scripts
-          python -m unittest -v test_merge_distributed_schedule_snapshots.py test_sanitize_live_events.py test_reconcile_official_schedule_index.py test_audit_schedule_release_grouped.py test_prepare_release_candidate.py test_apply_known_schedule_corrections.py test_performance_entities.py test_special_event_entities.py test_schedule_scope.py test_audit_official_schedule_coverage.py test_promoter_general_sale_guard.py test_audit_ticket_sources.py test_build_schedule_snapshot.py test_install_performance_public_view.py
+          python -m unittest -v test_merge_distributed_schedule_snapshots.py test_sanitize_live_events.py test_reconcile_official_schedule_index.py test_audit_schedule_release_grouped.py test_prepare_release_candidate.py test_apply_known_schedule_corrections.py test_performance_entities.py test_special_event_entities.py test_schedule_scope.py test_audit_official_schedule_coverage.py test_audit_public_schedule_coverage.py test_promoter_general_sale_guard.py test_audit_ticket_sources.py test_build_schedule_snapshot.py test_install_performance_public_view.py
           cd ..
           cp /tmp/calendar-core/official-schedule-index.json data/official-schedule-index.json
           if [ -f /tmp/calendar-core/ticket-history.json ]; then
@@ -558,6 +560,10 @@ jobs:
           python scripts/install_performance_public_view.py
           python scripts/strip_schedule_explanations.py
           python scripts/normalize_external_event_public_view.py
+          # Fail closed on the actual public artifact, not merely the raw
+          # collector rows. Every hosted official schedule row must survive
+          # canonicalization, snapshot filtering and static-card rendering.
+          python scripts/audit_public_schedule_coverage.py
           node --check /tmp/schedule-inline.js
           node scripts/test_schedule_band_grouping.js
           node scripts/test_schedule_scope_ui.js
@@ -605,6 +611,8 @@ jobs:
               python scripts/fix_schedule_shell.py
               python scripts/install_performance_public_view.py
               python scripts/strip_schedule_explanations.py
+              python scripts/normalize_external_event_public_view.py
+              python scripts/audit_public_schedule_coverage.py
               python scripts/archive_ticket_history.py
               python scripts/backfill_ticket_history_oneoffs.py
               python scripts/build_live_runtime_fallback.py
