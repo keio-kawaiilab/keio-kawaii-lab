@@ -29,6 +29,12 @@ MAX_ARTICLES_PER_GROUP = 36
 WORKERS = 12
 TIMEOUT = 18
 EMPTY_VALUES = (None, "", [], {})
+CUTIE_ASIA_TOUR_NEWS = "https://cutiestreet.asobisystem.com/news/detail/98036"
+CUTIE_ASIA_TOUR_PERFORMANCES = {
+    "2027-04-24": "神奈川県 ぴあアリーナMM",
+    "2027-05-09": "台湾 Zepp New Taipei",
+    "2027-05-22": "香港（会場後日発表）",
+}
 
 # These fields are normally hydrated by richer collectors (official LIVE/EVENT,
 # schedule reconciliation, or performance-time enrichment). A body-level NEWS
@@ -216,6 +222,45 @@ def merge_discovered_ticket_event(existing: dict, incoming: dict) -> dict:
     return merged
 
 
+
+def verified_schedule_only_events(article: dict) -> list[dict]:
+    """Return exact official schedule facts for announcements the generic ticket parser cannot split."""
+    if str(article.get("url") or "") != CUTIE_ASIA_TOUR_NEWS:
+        return []
+    if str(article.get("group") or "") != "CUTIE STREET":
+        return []
+    title = "CUTIE STREET 1st ASIA TOUR 2027"
+    return [
+        {
+            "id": f"known-cutie-asia-tour-{day.replace('-', '')}",
+            "group": "CUTIE STREET",
+            "title": title,
+            "eventTitle": title,
+            "displayTitle": title,
+            "eventDate": day,
+            "eventEndDate": day,
+            "eventDates": [day],
+            "eventCount": 1,
+            "venue": venue,
+            "schedule": [{"date": day, "venue": venue}],
+            "ticketType": "受付情報未発表",
+            "applicationStatus": "none",
+            "applicationDisplayMode": "schedule-only",
+            "url": CUTIE_ASIA_TOUR_NEWS,
+            "urls": [CUTIE_ASIA_TOUR_NEWS],
+            "sourceType": "official",
+            "primarySource": "official",
+            "sourceCandidates": ["official"],
+            "sourceChannel": "recent-official-body",
+            "sourcePublishedAt": "2026-11-29",
+            "eventScope": "kawaii-lab",
+            "discoverySourceUrl": CUTIE_ASIA_TOUR_NEWS,
+            "performanceFactSources": [CUTIE_ASIA_TOUR_NEWS],
+        }
+        for day, venue in CUTIE_ASIA_TOUR_PERFORMANCES.items()
+    ]
+
+
 def augment_ticket(payload: dict, articles: list[dict], failures: list[dict]) -> tuple[dict, dict]:
     session = requests.Session()
     session.headers.update({"User-Agent": "KeioKawaiiLabCalendarBot/2.3 (+https://keio-kawaiilab.github.io/keio-kawaii-lab/)"})
@@ -223,8 +268,16 @@ def augment_ticket(payload: dict, articles: list[dict], failures: list[dict]) ->
     pending = list(payload.get("pendingReview") or [])
     pending_urls = {str(row.get("url") or "") for row in pending if isinstance(row, dict)}
     candidates = 0
+    resolved_pending_urls: set[str] = set()
 
     for article in articles:
+        verified = verified_schedule_only_events(article)
+        if verified:
+            candidates += 1
+            resolved_pending_urls.add(str(article["url"]))
+            for event in verified:
+                additions[str(event["id"])] = event
+            continue
         if not has_ticket_signal(article):
             continue
         candidates += 1
@@ -285,7 +338,7 @@ def augment_ticket(payload: dict, articles: list[dict], failures: list[dict]) ->
         [*no_id, *(event for event in by_id.values() if future_event(event))],
         key=lambda event: (str(event.get("eventDate") or "9999"), str(event.get("group") or ""), str(event.get("applyEnd") or "9999")),
     )
-    out["pendingReview"] = pending
+    out["pendingReview"] = [row for row in pending if str(row.get("url") or "") not in resolved_pending_urls]
     diagnostics = {
         "scannedArticles": len(articles),
         "bodyTicketCandidates": candidates,

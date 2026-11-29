@@ -25,6 +25,28 @@ class RecentOfficialBodyMergeTests(unittest.TestCase):
         self.assertEqual("new-parser-id", result["events"][0]["id"])
         self.assertEqual(url, result["events"][0]["discoverySourceUrl"])
 
+    def test_cutie_asia_tour_is_split_into_three_schedule_only_events(self):
+        url = "https://cutiestreet.asobisystem.com/news/detail/98036"
+        article = {
+            "group": "CUTIE STREET",
+            "url": url,
+            "title": "CUTIE STREET 1st ASIA TOUR 2027 開催決定！",
+            "text": "4/24 横浜 ぴあアリーナMM 5/9 台北 Zepp New Taipei 5/22 香港 TBA",
+        }
+        payload = {
+            "events": [],
+            "pendingReview": [{"group": "CUTIE STREET", "url": url, "reason": "unparsed"}],
+        }
+        result, diagnostics = augment_ticket(payload, [article], [])
+        self.assertEqual(3, diagnostics["newEvents"])
+        self.assertEqual([], result["pendingReview"])
+        self.assertEqual(
+            ["2027-04-24", "2027-05-09", "2027-05-22"],
+            [event["eventDate"] for event in result["events"]],
+        )
+        self.assertTrue(all(event["ticketType"] == "受付情報未発表" for event in result["events"]))
+        self.assertTrue(all("openTime" not in event and "startTime" not in event for event in result["events"]))
+
     def test_existing_rich_metadata_is_not_downgraded(self):
         existing = {
             "id": "same-id",

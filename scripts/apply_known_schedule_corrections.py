@@ -1927,6 +1927,16 @@ def _upsert_cutie_asia_tour(events: list[dict]) -> tuple[list[dict], int]:
     """Keep every officially announced Asia-tour occurrence without inventing times."""
     original = [deepcopy(event) for event in events]
     title = "CUTIE STREET 1st ASIA TOUR 2027"
+    anchor_exists = any(
+        event.get("group") == "CUTIE STREET"
+        and (
+            CUTIE_ASIA_TOUR_NEWS in _urls(event)
+            or "ASIA TOUR 2027" in str(event.get("eventTitle") or event.get("title") or "")
+        )
+        for event in original
+    )
+    if not anchor_exists:
+        return original, 0
     by_day: dict[str, list[dict]] = {day: [] for day in CUTIE_ASIA_TOUR_PERFORMANCES}
     untouched: list[dict] = []
 

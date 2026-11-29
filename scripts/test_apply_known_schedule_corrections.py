@@ -1909,7 +1909,15 @@ class PiaNoticeAndSweetWinterUpgradeTests(unittest.TestCase):
 
 
     def test_cutie_asia_tour_occurrences_are_added_once_without_guessed_times(self):
-        corrected, report = apply_known_corrections([])
+        seed = {
+            "id": "collector-anchor",
+            "group": "CUTIE STREET",
+            "title": "CUTIE STREET 1st ASIA TOUR 2027",
+            "eventDate": "2027-04-24",
+            "venue": "ぴあアリーナMM",
+            "url": "https://cutiestreet.asobisystem.com/news/detail/98036",
+        }
+        corrected, report = apply_known_corrections([seed])
         asia = [row for row in corrected if "ASIA TOUR 2027" in row.get("title", "")]
         self.assertEqual(3, report["cutieAsiaTourPerformancesAdded"])
         self.assertEqual(
