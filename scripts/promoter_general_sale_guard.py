@@ -54,6 +54,14 @@ def canonical_url(value: object) -> str:
     return str(value or "").strip().split("#", 1)[0]
 
 
+def is_provider_help_url(value: object) -> bool:
+    url = canonical_url(value)
+    if not url:
+        return False
+    path = (urlparse(url).path or "").lower()
+    return any(marker in path for marker in ("/help", "/guide", "/faq", "/contact", "/info/"))
+
+
 def pid_values(node) -> set[str]:
     values: set[str] = set()
     try:
@@ -148,8 +156,7 @@ def provider_links(soup: BeautifulSoup, base_url: str) -> list[str]:
             continue
         if host not in PROVIDER_HOSTS:
             continue
-        if any(marker in (urlparse(href).path or "").lower()
-               for marker in ("/help", "/guide", "/faq", "/contact", "/info/")):
+        if is_provider_help_url(href):
             continue
         if href not in values:
             values.append(href)
@@ -346,6 +353,16 @@ def deduplicate_promoter_general_sales(events: list[dict]) -> tuple[list[dict], 
     rows = [dict(event) for event in events]
     removed: set[int] = set()
 
+    # Old promoter observations could append Pia help/resale-guide URLs to a
+    # direct general-sale row. They are documentation, not application pages.
+    for event in rows:
+        if general_sale_key(event) is None:
+            continue
+        event["urls"] = [
+            value for value in (event.get("urls") or [])
+            if not is_provider_help_url(value)
+        ]
+
     for guard_index, guard in enumerate(rows):
         if normalize(guard.get("sourceType")) != "ticket-history-guard":
             continue
@@ -392,8 +409,7 @@ def deduplicate_promoter_general_sales(events: list[dict]) -> tuple[list[dict], 
             value = canonical_url(value)
             if not value:
                 continue
-            path = (urlparse(value).path or "").lower()
-            if any(marker in path for marker in ("/help", "/guide", "/faq", "/contact", "/info/")):
+            if is_provider_help_url(value):
                 continue
             if value not in urls:
                 urls.append(value)
