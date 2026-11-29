@@ -44,6 +44,26 @@ def _participants(event: dict[str, Any]) -> list[str]:
     return values
 
 
+def _venue_key(value: Any) -> str:
+    text = _text(value).casefold()
+    return re.sub(r"[\s　!！・･|｜\-–—_\[\]()（）『』「」,，.。:：/／]", "", text)
+
+
+def _title_key(event: dict[str, Any]) -> str:
+    text = _text(event.get("eventTitle") or event.get("displayTitle") or event.get("title")).casefold()
+    return re.sub(r"[\s　!！・･|｜\-–—_\[\]()（）『』「」,，.。:：/／]", "", text)
+
+
+def _start_time(event: dict[str, Any]) -> str:
+    value = _text(event.get("startTime"))
+    if value:
+        return value
+    for row in event.get("schedule") or []:
+        if isinstance(row, dict) and row.get("startTime"):
+            return _text(row.get("startTime"))
+    return ""
+
+
 def _sources(event: dict[str, Any]) -> set[str]:
     values = {
         _text(event.get("url")),
@@ -159,6 +179,46 @@ def audit(data: dict[str, Any], index: dict[str, Any], page: str) -> list[str]:
                 errors.append(f"hosted official row missing static card: {label} / {event_id}")
             elif count > 1:
                 errors.append(f"hosted official row has duplicate static cards: {label} / {event_id} x{count}")
+
+    # Public hosted rows must not carry parser garbage such as ":" as a venue.
+    # Treat punctuation-only venues as a hard publication error because they
+    # can split one physical show into duplicate cards.
+    for event in snapshot_events:
+        if infer_event_scope(event) != HOSTED:
+            continue
+        venue = _text(event.get("venue"))
+        if venue and not _venue_key(venue):
+            errors.append(
+                f"hosted snapshot event has punctuation-only venue: "
+                f"{event.get('id') or event.get('title')} / {venue}"
+            )
+
+    # One artist cannot perform the same titled hosted show at the same start
+    # time twice on the same date. This catches canonicalization splits caused
+    # by malformed venue text before they reach users as duplicate cards.
+    signatures: dict[tuple[str, str, str, str], list[str]] = {}
+    for event in snapshot_events:
+        if infer_event_scope(event) != HOSTED:
+            continue
+        days = _event_days(event)
+        if len(days) != 1:
+            continue
+        signature = (
+            _text(event.get("group")),
+            days[0],
+            _start_time(event),
+            _title_key(event),
+        )
+        if not all(signature):
+            continue
+        signatures.setdefault(signature, []).append(_text(event.get("id")))
+    for signature, ids in signatures.items():
+        unique_ids = [value for value in dict.fromkeys(ids) if value]
+        if len(unique_ids) > 1:
+            errors.append(
+                "duplicate hosted physical performance in schedule snapshot: "
+                f"{' / '.join(signature)} / ids={','.join(unique_ids)}"
+            )
 
     # Separate page-integrity invariant: every hosted event in the embedded
     # snapshot must render exactly once in the default static view.
