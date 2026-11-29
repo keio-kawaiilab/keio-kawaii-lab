@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-29T23:44:38+09:00",
+  "checkedAt": "2026-11-29T23:46:54+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-11-29T08:59:44+09:00",
     "scannedPages": {
@@ -8777,9 +8777,9 @@
   "publicEventModelReport": {
     "rawEventCount": 190,
     "passthroughEventCount": 47,
-    "performanceEntityCount": 47,
+    "performanceEntityCount": 46,
     "sourceOccurrenceCount": 215,
-    "mergedSourceOccurrences": 168,
+    "mergedSourceOccurrences": 169,
     "offerCount": 103,
     "outOfScopeSoloEventCount": 0
   },
@@ -8922,7 +8922,7 @@
   },
   "renderWarnings": [
     {
-      "checkedAt": "2026-11-29T23:44:38+09:00",
+      "checkedAt": "2026-11-29T23:46:54+09:00",
       "scope": "CANDY TUNE tour render verification",
       "message": "expected one CANDY TUNE tour performance for 2026-10-04 OPEN 16:30 / START 17:30, found 0"
     }
@@ -21563,7 +21563,7 @@
       }
     ]
   },
-  "updatedAt": "2026-11-29T23:44:38+09:00",
+  "updatedAt": "2026-11-29T23:46:54+09:00",
   "specialEventNormalization": {
     "sourceSpecialRows": 1,
     "canonicalSpecialEvents": 1,
@@ -24447,10 +24447,12 @@
       "id": "performance-CANDY-TUNE-2026-12-03-time-19-00-sgc",
       "group": "CANDY TUNE",
       "title": "CANDY TUNE 村川緋杏 生誕祭 2026",
+      "eventTitle": "CANDY TUNE 村川緋杏 生誕祭 2026",
+      "displayTitle": "CANDY TUNE 村川緋杏 生誕祭 2026",
+      "eventCategory": "solo-live",
+      "specialDetailsStatus": "ticket-details-found",
       "eventDate": "2026-12-03",
       "venue": "SGCホール有明",
-      "openTime": "17:30",
-      "startTime": "19:00",
       "url": "https://candytune.asobisystem.com/news/detail/94060",
       "urls": [
         "https://candytune.asobisystem.com/news/detail/94060",
@@ -24461,25 +24463,23 @@
         "https://t.pia.jp/",
         "https://t.pia.jp/pia/event/event.do?eventCd=2637478"
       ],
-      "sourceType": "derived",
-      "sourcePublishedAt": "2026-10-17",
-      "participants": [
-        "CANDY TUNE"
-      ],
-      "discoverySourceUrl": "https://kawaiilab.asobisystem.com/news/detail/92965",
-      "sourceChannel": "recent-official-body",
+      "discoverySourceUrl": "https://candytune.asobisystem.com/news/detail/92278",
+      "sourceType": "auto",
+      "sourceChannel": "official-birthday-news",
       "primarySource": "official",
       "sourceCandidates": [
         "official"
       ],
       "eventScope": "kawaii-lab",
-      "officialScheduleUrl": "https://candytune.asobisystem.com/live_information/detail/45891",
-      "specialDetailsStatus": "ticket-details-found",
+      "sourcePublishedAt": "2026-10-10",
+      "openTime": "17:30",
+      "startTime": "19:00",
       "entityType": "performance",
       "performanceEntityVersion": 1,
       "performanceKey": "CANDY TUNE|2026-12-03|time|19:00|sgcホール有明",
       "sourceRowIds": [
         "2a7da45695e1e0d2",
+        "73e493e26ddef105",
         "d0e7cc125e380ba4"
       ],
       "offers": [
@@ -24506,6 +24506,27 @@
           "sourceChannel": "recent-official-body",
           "primarySource": "official",
           "sourcePublishedAt": "2026-10-17"
+        },
+        {
+          "sourceRowId": "73e493e26ddef105",
+          "provider": "official",
+          "url": "https://candytune.asobisystem.com/news/detail/92278",
+          "urls": [
+            "https://candytune.asobisystem.com/news/detail/92278"
+          ],
+          "ticketType": "FC先行",
+          "applyStart": "2026-10-10T18:00",
+          "applyEnd": "2026-10-14T23:59",
+          "applicationStatus": "none",
+          "applicationWindowVerified": true,
+          "deadlineVerified": true,
+          "applicationDisplayMode": "band",
+          "applicationWindowSource": "https://candytune.asobisystem.com/news/detail/92278",
+          "deadlineSource": "https://candytune.asobisystem.com/news/detail/92278",
+          "sourceType": "auto",
+          "sourceChannel": "official-birthday-news",
+          "primarySource": "official",
+          "sourcePublishedAt": "2026-10-10"
         },
         {
           "sourceRowId": "d0e7cc125e380ba4",
@@ -24543,77 +24564,6 @@
         }
       ],
       "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
-    },
-    {
-      "id": "performance-CANDY-TUNE-2026-12-03-time-19-00",
-      "group": "CANDY TUNE",
-      "title": "CANDY TUNE 村川緋杏 生誕祭 2026",
-      "eventTitle": "CANDY TUNE 村川緋杏 生誕祭 2026",
-      "displayTitle": "CANDY TUNE 村川緋杏 生誕祭 2026",
-      "eventCategory": "solo-live",
-      "specialDetailsStatus": "ticket-details-found",
-      "eventDate": "2026-12-03",
-      "venue": "：",
-      "url": "https://candytune.asobisystem.com/news/detail/92278",
-      "urls": [
-        "https://candytune.asobisystem.com/news/detail/92278"
-      ],
-      "discoverySourceUrl": "https://candytune.asobisystem.com/news/detail/92278",
-      "sourceType": "auto",
-      "sourceChannel": "official-birthday-news",
-      "primarySource": "official",
-      "sourceCandidates": [
-        "official"
-      ],
-      "eventScope": "kawaii-lab",
-      "sourcePublishedAt": "2026-10-10",
-      "openTime": "17:30",
-      "startTime": "19:00",
-      "entityType": "performance",
-      "performanceEntityVersion": 1,
-      "performanceKey": "CANDY TUNE|2026-12-03|time|19:00|：",
-      "sourceRowIds": [
-        "73e493e26ddef105"
-      ],
-      "offers": [
-        {
-          "sourceRowId": "73e493e26ddef105",
-          "provider": "official",
-          "url": "https://candytune.asobisystem.com/news/detail/92278",
-          "urls": [
-            "https://candytune.asobisystem.com/news/detail/92278"
-          ],
-          "ticketType": "FC先行",
-          "applyStart": "2026-10-10T18:00",
-          "applyEnd": "2026-10-14T23:59",
-          "applicationStatus": "none",
-          "applicationWindowVerified": true,
-          "deadlineVerified": true,
-          "applicationDisplayMode": "band",
-          "applicationWindowSource": "https://candytune.asobisystem.com/news/detail/92278",
-          "deadlineSource": "https://candytune.asobisystem.com/news/detail/92278",
-          "sourceType": "auto",
-          "sourceChannel": "official-birthday-news",
-          "primarySource": "official",
-          "sourcePublishedAt": "2026-10-10"
-        }
-      ],
-      "eventEndDate": "2026-12-03",
-      "eventDates": [
-        "2026-12-03"
-      ],
-      "eventCount": 1,
-      "schedule": [
-        {
-          "date": "2026-12-03",
-          "venue": "：",
-          "openTime": "17:30",
-          "startTime": "19:00"
-        }
-      ],
-      "ticketType": "FC先行",
       "applicationDisplayMode": "offers",
       "applicationStatus": "offers"
     },
