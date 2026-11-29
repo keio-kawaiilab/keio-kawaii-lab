@@ -894,6 +894,28 @@ class PerformanceEntitiesTest(unittest.TestCase):
         self.assertEqual(len(external), 1)
         self.assertNotEqual(external[0].get("entityType"), "performance")
 
+    def test_schedule_only_announcement_is_not_rendered_as_open_offer(self):
+        event = {
+            "id": "schedule-only-announcement",
+            "group": "CUTIE STREET",
+            "title": "CUTIE STREET 1st ASIA TOUR 2027",
+            "eventTitle": "CUTIE STREET 1st ASIA TOUR 2027",
+            "eventDate": "2027-04-24",
+            "venue": "神奈川県 ぴあアリーナMM",
+            "eventScope": "kawaii-lab",
+            "ticketType": "受付情報未発表",
+            "applicationStatus": "none",
+            "applicationDisplayMode": "schedule-only",
+            "url": "https://cutiestreet.asobisystem.com/news/detail/98036",
+        }
+
+        public, _ = build_public_events([event])
+
+        self.assertEqual(1, len(public))
+        self.assertEqual([], public[0]["offers"])
+        self.assertEqual("受付情報未発表", public[0]["ticketType"])
+        self.assertEqual("none", public[0]["applicationStatus"])
+
     def test_current_repository_sendai_tour_is_one_public_performance(self):
         path = Path(__file__).resolve().parents[1] / "data" / "live-events.json"
         if not path.exists():

@@ -493,6 +493,16 @@ def _provider_id(event: dict[str, Any]) -> str:
 def _is_offer(event: dict[str, Any]) -> bool:
     if event.get("ticketGuardRejected") is True:
         return False
+    # Schedule-only announcements carry the official source URL for
+    # provenance, not as evidence that an application is open.  Treating
+    # their descriptive ticketType as an offer creates a false "受付中" row.
+    if event.get("applicationDisplayMode") == "schedule-only":
+        return False
+    if (
+        _text(event.get("applicationStatus")).casefold() == "none"
+        and not any(event.get(field) for field in ("applyStart", "applyEnd", "resultDate", "paymentEnd"))
+    ):
+        return False
     ticket_type = _text(event.get("ticketType"))
     if not ticket_type or ticket_type == "現在受付なし":
         return False
@@ -741,7 +751,17 @@ def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]
             **({"startTime": start} if start else {}),
         }
     ] if day else []
-    base["ticketType"] = "複数受付" if len(offers) > 1 else (_text(offers[0].get("ticketType")) if offers else "現在受付なし")
+    schedule_only_label = next((
+        _text(record["event"].get("ticketType"))
+        for record in records
+        if record["event"].get("applicationDisplayMode") == "schedule-only"
+        and _text(record["event"].get("ticketType")) not in {"", "現在受付なし"}
+    ), "")
+    base["ticketType"] = (
+        "複数受付" if len(offers) > 1
+        else _text(offers[0].get("ticketType")) if offers
+        else schedule_only_label or "現在受付なし"
+    )
     base["applicationDisplayMode"] = "offers" if offers else "schedule-only"
     base["applicationStatus"] = "offers" if offers else "none"
     if all_urls:
