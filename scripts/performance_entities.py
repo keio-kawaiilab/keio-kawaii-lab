@@ -303,9 +303,10 @@ def _reconcile_verified_fifth_anniversary(event: dict[str, Any]) -> None:
         "SWEET STEADY", "CUTIE STREET", "MORE STAR",
     }:
         return
-    if not _is_regular_hosted(event):
-        return
 
+    # Playguides can be conservatively scoped external before they are matched
+    # to an official performance. For this source-identified tour, validate
+    # the exact official date/venue set first; only then recover hosted scope.
     facts = {
         "2027-01-30": ("宮城セキスイハイムスーパーアリーナ", "15:00", "17:00"),
         "2027-01-31": ("宮城セキスイハイムスーパーアリーナ", "14:00", "16:00"),
@@ -332,6 +333,9 @@ def _reconcile_verified_fifth_anniversary(event: dict[str, Any]) -> None:
         fact = facts.get(row["date"])
         if not fact or not same_venue(row["venue"], fact[0]):
             return
+
+    event["eventScope"] = HOSTED
+    event["performanceMatchedToOfficial"] = True
 
     old_group = _text(event.get("group"))
     source = "https://kawaiilab.asobisystem.com/news/detail/92410"

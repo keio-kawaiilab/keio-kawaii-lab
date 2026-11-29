@@ -575,6 +575,48 @@ class PerformanceEntitiesTest(unittest.TestCase):
         self.assertIn("MORE STAR", event["participants"])
         self.assertIn("https://kawaiilab.asobisystem.com/news/detail/92410", event["urls"])
 
+    def test_fifth_tour_playguide_offer_recovers_from_external_scope_and_joins_show(self):
+        official = {
+            "id": "official",
+            "group": "KAWAII LAB.合同",
+            "title": "KAWAII LAB. 5th ANNIVERSARY TOUR",
+            "eventDate": "2027-01-30",
+            "venue": "宮城セキスイハイムスーパーアリーナ",
+            "eventScope": "kawaii-lab",
+            "ticketType": "現在受付なし",
+            "url": "https://kawaiilab.asobisystem.com/live_information/detail/46237",
+            "sourceType": "official-schedule",
+            "primarySource": "official",
+        }
+        pia = {
+            "id": "pia",
+            "group": "KAWAII LAB.合同",
+            "title": "KAWAII LAB. 5th ANNIVERSARY TOUR",
+            "eventDate": "2027-01-30",
+            "venue": "宮城・セキスイハイムスーパーアリーナ（グランディ・21）",
+            "eventScope": "external",
+            "ticketType": "プレイガイド最速",
+            "ticketProvider": "pia",
+            "applyStart": "2026-11-19T12:00",
+            "applyEnd": "2026-11-29T23:59",
+            "applicationStatus": "open",
+            "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
+            "sourceType": "pia",
+            "primarySource": "pia",
+        }
+
+        public, _ = build_public_events([official, pia])
+
+        self.assertEqual(1, len(public))
+        event = public[0]
+        self.assertEqual("KAWAII LAB.合同", event["group"])
+        self.assertEqual("17:00", event["startTime"])
+        self.assertEqual({"official", "pia"}, set(event["sourceRowIds"]))
+        playguide = [offer for offer in event["offers"] if offer.get("ticketType") == "プレイガイド最速"]
+        self.assertEqual(1, len(playguide))
+        self.assertEqual("pia", playguide[0]["provider"])
+        self.assertEqual("2026-11-29T23:59", playguide[0]["applyEnd"])
+
     def test_fifth_tour_other_performance_and_second_date_stay_distinct(self):
         base = {
             "group": "MORE STAR",
