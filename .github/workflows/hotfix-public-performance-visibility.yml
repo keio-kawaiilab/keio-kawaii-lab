@@ -19,9 +19,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run visibility regressions
-        working-directory: scripts
+        env:
+          PYTHONPATH: scripts
         run: |
-          python -m unittest -v test_build_schedule_snapshot.py test_install_performance_public_view.py
+          python -m unittest -v scripts.test_build_schedule_snapshot scripts.test_install_performance_public_view
       - name: Rebuild public performance model from current audited data
         run: |
           set -euo pipefail
