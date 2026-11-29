@@ -78,6 +78,26 @@ class PublicScheduleCoverageTests(unittest.TestCase):
         event["participants"] = ["CANDY TUNE", "FRUITS ZIPPER"]
         self.assertEqual([], audit(data, index, page([event])))
 
+    def test_punctuation_only_hosted_venue_blocks_publication(self):
+        data, index, event = self.fixture()
+        event["venue"] = "："
+        self.assertTrue(any(
+            "punctuation-only venue" in error
+            for error in audit(data, index, page([event]))
+        ))
+
+    def test_duplicate_hosted_same_show_blocks_publication(self):
+        data, index, event = self.fixture()
+        event["startTime"] = "19:00"
+        duplicate = dict(event)
+        duplicate["id"] = "performance-candy-duplicate"
+        duplicate["venue"] = "："
+        data["publicEvents"] = [event, duplicate]
+        self.assertTrue(any(
+            "duplicate hosted physical performance" in error
+            for error in audit(data, index, page([event, duplicate]))
+        ))
+
     def test_official_url_fallback_survives_canonical_id_change(self):
         data, index, event = self.fixture()
         event["sourceRowIds"] = ["different-id"]
