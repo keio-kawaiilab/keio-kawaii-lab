@@ -148,6 +148,9 @@ def provider_links(soup: BeautifulSoup, base_url: str) -> list[str]:
             continue
         if host not in PROVIDER_HOSTS:
             continue
+        if any(marker in (urlparse(href).path or "").lower()
+               for marker in ("/help", "/guide", "/faq", "/contact", "/info/")):
+            continue
         if href not in values:
             values.append(href)
     return values
@@ -331,6 +334,77 @@ def general_sale_key(event: dict) -> tuple[str, str, str, str] | None:
     return group, day, str(event.get("startTime") or ""), "一般発売"
 
 
+def deduplicate_promoter_general_sales(events: list[dict]) -> tuple[list[dict], int]:
+    """Fold a promoter history guard into the matching direct sale row.
+
+    A promoter page preserves the sale start after Pia adds an authoritative
+    deadline.  Older runs could retain both rows because the last duplicate won
+    the merge index.  Only collapse generated promoter guards into a direct row
+    with the same performance key and provider; distinct vendors and performance
+    times remain separate.
+    """
+    rows = [dict(event) for event in events]
+    removed: set[int] = set()
+
+    for guard_index, guard in enumerate(rows):
+        if normalize(guard.get("sourceType")) != "ticket-history-guard":
+            continue
+        key = general_sale_key(guard)
+        if key is None:
+            continue
+        guard_provider = normalize(guard.get("ticketProvider"))
+        candidates: list[tuple[int, dict]] = []
+        for index, event in enumerate(rows):
+            if index == guard_index or index in removed:
+                continue
+            if normalize(event.get("sourceType")) == "ticket-history-guard":
+                continue
+            if general_sale_key(event) != key:
+                continue
+            provider = normalize(event.get("ticketProvider"))
+            if guard_provider and provider and guard_provider != provider:
+                continue
+            guard_start = guard.get("applyStart")
+            event_start = event.get("applyStart")
+            if guard_start and event_start and guard_start != event_start:
+                continue
+            candidates.append((index, event))
+        if not candidates:
+            continue
+
+        target_index, target = max(
+            candidates,
+            key=lambda item: (
+                bool(item[1].get("applyEnd")),
+                bool(item[1].get("applyStart")),
+                normalize(item[1].get("primarySource")) == "pia",
+            ),
+        )
+        if not target.get("applyStart") and guard.get("applyStart"):
+            target["applyStart"] = guard["applyStart"]
+            target["applicationWindowVerified"] = True
+            target["applicationWindowSource"] = guard.get("applicationWindowSource") or guard.get("url")
+        if guard.get("soldOutObserved"):
+            target["soldOutObserved"] = True
+            target["applicationStatus"] = "sold_out"
+        urls = [*(target.get("urls") or [])]
+        for value in [guard.get("url"), *(guard.get("urls") or [])]:
+            value = canonical_url(value)
+            if not value:
+                continue
+            path = (urlparse(value).path or "").lower()
+            if any(marker in path for marker in ("/help", "/guide", "/faq", "/contact", "/info/")):
+                continue
+            if value not in urls:
+                urls.append(value)
+        target["urls"] = urls
+        target["historyPreserved"] = True
+        rows[target_index] = target
+        removed.add(guard_index)
+
+    return [event for index, event in enumerate(rows) if index not in removed], len(removed)
+
+
 def purge_mismatched_promoter_rows(events: list[dict], rows: list[dict]) -> tuple[list[dict], int]:
     """Drop stale promoter rows whose direct detail URL now proves another show.
 
@@ -453,11 +527,13 @@ def run(check: bool = False, today: date | None = None) -> dict:
     payload["events"], removed = purge_mismatched_promoter_rows(
         [dict(x) for x in payload.get("events", []) if isinstance(x, dict)], rows
     )
+    payload["events"], duplicates_removed = deduplicate_promoter_general_sales(payload["events"])
     added, enriched = merge(payload, rows)
     payload["promoterGeneralSaleDiagnostics"] = {
         "checkedAt": datetime.now(JST).isoformat(timespec="seconds"),
         "knownPerformancesChecked": len(performances), "generalSalesObserved": len(rows),
         "generalSalesAdded": added, "generalSalesEnriched": enriched,
+        "duplicatePromoterGeneralSalesRemoved": duplicates_removed,
         "mismatchedPromoterRowsRemoved": removed, "failures": failures,
     }
     changed = payload != original
@@ -471,6 +547,7 @@ def run(check: bool = False, today: date | None = None) -> dict:
         "generalSalesObserved": len(rows),
         "generalSalesAdded": added,
         "generalSalesEnriched": enriched,
+        "duplicatePromoterGeneralSalesRemoved": duplicates_removed,
         "changed": changed,
         "failures": failures,
     }
