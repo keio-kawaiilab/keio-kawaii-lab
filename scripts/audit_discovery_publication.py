@@ -85,8 +85,9 @@ def _same_ticket_kind(expected, offer, entity):
     # attached to the public entity/offer.  Date, performance time and the full
     # application window are compared by audit() outside this helper.
     fc_aliases = {"FC先行", "KAWAII LAB. FC先行"}
+    group_fc_alias = f"{expected.get('group')} FC先行" if expected.get("group") else None
     expected_url = str(expected.get("url") or "")
-    if (expected.get("ticketType") in fc_aliases
+    if (expected.get("ticketType") in (fc_aliases | ({group_fc_alias} if group_fc_alias else set()))
             and offer.get("ticketType") in fc_aliases
             and "/news/detail/" in expected_url
             and expected_url in source_urls):
