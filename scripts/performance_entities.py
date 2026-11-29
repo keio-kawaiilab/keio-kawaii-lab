@@ -326,13 +326,31 @@ def _reconcile_verified_fifth_anniversary(event: dict[str, Any]) -> None:
             (min(len(key), len(official)) >= 7 and (key in official or official in key))
         ))
 
-    occurrences = _occurrences(event)
-    if not occurrences:
-        return
-    for row in occurrences:
-        fact = facts.get(row["date"])
-        if not fact or not same_venue(row["venue"], fact[0]):
+    verified_pia_bundle = any(
+        "t.pia.jp" in value and "eventBundleCd=b2672028" in value
+        for value in _event_urls(event)
+    )
+    if verified_pia_bundle:
+        # This exact public Pia bundle is the verified all-10-show reception.
+        # Its listing row may omit per-show venues, so reconstruct only the
+        # already-confirmed official schedule instead of treating it as unknown.
+        occurrences = [
+            {
+                "date": day,
+                "venue": venue,
+                "openTime": opened,
+                "startTime": start,
+            }
+            for day, (venue, opened, start) in facts.items()
+        ]
+    else:
+        occurrences = _occurrences(event)
+        if not occurrences:
             return
+        for row in occurrences:
+            fact = facts.get(row["date"])
+            if not fact or not same_venue(row["venue"], fact[0]):
+                return
 
     event["eventScope"] = HOSTED
     event["performanceMatchedToOfficial"] = True

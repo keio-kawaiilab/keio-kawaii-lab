@@ -617,6 +617,53 @@ class PerformanceEntitiesTest(unittest.TestCase):
         self.assertEqual("pia", playguide[0]["provider"])
         self.assertEqual("2026-11-29T23:59", playguide[0]["applyEnd"])
 
+    def test_fifth_tour_verified_pia_bundle_expands_to_all_ten_official_performances(self):
+        bundle = {
+            "id": "pia-bundle",
+            "group": "FRUITS ZIPPER",
+            "title": "KAWAII LAB. 5th ANNIVERSARY TOUR",
+            "eventDate": "2027-01-30",
+            "eventEndDate": "2027-04-04",
+            "eventScope": "external",
+            "ticketType": "プレイガイド最速先行",
+            "ticketProvider": "pia",
+            "applyStart": "2026-11-19T12:00",
+            "applyEnd": "2026-11-29T23:59",
+            "applicationStatus": "open",
+            "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=TEST",
+            "urls": [
+                "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=TEST",
+                "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
+            ],
+            "sourceType": "pia",
+            "primarySource": "pia",
+        }
+
+        public, _ = build_public_events([bundle])
+
+        fifth = [
+            event for event in public
+            if event.get("group") == "KAWAII LAB.合同"
+            and event.get("title") == "KAWAII LAB. 5th ANNIVERSARY TOUR"
+        ]
+        self.assertEqual(10, len(fifth))
+        self.assertEqual(
+            {
+                "2027-01-30", "2027-01-31", "2027-02-13", "2027-02-14",
+                "2027-02-20", "2027-02-21", "2027-03-20", "2027-03-21",
+                "2027-04-03", "2027-04-04",
+            },
+            {event["eventDate"] for event in fifth},
+        )
+        for event in fifth:
+            offers = [
+                offer for offer in event["offers"]
+                if offer.get("provider") == "pia"
+                and offer.get("ticketType") == "プレイガイド最速先行"
+            ]
+            self.assertEqual(1, len(offers))
+            self.assertEqual("2026-11-29T23:59", offers[0]["applyEnd"])
+
     def test_fifth_tour_other_performance_and_second_date_stay_distinct(self):
         base = {
             "group": "MORE STAR",
