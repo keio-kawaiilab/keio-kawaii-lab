@@ -5,6 +5,8 @@ on:
     branches:
       - main
     paths:
+      - scripts/update_pia_events.py
+      - scripts/test_update_pia_events.py
       - scripts/performance_entities.py
       - scripts/test_performance_entities.py
       - .github/workflows/hotfix-kawaii-fifth-tour-offer.yml
@@ -19,7 +21,7 @@ concurrency:
 jobs:
   rebuild:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - name: Checkout latest main
         uses: actions/checkout@v4
@@ -31,36 +33,56 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Diagnose fifth-tour raw acquisition rows
+      - name: Install collector dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Verify Pia discovery and performance reconciliation
+        run: |
+          PYTHONPATH=scripts python -m unittest -v test_update_pia_events test_performance_entities
+
+      - name: Refresh Pia and rebuild public performance view
+        run: |
+          python scripts/update_pia_events.py
+          python scripts/resolve_source_priority.py
+          python scripts/enrich_event_metadata.py
+          python scripts/apply_event_scopes.py
+          python scripts/install_performance_public_view.py
+          node --check /tmp/schedule-inline.js
+          git diff --check
+
+      - name: Verify fifth-tour fastest playguide is published
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          data=json.loads(Path("data/live-events.json").read_text(encoding="utf-8"))
-          rows=[]
-          for row in data.get("events", []):
-              text=json.dumps(row, ensure_ascii=False)
-              if ("5th ANNIVERSARY TOUR" in text
-                      or (row.get("group")=="KAWAII LAB.合同"
-                          and str(row.get("sourceType") or row.get("ticketProvider") or "").lower() in {"pia","eplus"})):
-                  rows.append({k:row.get(k) for k in (
-                      "id","group","title","eventTitle","ticketType","ticketProvider",
-                      "applyStart","applyEnd","eventDate","eventEndDate","eventDates",
-                      "venue","openTime","startTime","url","sourceType","primarySource",
-                      "eventScope","applicationStatus"
-                  )})
-          print(json.dumps(rows, ensure_ascii=False, indent=2))
+
+          payload=json.loads(Path("data/live-events.json").read_text(encoding="utf-8"))
+          expected={
+              "2027-01-30","2027-01-31","2027-02-13","2027-02-14",
+              "2027-02-20","2027-02-21","2027-03-20","2027-03-21",
+              "2027-04-03","2027-04-04",
+          }
+          matched={}
+          for event in payload.get("publicEvents", []):
+              if event.get("group")!="KAWAII LAB.合同" or event.get("title")!="KAWAII LAB. 5th ANNIVERSARY TOUR":
+                  continue
+              day=str(event.get("eventDate") or "")[:10]
+              offers=[
+                  offer for offer in event.get("offers", [])
+                  if offer.get("provider")=="pia"
+                  and offer.get("ticketType")=="プレイガイド最速先行"
+                  and offer.get("applyEnd")=="2026-11-29T23:59"
+              ]
+              if offers:
+                  matched[day]=offers
+          missing=sorted(expected-set(matched))
+          if missing:
+              raise SystemExit(f"Fifth-tour playguide fastest missing from public performances: {missing}")
+          page=Path("schedule.html").read_text(encoding="utf-8")
+          if "プレイガイド最速先行" not in page:
+              raise SystemExit("schedule.html does not expose fifth-tour playguide fastest")
+          print(json.dumps({"verifiedDays":sorted(matched)}, ensure_ascii=False))
           PY
-
-      - name: Verify performance reconciliation
-        run: |
-          PYTHONPATH=scripts python -m unittest -v test_performance_entities
-
-      - name: Rebuild public performance view
-        run: |
-          python scripts/install_performance_public_view.py
-          node --check /tmp/schedule-inline.js
-          git diff --check
 
       - name: Publish regenerated public data
         run: |

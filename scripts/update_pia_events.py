@@ -33,6 +33,10 @@ SEEDED_EVENT_PAGES = {
     ],
     "FRUITS ZIPPER": [
         ("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669209", "FRUITS ZIPPER"),
+        (
+            "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
+            "KAWAII LAB. 5th ANNIVERSARY TOUR",
+        ),
     ],
 }
 
@@ -84,8 +88,8 @@ def ticket_type(text: str) -> str:
         (r"プレリザーブ2次", "2次プレリザーブ"),
         (r"いち早プレリザーブ", "いち早プレリザーブ"),
         (r"プレリザーブ", "プレリザーブ"),
-        (r"プレイガイド最速先行", "プレイガイド最速先行"),
-        (r"最速プレイガイド先行", "プレイガイド最速先行"),
+        (r"プレイガイド最速(?:先行)?", "プレイガイド最速先行"),
+        (r"最速プレイガイド(?:先行)?", "プレイガイド最速先行"),
         (r"ぴあNICOSカード限定", "ぴあNICOSカード限定先行"),
         (r"プレミアム", "ぴあプレミアム先行"),
         (r"一般発売|一般販売", "一般発売"),

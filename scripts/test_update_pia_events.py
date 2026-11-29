@@ -41,6 +41,16 @@ class PiaParserTests(unittest.TestCase):
         seeded = dict(p.SEEDED_EVENT_PAGES)["CANDY TUNE"] if False else p.SEEDED_EVENT_PAGES["CANDY TUNE"]
         self.assertTrue(any("b2669827" in url for url, _ in seeded))
 
+    def test_fifth_anniversary_bundle_is_seeded(self):
+        seeded = p.SEEDED_EVENT_PAGES["FRUITS ZIPPER"]
+        self.assertTrue(any("b2672028" in url for url, _ in seeded))
+
+    def test_playguide_fastest_label_without_trailing_senkou_is_recognized(self):
+        self.assertEqual(
+            "プレイガイド最速先行",
+            p.ticket_type("先行 プレイガイド最速 2027/1/30(土) ～ 2027/4/4(日) 抽選受付中"),
+        )
+
     def test_detail_window_with_deadline_before_sale_start(self):
         text = "販売期間中 ～2026/11/9(月) 23:59 発売開始 2026/10/3(土) 10:00～"
         self.assertEqual(
