@@ -120,6 +120,41 @@ class PerformanceEntitiesTest(unittest.TestCase):
         self.assertEqual(1, len(public))
         self.assertEqual({"eplus", "pia"}, {offer["provider"] for offer in public[0]["offers"]})
 
+    def test_punctuation_only_birthday_venue_is_repaired_and_merged(self):
+        official = {
+            "id": "birthday-official",
+            "group": "CANDY TUNE",
+            "title": "CANDY TUNE 村川緋杏 生誕祭 2026",
+            "eventDate": "2026-12-03",
+            "venue": "SGCホール有明",
+            "openTime": "17:30",
+            "startTime": "19:00",
+            "eventScope": "kawaii-lab",
+            "ticketType": "一般発売",
+            "ticketProvider": "pia",
+            "url": "https://t.pia.jp/pia/event/event.do?eventCd=2637478",
+        }
+        malformed = {
+            "id": "birthday-news",
+            "group": "CANDY TUNE",
+            "title": "CANDY TUNE 村川緋杏 生誕祭 2026",
+            "eventDate": "2026-12-03",
+            "venue": "：",
+            "openTime": "17:30",
+            "startTime": "19:00",
+            "eventScope": "kawaii-lab",
+            "ticketType": "FC先行",
+            "url": "https://candytune.asobisystem.com/news/detail/92278",
+        }
+
+        public, _ = build_public_events([official, malformed])
+
+        self.assertEqual(1, len(public))
+        event = public[0]
+        self.assertEqual("SGCホール有明", event["venue"])
+        self.assertEqual({"birthday-official", "birthday-news"}, set(event["sourceRowIds"]))
+        self.assertEqual({"一般発売", "FC先行"}, {offer["ticketType"] for offer in event["offers"]})
+
     def test_verified_chikappa_external_rows_become_one_public_performance(self):
         central = {
             "id": "central", "group": "KAWAII LAB.合同",
