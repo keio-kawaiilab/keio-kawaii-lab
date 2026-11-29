@@ -8985,7 +8985,7 @@
   },
   "renderWarnings": [
     {
-      "checkedAt": "2026-11-29T22:04:51+09:00",
+      "checkedAt": "2026-11-29T22:56:56+09:00",
       "scope": "CANDY TUNE tour render verification",
       "message": "expected one CANDY TUNE tour performance for 2026-10-04 OPEN 16:30 / START 17:30, found 0"
     }
@@ -21717,17 +21717,41 @@
       ]
     },
     {
-      "id": "performance-external-gift-idol-2026-2026-11-29-13-00-sgc-toyotaarenatokyo",
-      "group": "KAWAII LAB.合同",
-      "title": "GIFT ～Girls Idol Festival Tokyo～ supported by ABEMA",
-      "eventTitle": "GIFT ～Girls Idol Festival Tokyo～ supported by ABEMA",
+      "id": "6ee46d3223139c1c",
+      "group": "FRUITS ZIPPER",
+      "title": "GIFT〜Girls Idol Festival Tokyo〜TOYOTA ARENA TOKYO",
+      "eventTitle": "GIFT〜Girls Idol Festival Tokyo〜TOYOTA ARENA TOKYO",
+      "ticketType": "現在受付なし",
+      "applicationStatus": "none",
+      "eventDate": "2026-11-29",
+      "venue": "東京都 TOYOTA ARENA TOKYO",
+      "url": "https://fruitszipper.asobisystem.com/live_information/detail/44010",
+      "urls": [
+        "https://fruitszipper.asobisystem.com/live_information/detail/44010"
+      ],
+      "sourceType": "official-schedule",
+      "primarySource": "official",
+      "eventScope": "external",
+      "sourceCandidates": [
+        "official"
+      ],
+      "eventScopeCorrectionId": "P2-external-gift-idol-2026",
+      "eventScopeSource": "verified-organizer",
+      "eventScopeSourceUrl": "https://www.gift-idol.jp/outline.html",
+      "organizer": "テレビ朝日"
+    },
+    {
+      "id": "10ef61196272f561",
+      "group": "SWEET STEADY",
+      "title": "『GIFT 〜 Girls Idol Festival Tokyo 〜』",
+      "eventTitle": "『GIFT 〜 Girls Idol Festival Tokyo 〜』",
+      "ticketType": "現在受付なし",
+      "applicationStatus": "none",
       "eventDate": "2026-11-29",
       "venue": "複数会場（SGCホール有明・TOYOTA ARENA TOKYO）",
-      "startTime": "13:00",
-      "url": "https://www.gift-idol.jp/outline.html",
+      "startTime": "11:30",
+      "url": "https://sweetsteady.asobisystem.com/live_information/detail/44466",
       "urls": [
-        "https://www.gift-idol.jp/outline.html",
-        "https://fruitszipper.asobisystem.com/live_information/detail/44010",
         "https://sweetsteady.asobisystem.com/live_information/detail/44466",
         "https://www.gift-idol.jp/"
       ],
@@ -21742,8 +21766,12 @@
         {
           "date": "2026-11-29",
           "venue": "複数会場（SGCホール有明・TOYOTA ARENA TOKYO）",
+          "venueLocations": [
+            "東京都 SGC HALL ARIAKE",
+            "東京都 TOYOTA ARENA TOKYO"
+          ],
           "openTime": "11:30",
-          "startTime": "13:00"
+          "startTime": "11:30"
         }
       ],
       "eventEndDate": "2026-11-29",
@@ -21758,28 +21786,7 @@
       "eventScopeCorrectionId": "P2-external-gift-idol-2026",
       "eventScopeSource": "verified-organizer",
       "eventScopeSourceUrl": "https://www.gift-idol.jp/outline.html",
-      "organizer": "テレビ朝日",
-      "externalEventFamily": "gift-idol-2026",
-      "entityType": "performance",
-      "performanceEntityVersion": 1,
-      "openTime": "11:30",
-      "offers": [],
-      "sourceRowIds": [
-        "6ee46d3223139c1c",
-        "10ef61196272f561"
-      ],
-      "mergedPublicEventIds": [
-        "performance-external-gift-idol-2026-2026-11-29-13-00-sgc-toyotaarenatokyo"
-      ],
-      "displayTitle": "GIFT ～Girls Idol Festival Tokyo～ supported by ABEMA",
-      "participants": [
-        "FRUITS ZIPPER",
-        "SWEET STEADY"
-      ],
-      "performanceKey": "external|gift-idol-2026|2026-11-29|13:00|複数会場sgcホール有明toyotaarenatokyo",
-      "ticketType": "現在受付なし",
-      "applicationDisplayMode": "schedule-only",
-      "applicationStatus": "none"
+      "organizer": "テレビ朝日"
     },
     {
       "id": "d3e1d0d2f363b164",
@@ -22721,20 +22728,27 @@
       ]
     },
     {
-      "id": "performance-external-ssuggoi-8th-2026-2026-12-10-12-15-lovez",
-      "group": "MORE STAR",
-      "title": "ッスッゴイライブ -8th Anniversary SP-",
-      "eventTitle": "ッスッゴイライブ -8th Anniversary SP-",
+      "id": "2262486ffd2bf72fb94111",
+      "group": "KAWAII LAB.",
+      "title": "ッスッゴイライブ -8th Anniversary SP-@渋谷LOVEZ",
+      "eventTitle": "KAWAII LAB. ッスッゴイライブ -8th Anniversary SP-@渋谷LOVEZ",
+      "ticketType": "チケット受付",
+      "applyStart": "2026-11-09T21:00",
+      "applyEnd": "2026-12-09T23:59",
+      "resultDate": null,
+      "paymentEnd": null,
       "eventDate": "2026-12-10",
       "venue": "東京都 渋谷LOVEZ",
       "openTime": "11:30",
-      "startTime": "12:15",
-      "url": "https://ticketdive.com/event/1210_ssuggoi_8th_lovez",
+      "startTime": "11:30",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/47375",
       "sourceType": "auto",
       "sourceChannel": "official-continuous",
+      "applicationWindowVerified": true,
+      "applicationWindowSource": "https://kawaiilab.asobisystem.com/live_information/detail/47375",
       "sourcePublishedAt": "2026-12-10",
       "participants": [
-        "MORE STAR"
+        "KAWAII LAB."
       ],
       "eventScope": "external",
       "primarySource": "official",
@@ -22742,63 +22756,40 @@
         "official"
       ],
       "urls": [
-        "https://ticketdive.com/event/1210_ssuggoi_8th_lovez",
-        "https://kawaiilab.asobisystem.com/live_information/detail/47375",
-        "https://morestar.asobisystem.com/live_information/detail/47350"
+        "https://kawaiilab.asobisystem.com/live_information/detail/47375"
       ],
       "officialScheduleUrl": "https://kawaiilab.asobisystem.com/live_information/detail/47375",
       "discoverySource": "kawaii-lab-official-schedule",
       "eventScopeCorrectionId": "P2-external-ssuggoi-8th-2026",
       "eventScopeSource": "verified-organizer",
       "eventScopeSourceUrl": "https://ticketdive.com/event/1210_ssuggoi_8th_lovez",
-      "organizer": "ッスッゴイ株式会社",
-      "externalEventFamily": "ssuggoi-8th-2026",
-      "entityType": "performance",
-      "performanceEntityVersion": 1,
-      "eventEndDate": "2026-12-10",
-      "eventDates": [
-        "2026-12-10"
+      "organizer": "ッスッゴイ株式会社"
+    },
+    {
+      "id": "5d9deb04397064c2",
+      "group": "MORE STAR",
+      "title": "ッスッゴイライブ-8th Annivarsry SP-",
+      "eventTitle": "ッスッゴイライブ-8th Annivarsry SP-",
+      "ticketType": "現在受付なし",
+      "applicationStatus": "none",
+      "eventDate": "2026-12-10",
+      "venue": "東京都 渋谷LOVEZ",
+      "openTime": "11:30",
+      "startTime": "12:15",
+      "url": "https://morestar.asobisystem.com/live_information/detail/47350",
+      "urls": [
+        "https://morestar.asobisystem.com/live_information/detail/47350"
       ],
-      "eventCount": 1,
-      "schedule": [
-        {
-          "date": "2026-12-10",
-          "venue": "東京都 渋谷LOVEZ",
-          "openTime": "11:30",
-          "startTime": "12:15"
-        }
+      "sourceType": "official-schedule",
+      "primarySource": "official",
+      "eventScope": "external",
+      "sourceCandidates": [
+        "official"
       ],
-      "offers": [
-        {
-          "sourceRowId": "2262486ffd2bf72fb94111",
-          "provider": "official",
-          "url": "https://kawaiilab.asobisystem.com/live_information/detail/47375",
-          "urls": [
-            "https://kawaiilab.asobisystem.com/live_information/detail/47375"
-          ],
-          "ticketType": "チケット受付",
-          "applyStart": "2026-11-09T21:00",
-          "applyEnd": "2026-12-09T23:59",
-          "applicationWindowVerified": true,
-          "applicationWindowSource": "https://kawaiilab.asobisystem.com/live_information/detail/47375",
-          "sourceType": "auto",
-          "sourceChannel": "official-continuous",
-          "primarySource": "official",
-          "sourcePublishedAt": "2026-12-10"
-        }
-      ],
-      "sourceRowIds": [
-        "2262486ffd2bf72fb94111",
-        "5d9deb04397064c2"
-      ],
-      "mergedPublicEventIds": [
-        "performance-external-ssuggoi-8th-2026-2026-12-10-12-15-lovez"
-      ],
-      "displayTitle": "ッスッゴイライブ -8th Anniversary SP-",
-      "performanceKey": "external|ssuggoi-8th-2026|2026-12-10|12:15|渋谷lovez",
-      "ticketType": "チケット受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "eventScopeCorrectionId": "P2-external-ssuggoi-8th-2026",
+      "eventScopeSource": "verified-organizer",
+      "eventScopeSourceUrl": "https://ticketdive.com/event/1210_ssuggoi_8th_lovez",
+      "organizer": "ッスッゴイ株式会社"
     },
     {
       "id": "9c0b5c0e71a48ccc",
@@ -22895,32 +22886,38 @@
       ]
     },
     {
-      "id": "performance-external-disaster-relief-concert-2027-2027-01-19-18-00",
+      "id": "2255ba3cce68048f",
       "group": "KAWAII LAB.合同",
       "title": "災害支援基金コンサート",
+      "ticketType": "先着 ★<1/19公演>一般発売",
+      "ticketProvider": "eplus",
+      "applyStart": "2026-11-21T10:00",
+      "applyEnd": "2027-01-15T18:00",
+      "resultDate": null,
+      "paymentEnd": null,
       "eventDate": "2027-01-19",
       "venue": "東京都 日本武道館",
       "openTime": "17:00",
       "startTime": "18:00",
-      "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
+      "url": "https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175",
       "urls": [
-        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
         "https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175",
         "https://eplus.jp/sf/detail/4639060001-P0030001P021001",
         "https://hearts-as-one.jp/",
         "https://w.pia.jp/t/charityconcert2027/",
-        "https://fruitszipper.asobisystem.com/news/detail/93365",
-        "https://candytune.asobisystem.com/news/detail/92301",
-        "https://fruitszipper.asobisystem.com/news/detail/92309",
-        "https://fruitszipper.asobisystem.com/live_information/detail/46305",
-        "https://candytune.asobisystem.com/live_information/detail/46043",
-        "https://sweetsteady.asobisystem.com/live_information/detail/47118"
+        "https://fruitszipper.asobisystem.com/news/detail/93365"
       ],
       "sourceType": "eplus",
       "primarySource": "eplus",
       "sourceCandidates": [
         "eplus"
       ],
+      "applicationStatus": "open",
+      "applicationWindowVerified": true,
+      "deadlineVerified": true,
+      "applicationDisplayMode": "band",
+      "applicationWindowSource": "https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175",
+      "deadlineSource": "https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175",
       "sourceObservedAt": "2026-11-29T22:00:54+09:00",
       "eventScope": "external",
       "participants": [
@@ -22931,116 +22928,101 @@
       "eventScopeCorrectionId": "P2-external-disaster-relief-concert-2027",
       "eventScopeSource": "verified-organizer",
       "eventScopeSourceUrl": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
-      "organizer": "災害支援基金 実行委員会",
-      "externalEventFamily": "disaster-relief-concert-2027",
-      "entityType": "performance",
-      "performanceEntityVersion": 1,
-      "eventEndDate": "2027-01-19",
-      "eventDates": [
-        "2027-01-19"
+      "organizer": "災害支援基金 実行委員会"
+    },
+    {
+      "id": "8aade57487be9a36",
+      "group": "KAWAII LAB.合同",
+      "title": "2027年1月19日(火)・20日(水)災害支援基金コンサート出演決定!!",
+      "eventTitle": "CANDY TUNE 2027年1月19日(火)・20日(水)災害支援基金コンサート出演決定",
+      "ticketType": "チケット受付",
+      "applicationStatus": "none",
+      "eventDate": "2027-01-19",
+      "venue": "東京都 日本武道館",
+      "openTime": "17:00",
+      "startTime": "18:00",
+      "url": "https://w.pia.jp/t/charityconcert2027/",
+      "sourceType": "auto",
+      "primarySource": "official",
+      "sourceChannel": "official-information",
+      "sourcePublishedAt": "2026-10-07",
+      "participants": [
+        "FRUITS ZIPPER",
+        "CANDY TUNE",
+        "SWEET STEADY"
       ],
-      "eventCount": 1,
-      "schedule": [
-        {
-          "date": "2027-01-19",
-          "venue": "東京都 日本武道館",
-          "openTime": "17:00",
-          "startTime": "18:00"
-        }
+      "eventScope": "external",
+      "urls": [
+        "https://w.pia.jp/t/charityconcert2027/",
+        "https://candytune.asobisystem.com/news/detail/92301",
+        "https://fruitszipper.asobisystem.com/news/detail/92309",
+        "https://fruitszipper.asobisystem.com/live_information/detail/46305",
+        "https://candytune.asobisystem.com/live_information/detail/46043",
+        "https://hearts-as-one.jp/",
+        "https://fruitszipper.asobisystem.com/news/detail/93365",
+        "https://sweetsteady.asobisystem.com/live_information/detail/47118"
       ],
-      "offers": [
-        {
-          "sourceRowId": "2255ba3cce68048f",
-          "provider": "eplus",
-          "url": "https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175",
-          "urls": [
-            "https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175",
-            "https://eplus.jp/sf/detail/4639060001-P0030001P021001",
-            "https://hearts-as-one.jp/",
-            "https://w.pia.jp/t/charityconcert2027/",
-            "https://fruitszipper.asobisystem.com/news/detail/93365"
-          ],
-          "ticketType": "先着 ★<1/19公演>一般発売",
-          "ticketProvider": "eplus",
-          "applyStart": "2026-11-21T10:00",
-          "applyEnd": "2027-01-15T18:00",
-          "applicationStatus": "open",
-          "applicationWindowVerified": true,
-          "deadlineVerified": true,
-          "applicationDisplayMode": "band",
-          "applicationWindowSource": "https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175",
-          "deadlineSource": "https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175",
-          "sourceType": "eplus",
-          "primarySource": "eplus",
-          "sourceObservedAt": "2026-11-29T22:00:54+09:00"
-        },
-        {
-          "sourceRowId": "8aade57487be9a36",
-          "provider": "pia",
-          "url": "https://w.pia.jp/t/charityconcert2027/",
-          "urls": [
-            "https://w.pia.jp/t/charityconcert2027/",
-            "https://candytune.asobisystem.com/news/detail/92301",
-            "https://fruitszipper.asobisystem.com/news/detail/92309",
-            "https://fruitszipper.asobisystem.com/live_information/detail/46305",
-            "https://candytune.asobisystem.com/live_information/detail/46043",
-            "https://hearts-as-one.jp/",
-            "https://fruitszipper.asobisystem.com/news/detail/93365",
-            "https://sweetsteady.asobisystem.com/live_information/detail/47118"
-          ],
-          "ticketType": "チケット受付",
-          "ticketProvider": "pia",
-          "applyStart": "2026-10-19T20:00",
-          "applyEnd": "2026-11-01T23:59",
-          "applicationStatus": "none",
-          "applicationWindowVerified": true,
-          "deadlineVerified": true,
-          "applicationWindowSource": "https://fruitszipper.asobisystem.com/news/detail/93365",
-          "deadlineSource": "https://fruitszipper.asobisystem.com/news/detail/93365",
-          "sourceType": "auto",
-          "sourceChannel": "official-information",
-          "primarySource": "official",
-          "sourcePublishedAt": "2026-10-07"
-        },
-        {
-          "sourceRowId": "known-disaster-relief-20270119-pia-general",
-          "provider": "pia",
-          "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
-          "urls": [
-            "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
-            "https://hearts-as-one.jp/",
-            "https://fruitszipper.asobisystem.com/news/detail/93365",
-            "https://w.pia.jp/t/charityconcert2027/"
-          ],
-          "ticketType": "一般発売",
-          "ticketProvider": "pia",
-          "applyStart": "2026-11-21T10:00",
-          "applyEnd": "2027-01-07T23:59",
-          "applicationStatus": "open",
-          "applicationWindowVerified": true,
-          "deadlineVerified": true,
-          "applicationDisplayMode": "band",
-          "applicationWindowSource": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
-          "deadlineSource": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
-          "sourceType": "pia",
-          "sourceChannel": "known-official-correction",
-          "primarySource": "pia"
-        }
+      "sourceCandidates": [
+        "official",
+        "pia"
       ],
-      "sourceRowIds": [
-        "2255ba3cce68048f",
-        "8aade57487be9a36",
-        "known-disaster-relief-20270119-pia-general"
+      "officialScheduleUrl": "https://candytune.asobisystem.com/live_information/detail/46043",
+      "applyStart": "2026-10-19T20:00",
+      "applyEnd": "2026-11-01T23:59",
+      "applicationWindowVerified": true,
+      "applicationWindowSource": "https://fruitszipper.asobisystem.com/news/detail/93365",
+      "deadlineVerified": true,
+      "deadlineSource": "https://fruitszipper.asobisystem.com/news/detail/93365",
+      "ticketProvider": "pia",
+      "eventScopeCorrectionId": "P2-external-disaster-relief-concert-2027",
+      "eventScopeSource": "verified-organizer",
+      "eventScopeSourceUrl": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
+      "organizer": "災害支援基金 実行委員会"
+    },
+    {
+      "group": "KAWAII LAB.合同",
+      "title": "災害支援基金コンサート",
+      "participants": [
+        "FRUITS ZIPPER",
+        "CANDY TUNE",
+        "SWEET STEADY"
       ],
-      "mergedPublicEventIds": [
-        "performance-external-disaster-relief-concert-2027-2027-01-19-18-00"
+      "ticketType": "一般発売",
+      "applyStart": "2026-11-21T10:00",
+      "resultDate": null,
+      "paymentEnd": null,
+      "eventDate": "2027-01-19",
+      "venue": "東京都 日本武道館",
+      "openTime": "17:00",
+      "startTime": "18:00",
+      "applicationStatus": "open",
+      "applicationWindowVerified": true,
+      "deadlineVerified": true,
+      "applicationDisplayMode": "band",
+      "eventScope": "external",
+      "sourceChannel": "known-official-correction",
+      "id": "known-disaster-relief-20270119-pia-general",
+      "ticketProvider": "pia",
+      "applyEnd": "2027-01-07T23:59",
+      "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
+      "urls": [
+        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
+        "https://hearts-as-one.jp/",
+        "https://fruitszipper.asobisystem.com/news/detail/93365",
+        "https://w.pia.jp/t/charityconcert2027/"
       ],
-      "eventTitle": "災害支援基金コンサート",
-      "displayTitle": "災害支援基金コンサート",
-      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "sourceType": "pia",
+      "primarySource": "pia",
+      "sourceCandidates": [
+        "official",
+        "pia"
+      ],
+      "applicationWindowSource": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
+      "deadlineSource": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
+      "eventScopeCorrectionId": "P2-external-disaster-relief-concert-2027",
+      "eventScopeSource": "verified-organizer",
+      "eventScopeSourceUrl": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
+      "organizer": "災害支援基金 実行委員会"
     },
     {
       "id": "64e109f5224038c6",
@@ -26308,6 +26290,7 @@
       "sourceStaleSince": "2026-11-29T11:38:44+09:00",
       "releaseRetentionReason": "missing-from-current-refresh",
       "officialScheduleUrl": "https://kawaiilab.asobisystem.com/live_information/detail/46237",
+      "performanceMatchedToOfficial": true,
       "displayTitle": "KAWAII LAB. 5th ANNIVERSARY TOUR",
       "schedule": [
         {
@@ -26431,6 +26414,7 @@
       "sourceCandidates": [
         "official"
       ],
+      "performanceMatchedToOfficial": true,
       "displayTitle": "KAWAII LAB. 5th ANNIVERSARY TOUR",
       "schedule": [
         {
@@ -26555,6 +26539,7 @@
       "sourceCandidates": [
         "official"
       ],
+      "performanceMatchedToOfficial": true,
       "displayTitle": "KAWAII LAB. 5th ANNIVERSARY TOUR",
       "schedule": [
         {
@@ -26679,6 +26664,7 @@
       "sourceCandidates": [
         "official"
       ],
+      "performanceMatchedToOfficial": true,
       "displayTitle": "KAWAII LAB. 5th ANNIVERSARY TOUR",
       "schedule": [
         {
@@ -26804,6 +26790,7 @@
       "sourceCandidates": [
         "official"
       ],
+      "performanceMatchedToOfficial": true,
       "displayTitle": "KAWAII LAB. 5th ANNIVERSARY TOUR",
       "schedule": [
         {
@@ -26928,6 +26915,7 @@
       "sourceCandidates": [
         "official"
       ],
+      "performanceMatchedToOfficial": true,
       "displayTitle": "KAWAII LAB. 5th ANNIVERSARY TOUR",
       "schedule": [
         {
@@ -27052,6 +27040,7 @@
       "sourceCandidates": [
         "official"
       ],
+      "performanceMatchedToOfficial": true,
       "displayTitle": "KAWAII LAB. 5th ANNIVERSARY TOUR",
       "schedule": [
         {
@@ -27178,6 +27167,7 @@
       "sourceCandidates": [
         "official"
       ],
+      "performanceMatchedToOfficial": true,
       "displayTitle": "KAWAII LAB. 5th ANNIVERSARY TOUR",
       "schedule": [
         {
@@ -27304,6 +27294,7 @@
       "sourceCandidates": [
         "official"
       ],
+      "performanceMatchedToOfficial": true,
       "displayTitle": "KAWAII LAB. 5th ANNIVERSARY TOUR",
       "schedule": [
         {
@@ -27428,6 +27419,7 @@
       "sourceCandidates": [
         "official"
       ],
+      "performanceMatchedToOfficial": true,
       "displayTitle": "KAWAII LAB. 5th ANNIVERSARY TOUR",
       "schedule": [
         {
@@ -28504,7 +28496,7 @@
     {
       "id": "performance-SWEET-STEADY-2027-01-07-time-19-00-sgc",
       "group": "SWEET STEADY",
-      "title": "SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027",
+      "title": "2026.11.10 2027年1月7日(木)「SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027」開催決定！FC会員先行開始！",
       "eventDate": "2027-01-07",
       "venue": "SGCホール有明",
       "openTime": "17:30",
@@ -28593,17 +28585,12 @@
       ],
       "ticketType": "複数受付",
       "applicationDisplayMode": "offers",
-      "applicationStatus": "offers",
-      "eventTitle": "SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027",
-      "displayTitle": "SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027",
-      "publicTitleOriginal": "2026.11.10 2027年1月7日(木)「SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027」開催決定！FC会員先行開始！",
-      "publicTitleSourceRowId": "49c09ee458101255",
-      "publicTitleNormalization": "corroborated-source-title"
+      "applicationStatus": "offers"
     },
     {
       "id": "performance-SWEET-STEADY-2027-01-18-time-19-00-sgc",
       "group": "SWEET STEADY",
-      "title": "SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027",
+      "title": "2026.11.10 2027年1月18日(月)「SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027」開催決定！FC会員先行開始！",
       "eventDate": "2027-01-18",
       "venue": "SGCホール有明",
       "openTime": "17:30",
@@ -28692,12 +28679,7 @@
       ],
       "ticketType": "複数受付",
       "applicationDisplayMode": "offers",
-      "applicationStatus": "offers",
-      "eventTitle": "SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027",
-      "displayTitle": "SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027",
-      "publicTitleOriginal": "2026.11.10 2027年1月18日(月)「SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027」開催決定！FC会員先行開始！",
-      "publicTitleSourceRowId": "0537ab26ae27e19c",
-      "publicTitleNormalization": "corroborated-source-title"
+      "applicationStatus": "offers"
     },
     {
       "id": "performance-SWEET-STEADY-2027-02-28-time-19-00-sgc",
