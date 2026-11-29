@@ -238,7 +238,10 @@ def source_url(event: dict) -> str:
 
 
 def visible_event(event: dict, today, now=None) -> bool:
-    if is_pia(event) and official_only(event):
+    # The Pia+FC suppression is a raw-row guard. A canonical performance can
+    # aggregate official/FC and playguide provenance into one physical show;
+    # hiding that entity would remove the performance itself from the calendar.
+    if event.get("entityType") != "performance" and is_pia(event) and official_only(event):
         return False
     dates = [parse_day(value) for value in event_dates(event)]
     dates = [value for value in dates if value]
