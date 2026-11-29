@@ -1,0 +1,24 @@
+name: Verify public schedule coverage guard
+
+on:
+  push:
+    paths:
+      - ".github/workflows/verify-public-schedule-coverage.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run guard unit tests
+        env:
+          PYTHONPATH: scripts
+        run: python -m unittest -v scripts.test_audit_public_schedule_coverage
+      - name: Audit current generated public artifact
+        run: python scripts/audit_public_schedule_coverage.py
