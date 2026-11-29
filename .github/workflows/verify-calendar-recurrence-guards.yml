@@ -1,0 +1,44 @@
+name: Verify calendar recurrence guards
+
+on:
+  push:
+    paths:
+      - ".github/workflows/verify-calendar-recurrence-guards.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run recurrence regression tests
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python -m unittest -v scripts.test_performance_entities scripts.test_audit_public_schedule_coverage scripts.test_build_schedule_snapshot
+      - name: Rebuild public view in workspace and audit end to end
+        run: |
+          set -euo pipefail
+          python scripts/install_performance_public_view.py
+          python scripts/normalize_external_event_public_view.py
+          python scripts/audit_public_schedule_coverage.py
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          page=Path("schedule.html").read_text(encoding="utf-8")
+          articles=re.findall(r'<article\b[^>]*>.*?</article>',page,re.S)
+          murakawa=[a for a in articles if "村川緋杏 生誕祭 2026" in a]
+          fukuyama=[a for a in articles if "福山梨乃 生誕祭 2026" in a]
+          fifth=[a for a in articles if "KAWAII LAB. 5th ANNIVERSARY TOUR" in a]
+          assert len(murakawa)==1, f"Murakawa duplicate remains: {len(murakawa)}"
+          assert "SGCホール有明" in murakawa[0] and "href=\"venue.html?name=%EF%BC%9A\"" not in murakawa[0]
+          assert len(fukuyama)==1, f"Fukuyama missing/duplicate: {len(fukuyama)}"
+          assert "一般発売" in fukuyama[0]
+          assert len(fifth)==10, f"5th anniversary count regressed: {len(fifth)}"
+          print("verified: Murakawa=1, Fukuyama=1, Fifth=10")
+          PY
