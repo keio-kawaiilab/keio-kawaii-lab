@@ -83,10 +83,10 @@ class ScheduleSnapshotTests(unittest.TestCase):
             "id": "performance-candy-birthday",
             "entityType": "performance",
             "group": "CANDY TUNE",
-            "title": "CANDY TUNE 福山梨乃 生誕祭 2026",
+            "title": "2026.11.10 「CANDY TUNE 福山梨乃 生誕祭 2026」 アップグレード抽選受付のお知らせ",
             "eventDate": "2026-12-16",
             "eventScope": "kawaii-lab",
-            "ticketType": "FC先行",
+            "ticketType": "複数受付",
             "url": "https://candytune.asobisystem.com/live_information/detail/45890",
             "urls": [
                 "https://candytune.asobisystem.com/live_information/detail/45890",
@@ -102,10 +102,10 @@ class ScheduleSnapshotTests(unittest.TestCase):
         event = {
             "id": "raw-ticket-row",
             "group": "CANDY TUNE",
-            "title": "CANDY TUNE 福山梨乃 生誕祭 2026",
+            "title": "「CANDY TUNE 福山梨乃 生誕祭 2026」アップグレード抽選受付のお知らせ",
             "eventDate": "2026-12-16",
             "eventScope": "kawaii-lab",
-            "ticketType": "FC先行",
+            "ticketType": "アップグレード抽選",
             "urls": ["https://t.pia.jp/pia/event/event.do?eventBundleCd=test"],
         }
         self.assertFalse(b.visible_event(event, now.date(), now))
