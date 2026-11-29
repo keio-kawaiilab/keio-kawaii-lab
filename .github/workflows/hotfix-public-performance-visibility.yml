@@ -56,5 +56,8 @@ jobs:
             exit 0
           fi
           git commit -m "Fix canonical performance visibility in public calendar"
+          # Audit scripts can refresh non-release diagnostics. They are not part
+          # of this narrowly scoped generated commit and must not block rebase.
+          git restore .
           git pull --rebase origin main
           git push origin HEAD:main
