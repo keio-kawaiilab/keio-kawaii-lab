@@ -63,10 +63,16 @@ jobs:
               "2027-04-03","2027-04-04",
           }
           matched={}
+          candidates=[]
           for event in payload.get("publicEvents", []):
               if event.get("group")!="KAWAII LAB.合同" or event.get("title")!="KAWAII LAB. 5th ANNIVERSARY TOUR":
                   continue
               day=str(event.get("eventDate") or "")[:10]
+              candidates.append({
+                  "day": day,
+                  "offers": event.get("offers", []),
+                  "sourceRowIds": event.get("sourceRowIds", []),
+              })
               offers=[
                   offer for offer in event.get("offers", [])
                   if offer.get("provider")=="pia"
@@ -75,6 +81,7 @@ jobs:
               ]
               if offers:
                   matched[day]=offers
+          print("FIFTH_TOUR_PUBLIC_CANDIDATES=" + json.dumps(candidates, ensure_ascii=False))
           missing=sorted(expected-set(matched))
           if missing:
               raise SystemExit(f"Fifth-tour playguide fastest missing from public performances: {missing}")
