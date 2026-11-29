@@ -11,6 +11,7 @@ the fail-closed coverage audit can still block publication.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 
 import sanitize_live_events as sanitizer
@@ -131,13 +132,25 @@ def project_joint_participant_rows(entries: list[dict], by_id: dict[str, dict]) 
     return additions
 
 
-def reconcile(data: dict, index: dict, *, finalize: bool = True) -> dict:
+def reconcile(
+    data: dict,
+    index: dict,
+    *,
+    finalize: bool = True,
+    source_data: dict | None = None,
+) -> dict:
     events = [event for event in data.get("events", []) if isinstance(event, dict)]
     by_id = {str(event.get("id") or ""): event for event in events if event.get("id")}
     entries = [entry for entry in index.get("entries", []) if isinstance(entry, dict)]
+    source_by_id = {
+        str(event.get("id") or ""): event
+        for event in (source_data or {}).get("events", [])
+        if isinstance(event, dict) and event.get("id")
+    }
 
     reassigned: list[dict] = []
     hydrated: list[dict] = []
+    restored_from_source: list[dict] = []
     ambiguous: list[dict] = []
     unresolved: list[dict] = []
 
@@ -145,6 +158,34 @@ def reconcile(data: dict, index: dict, *, finalize: bool = True) -> dict:
         current_id = str(entry.get("representedBy") or "")
         current_event = by_id.get(current_id)
         if current_event and event_matches_entry(current_event, entry):
+            continue
+
+        # The official schedule index and the core snapshot are produced in the
+        # same collector pass. A later distributed merge may legitimately
+        # replace richer rows, but it must never make an already represented
+        # official performance disappear. Restore that exact, source-backed row
+        # before trying looser reconciliation. This is not inference: the id,
+        # official URL, date and participant must all still match the index.
+        source_event = source_by_id.get(current_id)
+        if (
+            not current_event
+            and source_event
+            and event_matches_entry(source_event, entry)
+            and (
+                not entry.get("eventScope")
+                or str(source_event.get("eventScope") or "") == str(entry.get("eventScope") or "")
+            )
+        ):
+            restored = copy.deepcopy(source_event)
+            events.append(restored)
+            by_id[current_id] = restored
+            current_event = restored
+            restored_from_source.append({
+                "group": entry.get("group"),
+                "date": entry.get("date"),
+                "url": entry.get("url"),
+                "eventId": current_id,
+            })
             continue
 
         # The official collector created representedBy from this exact schedule
@@ -197,10 +238,12 @@ def reconcile(data: dict, index: dict, *, finalize: bool = True) -> dict:
         "projectedJointParticipantCount": len(projected),
         "reassignedCount": len(reassigned),
         "hydratedCount": len(hydrated),
+        "restoredFromSourceSnapshotCount": len(restored_from_source),
         "ambiguousCount": len(ambiguous),
         "unresolvedCount": len(unresolved),
         "reassigned": reassigned,
         "hydrated": hydrated,
+        "restoredFromSourceSnapshot": restored_from_source,
         "ambiguous": ambiguous,
         "unresolved": unresolved,
     }
@@ -212,7 +255,9 @@ def reconcile(data: dict, index: dict, *, finalize: bool = True) -> dict:
         if removed:
             # Stable merged ids replace collector ids. Reconcile once more so
             # representedBy never points at a removed row.
-            report["postDedupeReconciliation"] = reconcile(data, index, finalize=False)
+            report["postDedupeReconciliation"] = reconcile(
+                data, index, finalize=False, source_data=source_data
+            )
     return report
 
 
@@ -221,11 +266,21 @@ def main() -> int:
     parser.add_argument("--data", type=Path, default=Path("data/live-events.json"))
     parser.add_argument("--index", type=Path, default=Path("data/official-schedule-index.json"))
     parser.add_argument("--report", type=Path)
+    parser.add_argument(
+        "--source-data",
+        type=Path,
+        help="Same-pass core snapshot used only to restore an exact represented official row lost downstream.",
+    )
     args = parser.parse_args()
 
     data = json.loads(args.data.read_text(encoding="utf-8"))
     index = json.loads(args.index.read_text(encoding="utf-8"))
-    report = reconcile(data, index)
+    source_data = (
+        json.loads(args.source_data.read_text(encoding="utf-8"))
+        if args.source_data and args.source_data.exists()
+        else None
+    )
+    report = reconcile(data, index, source_data=source_data)
     args.data.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     args.index.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.report:
