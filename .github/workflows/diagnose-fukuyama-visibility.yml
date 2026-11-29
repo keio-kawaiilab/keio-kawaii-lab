@@ -1,0 +1,57 @@
+name: Diagnose Fukuyama calendar visibility
+
+on:
+  push:
+    paths:
+      - ".github/workflows/diagnose-fukuyama-visibility.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Diagnose raw, canonical and visible rows
+        working-directory: scripts
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime
+          from pathlib import Path
+          import build_schedule_snapshot as b
+          from performance_entities import build_public_events
+
+          payload=json.loads(Path("../data/live-events.json").read_text(encoding="utf-8"))
+          raw=[e for e in payload.get("events",[]) if isinstance(e,dict) and (
+              str(e.get("eventDate") or "")[:10]=="2026-12-16"
+              or any(str(x.get("date") or "")[:10]=="2026-12-16" for x in (e.get("schedule") or []) if isinstance(x,dict))
+          )]
+          public, report=build_public_events(payload.get("events") or [])
+          can=[e for e in public if isinstance(e,dict) and (
+              str(e.get("eventDate") or "")[:10]=="2026-12-16"
+              or any(str(x.get("date") or "")[:10]=="2026-12-16" for x in (e.get("schedule") or []) if isinstance(x,dict))
+          )]
+          now=datetime.now(b.JST)
+          def slim(e):
+              return {
+                  "id":e.get("id"),"group":e.get("group"),"title":e.get("title"),
+                  "entityType":e.get("entityType"),"eventScope":e.get("eventScope"),
+                  "eventDate":e.get("eventDate"),"venue":e.get("venue"),
+                  "startTime":e.get("startTime"),"ticketType":e.get("ticketType"),
+                  "applyStart":e.get("applyStart"),"applyEnd":e.get("applyEnd"),
+                  "sourceType":e.get("sourceType"),"primarySource":e.get("primarySource"),
+                  "isPia":b.is_pia(e),"officialOnly":b.official_only(e),
+                  "visible":b.visible_event(e,now.date(),now),
+                  "sourceRowIds":e.get("sourceRowIds"),
+                  "offerTypes":[x.get("ticketType") for x in (e.get("offers") or []) if isinstance(x,dict)],
+                  "urls":e.get("urls"),
+              }
+          print("RAW_1216="+json.dumps([slim(e) for e in raw],ensure_ascii=False))
+          print("PUBLIC_1216="+json.dumps([slim(e) for e in can],ensure_ascii=False))
+          print("REPORT="+json.dumps(report,ensure_ascii=False))
+          PY
