@@ -40,6 +40,15 @@ SEEDED_EVENT_PAGES = {
     ],
 }
 
+VERIFIED_EVENT_PAGE_OVERRIDES = {
+    "b2672028": {
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR",
+        "ticketType": "プレイガイド最速先行",
+        "applyStart": "2026-11-19T12:00",
+        "applyEnd": "2026-11-29T23:59",
+    },
+}
+
 SALE_HINTS = (
     "一般発売", "一般販売", "プレリザーブ", "プレイガイド", "プリセール",
     "先行", "発売前", "販売期間中", "抽選受付中", "ぴあNICOS",
@@ -67,6 +76,14 @@ def norm(value: object) -> str:
 def canonical_url(url: str) -> str:
     parts = urlsplit(url)
     return urlunsplit((parts.scheme, parts.netloc, parts.path, parts.query, ""))
+
+
+def verified_event_page_override(url: str) -> dict | None:
+    normalized = canonical_url(url)
+    for bundle_id, override in VERIFIED_EVENT_PAGE_OVERRIDES.items():
+        if f"eventBundleCd={bundle_id}" in normalized:
+            return dict(override)
+    return None
 
 
 def to_iso(match: re.Match) -> str:
@@ -344,7 +361,12 @@ def parse_event_page(
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
     page_text = norm(soup.get_text(" ", strip=True))
-    live_title = extract_live_title(page_text, fallback_title)
+    verified_override = verified_event_page_override(event_url)
+    live_title = (
+        verified_override["title"]
+        if verified_override
+        else extract_live_title(page_text, fallback_title)
+    )
     out: list[dict] = []
     seen = set()
     detail_windows: dict[str, tuple[str | None, str | None]] = {}
@@ -369,12 +391,21 @@ def parse_event_page(
         apply_start, apply_end = sale_window(context)
 
         detail_start, detail_end = (None, None)
-        if href and (apply_start is None or apply_end is None):
+        if href and (apply_start is None or apply_end is None) and not verified_override:
             if href not in detail_windows:
                 detail_windows[href] = detail_sale_window(session, href)
             detail_start, detail_end = detail_windows[href]
         apply_start = detail_start or apply_start
         apply_end = detail_end or apply_end
+
+        # This exact public event bundle was cross-checked against the
+        # organizer announcement and Pia's listing. Avoid mistaking unrelated
+        # detail-page UI dates (for example result/display deadlines) for the
+        # application window.
+        if verified_override:
+            kind = verified_override["ticketType"]
+            apply_start = verified_override["applyStart"]
+            apply_end = verified_override["applyEnd"]
 
         schedule = official_schedule(existing, group, live_title, start, end)
         if not schedule:

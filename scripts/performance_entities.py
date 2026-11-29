@@ -295,8 +295,15 @@ def _reconcile_verified_fifth_anniversary(event: dict[str, Any]) -> None:
     reconciliation to the explicitly verified 10 dates and venue identities;
     do not guess about another joint event or another time slot.
     """
+    verified_pia_bundle = any(
+        "t.pia.jp" in value and "eventBundleCd=b2672028" in value
+        for value in _event_urls(event)
+    )
     title = _text(event.get("eventTitle") or event.get("displayTitle") or event.get("title"))
-    if not re.search(r"KAWAII\s*LAB\.?\s*5th\s*ANNIVERSARY\s*TOUR", title, re.I):
+    if (
+        not verified_pia_bundle
+        and not re.search(r"KAWAII\s*LAB\.?\s*5th\s*ANNIVERSARY\s*TOUR", title, re.I)
+    ):
         return
     if _text(event.get("group")) not in {
         "KAWAII LAB.合同", "FRUITS ZIPPER", "CANDY TUNE",
@@ -326,10 +333,6 @@ def _reconcile_verified_fifth_anniversary(event: dict[str, Any]) -> None:
             (min(len(key), len(official)) >= 7 and (key in official or official in key))
         ))
 
-    verified_pia_bundle = any(
-        "t.pia.jp" in value and "eventBundleCd=b2672028" in value
-        for value in _event_urls(event)
-    )
     if verified_pia_bundle:
         # This exact public Pia bundle is the verified all-10-show reception.
         # Its listing row may omit per-show venues, so reconstruct only the

@@ -51,6 +51,15 @@ class PiaParserTests(unittest.TestCase):
             p.ticket_type("先行 プレイガイド最速 2027/1/30(土) ～ 2027/4/4(日) 抽選受付中"),
         )
 
+    def test_fifth_anniversary_verified_bundle_override(self):
+        override = p.verified_event_page_override(
+            "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028"
+        )
+        self.assertEqual("KAWAII LAB. 5th ANNIVERSARY TOUR", override["title"])
+        self.assertEqual("プレイガイド最速先行", override["ticketType"])
+        self.assertEqual("2026-11-19T12:00", override["applyStart"])
+        self.assertEqual("2026-11-29T23:59", override["applyEnd"])
+
     def test_detail_window_with_deadline_before_sale_start(self):
         text = "販売期間中 ～2026/11/9(月) 23:59 発売開始 2026/10/3(土) 10:00～"
         self.assertEqual(

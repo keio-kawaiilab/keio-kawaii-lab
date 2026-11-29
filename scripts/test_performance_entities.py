@@ -621,7 +621,7 @@ class PerformanceEntitiesTest(unittest.TestCase):
         bundle = {
             "id": "pia-bundle",
             "group": "FRUITS ZIPPER",
-            "title": "KAWAII LAB. 5th ANNIVERSARY TOUR",
+            "title": "PIA LIVE STREAM",
             "eventDate": "2027-01-30",
             "eventEndDate": "2027-04-04",
             "eventScope": "external",
