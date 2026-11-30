@@ -7,6 +7,15 @@ import fix_schedule_shell as shell
 
 
 class ScheduleSnapshotTests(unittest.TestCase):
+    def test_external_co_performer_does_not_turn_single_group_into_joint(self):
+        patched = shell.install_external_participant_merge(
+            shell.EXTERNAL_PARTICIPANTS_LEGACY
+        )
+        self.assertIn("kawaiiParticipants.length>1", patched)
+        self.assertIn("'CUTIE STREET','MORE STAR'", patched)
+        self.assertNotIn("if(m.participants.length>1)", patched)
+        self.assertEqual(patched, shell.install_external_participant_merge(patched))
+
     def test_fifth_tour_grouping_accepts_current_shell_without_removed_overflow_list(self):
         page = (Path(__file__).resolve().parents[1] / "schedule.html").read_text(encoding="utf-8")
         self.assertNotIn("providerName(x.event)", page)
