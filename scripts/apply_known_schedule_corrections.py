@@ -2026,6 +2026,7 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
         "candyTokyoPresaleAdded": 0,
         "sweetestStoryPerformancesAdded": 0,
         "sweetestStoryDecemberOffersFixed": 0,
+        "sweetestStoryDecemberDuplicatesRemoved": 0,
         "fruitsJoyFanclubLiveAdded": 0,
         "fruitsJoyFcOfferAdded": 0,
         "kawaiilabFcFreeLiveAdded": 0,
@@ -2372,6 +2373,35 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
         )
         for row in out
     )
+    # A collector row may retain a stale top-level time while its official
+    # nested schedule carries the actual occurrence.  Use the single verified
+    # nested time before assigning part identities.
+    if has_december_story_source:
+        for event in out:
+            if (
+                event.get("group") != "SWEET STEADY"
+                or _day(event) != december_day
+                or "SWEETEST STORY" not in str(
+                    event.get("eventTitle") or event.get("title") or ""
+                ).upper()
+            ):
+                continue
+            schedule_starts = {
+                str(item.get("startTime") or "")
+                for item in (event.get("schedule") or [])
+                if isinstance(item, dict)
+                and str(item.get("date") or "")[:10] == december_day
+                and str(item.get("startTime") or "") in SWEETEST_STORY_DECEMBER_PARTS
+            }
+            if len(schedule_starts) != 1:
+                continue
+            nested_start = next(iter(schedule_starts))
+            if str(event.get("startTime") or "") == nested_start:
+                continue
+            event["startTime"] = nested_start
+            event["openTime"] = SWEETEST_STORY_DECEMBER_PARTS[nested_start]["openTime"]
+            report["sweetestStoryDecemberOffersFixed"] += 1
+
     for start, details in (SWEETEST_STORY_DECEMBER_PARTS.items() if has_december_story_source else ()):
         feature_url = (
             "https://sweetsteady.asobisystem.com/feature/"
@@ -2448,6 +2478,39 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
         })
         if event != before:
             report["sweetestStoryDecemberOffersFixed"] += 1
+
+    # Keep one authoritative FC row per physical recording.  Separate parts
+    # remain independent because the key includes the verified start time.
+    if has_december_story_source:
+        kept_by_start = {}
+        deduped = []
+        for event in out:
+            is_story = (
+                event.get("group") == "SWEET STEADY"
+                and _day(event) == december_day
+                and str(event.get("startTime") or "") in SWEETEST_STORY_DECEMBER_PARTS
+                and "SWEETEST STORY" in str(
+                    event.get("eventTitle") or event.get("title") or ""
+                ).upper()
+                and (
+                    SWEETEST_STORY_DECEMBER_NEWS in _urls(event)
+                    or SWEETEST_STORY_DECEMBER_SCHEDULE in _urls(event)
+                )
+                and str(event.get("ticketType") or "") == "SWEET STEADY FC先行"
+            )
+            if not is_story:
+                deduped.append(event)
+                continue
+            start = str(event.get("startTime") or "")
+            existing = kept_by_start.get(start)
+            if existing is None:
+                kept_by_start[start] = event
+                deduped.append(event)
+                continue
+            existing["urls"] = list(dict.fromkeys([*_urls(existing), *_urls(event)]))
+            existing["url"] = SWEETEST_STORY_DECEMBER_NEWS
+            report["sweetestStoryDecemberDuplicatesRemoved"] += 1
+        out = deduped
 
     # Official NEWS 92529 (rechecked 2026-10-20): the FC reception ended
     # October 18, not the November 15 performances. Preserve the two starts
