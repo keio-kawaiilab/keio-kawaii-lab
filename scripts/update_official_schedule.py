@@ -197,8 +197,15 @@ def parse_detail(html: str) -> dict:
             match = DATE_RE.search(detail)
             if match:
                 result["date"] = f"{int(match.group(1)):04d}-{int(match.group(2)):02d}-{int(match.group(3)):02d}"
+        if "OPEN/START" in label.upper():
+            times = re.findall(r"(\d{1,2})[:：](\d{2})", detail)
+            if len(times) >= 2:
+                result["openTime"] = f"{int(times[0][0]):02d}:{int(times[0][1]):02d}"
+                result["startTime"] = f"{int(times[1][0]):02d}:{int(times[1][1]):02d}"
     text = normalize_space(soup.get_text(" ", strip=True))
     for pattern, key in ((OPEN_RE, "openTime"), (START_RE, "startTime")):
+        if key in result:
+            continue
         match = pattern.search(text)
         if match:
             result[key] = f"{int(match.group(1)):02d}:{int(match.group(2)):02d}"

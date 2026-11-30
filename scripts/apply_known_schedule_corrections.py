@@ -17,6 +17,9 @@ CUTIE_IG_DAYS = ("2026-11-28", "2026-11-29")
 CUTIE_IG_1128 = "https://cutiestreet.asobisystem.com/live_information/detail/40368"
 CUTIE_IG_1129 = "https://cutiestreet.asobisystem.com/live_information/detail/40369"
 CUTIE_ASIA_TOUR_NEWS = "https://cutiestreet.asobisystem.com/news/detail/98036"
+CUTIE_GENERATIONS_DAY = "2027-03-17"
+CUTIE_GENERATIONS_NEWS = "https://cutiestreet.asobisystem.com/news/detail/95754"
+CUTIE_GENERATIONS_SCHEDULE = "https://cutiestreet.asobisystem.com/live_information/detail/47809"
 CUTIE_ASIA_TOUR_PERFORMANCES = {
     "2027-04-24": "神奈川県 ぴあアリーナMM",
     "2027-05-09": "台湾 Zepp New Taipei",
@@ -1997,6 +2000,100 @@ def _upsert_cutie_asia_tour(events: list[dict]) -> tuple[list[dict], int]:
     return (original, 0) if rebuilt == original else (rebuilt, len(CUTIE_ASIA_TOUR_PERFORMANCES))
 
 
+def _collapse_cutie_generations_two_man(events: list[dict]) -> tuple[list[dict], int]:
+    """Keep one source-backed performance with the verified OPEN/START pair."""
+    title = "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda"
+
+    def is_match(event: dict) -> bool:
+        if event.get("group") != "CUTIE STREET" or _day(event) != CUTIE_GENERATIONS_DAY:
+            return False
+        urls = set(_urls(event))
+        event_title = str(event.get("eventTitle") or event.get("title") or "")
+        return (
+            CUTIE_GENERATIONS_NEWS in urls
+            or CUTIE_GENERATIONS_SCHEDULE in urls
+            or "GENERATIONS TWO MAN LIVE 2027" in event_title
+        )
+
+    matches = [deepcopy(event) for event in events if is_match(event)]
+    if not matches:
+        return events, 0
+
+    all_urls = [CUTIE_GENERATIONS_NEWS, CUTIE_GENERATIONS_SCHEDULE]
+    for event in matches:
+        for value in _urls(event):
+            if value not in all_urls:
+                all_urls.append(value)
+
+    canonical = {
+        "id": "known-cutie-generations-two-man-20270317",
+        "group": "CUTIE STREET",
+        "participants": ["CUTIE STREET", "GENERATIONS"],
+        "title": title,
+        "eventTitle": title,
+        "displayTitle": title,
+        "eventDate": CUTIE_GENERATIONS_DAY,
+        "eventEndDate": CUTIE_GENERATIONS_DAY,
+        "eventDates": [CUTIE_GENERATIONS_DAY],
+        "eventCount": 1,
+        "venue": "東京都 Zepp Haneda",
+        "openTime": "17:30",
+        "startTime": "18:30",
+        "schedule": [{
+            "date": CUTIE_GENERATIONS_DAY,
+            "venue": "東京都 Zepp Haneda",
+            "openTime": "17:30",
+            "startTime": "18:30",
+        }],
+        "url": CUTIE_GENERATIONS_NEWS,
+        "urls": all_urls,
+        "offers": [{
+            "sourceRowId": "known-cutie-generations-two-man-fc-20270317",
+            "sourceGroup": "CUTIE STREET",
+            "provider": "ticketbook",
+            "ticketProvider": "ticketbook",
+            "ticketType": "FC先行",
+            "url": CUTIE_GENERATIONS_NEWS,
+            "urls": [CUTIE_GENERATIONS_NEWS, CUTIE_GENERATIONS_SCHEDULE],
+            "applyStart": "2026-11-30T15:00",
+            "applyEnd": "2026-12-06T23:00",
+            "applicationWindowVerified": True,
+            "applicationWindowSource": CUTIE_GENERATIONS_NEWS,
+            "deadlineVerified": True,
+            "deadlineSource": CUTIE_GENERATIONS_NEWS,
+            "applicationStatus": "open",
+            "sourceType": "official",
+            "primarySource": "official",
+            "sourceChannel": "known-official-correction",
+            "sourcePublishedAt": "2026-11-30",
+        }],
+        "ticketType": "現在受付なし",
+        "applicationStatus": "none",
+        "applicationDisplayMode": "offers",
+        "sourceType": "official",
+        "primarySource": "official",
+        "sourceChannel": "known-official-correction",
+        "sourcePublishedAt": "2026-11-30",
+        "eventScope": "external",
+        "performanceFactSources": [CUTIE_GENERATIONS_SCHEDULE, CUTIE_GENERATIONS_NEWS],
+        "officialScheduleUrl": CUTIE_GENERATIONS_SCHEDULE,
+        "discoverySourceUrl": CUTIE_GENERATIONS_NEWS,
+    }
+
+    result: list[dict] = []
+    inserted = False
+    for event in events:
+        if is_match(event):
+            if not inserted:
+                result.append(canonical)
+                inserted = True
+            continue
+        result.append(event)
+    if result == events:
+        return events, 0
+    return result, max(1, len(matches) - 1)
+
+
 def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
     source = [deepcopy(event) for event in events if isinstance(event, dict)]
     has_joint_christmas = any(_is_joint_christmas(event) for event in source)
@@ -2063,6 +2160,7 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
         "cutieFukuokaDoorExchangeOffersAdded": 0,
         "itakuraOfficialResaleFixed": 0,
         "cutieAsiaTourPerformancesAdded": 0,
+        "cutieGenerationsRowsCollapsed": 0,
     }
 
     for event in source:
@@ -3168,6 +3266,9 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
 
     out, cutie_asia_added = _upsert_cutie_asia_tour(out)
     report["cutieAsiaTourPerformancesAdded"] = cutie_asia_added
+
+    out, cutie_generations_collapsed = _collapse_cutie_generations_two_man(out)
+    report["cutieGenerationsRowsCollapsed"] = cutie_generations_collapsed
 
     out, removed, removed_ids = _dedupe_ticket_rows(out)
     report["semanticTicketDuplicatesRemoved"] = removed

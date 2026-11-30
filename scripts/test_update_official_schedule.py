@@ -93,6 +93,15 @@ class OfficialScheduleTests(unittest.TestCase):
         self.assertEqual("17:30", row["openTime"])
         self.assertEqual("19:00", row["startTime"])
 
+    def test_detail_parses_compact_open_start_pair(self):
+        html = '''<div class="block--title"><p class="tit">対バンライブ</p></div><ul class="block--liveinfo">
+        <li><p class="item-tit">公演日</p><p class="item-detail">2027.03.17</p></li>
+        <li><p class="item-tit">開催場所・会場</p><p class="item-detail">東京都 Zepp Haneda</p></li>
+        <li><p class="item-tit">OPEN/START</p><p class="item-detail">17:30 / 18:30</p></li></ul>'''
+        row = parse_detail(html)
+        self.assertEqual("17:30", row["openTime"])
+        self.assertEqual("18:30", row["startTime"])
+
     def test_physical_venue_is_parsed_from_official_title(self):
         self.assertEqual(
             "インテックス大阪",

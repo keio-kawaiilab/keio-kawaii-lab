@@ -9,6 +9,8 @@ from apply_known_schedule_corrections import (
     CUTIE_FUKUOKA_DAYS,
     CUTIE_FUKUOKA_PIA,
     CUTIE_FUKUOKA_TOUR,
+    CUTIE_GENERATIONS_NEWS,
+    CUTIE_GENERATIONS_SCHEDULE,
     DISASTER_RELIEF_NEWS,
     DISASTER_RELIEF_PIA,
     MORE_STAR_7TH_FC,
@@ -30,6 +32,39 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_cutie_generations_two_man_collapses_and_keeps_verified_times(self):
+        rows = [
+            {
+                "id": "news", "group": "CUTIE STREET",
+                "title": "2027年3月17日 GENERATIONS TWO MAN LIVE 2027 出演決定",
+                "eventDate": "2027-03-17", "venue": "東京都 Zepp Haneda",
+                "openTime": "17:30", "startTime": "17:30",
+                "ticketType": "FC先行", "applyStart": "2026-11-30T15:00",
+                "applyEnd": "2026-12-06T23:00", "url": CUTIE_GENERATIONS_NEWS,
+            },
+            {
+                "id": "schedule", "group": "CUTIE STREET",
+                "title": "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda",
+                "eventDate": "2027-03-17", "venue": "東京都 Zepp Haneda",
+                "openTime": "17:30", "startTime": "17:30",
+                "url": CUTIE_GENERATIONS_SCHEDULE,
+            },
+        ]
+        corrected, report = apply_known_corrections(rows)
+        matches = [row for row in corrected if row.get("eventDate") == "2027-03-17"]
+        self.assertEqual(1, len(matches))
+        event = matches[0]
+        self.assertEqual("17:30", event["openTime"])
+        self.assertEqual("18:30", event["startTime"])
+        self.assertEqual({CUTIE_GENERATIONS_NEWS, CUTIE_GENERATIONS_SCHEDULE}, set(event["urls"]))
+        self.assertEqual("2026-11-30T15:00", event["offers"][0]["applyStart"])
+        self.assertEqual("2026-12-06T23:00", event["offers"][0]["applyEnd"])
+        self.assertEqual(1, report["cutieGenerationsRowsCollapsed"])
+
+        again, second_report = apply_known_corrections(corrected)
+        self.assertEqual(corrected, again)
+        self.assertEqual(0, second_report["cutieGenerationsRowsCollapsed"])
+
     def test_kawacolle_shizuoka_is_one_joint_performance_with_verified_rounds(self):
         rows = [
             {
