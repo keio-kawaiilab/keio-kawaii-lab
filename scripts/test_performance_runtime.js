@@ -109,6 +109,9 @@ async function main(){
   assert.strictEqual(externalModels.length,1,'same external festival was duplicated by participating group');
   assert.strictEqual(externalModels[0].group,'KAWAII LAB.合同','merged external festival lost its joint group identity');
   assert.strictEqual([...externalModels[0].participants].sort().join('|'),'CUTIE STREET|FRUITS ZIPPER','merged external festival lost participants');
+  const twoMan={...festivalOfficial,id:'cutie-two-man',group:'CUTIE STREET',participants:['CUTIE STREET','GENERATIONS'],title:'GENERATIONS TWO MAN LIVE 2099'};
+  const twoManModel=h.api.performanceModels(h.api.prepare([twoMan]))[0];
+  assert.strictEqual(twoManModel.group,'CUTIE STREET','external co-performer incorrectly changed a single KAWAII LAB. group into a joint event');
 
   const model=h.api.performanceModels(prepared).find(m=>m.date==='2099-09-19'&&m.startTime==='18:00');
   assert.strictEqual(model.offers.length,3,'ticket history was lost');
