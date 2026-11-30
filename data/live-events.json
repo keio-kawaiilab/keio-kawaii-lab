@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-30T16:25:22+09:00",
+  "checkedAt": "2026-11-30T16:36:21+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-11-30T09:44:59+09:00",
     "scannedPages": {
@@ -297,7 +297,6 @@
       ],
       "url": "https://kawaiilab.asobisystem.com/news/detail/93695",
       "urls": [
-        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://candytune.asobisystem.com/news/detail/93706",
         "https://candytune.asobisystem.com/feature/6eb8e3c96d6f97adcc18f9bebd263edc?_normalbrowse_=1",
         "https://sweetsteady.asobisystem.com/news/detail/93708",
@@ -306,6 +305,7 @@
         "https://cutiestreet.asobisystem.com/feature/b0da2ae3d091956d61d96b98551c772a?_normalbrowse_=1",
         "https://morestar.asobisystem.com/news/detail/93710",
         "https://morestar.asobisystem.com/feature/4887f2d087c4dd1ed6a0f466e46d1b56?_normalbrowse_=1",
+        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://kawaiilab.asobisystem.com/feature/952c3d505aa47ae5719a9a05de62fff8?_normalbrowse_=1"
       ],
       "ticketType": "現在受付なし",
@@ -5623,34 +5623,76 @@
       ]
     },
     {
-      "id": "183b146853080973",
+      "id": "known-cutie-generations-two-man-20270317",
       "group": "CUTIE STREET",
-      "title": "2027年3月17日(水)「GENERATIONS TWO MAN LIVE 2027」出演決定!FC先行受付開始!",
-      "ticketType": "FC先行",
-      "applyStart": "2026-11-30T15:00",
-      "applyEnd": "2026-12-06T23:00",
-      "resultDate": null,
-      "paymentEnd": null,
+      "participants": [
+        "CUTIE STREET",
+        "GENERATIONS"
+      ],
+      "title": "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda",
+      "eventTitle": "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda",
+      "displayTitle": "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda",
       "eventDate": "2027-03-17",
+      "eventEndDate": "2027-03-17",
+      "eventDates": [
+        "2027-03-17"
+      ],
+      "eventCount": 1,
       "venue": "東京都 Zepp Haneda",
       "openTime": "17:30",
-      "startTime": "17:30",
+      "startTime": "18:30",
+      "schedule": [
+        {
+          "date": "2027-03-17",
+          "venue": "東京都 Zepp Haneda",
+          "openTime": "17:30",
+          "startTime": "18:30"
+        }
+      ],
       "url": "https://cutiestreet.asobisystem.com/news/detail/95754",
       "urls": [
         "https://cutiestreet.asobisystem.com/news/detail/95754",
         "https://cutiestreet.asobisystem.com/live_information/detail/47809"
       ],
-      "applicationWindowSource": "https://cutiestreet.asobisystem.com/news/detail/95754",
-      "sourceType": "auto",
-      "sourcePublishedAt": "2026-11-30",
-      "participants": [],
-      "eventTitle": "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda",
-      "eventScope": "external",
-      "primarySource": "official",
-      "sourceCandidates": [
-        "official"
+      "offers": [
+        {
+          "sourceRowId": "known-cutie-generations-two-man-fc-20270317",
+          "sourceGroup": "CUTIE STREET",
+          "provider": "ticketbook",
+          "ticketProvider": "ticketbook",
+          "ticketType": "FC先行",
+          "url": "https://cutiestreet.asobisystem.com/news/detail/95754",
+          "urls": [
+            "https://cutiestreet.asobisystem.com/news/detail/95754",
+            "https://cutiestreet.asobisystem.com/live_information/detail/47809"
+          ],
+          "applyStart": "2026-11-30T15:00",
+          "applyEnd": "2026-12-06T23:00",
+          "applicationWindowVerified": true,
+          "applicationWindowSource": "https://cutiestreet.asobisystem.com/news/detail/95754",
+          "deadlineVerified": true,
+          "deadlineSource": "https://cutiestreet.asobisystem.com/news/detail/95754",
+          "applicationStatus": "open",
+          "sourceType": "official",
+          "primarySource": "official",
+          "sourceChannel": "known-official-correction",
+          "sourcePublishedAt": "2026-11-30"
+        }
       ],
-      "officialScheduleUrl": "https://cutiestreet.asobisystem.com/live_information/detail/47809"
+      "ticketType": "現在受付なし",
+      "applicationStatus": "none",
+      "applicationDisplayMode": "offers",
+      "sourceType": "official",
+      "primarySource": "official",
+      "sourceChannel": "known-official-correction",
+      "sourcePublishedAt": "2026-11-30",
+      "eventScope": "external",
+      "performanceFactSources": [
+        "https://cutiestreet.asobisystem.com/live_information/detail/47809",
+        "https://cutiestreet.asobisystem.com/news/detail/95754"
+      ],
+      "officialScheduleUrl": "https://cutiestreet.asobisystem.com/live_information/detail/47809",
+      "discoverySourceUrl": "https://cutiestreet.asobisystem.com/news/detail/95754"
     },
     {
       "id": "94372a50739a53ce",
@@ -7109,7 +7151,7 @@
   },
   "renderWarnings": [
     {
-      "checkedAt": "2026-11-30T16:25:22+09:00",
+      "checkedAt": "2026-11-30T16:36:21+09:00",
       "scope": "CANDY TUNE tour render verification",
       "message": "expected one CANDY TUNE tour performance for 2026-10-04 OPEN 16:30 / START 17:30, found 0"
     }
@@ -19700,7 +19742,7 @@
       }
     ]
   },
-  "updatedAt": "2026-11-30T16:25:22+09:00",
+  "updatedAt": "2026-11-30T16:36:21+09:00",
   "publicEvents": [
     {
       "id": "known-sweetest-story-20261115-part1",
@@ -21257,34 +21299,76 @@
       ]
     },
     {
-      "id": "183b146853080973",
+      "id": "known-cutie-generations-two-man-20270317",
       "group": "CUTIE STREET",
-      "title": "2027年3月17日(水)「GENERATIONS TWO MAN LIVE 2027」出演決定!FC先行受付開始!",
-      "ticketType": "FC先行",
-      "applyStart": "2026-11-30T15:00",
-      "applyEnd": "2026-12-06T23:00",
-      "resultDate": null,
-      "paymentEnd": null,
+      "participants": [
+        "CUTIE STREET",
+        "GENERATIONS"
+      ],
+      "title": "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda",
+      "eventTitle": "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda",
+      "displayTitle": "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda",
       "eventDate": "2027-03-17",
+      "eventEndDate": "2027-03-17",
+      "eventDates": [
+        "2027-03-17"
+      ],
+      "eventCount": 1,
       "venue": "東京都 Zepp Haneda",
       "openTime": "17:30",
-      "startTime": "17:30",
+      "startTime": "18:30",
+      "schedule": [
+        {
+          "date": "2027-03-17",
+          "venue": "東京都 Zepp Haneda",
+          "openTime": "17:30",
+          "startTime": "18:30"
+        }
+      ],
       "url": "https://cutiestreet.asobisystem.com/news/detail/95754",
       "urls": [
         "https://cutiestreet.asobisystem.com/news/detail/95754",
         "https://cutiestreet.asobisystem.com/live_information/detail/47809"
       ],
-      "applicationWindowSource": "https://cutiestreet.asobisystem.com/news/detail/95754",
-      "sourceType": "auto",
-      "sourcePublishedAt": "2026-11-30",
-      "participants": [],
-      "eventTitle": "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda",
-      "eventScope": "external",
-      "primarySource": "official",
-      "sourceCandidates": [
-        "official"
+      "offers": [
+        {
+          "sourceRowId": "known-cutie-generations-two-man-fc-20270317",
+          "sourceGroup": "CUTIE STREET",
+          "provider": "ticketbook",
+          "ticketProvider": "ticketbook",
+          "ticketType": "FC先行",
+          "url": "https://cutiestreet.asobisystem.com/news/detail/95754",
+          "urls": [
+            "https://cutiestreet.asobisystem.com/news/detail/95754",
+            "https://cutiestreet.asobisystem.com/live_information/detail/47809"
+          ],
+          "applyStart": "2026-11-30T15:00",
+          "applyEnd": "2026-12-06T23:00",
+          "applicationWindowVerified": true,
+          "applicationWindowSource": "https://cutiestreet.asobisystem.com/news/detail/95754",
+          "deadlineVerified": true,
+          "deadlineSource": "https://cutiestreet.asobisystem.com/news/detail/95754",
+          "applicationStatus": "open",
+          "sourceType": "official",
+          "primarySource": "official",
+          "sourceChannel": "known-official-correction",
+          "sourcePublishedAt": "2026-11-30"
+        }
       ],
-      "officialScheduleUrl": "https://cutiestreet.asobisystem.com/live_information/detail/47809"
+      "ticketType": "現在受付なし",
+      "applicationStatus": "none",
+      "applicationDisplayMode": "offers",
+      "sourceType": "official",
+      "primarySource": "official",
+      "sourceChannel": "known-official-correction",
+      "sourcePublishedAt": "2026-11-30",
+      "eventScope": "external",
+      "performanceFactSources": [
+        "https://cutiestreet.asobisystem.com/live_information/detail/47809",
+        "https://cutiestreet.asobisystem.com/news/detail/95754"
+      ],
+      "officialScheduleUrl": "https://cutiestreet.asobisystem.com/live_information/detail/47809",
+      "discoverySourceUrl": "https://cutiestreet.asobisystem.com/news/detail/95754"
     },
     {
       "id": "3253edec171d76ee",
@@ -26299,7 +26383,7 @@
       "rowsCollapsed": 0,
       "releaseEventEntities": 0,
       "largeBenefitEntities": 1,
-      "onlineBenefitEntities": 2,
+      "onlineBenefitEntities": 3,
       "onlineSaleRowsCollapsed": 0,
       "alreadyCanonicalRows": 1,
       "internalScheduleRowsCollapsed": 0,
