@@ -600,6 +600,55 @@ def _collapse_official_fc_aliases(offers: list[dict[str, Any]]) -> list[dict[str
     return collapsed
 
 
+def _collapse_same_reception_aliases(offers: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Merge duplicate rows that point into one verified reception.
+
+    Playguides can publish a bundle row plus a day-specific row. When the
+    bundle explicitly carries the day-specific URL, the two rows describe one
+    reception even if their primary URLs differ. Require the same provider,
+    ticket label and complete application window, plus a shared URL, so
+    separate rounds or allocations are never collapsed merely because their
+    dates overlap.
+    """
+    collapsed: list[dict[str, Any]] = []
+    for offer in offers:
+        provider = _text(offer.get("provider"))
+        ticket_type = _text(offer.get("ticketType"))
+        start = _text(offer.get("applyStart"))
+        end = _text(offer.get("applyEnd"))
+        offer_urls = set(_event_urls(offer))
+        matched = None
+        if provider and ticket_type and start and end and offer_urls:
+            for index, previous in enumerate(collapsed):
+                if (
+                    provider == _text(previous.get("provider"))
+                    and ticket_type == _text(previous.get("ticketType"))
+                    and start == _text(previous.get("applyStart"))
+                    and end == _text(previous.get("applyEnd"))
+                    and offer_urls.intersection(_event_urls(previous))
+                ):
+                    matched = index
+                    break
+        if matched is None:
+            collapsed.append(offer)
+            continue
+
+        previous = collapsed[matched]
+        # The row with fewer linked pages is normally the day-specific sale;
+        # keep its direct application URL while retaining every provenance URL.
+        current_score = (len(offer_urls), -sum(v not in (None, "", [], {}) for v in offer.values()))
+        previous_urls = set(_event_urls(previous))
+        previous_score = (len(previous_urls), -sum(v not in (None, "", [], {}) for v in previous.values()))
+        preferred, supplement = (offer, previous) if current_score < previous_score else (previous, offer)
+        merged = deepcopy(preferred)
+        merged["urls"] = _unique_strings([*_event_urls(preferred), *_event_urls(supplement)])
+        for field, value in supplement.items():
+            if merged.get(field) in (None, "", [], {}) and value not in (None, "", [], {}):
+                merged[field] = deepcopy(value)
+        collapsed[matched] = merged
+    return collapsed
+
+
 def _collapse_verified_christmas_upgrade_mirrors(
     offers: list[dict[str, Any]], title: Any, day: str,
 ) -> list[dict[str, Any]]:
@@ -721,6 +770,7 @@ def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]
                 offers.append(offer)
                 seen_offers.add(marker)
 
+    offers = _collapse_same_reception_aliases(offers)
     offers = _collapse_official_fc_aliases(offers)
     offers = _collapse_verified_christmas_upgrade_mirrors(
         offers,

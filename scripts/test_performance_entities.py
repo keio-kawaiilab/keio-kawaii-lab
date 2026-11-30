@@ -522,6 +522,38 @@ class PerformanceEntitiesTest(unittest.TestCase):
         self.assertTrue({"tour-master", "fc-sendai", "eplus-sendai", "lawson-multi"}.issubset(set(event["sourceRowIds"])))
         self.assertGreaterEqual(report["mergedSourceOccurrences"], 3)
 
+    def test_bundle_and_day_specific_pia_rows_are_one_reception(self):
+        bundle_url = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=006"
+        day_url = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=007"
+        bundle = {
+            "id": "pia-bundle", "group": "CANDY TUNE",
+            "title": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -",
+            "eventDate": "2026-12-08", "eventEndDate": "2026-12-09",
+            "schedule": [
+                {"date": "2026-12-08", "venue": "東京都 東京ガーデンシアター", "openTime": "17:30", "startTime": "19:00"},
+                {"date": "2026-12-09", "venue": "東京都 東京ガーデンシアター", "openTime": "17:00", "startTime": "18:30"},
+            ],
+            "ticketType": "一般発売", "applyStart": "2026-10-24T10:00",
+            "applyEnd": "2026-12-03T23:59", "url": bundle_url,
+            "urls": [bundle_url, day_url], "sourceType": "pia", "eventScope": "kawaii-lab",
+        }
+        day = {
+            "id": "pia-day", "group": "CANDY TUNE",
+            "title": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -",
+            "eventDate": "2026-12-09", "venue": "東京都 東京ガーデンシアター",
+            "openTime": "17:00", "startTime": "18:30", "ticketType": "一般発売",
+            "applyStart": "2026-10-24T10:00", "applyEnd": "2026-12-03T23:59",
+            "url": day_url, "urls": [day_url], "sourceType": "pia", "eventScope": "kawaii-lab",
+        }
+
+        public, _ = build_public_events([bundle, day])
+        dec9 = [event for event in public if event.get("eventDate") == "2026-12-09"]
+
+        self.assertEqual(1, len(dec9))
+        self.assertEqual(1, len(dec9[0]["offers"]))
+        self.assertEqual(day_url, dec9[0]["offers"][0]["url"])
+        self.assertEqual({bundle_url, day_url}, set(dec9[0]["offers"][0]["urls"]))
+
     def test_same_central_fc_window_with_generic_alias_is_one_offer(self):
         base = {
             "group": "CUTIE STREET",
