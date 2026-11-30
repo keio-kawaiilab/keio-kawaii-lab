@@ -129,12 +129,21 @@ def resolve_venue(name: str, venues: list[dict[str, Any]]) -> dict[str, Any] | N
     requested = normalize_venue(name)
     if not requested:
         return None
+
+    partial_matches: list[tuple[int, dict[str, Any]]] = []
     for venue in venues:
         for candidate in [venue.get("name"), *(venue.get("aliases") or [])]:
             key = normalize_venue(candidate)
-            if key and (requested == key or requested in key or key in requested):
+            if not key:
+                continue
+            if requested == key:
                 return venue
-    return None
+            if requested in key or key in requested:
+                partial_matches.append((len(key), venue))
+
+    # Prefer the most specific partial match.  Short generic suffixes such as
+    # 「県民会館」 must not beat an exact venue alias found later in venues.json.
+    return max(partial_matches, key=lambda item: item[0])[1] if partial_matches else None
 
 
 def prefecture_from_text(text: str) -> str:
