@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-30T19:43:27+09:00",
+  "checkedAt": "2026-11-30T20:33:32+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-11-30T09:44:59+09:00",
     "scannedPages": {
@@ -9053,7 +9053,7 @@
     "performanceEntityCount": 48,
     "sourceOccurrenceCount": 209,
     "mergedSourceOccurrences": 161,
-    "offerCount": 91,
+    "offerCount": 90,
     "outOfScopeSoloEventCount": 0
   },
   "publicEventModelVersion": 1,
@@ -9218,7 +9218,7 @@
   },
   "renderWarnings": [
     {
-      "checkedAt": "2026-11-30T19:43:26+09:00",
+      "checkedAt": "2026-11-30T20:33:32+09:00",
       "scope": "CANDY TUNE tour render verification",
       "message": "expected one CANDY TUNE tour performance for 2026-10-04 OPEN 16:30 / START 17:30, found 0"
     }
@@ -21823,7 +21823,7 @@
       }
     ]
   },
-  "updatedAt": "2026-11-30T19:43:27+09:00",
+  "updatedAt": "2026-11-30T20:33:32+09:00",
   "publicEvents": [
     {
       "id": "known-sweetest-story-20261115-part1",
@@ -22978,9 +22978,9 @@
         "official"
       ],
       "urls": [
-        "https://ticketdive.com/event/1210_ssuggoi_8th_lovez",
         "https://kawaiilab.asobisystem.com/live_information/detail/47375",
-        "https://morestar.asobisystem.com/live_information/detail/47350"
+        "https://morestar.asobisystem.com/live_information/detail/47350",
+        "https://ticketdive.com/event/1210_ssuggoi_8th_lovez"
       ],
       "officialScheduleUrl": "https://kawaiilab.asobisystem.com/live_information/detail/47375",
       "discoverySource": "kawaii-lab-official-schedule",
@@ -23023,18 +23023,19 @@
           "sourcePublishedAt": "2026-12-10"
         }
       ],
+      "ticketType": "チケット受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "2262486ffd2bf72fb94111",
         "5d9deb04397064c2"
       ],
       "mergedPublicEventIds": [
-        "performance-external-ssuggoi-8th-2026-2026-12-10-12-15-lovez"
+        "2262486ffd2bf72fb94111",
+        "5d9deb04397064c2"
       ],
       "displayTitle": "ッスッゴイライブ -8th Anniversary SP-",
-      "performanceKey": "external|ssuggoi-8th-2026|2026-12-10|12:15|渋谷lovez",
-      "ticketType": "チケット受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|ssuggoi-8th-2026|2026-12-10|12:15|渋谷lovez"
     },
     {
       "id": "5289861545252abb",
@@ -23165,7 +23166,6 @@
       "startTime": "18:00",
       "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
       "urls": [
-        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
         "https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175",
         "https://eplus.jp/sf/detail/4639060001-P0030001P021001",
         "https://hearts-as-one.jp/",
@@ -23175,7 +23175,8 @@
         "https://fruitszipper.asobisystem.com/news/detail/92309",
         "https://fruitszipper.asobisystem.com/live_information/detail/46305",
         "https://candytune.asobisystem.com/live_information/detail/46043",
-        "https://sweetsteady.asobisystem.com/live_information/detail/47118"
+        "https://sweetsteady.asobisystem.com/live_information/detail/47118",
+        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791"
       ],
       "sourceType": "eplus",
       "primarySource": "eplus",
@@ -23288,20 +23289,22 @@
           "primarySource": "pia"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "2255ba3cce68048f",
         "8aade57487be9a36",
         "known-disaster-relief-20270119-pia-general"
       ],
       "mergedPublicEventIds": [
-        "performance-external-disaster-relief-concert-2027-2027-01-19-18-00"
+        "2255ba3cce68048f",
+        "8aade57487be9a36",
+        "known-disaster-relief-20270119-pia-general"
       ],
       "eventTitle": "災害支援基金コンサート",
       "displayTitle": "災害支援基金コンサート",
-      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館"
     },
     {
       "id": "64e109f5224038c6",
@@ -25023,15 +25026,15 @@
       ],
       "offers": [
         {
-          "sourceRowId": "223e048be3ce095d",
+          "sourceRowId": "47365286c9595afe",
           "provider": "pia",
-          "url": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=006",
+          "url": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=007",
           "urls": [
-            "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=006",
+            "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=007",
             "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669827",
-            "https://red-hot.ne.jp/play/detail.php?pid=py28329",
             "https://red-hot.ne.jp/play/detail.php?pid=py28330",
-            "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=007"
+            "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=006",
+            "https://red-hot.ne.jp/play/detail.php?pid=py28329"
           ],
           "ticketType": "一般発売",
           "applyStart": "2026-10-24T10:00",
@@ -25040,8 +25043,8 @@
           "applicationWindowVerified": true,
           "deadlineVerified": true,
           "applicationDisplayMode": "band-from-today",
-          "applicationWindowSource": "https://red-hot.ne.jp/play/detail.php?pid=py28329",
-          "deadlineSource": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=006",
+          "applicationWindowSource": "https://red-hot.ne.jp/play/detail.php?pid=py28330",
+          "deadlineSource": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=007",
           "sourceType": "pia",
           "primarySource": "pia"
         },
@@ -25066,27 +25069,6 @@
           "sourceChannel": "kawaii-lab-fc",
           "primarySource": "official",
           "sourcePublishedAt": "2026-08-26"
-        },
-        {
-          "sourceRowId": "47365286c9595afe",
-          "provider": "pia",
-          "url": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=007",
-          "urls": [
-            "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=007",
-            "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669827",
-            "https://red-hot.ne.jp/play/detail.php?pid=py28330"
-          ],
-          "ticketType": "一般発売",
-          "applyStart": "2026-10-24T10:00",
-          "applyEnd": "2026-12-03T23:59",
-          "applicationStatus": "open",
-          "applicationWindowVerified": true,
-          "deadlineVerified": true,
-          "applicationDisplayMode": "band-from-today",
-          "applicationWindowSource": "https://red-hot.ne.jp/play/detail.php?pid=py28330",
-          "deadlineSource": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=007",
-          "sourceType": "pia",
-          "primarySource": "pia"
         },
         {
           "sourceRowId": "known-candy-tokyo-goods-reservation-20261209",
@@ -25998,25 +25980,25 @@
           "sourcePublishedAt": "2026-08-22"
         },
         {
-          "sourceRowId": "97df4829007af124",
+          "sourceRowId": "98ece4cd43828e68",
           "provider": "official",
-          "url": "https://w.pia.jp/v/kls-xmas26-2upg2/?_normalbrowse_=1",
+          "url": "https://w.pia.jp/v/kls-xmas26-2upg3/?_normalbrowse_=1",
           "urls": [
-            "https://w.pia.jp/v/kls-xmas26-2upg2/?_normalbrowse_=1",
-            "https://candytune.asobisystem.com/news/detail/96000",
+            "https://w.pia.jp/v/kls-xmas26-2upg3/?_normalbrowse_=1",
+            "https://sweetsteady.asobisystem.com/news/detail/96001",
             "https://w.pia.jp/v/kls-xmas26-2upg6/?_normalbrowse_=1",
             "https://kawaiilab.asobisystem.com/news/detail/95985",
-            "https://w.pia.jp/v/kls-xmas26-2upg1/?_normalbrowse_=1",
-            "https://fruitszipper.asobisystem.com/news/detail/95999",
             "https://w.pia.jp/v/kls-xmas26-2upg5/?_normalbrowse_=1",
             "https://morestar.asobisystem.com/news/detail/96004",
-            "https://w.pia.jp/v/kls-xmas26-2upg3/?_normalbrowse_=1",
-            "https://sweetsteady.asobisystem.com/news/detail/96001"
+            "https://w.pia.jp/v/kls-xmas26-2upg2/?_normalbrowse_=1",
+            "https://candytune.asobisystem.com/news/detail/96000",
+            "https://w.pia.jp/v/kls-xmas26-2upg1/?_normalbrowse_=1",
+            "https://fruitszipper.asobisystem.com/news/detail/95999"
           ],
           "ticketType": "アップグレード抽選",
           "applyStart": "2026-11-12T18:00",
           "applyEnd": "2026-11-19T23:59",
-          "applicationWindowSource": "https://candytune.asobisystem.com/news/detail/96000",
+          "applicationWindowSource": "https://sweetsteady.asobisystem.com/news/detail/96001",
           "sourceType": "auto",
           "sourceChannel": "recent-official-body",
           "primarySource": "official",
@@ -26124,25 +26106,25 @@
           "sourceChannel": "known-official-correction"
         },
         {
-          "sourceRowId": "2c8dc3a6f3cf92da",
+          "sourceRowId": "f436786c69a77bad",
           "provider": "official",
-          "url": "https://w.pia.jp/v/kls-xmas26-2upg2/?_normalbrowse_=1",
+          "url": "https://w.pia.jp/v/kls-xmas26-2upg3/?_normalbrowse_=1",
           "urls": [
-            "https://w.pia.jp/v/kls-xmas26-2upg2/?_normalbrowse_=1",
-            "https://candytune.asobisystem.com/news/detail/96000",
+            "https://w.pia.jp/v/kls-xmas26-2upg3/?_normalbrowse_=1",
+            "https://sweetsteady.asobisystem.com/news/detail/96001",
             "https://w.pia.jp/v/kls-xmas26-2upg6/?_normalbrowse_=1",
             "https://kawaiilab.asobisystem.com/news/detail/95985",
-            "https://w.pia.jp/v/kls-xmas26-2upg1/?_normalbrowse_=1",
-            "https://fruitszipper.asobisystem.com/news/detail/95999",
             "https://w.pia.jp/v/kls-xmas26-2upg5/?_normalbrowse_=1",
             "https://morestar.asobisystem.com/news/detail/96004",
-            "https://w.pia.jp/v/kls-xmas26-2upg3/?_normalbrowse_=1",
-            "https://sweetsteady.asobisystem.com/news/detail/96001"
+            "https://w.pia.jp/v/kls-xmas26-2upg2/?_normalbrowse_=1",
+            "https://candytune.asobisystem.com/news/detail/96000",
+            "https://w.pia.jp/v/kls-xmas26-2upg1/?_normalbrowse_=1",
+            "https://fruitszipper.asobisystem.com/news/detail/95999"
           ],
           "ticketType": "アップグレード抽選",
           "applyStart": "2026-11-12T18:00",
           "applyEnd": "2026-11-19T23:59",
-          "applicationWindowSource": "https://candytune.asobisystem.com/news/detail/96000",
+          "applicationWindowSource": "https://sweetsteady.asobisystem.com/news/detail/96001",
           "sourceType": "auto",
           "sourceChannel": "recent-official-body",
           "primarySource": "official",
@@ -29108,14 +29090,14 @@
     "duplicateEventIdRepairs": [],
     "onlinePlaceholderOccurrencesMerged": 0,
     "publicEvents": {
-      "sourceSpecialRows": 2,
-      "canonicalSpecialEvents": 2,
+      "sourceSpecialRows": 1,
+      "canonicalSpecialEvents": 1,
       "rowsCollapsed": 0,
       "releaseEventEntities": 0,
-      "largeBenefitEntities": 2,
+      "largeBenefitEntities": 1,
       "onlineBenefitEntities": 3,
       "onlineSaleRowsCollapsed": 0,
-      "alreadyCanonicalRows": 2,
+      "alreadyCanonicalRows": 1,
       "internalScheduleRowsCollapsed": 0,
       "duplicateEventIdCollisions": 0,
       "duplicateEventRowsCollapsed": 0,
