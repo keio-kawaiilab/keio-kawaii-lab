@@ -742,6 +742,51 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(corrected, again)
         self.assertEqual(0, second_report["sweetestStoryDecemberOffersFixed"])
 
+    def test_sweetest_story_december_repairs_nested_time_and_removes_duplicate(self):
+        news = "https://sweetsteady.asobisystem.com/news/detail/96557"
+        schedule = "https://sweetsteady.asobisystem.com/live_information/detail/47682"
+        rows = [
+            {
+                "id": "part1", "group": "SWEET STEADY",
+                "title": "SWEET STEADYのSWEETEST STORY 第1部",
+                "eventDate": "2026-12-26", "openTime": "14:30", "startTime": "15:30",
+                "schedule": [{"date": "2026-12-26", "openTime": "14:30", "startTime": "15:30"}],
+                "url": schedule, "ticketType": "SWEET STEADY FC先行",
+            },
+            {
+                "id": "stale-top-level", "group": "SWEET STEADY",
+                "title": "SWEET STEADYのSWEETEST STORY 第1部",
+                "eventDate": "2026-12-26", "openTime": "14:30", "startTime": "15:30",
+                "schedule": [{"date": "2026-12-26", "openTime": "17:30", "startTime": "18:30"}],
+                "url": news, "ticketType": "現在受付なし",
+            },
+            {
+                "id": "existing-part2", "group": "SWEET STEADY",
+                "title": "SWEET STEADYのSWEETEST STORY 第2部",
+                "eventDate": "2026-12-26", "openTime": "17:30", "startTime": "18:30",
+                "schedule": [{"date": "2026-12-26", "openTime": "17:30", "startTime": "18:30"}],
+                "url": news, "ticketType": "SWEET STEADY FC先行",
+            },
+        ]
+
+        corrected, report = apply_known_corrections(rows)
+        parts = [row for row in corrected if row.get("eventDate") == "2026-12-26"]
+        self.assertEqual(2, len(parts))
+        self.assertEqual(1, report["sweetestStoryDecemberDuplicatesRemoved"])
+        self.assertEqual(
+            {("第1部", "14:30", "15:30"), ("第2部", "17:30", "18:30")},
+            {
+                (row["title"].split()[-1], row["openTime"], row["startTime"])
+                for row in parts
+            },
+        )
+        self.assertTrue(
+            all(row["schedule"][0]["startTime"] == row["startTime"] for row in parts)
+        )
+        again, second_report = apply_known_corrections(corrected)
+        self.assertEqual(corrected, again)
+        self.assertEqual(0, second_report["sweetestStoryDecemberDuplicatesRemoved"])
+
     def test_candy_birthdays_fill_missing_facts_and_merge_without_losing_sales(self):
         from performance_entities import build_public_events
         for day, person, news, central in (("2026-12-03", "村川緋杏", "92278", "92965"), ("2026-12-16", "福山梨乃", "91454", "92964")):
