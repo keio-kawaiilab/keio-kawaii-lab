@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-30T23:50:56.001556+09:00",
-  "candidateUpdatedAt": "2026-11-30T23:50:55+09:00",
-  "previousEventCount": 193,
-  "candidateEventCount": 191,
-  "protectedPreviousCount": 184,
+  "generatedAt": "2026-12-01T00:46:02.035216+09:00",
+  "candidateUpdatedAt": "2026-12-01T00:46:01+09:00",
+  "previousEventCount": 191,
+  "candidateEventCount": 187,
+  "protectedPreviousCount": 177,
   "errorCount": 0,
-  "warningCount": 24,
+  "warningCount": 22,
   "errors": [],
   "warnings": [
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -30,11 +30,9 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CANDY TUNE / CANDY TUNE 福山梨乃 生誕祭 2026 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-    "ended playguide row removed: FRUITS ZIPPER / KAWAII LAB. 5th ANNIVERSARY TOUR / プレイガイド最速先行",
-    "ended playguide row removed: FRUITS ZIPPER / KAWAII LAB. 5th ANNIVERSARY TOUR / プレイガイド最速先行"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売"
   ],
-  "candidateSha256": "4dd7d813d7fca74d13e07e246a98fd844fdb84c9e334b245fc44c1f11840d052",
+  "candidateSha256": "eecf77e4d12817f0483133d71740ae21e175aae84d13321f73734b055615f0ce",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -237,7 +235,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96833"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 2,
+  "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
     {
@@ -351,7 +349,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 22,
+  "quarantineCount": 24,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: CANDY TUNE / CANDY TUNE 村川緋杏 生誕祭 2026 / 一般発売",
@@ -384,9 +382,19 @@
       "restoredPreviousRows": 1
     },
     {
+      "error": "future performance dates disappeared for pia:event:2628180:006: 2026-12-09",
+      "action": "restored previous rows for pia:event:2628180:006",
+      "restoredPreviousRows": 1
+    },
+    {
       "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
       "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
       "restoredPreviousRows": 8
+    },
+    {
+      "error": "deadline moved earlier for pia:event:2628180:007: 2026-12-03T23:59 -> 2026-10-24T10:00 (manual review required)",
+      "action": "restored previous rows for pia:event:2628180:007",
+      "restoredPreviousRows": 1
     },
     {
       "error": "future performance dates disappeared for url:https://w.pia.jp/v/kls-xmas26upg6/?_normalbrowse_=1: 2026-12-13",
