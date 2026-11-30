@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-30T10:08:45+09:00",
+  "checkedAt": "2026-11-30T10:15:25+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-11-30T09:44:59+09:00",
     "scannedPages": {
@@ -1603,46 +1603,6 @@
       "deadlineVerified": true,
       "deadlineSource": "https://sweetsteady.asobisystem.com/news/detail/90613",
       "specialDetailsStatus": "ticket-details-found"
-    },
-    {
-      "id": "b6d43d85e6306aab",
-      "group": "SWEET STEADY",
-      "title": "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026",
-      "eventTitle": "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026",
-      "displayTitle": "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026",
-      "eventCategory": "solo-live",
-      "ticketType": "現在受付なし",
-      "applicationStatus": "none",
-      "applyStart": null,
-      "applyEnd": null,
-      "resultDate": null,
-      "paymentEnd": null,
-      "specialDetailsStatus": "ticket-details-found",
-      "applicationDisplayMode": "band",
-      "eventDate": "2026-12-08",
-      "venue": "SGCホール有明",
-      "url": "https://sweetsteady.asobisystem.com/news/detail/90613",
-      "urls": [
-        "https://sweetsteady.asobisystem.com/news/detail/90613"
-      ],
-      "discoverySourceUrl": "https://sweetsteady.asobisystem.com/news/detail/90613",
-      "sourceType": "derived",
-      "sourceChannel": "official-birthday-news",
-      "primarySource": "official",
-      "sourceCandidates": [
-        "official"
-      ],
-      "eventScope": "kawaii-lab",
-      "applicationWindowVerified": true,
-      "deadlineVerified": true,
-      "deadlineSource": "https://sweetsteady.asobisystem.com/news/detail/90613",
-      "applicationWindowSource": "https://sweetsteady.asobisystem.com/news/detail/90613",
-      "sourcePublishedAt": "2026-09-29",
-      "openTime": "17:30",
-      "startTime": "19:00",
-      "sourceStale": true,
-      "sourceStaleSince": "2026-11-30T10:08:42+09:00",
-      "releaseRetentionReason": "missing-from-current-refresh"
     },
     {
       "id": "d2d023f00e11d417",
@@ -5766,11 +5726,11 @@
     "failures": []
   },
   "publicEventModelReport": {
-    "rawEventCount": 105,
+    "rawEventCount": 104,
     "passthroughEventCount": 30,
     "performanceEntityCount": 48,
-    "sourceOccurrenceCount": 138,
-    "mergedSourceOccurrences": 90,
+    "sourceOccurrenceCount": 137,
+    "mergedSourceOccurrences": 89,
     "offerCount": 45,
     "outOfScopeSoloEventCount": 0
   },
@@ -5792,21 +5752,39 @@
     "failures": []
   },
   "releasePreparation": {
-    "preparedAt": "2026-11-30T10:08:42+09:00",
+    "preparedAt": "2026-11-30T10:15:22+09:00",
     "normalizedSpecialEvents": 1,
     "duplicateIdsRemoved": 0,
-    "duplicateOfficialFcOffersRemoved": 0,
-    "duplicateOfficialFcOfferIdsRemoved": [],
+    "duplicateOfficialFcOffersRemoved": 1,
+    "duplicateOfficialFcOfferIdsRemoved": [
+      "b6d43d85e6306aab"
+    ],
     "duplicateOfficialResaleWindowsRemoved": 0,
-    "retainedPreviousRows": 1,
+    "retainedPreviousRows": 3,
     "retained": [
       {
-        "id": "b6d43d85e6306aab",
-        "group": "SWEET STEADY",
-        "title": "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026",
-        "ticketType": "現在受付なし",
+        "id": "bc4fd5f4922bb7ca",
+        "group": "FRUITS ZIPPER",
+        "title": "★FRUITS ZIPPER チケット先行情報★",
+        "ticketType": "FC先行",
         "provider": null,
-        "applyEnd": null
+        "applyEnd": "2027-01-30"
+      },
+      {
+        "id": "593e7c0c8ea4198f",
+        "group": "FRUITS ZIPPER",
+        "title": "★FRUITS ZIPPER チケット先行情報★",
+        "ticketType": "FC先行",
+        "provider": null,
+        "applyEnd": "2027-01-30"
+      },
+      {
+        "id": "da86f8d6f97bfbdb",
+        "group": "FRUITS ZIPPER",
+        "title": "★FRUITS ZIPPER チケット先行情報★",
+        "ticketType": "FC先行",
+        "provider": null,
+        "applyEnd": "2027-01-30"
       }
     ],
     "outOfScopeCandidateRowsExcluded": 0,
@@ -5838,21 +5816,21 @@
       "sweetShiraishiCentralFcFixed": 0,
       "piaResultNoticesAttached": 0,
       "sweetWinterUpgradeOffersFixed": 0,
-      "sweetWinterUpgradeOffersAdded": 4,
+      "sweetWinterUpgradeOffersAdded": 0,
       "sweetWinterTicketFactsFixed": 0,
-      "sweetWinterPresaleOffersAdded": 4,
-      "sweetWinterPresale2OffersAdded": 4,
+      "sweetWinterPresaleOffersAdded": 0,
+      "sweetWinterPresale2OffersAdded": 0,
       "sweetWinterIncompletePresaleRowsRemoved": 0,
       "candyOitaEplusLinkFixed": 0,
       "candyNiigataVenueFixed": 0,
-      "candyTokyoPresaleAdded": 2,
-      "sweetestStoryPerformancesAdded": 2,
-      "sweetestStoryDecemberOffersFixed": 2,
-      "fruitsJoyFanclubLiveAdded": 1,
-      "fruitsJoyFcOfferAdded": 1,
-      "kawaiilabFcFreeLiveAdded": 1,
+      "candyTokyoPresaleAdded": 0,
+      "sweetestStoryPerformancesAdded": 0,
+      "sweetestStoryDecemberOffersFixed": 0,
+      "fruitsJoyFanclubLiveAdded": 0,
+      "fruitsJoyFcOfferAdded": 0,
+      "kawaiilabFcFreeLiveAdded": 0,
       "kawaiilabFcFreeLiveOffersUpdated": 0,
-      "christmasPiaPresaleOffersAdded": 2,
+      "christmasPiaPresaleOffersAdded": 0,
       "staleChristmasRowsRemoved": 0,
       "fmAichiFixed": 0,
       "sweetFcSecondStartFixed": 0,
@@ -5861,11 +5839,11 @@
       "moreStarSeventhFixed": 0,
       "moreStarDreamyOnlineTitleFixed": 0,
       "pollutedFruitsTicketSummaryRemoved": 3,
-      "kawacolleShizuokaRowsCollapsed": 1,
+      "kawacolleShizuokaRowsCollapsed": 0,
       "candyKyushuLawsonSalesUpserted": 2,
       "moreStarSeventhFcOfferAdded": 0,
-      "disasterReliefConcertFixed": 2,
-      "disasterReliefConcertRowsCollapsed": 1,
+      "disasterReliefConcertFixed": 0,
+      "disasterReliefConcertRowsCollapsed": 0,
       "disasterReliefConcertWrongDayRowsRemoved": 0,
       "disasterReliefConcertGeneralSalesAdded": 0,
       "impossibleBirthdayYearRowsRemoved": 0,
@@ -5880,7 +5858,7 @@
       "moreStarPacificoHmvOfferAdded": 0,
       "cutieMorePacificoRowsCollapsed": 0,
       "candyAichiSameDayOfferFixed": 0,
-      "candyAichiSameDayOfferAdded": 1,
+      "candyAichiSameDayOfferAdded": 0,
       "cutieFukuokaDoorExchangeOffersAdded": 0,
       "itakuraOfficialResaleFixed": 0,
       "cutieAsiaTourPerformancesAdded": 3,
@@ -5934,12 +5912,12 @@
     "redundantSpecialOffersRemoved": 0,
     "redundantSpecialOfferIds": [],
     "eventPayloadChanged": true,
-    "publicUpdatedAt": "2026-11-30T10:08:42+09:00",
-    "checkedAt": "2026-11-30T10:08:42+09:00"
+    "publicUpdatedAt": "2026-11-30T10:15:22+09:00",
+    "checkedAt": "2026-11-30T10:15:22+09:00"
   },
   "renderWarnings": [
     {
-      "checkedAt": "2026-11-30T10:08:45+09:00",
+      "checkedAt": "2026-11-30T10:15:25+09:00",
       "scope": "CANDY TUNE tour render verification",
       "message": "expected one CANDY TUNE tour performance for 2026-10-04 OPEN 16:30 / START 17:30, found 0"
     }
@@ -18518,7 +18496,7 @@
       }
     ]
   },
-  "updatedAt": "2026-11-30T10:08:45+09:00",
+  "updatedAt": "2026-11-30T10:15:25+09:00",
   "publicEvents": [
     {
       "id": "known-sweetest-story-20261115-part1",
@@ -23473,7 +23451,6 @@
       "performanceKey": "SWEET STEADY|2026-12-08|time|19:00|sgcホール有明",
       "sourceRowIds": [
         "e60956f0decd9a50",
-        "b6d43d85e6306aab",
         "d2d023f00e11d417"
       ],
       "offers": [
