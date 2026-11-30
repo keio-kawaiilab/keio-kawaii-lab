@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-30T10:21:23+09:00",
+  "checkedAt": "2026-11-30T10:23:59+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-11-30T09:44:59+09:00",
     "scannedPages": {
@@ -6730,7 +6730,23 @@
       "duplicateEventRowsCollapsed": 0,
       "duplicateEventIdsDisambiguated": 0,
       "duplicateEventIdRepairs": [],
-      "onlinePlaceholderOccurrencesMerged": 0
+      "onlinePlaceholderOccurrencesMerged": 0,
+      "publicEvents": {
+        "sourceSpecialRows": 1,
+        "canonicalSpecialEvents": 1,
+        "rowsCollapsed": 0,
+        "releaseEventEntities": 0,
+        "largeBenefitEntities": 1,
+        "onlineBenefitEntities": 2,
+        "onlineSaleRowsCollapsed": 0,
+        "alreadyCanonicalRows": 1,
+        "internalScheduleRowsCollapsed": 0,
+        "duplicateEventIdCollisions": 0,
+        "duplicateEventRowsCollapsed": 0,
+        "duplicateEventIdsDisambiguated": 0,
+        "duplicateEventIdRepairs": [],
+        "onlinePlaceholderOccurrencesMerged": 0
+      }
     },
     "specialEventsBeforePhysicalMerge": 1,
     "specialEventsAfterPhysicalMerge": 1,
@@ -6816,28 +6832,19 @@
     "failures": []
   },
   "releasePreparation": {
-    "preparedAt": "2026-11-30T10:21:22+09:00",
+    "preparedAt": "2026-11-30T10:23:58+09:00",
     "normalizedSpecialEvents": 1,
     "duplicateIdsRemoved": 0,
     "duplicateOfficialFcOffersRemoved": 0,
     "duplicateOfficialFcOfferIdsRemoved": [],
     "duplicateOfficialResaleWindowsRemoved": 0,
-    "retainedPreviousRows": 1,
-    "retained": [
-      {
-        "id": "8283e371da3f9d73",
-        "group": "KAWAII LAB.合同",
-        "title": "災害支援基金コンサート@日本武道館",
-        "ticketType": "チケット受付",
-        "provider": "pia",
-        "applyEnd": "2026-11-01T23:59"
-      }
-    ],
+    "retainedPreviousRows": 0,
+    "retained": [],
     "outOfScopeCandidateRowsExcluded": 0,
     "outOfScopeCandidateRowIds": [],
     "outOfScopePreviousRowsExcluded": 0,
     "outOfScopePreviousRowIds": [],
-    "expandedPreviousSpecialEntities": 1,
+    "expandedPreviousSpecialEntities": 3,
     "expandedCandidateSpecialEntities": 3,
     "supersededStaleJointRowsRemoved": 0,
     "supersededStaleJointRowIds": [],
@@ -6876,7 +6883,7 @@
       "fruitsJoyFanclubLiveAdded": 0,
       "fruitsJoyFcOfferAdded": 0,
       "kawaiilabFcFreeLiveAdded": 0,
-      "kawaiilabFcFreeLiveOffersUpdated": 1,
+      "kawaiilabFcFreeLiveOffersUpdated": 0,
       "christmasPiaPresaleOffersAdded": 0,
       "staleChristmasRowsRemoved": 0,
       "fmAichiFixed": 0,
@@ -6890,7 +6897,7 @@
       "candyKyushuLawsonSalesUpserted": 2,
       "moreStarSeventhFcOfferAdded": 0,
       "disasterReliefConcertFixed": 0,
-      "disasterReliefConcertRowsCollapsed": 1,
+      "disasterReliefConcertRowsCollapsed": 0,
       "disasterReliefConcertWrongDayRowsRemoved": 0,
       "disasterReliefConcertGeneralSalesAdded": 0,
       "impossibleBirthdayYearRowsRemoved": 0,
@@ -6929,7 +6936,23 @@
         "duplicateEventRowsCollapsed": 0,
         "duplicateEventIdsDisambiguated": 0,
         "duplicateEventIdRepairs": [],
-        "onlinePlaceholderOccurrencesMerged": 0
+        "onlinePlaceholderOccurrencesMerged": 0,
+        "publicEvents": {
+          "sourceSpecialRows": 1,
+          "canonicalSpecialEvents": 1,
+          "rowsCollapsed": 0,
+          "releaseEventEntities": 0,
+          "largeBenefitEntities": 1,
+          "onlineBenefitEntities": 2,
+          "onlineSaleRowsCollapsed": 0,
+          "alreadyCanonicalRows": 1,
+          "internalScheduleRowsCollapsed": 0,
+          "duplicateEventIdCollisions": 0,
+          "duplicateEventRowsCollapsed": 0,
+          "duplicateEventIdsDisambiguated": 0,
+          "duplicateEventIdRepairs": [],
+          "onlinePlaceholderOccurrencesMerged": 0
+        }
       },
       "specialEventsBeforePhysicalMerge": 1,
       "specialEventsAfterPhysicalMerge": 1,
@@ -6942,13 +6965,13 @@
     },
     "redundantSpecialOffersRemoved": 0,
     "redundantSpecialOfferIds": [],
-    "eventPayloadChanged": true,
-    "publicUpdatedAt": "2026-11-30T10:21:22+09:00",
-    "checkedAt": "2026-11-30T10:21:22+09:00"
+    "eventPayloadChanged": false,
+    "publicUpdatedAt": "2026-11-30T10:21:23+09:00",
+    "checkedAt": "2026-11-30T10:23:58+09:00"
   },
   "renderWarnings": [
     {
-      "checkedAt": "2026-11-30T10:21:23+09:00",
+      "checkedAt": "2026-11-30T10:23:59+09:00",
       "scope": "CANDY TUNE tour render verification",
       "message": "expected one CANDY TUNE tour performance for 2026-10-04 OPEN 16:30 / START 17:30, found 0"
     }
@@ -19525,23 +19548,7 @@
       }
     ]
   },
-  "updatedAt": "2026-11-30T10:21:23+09:00",
-  "specialEventNormalization": {
-    "sourceSpecialRows": 1,
-    "canonicalSpecialEvents": 1,
-    "rowsCollapsed": 0,
-    "releaseEventEntities": 0,
-    "largeBenefitEntities": 1,
-    "onlineBenefitEntities": 2,
-    "onlineSaleRowsCollapsed": 0,
-    "alreadyCanonicalRows": 1,
-    "internalScheduleRowsCollapsed": 0,
-    "duplicateEventIdCollisions": 0,
-    "duplicateEventRowsCollapsed": 0,
-    "duplicateEventIdsDisambiguated": 0,
-    "duplicateEventIdRepairs": [],
-    "onlinePlaceholderOccurrencesMerged": 0
-  },
+  "updatedAt": "2026-11-30T10:23:59+09:00",
   "publicEvents": [
     {
       "id": "known-sweetest-story-20261115-part1",
@@ -20661,9 +20668,9 @@
         "official"
       ],
       "urls": [
-        "https://ticketdive.com/event/1210_ssuggoi_8th_lovez",
         "https://kawaiilab.asobisystem.com/live_information/detail/47375",
-        "https://morestar.asobisystem.com/live_information/detail/47350"
+        "https://morestar.asobisystem.com/live_information/detail/47350",
+        "https://ticketdive.com/event/1210_ssuggoi_8th_lovez"
       ],
       "officialScheduleUrl": "https://kawaiilab.asobisystem.com/live_information/detail/47375",
       "discoverySource": "kawaii-lab-official-schedule",
@@ -20706,18 +20713,19 @@
           "sourcePublishedAt": "2026-12-10"
         }
       ],
+      "ticketType": "チケット受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "2262486ffd2bf72fb94111",
         "5d9deb04397064c2"
       ],
       "mergedPublicEventIds": [
-        "performance-external-ssuggoi-8th-2026-2026-12-10-12-15-lovez"
+        "2262486ffd2bf72fb94111",
+        "5d9deb04397064c2"
       ],
       "displayTitle": "ッスッゴイライブ -8th Anniversary SP-",
-      "performanceKey": "external|ssuggoi-8th-2026|2026-12-10|12:15|渋谷lovez",
-      "ticketType": "チケット受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|ssuggoi-8th-2026|2026-12-10|12:15|渋谷lovez"
     },
     {
       "id": "9c0b5c0e71a48ccc",
@@ -20823,7 +20831,6 @@
       "startTime": "18:00",
       "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
       "urls": [
-        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
         "https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175",
         "https://eplus.jp/sf/detail/4639060001-P0030001P021001",
         "https://hearts-as-one.jp/",
@@ -20833,7 +20840,8 @@
         "https://candytune.asobisystem.com/live_information/detail/46043",
         "https://sweetsteady.asobisystem.com/live_information/detail/47118",
         "https://candytune.asobisystem.com/news/detail/92301",
-        "https://fruitszipper.asobisystem.com/news/detail/92309"
+        "https://fruitszipper.asobisystem.com/news/detail/92309",
+        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791"
       ],
       "sourceType": "eplus",
       "primarySource": "eplus",
@@ -20946,20 +20954,22 @@
           "primarySource": "pia"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "2255ba3cce68048f",
         "8aade57487be9a36",
         "known-disaster-relief-20270119-pia-general"
       ],
       "mergedPublicEventIds": [
-        "performance-external-disaster-relief-concert-2027-2027-01-19-18-00"
+        "2255ba3cce68048f",
+        "8aade57487be9a36",
+        "known-disaster-relief-20270119-pia-general"
       ],
       "eventTitle": "災害支援基金コンサート",
       "displayTitle": "災害支援基金コンサート",
-      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館"
     },
     {
       "id": "64e109f5224038c6",
@@ -26072,5 +26082,37 @@
       "applicationDisplayMode": "schedule-only",
       "applicationStatus": "none"
     }
-  ]
+  ],
+  "specialEventNormalization": {
+    "sourceSpecialRows": 1,
+    "canonicalSpecialEvents": 1,
+    "rowsCollapsed": 0,
+    "releaseEventEntities": 0,
+    "largeBenefitEntities": 1,
+    "onlineBenefitEntities": 2,
+    "onlineSaleRowsCollapsed": 0,
+    "alreadyCanonicalRows": 1,
+    "internalScheduleRowsCollapsed": 0,
+    "duplicateEventIdCollisions": 0,
+    "duplicateEventRowsCollapsed": 0,
+    "duplicateEventIdsDisambiguated": 0,
+    "duplicateEventIdRepairs": [],
+    "onlinePlaceholderOccurrencesMerged": 0,
+    "publicEvents": {
+      "sourceSpecialRows": 1,
+      "canonicalSpecialEvents": 1,
+      "rowsCollapsed": 0,
+      "releaseEventEntities": 0,
+      "largeBenefitEntities": 1,
+      "onlineBenefitEntities": 2,
+      "onlineSaleRowsCollapsed": 0,
+      "alreadyCanonicalRows": 1,
+      "internalScheduleRowsCollapsed": 0,
+      "duplicateEventIdCollisions": 0,
+      "duplicateEventRowsCollapsed": 0,
+      "duplicateEventIdsDisambiguated": 0,
+      "duplicateEventIdRepairs": [],
+      "onlinePlaceholderOccurrencesMerged": 0
+    }
+  }
 }
