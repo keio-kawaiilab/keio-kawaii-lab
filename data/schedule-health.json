@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-30T08:21:31.058423+09:00",
-  "candidateUpdatedAt": "2026-11-30T08:21:30+09:00",
-  "previousEventCount": 189,
+  "generatedAt": "2026-11-30T09:01:18.003851+09:00",
+  "candidateUpdatedAt": "2026-11-30T09:01:17+09:00",
+  "previousEventCount": 186,
   "candidateEventCount": 186,
-  "protectedPreviousCount": 180,
+  "protectedPreviousCount": 177,
   "errorCount": 0,
-  "warningCount": 24,
+  "warningCount": 22,
   "errors": [],
   "warnings": [
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -30,11 +30,9 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CANDY TUNE / CANDY TUNE 福山梨乃 生誕祭 2026 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-    "ended playguide row removed: FRUITS ZIPPER / KAWAII LAB. 5th ANNIVERSARY TOUR / プレイガイド最速先行",
-    "ended playguide row removed: FRUITS ZIPPER / KAWAII LAB. 5th ANNIVERSARY TOUR / プレイガイド最速先行"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売"
   ],
-  "candidateSha256": "b572d9da635ba990f8b5d3f04edcd515a16cb629e033d64c2f649b580e37a3a6",
+  "candidateSha256": "d2a1c5729db2376e4480533541b4814450f55b62406b2e7d5b17ae079106a73b",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -120,7 +118,6 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96833",
     "url:https://t.pia.jp/",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669827",
-    "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=29682",
     "url:https://w.pia.jp/t/charityconcert2027/",
     "url:https://w.pia.jp/t/sweetsteady-winter2026/",
     "url:https://w.pia.jp/v/kls-xmas26-2upg1/?_normalbrowse_=1",
@@ -213,7 +210,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96833"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 2,
+  "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
     {
@@ -327,7 +324,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 16,
+  "quarantineCount": 18,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: CANDY TUNE / CANDY TUNE 村川緋杏 生誕祭 2026 / 一般発売",
@@ -362,6 +359,16 @@
     {
       "error": "deadline moved earlier for pia:event:2628180:006: 2026-12-03T23:59 -> 2026-10-24T10:00 (manual review required)",
       "action": "restored previous rows for pia:event:2628180:006",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
+      "restoredPreviousRows": 7
+    },
+    {
+      "error": "deadline moved earlier for id:47365286c9595afe: 2026-12-03T23:59 -> 2026-10-24T10:00 (manual review required)",
+      "action": "restored previous rows for id:47365286c9595afe",
       "restoredPreviousRows": 1
     },
     {
