@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "horizonDays": 7,
-  "generatedAt": "2026-11-30T10:40+09:00",
+  "generatedAt": "2026-11-30T11:10+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -37,18 +37,6 @@
       },
       "meshTimeline": [
         {
-          "time": "09:00",
-          "label": "晴れ",
-          "validAt": "2026-11-30T09:00+09:00",
-          "temp": 9
-        },
-        {
-          "time": "12:00",
-          "label": "晴れ",
-          "validAt": "2026-11-30T12:00+09:00",
-          "temp": 15
-        },
-        {
           "time": "15:00",
           "label": "晴れ",
           "validAt": "2026-11-30T15:00+09:00",
@@ -74,11 +62,6 @@
         }
       ],
       "hourlyRain": [
-        {
-          "time": "18:00",
-          "rain": false,
-          "validAt": "2026-11-30T18:00+09:00"
-        },
         {
           "time": "19:00",
           "rain": false,
@@ -137,7 +120,7 @@
           "time": "12:00",
           "label": "晴れ",
           "validAt": "2026-12-01T12:00+09:00",
-          "temp": 19
+          "temp": 20
         },
         {
           "time": "15:00",
@@ -341,7 +324,7 @@
     "meshEntries": 2,
     "failures": 2,
     "meshTimelineEntries": 2,
-    "meshExactTempSlots": 13,
+    "meshExactTempSlots": 11,
     "hourlyRainEntries": 1
   },
   "failures": [
