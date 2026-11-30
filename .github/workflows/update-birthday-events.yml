@@ -11,6 +11,8 @@ on:
       - "scripts/test_update_official_x_birthday_events.py"
       - "scripts/reconcile_birthday_ticket_rows.py"
       - "scripts/guard_birthday_year_consistency.py"
+      - "scripts/apply_known_schedule_corrections.py"
+      - "scripts/test_apply_known_schedule_corrections.py"
       - "scripts/apply_event_scopes.py"
       - "scripts/test_schedule_scope.py"
       - ".github/workflows/update-birthday-events.yml"
@@ -69,8 +71,8 @@ jobs:
         if: steps.control.outputs.frozen != 'true'
         working-directory: scripts
         run: |
-          python -m py_compile update_official_birthday_news.py reconcile_birthday_ticket_rows.py guard_birthday_year_consistency.py
-          python -m unittest -v test_update_official_birthday_news.py test_update_official_x_birthday_events.py test_schedule_scope.py
+          python -m py_compile update_official_birthday_news.py reconcile_birthday_ticket_rows.py guard_birthday_year_consistency.py apply_known_schedule_corrections.py
+          python -m unittest -v test_update_official_birthday_news.py test_update_official_x_birthday_events.py test_schedule_scope.py test_apply_known_schedule_corrections.py
 
       - name: Collect birthday announcements and ticket windows
         if: steps.control.outputs.frozen != 'true'
@@ -102,6 +104,7 @@ jobs:
           # so an old '現在受付なし' shadow cannot be restored by continuity guards.
           python scripts/reconcile_birthday_ticket_rows.py
           python scripts/guard_birthday_year_consistency.py
+          python scripts/apply_known_schedule_corrections.py --data data/live-events.json
           python scripts/apply_event_scopes.py
           python scripts/prepare_release_candidate.py --previous /tmp/live-events-before-birthday.json
           python scripts/audit_schedule_release_grouped.py \
@@ -155,6 +158,7 @@ jobs:
             python scripts/guard_birthday_year_consistency.py
             python scripts/reconcile_birthday_ticket_rows.py
             python scripts/guard_birthday_year_consistency.py
+            python scripts/apply_known_schedule_corrections.py --data data/live-events.json
             python scripts/apply_event_scopes.py
             python scripts/prepare_release_candidate.py --previous /tmp/live-events-before-birthday.json
             python scripts/audit_schedule_release_grouped.py \
