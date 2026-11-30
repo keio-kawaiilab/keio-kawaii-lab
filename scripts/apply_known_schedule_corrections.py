@@ -2277,6 +2277,7 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
         "sweetWinterIncompletePresaleRowsRemoved": 0,
         "candyOitaEplusLinkFixed": 0,
         "candyNiigataVenueFixed": 0,
+        "candyTokyoGeneralSaleScheduleFixed": 0,
         "candyTokyoPresaleAdded": 0,
         "sweetestStoryPerformancesAdded": 0,
         "sweetestStoryDecemberOffersFixed": 0,
@@ -2883,6 +2884,50 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
     # Official autumn-tour TICKET section, checked 2026-10-20: this is a
     # Tokyo-only presale, not the general sales for every tour occurrence.
     candy_tour = "https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026"
+    candy_tokyo_general_sale_urls = {
+        "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=006",
+        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669827",
+    }
+    candy_tokyo_general_sale_schedule = [
+        {
+            "date": "2026-12-08",
+            "venue": "東京都 東京ガーデンシアター",
+            "openTime": "17:30",
+            "startTime": "19:00",
+        },
+        {
+            "date": "2026-12-09",
+            "venue": "東京都 東京ガーデンシアター",
+            "openTime": "17:00",
+            "startTime": "18:30",
+        },
+    ]
+    # Pia retains the Tokyo general sale as one two-day row.  A single
+    # top-level time on that row used to be copied to both dates when public
+    # performances were expanded, producing a false second 12/9 performance.
+    # Preserve the shared sale while attaching the official per-day times.
+    for event in out:
+        event_days = {str(day)[:10] for day in (event.get("eventDates") or [])}
+        if not event_days:
+            event_days = {
+                str(event.get("eventDate") or "")[:10],
+                str(event.get("eventEndDate") or "")[:10],
+            }
+        if not (
+            event.get("group") == "CANDY TUNE"
+            and event.get("ticketType") == "一般発売"
+            and event_days == {"2026-12-08", "2026-12-09"}
+            and candy_tokyo_general_sale_urls & set(_urls(event))
+        ):
+            continue
+        if event.get("schedule") == candy_tokyo_general_sale_schedule:
+            continue
+        event["schedule"] = deepcopy(candy_tokyo_general_sale_schedule)
+        event["venue"] = "東京都 東京ガーデンシアター"
+        event["venues"] = ["東京都 東京ガーデンシアター"]
+        event["openTime"] = "17:30"
+        event["startTime"] = "19:00"
+        report["candyTokyoGeneralSaleScheduleFixed"] += 1
     if any(event.get("group") == "CANDY TUNE" and candy_tour in _urls(event) for event in out):
         for day, opened, start in (("2026-12-08", "17:30", "19:00"),
                                    ("2026-12-09", "17:00", "18:30")):

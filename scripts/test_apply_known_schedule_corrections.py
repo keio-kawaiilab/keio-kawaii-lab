@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import unittest
 
+from performance_entities import build_public_events
 from apply_known_schedule_corrections import (
     CANDY_AICHI_SAME_DAY_NEWS,
     CANDY_AICHI_SCHEDULE,
@@ -35,6 +36,52 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_candy_tokyo_general_sale_uses_official_time_for_each_day(self):
+        general_sale = {
+            "id": "pia-multiday", "group": "CANDY TUNE",
+            "title": "CANDY TUNE JAPAN TOUR 2026 -AUTUMN- CANDY CIRCUS",
+            "ticketType": "一般発売", "applyStart": "2026-10-24T10:00",
+            "applyEnd": "2026-12-03T23:59",
+            "eventDate": "2026-12-08", "eventEndDate": "2026-12-09",
+            "eventDates": ["2026-12-08", "2026-12-09"],
+            "venue": "東京都 東京ガーデンシアター",
+            "openTime": "17:30", "startTime": "19:00",
+            "schedule": [
+                {"date": "2026-12-08", "venue": "東京都 東京ガーデンシアター"},
+                {"date": "2026-12-09", "venue": "東京都 東京ガーデンシアター"},
+            ],
+            "url": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=006",
+            "urls": ["https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669827"],
+            "eventScope": "kawaii-lab",
+        }
+        official_day_two = {
+            "id": "official-day-two", "group": "CANDY TUNE",
+            "title": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -",
+            "ticketType": "現在受付なし", "eventDate": "2026-12-09",
+            "venue": "東京都 東京ガーデンシアター",
+            "openTime": "17:00", "startTime": "18:30",
+            "url": "https://candytune.asobisystem.com/live_information/detail/40743",
+            "eventScope": "kawaii-lab",
+        }
+
+        corrected, report = apply_known_corrections([general_sale, official_day_two])
+
+        sale = next(row for row in corrected if row["id"] == "pia-multiday")
+        self.assertEqual("18:30", sale["schedule"][1]["startTime"])
+        self.assertEqual("17:00", sale["schedule"][1]["openTime"])
+        self.assertEqual(1, report["candyTokyoGeneralSaleScheduleFixed"])
+        public, _ = build_public_events(corrected)
+        day_two = [row for row in public if row.get("eventDate") == "2026-12-09"]
+        self.assertEqual(1, len(day_two))
+        self.assertEqual("18:30", day_two[0]["startTime"])
+        self.assertTrue(
+            {"pia-multiday", "official-day-two"}.issubset(set(day_two[0]["sourceRowIds"]))
+        )
+
+        again, second_report = apply_known_corrections(corrected)
+        self.assertEqual(corrected, again)
+        self.assertEqual(0, second_report["candyTokyoGeneralSaleScheduleFixed"])
+
     def test_candy_tokyo_goods_reservations_keep_each_day_and_no_guessed_end(self):
         anchor = {
             "id": "tour", "group": "CANDY TUNE",
