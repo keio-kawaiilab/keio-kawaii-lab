@@ -121,6 +121,19 @@ CANDY_AICHI_SAME_DAY_NEWS = "https://candytune.asobisystem.com/news/detail/94161
 CANDY_AICHI_SCHEDULE = "https://candytune.asobisystem.com/live_information/detail/40733"
 CANDY_FUKUOKA_SAME_DAY_NEWS = "https://candytune.asobisystem.com/news/detail/98093"
 CANDY_FUKUOKA_SCHEDULE = "https://candytune.asobisystem.com/live_information/detail/40740"
+CANDY_TOKYO_GOODS_NEWS = "https://candytune.asobisystem.com/news/detail/98099"
+CANDY_TOKYO_GOODS_RESERVATIONS = {
+    "2026-12-08": {
+        "applyStart": "2026-12-04T12:00",
+        "useStart": "13:30", "useEnd": "15:30",
+        "openTime": "17:30", "startTime": "19:00",
+    },
+    "2026-12-09": {
+        "applyStart": "2026-12-04T20:00",
+        "useStart": "13:00", "useEnd": "15:00",
+        "openTime": "17:00", "startTime": "18:30",
+    },
+}
 CUTIE_FUKUOKA_TOUR = "https://cutiestreet.asobisystem.com/feature/autumntour"
 CUTIE_FUKUOKA_PIA = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669981"
 CUTIE_FUKUOKA_DAYS = {
@@ -2159,6 +2172,85 @@ def _collapse_cutie_generations_two_man(events: list[dict]) -> tuple[list[dict],
     return result, max(1, len(matches) - 1)
 
 
+def _upsert_candy_tokyo_goods_reservations(events: list[dict]) -> tuple[list[dict], int]:
+    """Keep the two official Tokyo merchandise queue receptions separate.
+
+    NEWS 98099 publishes different application and use times for each show.
+    The closing condition is capacity, not a clock time, so applyEnd stays null.
+    """
+    has_anchor = any(
+        event.get("group") == "CANDY TUNE"
+        and (
+            CANDY_TOKYO_GOODS_NEWS in _urls(event)
+            or (
+                "CANDY TUNE JAPAN TOUR 2026" in str(event.get("eventTitle") or event.get("title") or "")
+                and "東京ガーデンシアター" in str(event.get("venue") or "")
+                and bool({str(day)[:10] for day in (event.get("eventDates") or [_day(event)])}
+                         & set(CANDY_TOKYO_GOODS_RESERVATIONS))
+            )
+        )
+        for event in events
+    )
+    if not has_anchor:
+        return events, 0
+
+    ids = {f"known-candy-tokyo-goods-reservation-{day.replace('-', '')}"
+           for day in CANDY_TOKYO_GOODS_RESERVATIONS}
+    canonical_rows = []
+    for day, details in CANDY_TOKYO_GOODS_RESERVATIONS.items():
+        row_id = f"known-candy-tokyo-goods-reservation-{day.replace('-', '')}"
+        label = f"会場物販整理券（{details['useStart']}〜{details['useEnd']}利用分）"
+        canonical = {
+            "id": row_id,
+            "group": "CANDY TUNE",
+            "title": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS",
+            "eventTitle": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS",
+            "eventDate": day,
+            "eventEndDate": day,
+            "eventDates": [day],
+            "eventCount": 1,
+            "venue": "東京都 東京ガーデンシアター",
+            "venues": ["東京都 東京ガーデンシアター"],
+            "openTime": details["openTime"],
+            "startTime": details["startTime"],
+            "schedule": [{
+                "date": day,
+                "venue": "東京都 東京ガーデンシアター",
+                "openTime": details["openTime"],
+                "startTime": details["startTime"],
+            }],
+            "ticketType": label,
+            "ticketProvider": "KAWAII LAB. STORE",
+            "applyStart": details["applyStart"],
+            "applyEnd": None,
+            "useStart": f"{day}T{details['useStart']}",
+            "useEnd": f"{day}T{details['useEnd']}",
+            "url": CANDY_TOKYO_GOODS_NEWS,
+            "urls": [CANDY_TOKYO_GOODS_NEWS],
+            "sourceType": "official-ticket",
+            "sourceChannel": "known-official-correction",
+            "primarySource": "official",
+            "sourceCandidates": ["official"],
+            "sourcePublishedAt": "2026-11-30",
+            "applicationStatus": "observed",
+            "applicationDisplayMode": "offers",
+            "applicationStartVerified": True,
+            "applicationWindowVerified": True,
+            "applicationWindowSource": CANDY_TOKYO_GOODS_NEWS,
+            "windowCompleteness": "start-only-capacity-limited",
+            "eventScope": "kawaii-lab",
+        }
+        canonical_rows.append(canonical)
+    existing_by_id = {event.get("id"): event for event in events if event.get("id") in ids}
+    if len(existing_by_id) == len(canonical_rows) and all(
+        existing_by_id.get(row["id"]) == row for row in canonical_rows
+    ):
+        return events, 0
+    out = [deepcopy(event) for event in events if event.get("id") not in ids]
+    out.extend(canonical_rows)
+    return out, len(CANDY_TOKYO_GOODS_RESERVATIONS)
+
+
 def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
     source = [deepcopy(event) for event in events if isinstance(event, dict)]
     has_joint_christmas = any(_is_joint_christmas(event) for event in source)
@@ -2224,6 +2316,7 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
         "candyAichiSameDayOfferAdded": 0,
         "candyFukuokaSameDayOfferFixed": 0,
         "candyFukuokaSameDayOfferAdded": 0,
+        "candyTokyoGoodsReservationsUpserted": 0,
         "cutieFukuokaDoorExchangeOffersAdded": 0,
         "itakuraOfficialResaleFixed": 0,
         "cutieAsiaTourPerformancesAdded": 0,
@@ -3368,6 +3461,9 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
 
     out, cutie_generations_collapsed = _collapse_cutie_generations_two_man(out)
     report["cutieGenerationsRowsCollapsed"] = cutie_generations_collapsed
+
+    out, candy_tokyo_goods_upserted = _upsert_candy_tokyo_goods_reservations(out)
+    report["candyTokyoGoodsReservationsUpserted"] = candy_tokyo_goods_upserted
 
     out, removed, removed_ids = _dedupe_ticket_rows(out)
     report["semanticTicketDuplicatesRemoved"] = removed

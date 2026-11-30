@@ -6,6 +6,7 @@ from apply_known_schedule_corrections import (
     CANDY_AICHI_SCHEDULE,
     CANDY_FUKUOKA_SAME_DAY_NEWS,
     CANDY_FUKUOKA_SCHEDULE,
+    CANDY_TOKYO_GOODS_NEWS,
     CANDY_KYUSHU_LAWSON_SALES,
     CUTIE_PACIFICO_SCHEDULE,
     CUTIE_FUKUOKA_DAYS,
@@ -34,6 +35,31 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_candy_tokyo_goods_reservations_keep_each_day_and_no_guessed_end(self):
+        anchor = {
+            "id": "tour", "group": "CANDY TUNE",
+            "title": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS",
+            "eventTitle": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS",
+            "eventDate": "2026-12-08", "eventEndDate": "2026-12-09",
+            "eventDates": ["2026-12-08", "2026-12-09"],
+            "venue": "東京都 東京ガーデンシアター",
+        }
+        corrected, report = apply_known_corrections([anchor])
+        rows = [row for row in corrected if row.get("url") == CANDY_TOKYO_GOODS_NEWS]
+        self.assertEqual(2, len(rows))
+        by_day = {row["eventDate"]: row for row in rows}
+        self.assertEqual("2026-12-04T12:00", by_day["2026-12-08"]["applyStart"])
+        self.assertEqual("2026-12-04T20:00", by_day["2026-12-09"]["applyStart"])
+        self.assertIsNone(by_day["2026-12-08"]["applyEnd"])
+        self.assertIsNone(by_day["2026-12-09"]["applyEnd"])
+        self.assertIn("13:30〜15:30", by_day["2026-12-08"]["ticketType"])
+        self.assertIn("13:00〜15:00", by_day["2026-12-09"]["ticketType"])
+        self.assertEqual(2, report["candyTokyoGoodsReservationsUpserted"])
+
+        again, second_report = apply_known_corrections(corrected)
+        self.assertEqual(corrected, again)
+        self.assertEqual(0, second_report["candyTokyoGoodsReservationsUpserted"])
+
     def test_cutie_generations_two_man_collapses_and_keeps_verified_times(self):
         rows = [
             {
