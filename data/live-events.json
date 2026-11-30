@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-30T17:11:55+09:00",
+  "checkedAt": "2026-11-30T17:21:14+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-11-30T09:44:59+09:00",
     "scannedPages": {
@@ -294,6 +294,7 @@
       ],
       "url": "https://kawaiilab.asobisystem.com/news/detail/93695",
       "urls": [
+        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://candytune.asobisystem.com/news/detail/93706",
         "https://candytune.asobisystem.com/feature/6eb8e3c96d6f97adcc18f9bebd263edc?_normalbrowse_=1",
         "https://sweetsteady.asobisystem.com/news/detail/93708",
@@ -302,7 +303,6 @@
         "https://cutiestreet.asobisystem.com/feature/b0da2ae3d091956d61d96b98551c772a?_normalbrowse_=1",
         "https://morestar.asobisystem.com/news/detail/93710",
         "https://morestar.asobisystem.com/feature/4887f2d087c4dd1ed6a0f466e46d1b56?_normalbrowse_=1",
-        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://kawaiilab.asobisystem.com/feature/952c3d505aa47ae5719a9a05de62fff8?_normalbrowse_=1"
       ],
       "ticketType": "現在受付なし",
@@ -1091,6 +1091,61 @@
       "sourceStale": true,
       "sourceStaleSince": "2026-11-30T10:20:38+09:00",
       "releaseRetentionReason": "missing-from-current-refresh"
+    },
+    {
+      "id": "known-candy-fukuoka-20261130-same-day",
+      "group": "CANDY TUNE",
+      "title": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN - 福岡公演 当日券",
+      "ticketType": "当日券（17:00整列開始・17:30販売開始）",
+      "applyStart": "2026-11-30T17:00",
+      "applyEnd": null,
+      "resultDate": null,
+      "paymentEnd": null,
+      "eventDate": "2026-11-30",
+      "venue": "福岡県 福岡サンパレス",
+      "openTime": "17:30",
+      "startTime": "18:30",
+      "url": "https://candytune.asobisystem.com/news/detail/98093",
+      "urls": [
+        "https://candytune.asobisystem.com/news/detail/98093",
+        "https://candytune.asobisystem.com/live_information/detail/40740"
+      ],
+      "applicationWindowSource": "https://candytune.asobisystem.com/news/detail/98093",
+      "sourceType": "official-ticket",
+      "sourcePublishedAt": "2026-11-30",
+      "participants": [],
+      "eventEndDate": "2026-11-30",
+      "eventDates": [
+        "2026-11-30"
+      ],
+      "eventCount": 1,
+      "schedule": [
+        {
+          "date": "2026-11-30",
+          "venue": "福岡県 福岡サンパレス",
+          "openTime": "17:30",
+          "startTime": "18:30"
+        }
+      ],
+      "venues": [
+        "福岡県 福岡サンパレス"
+      ],
+      "applicationStatus": "observed",
+      "eventScope": "kawaii-lab",
+      "officialScheduleUrl": "https://candytune.asobisystem.com/live_information/detail/40740",
+      "officialTourUrl": "https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
+      "primarySource": "official",
+      "sourceCandidates": [
+        "official"
+      ],
+      "eventTitle": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -",
+      "ticketProvider": "official",
+      "saleStart": "2026-11-30T17:30",
+      "sourceChannel": "known-official-correction",
+      "applicationDisplayMode": "offers",
+      "applicationStartVerified": true,
+      "applicationWindowVerified": true,
+      "windowCompleteness": "start-only"
     },
     {
       "id": "2d07beca08d41a77",
@@ -8780,14 +8835,14 @@
       "duplicateEventIdRepairs": [],
       "onlinePlaceholderOccurrencesMerged": 0,
       "publicEvents": {
-        "sourceSpecialRows": 2,
-        "canonicalSpecialEvents": 2,
+        "sourceSpecialRows": 1,
+        "canonicalSpecialEvents": 1,
         "rowsCollapsed": 0,
         "releaseEventEntities": 0,
-        "largeBenefitEntities": 2,
+        "largeBenefitEntities": 1,
         "onlineBenefitEntities": 3,
         "onlineSaleRowsCollapsed": 0,
-        "alreadyCanonicalRows": 2,
+        "alreadyCanonicalRows": 1,
         "internalScheduleRowsCollapsed": 0,
         "duplicateEventIdCollisions": 0,
         "duplicateEventRowsCollapsed": 0,
@@ -8854,12 +8909,12 @@
     "failures": []
   },
   "publicEventModelReport": {
-    "rawEventCount": 188,
+    "rawEventCount": 189,
     "passthroughEventCount": 45,
     "performanceEntityCount": 48,
-    "sourceOccurrenceCount": 206,
-    "mergedSourceOccurrences": 158,
-    "offerCount": 88,
+    "sourceOccurrenceCount": 207,
+    "mergedSourceOccurrences": 159,
+    "offerCount": 89,
     "outOfScopeSoloEventCount": 0
   },
   "publicEventModelVersion": 1,
@@ -8880,7 +8935,7 @@
     "failures": []
   },
   "releasePreparation": {
-    "preparedAt": "2026-11-30T17:10:54+09:00",
+    "preparedAt": "2026-11-30T17:20:56+09:00",
     "normalizedSpecialEvents": 1,
     "duplicateIdsRemoved": 0,
     "duplicateOfficialFcOffersRemoved": 0,
@@ -8892,7 +8947,7 @@
     "outOfScopeCandidateRowIds": [],
     "outOfScopePreviousRowsExcluded": 0,
     "outOfScopePreviousRowIds": [],
-    "expandedPreviousSpecialEntities": 4,
+    "expandedPreviousSpecialEntities": 3,
     "expandedCandidateSpecialEntities": 3,
     "supersededStaleJointRowsRemoved": 0,
     "supersededStaleJointRowIds": [],
@@ -8931,7 +8986,7 @@
       "fruitsJoyFanclubLiveAdded": 0,
       "fruitsJoyFcOfferAdded": 0,
       "kawaiilabFcFreeLiveAdded": 0,
-      "kawaiilabFcFreeLiveOffersUpdated": 1,
+      "kawaiilabFcFreeLiveOffersUpdated": 0,
       "christmasPiaPresaleOffersAdded": 0,
       "staleChristmasRowsRemoved": 0,
       "fmAichiFixed": 0,
@@ -8960,7 +9015,9 @@
       "moreStarPacificoHmvOfferAdded": 0,
       "cutieMorePacificoRowsCollapsed": 0,
       "candyAichiSameDayOfferFixed": 0,
-      "candyAichiSameDayOfferAdded": 1,
+      "candyAichiSameDayOfferAdded": 0,
+      "candyFukuokaSameDayOfferFixed": 0,
+      "candyFukuokaSameDayOfferAdded": 0,
       "cutieFukuokaDoorExchangeOffersAdded": 0,
       "itakuraOfficialResaleFixed": 0,
       "cutieAsiaTourPerformancesAdded": 3,
@@ -8987,14 +9044,14 @@
         "duplicateEventIdRepairs": [],
         "onlinePlaceholderOccurrencesMerged": 0,
         "publicEvents": {
-          "sourceSpecialRows": 2,
-          "canonicalSpecialEvents": 2,
+          "sourceSpecialRows": 1,
+          "canonicalSpecialEvents": 1,
           "rowsCollapsed": 0,
           "releaseEventEntities": 0,
-          "largeBenefitEntities": 2,
+          "largeBenefitEntities": 1,
           "onlineBenefitEntities": 3,
           "onlineSaleRowsCollapsed": 0,
-          "alreadyCanonicalRows": 2,
+          "alreadyCanonicalRows": 1,
           "internalScheduleRowsCollapsed": 0,
           "duplicateEventIdCollisions": 0,
           "duplicateEventRowsCollapsed": 0,
@@ -9015,12 +9072,12 @@
     "redundantSpecialOffersRemoved": 0,
     "redundantSpecialOfferIds": [],
     "eventPayloadChanged": true,
-    "publicUpdatedAt": "2026-11-30T17:10:54+09:00",
-    "checkedAt": "2026-11-30T17:10:54+09:00"
+    "publicUpdatedAt": "2026-11-30T17:20:56+09:00",
+    "checkedAt": "2026-11-30T17:20:56+09:00"
   },
   "renderWarnings": [
     {
-      "checkedAt": "2026-11-30T17:11:55+09:00",
+      "checkedAt": "2026-11-30T17:21:14+09:00",
       "scope": "CANDY TUNE tour render verification",
       "message": "expected one CANDY TUNE tour performance for 2026-10-04 OPEN 16:30 / START 17:30, found 0"
     }
@@ -21629,7 +21686,7 @@
       }
     ]
   },
-  "updatedAt": "2026-11-30T17:11:55+09:00",
+  "updatedAt": "2026-11-30T17:21:14+09:00",
   "publicEvents": [
     {
       "id": "known-sweetest-story-20261115-part1",
@@ -24068,7 +24125,8 @@
         "https://eplus.jp/sf/detail/3923750001-P0030012P021001?P1=0175",
         "https://eplus.jp/sf/detail/3923750001-P0030012P021001",
         "https://eplus.jp/sf/detail/3923750001-P0030013P021001",
-        "https://eplus.jp/sf/detail/3923750001-P0030013P021001?P1=0175"
+        "https://eplus.jp/sf/detail/3923750001-P0030013P021001?P1=0175",
+        "https://candytune.asobisystem.com/news/detail/98093"
       ],
       "sourceType": "derived",
       "sourcePublishedAt": "2026-07-30",
@@ -24116,7 +24174,8 @@
         "504fdf94991b8530",
         "87ecbf19d8bdb1c8",
         "cca8ae0528d6d9d4",
-        "fce68d78b0a66809"
+        "fce68d78b0a66809",
+        "known-candy-fukuoka-20261130-same-day"
       ],
       "offers": [
         {
@@ -24206,6 +24265,26 @@
           "sourceType": "eplus",
           "primarySource": "eplus",
           "sourceObservedAt": "2026-11-30T17:07:16+09:00"
+        },
+        {
+          "sourceRowId": "known-candy-fukuoka-20261130-same-day",
+          "provider": "official",
+          "url": "https://candytune.asobisystem.com/news/detail/98093",
+          "urls": [
+            "https://candytune.asobisystem.com/news/detail/98093",
+            "https://candytune.asobisystem.com/live_information/detail/40740"
+          ],
+          "ticketType": "当日券（17:00整列開始・17:30販売開始）",
+          "ticketProvider": "official",
+          "applyStart": "2026-11-30T17:00",
+          "applicationStatus": "observed",
+          "applicationWindowVerified": true,
+          "applicationDisplayMode": "offers",
+          "applicationWindowSource": "https://candytune.asobisystem.com/news/detail/98093",
+          "sourceType": "official-ticket",
+          "sourceChannel": "known-official-correction",
+          "primarySource": "official",
+          "sourcePublishedAt": "2026-11-30"
         }
       ],
       "ticketType": "複数受付",

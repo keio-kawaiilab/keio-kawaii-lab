@@ -4,6 +4,8 @@ import unittest
 from apply_known_schedule_corrections import (
     CANDY_AICHI_SAME_DAY_NEWS,
     CANDY_AICHI_SCHEDULE,
+    CANDY_FUKUOKA_SAME_DAY_NEWS,
+    CANDY_FUKUOKA_SCHEDULE,
     CANDY_KYUSHU_LAWSON_SALES,
     CUTIE_PACIFICO_SCHEDULE,
     CUTIE_FUKUOKA_DAYS,
@@ -315,6 +317,42 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(corrected, again)
         self.assertEqual(0, second_report["candyAichiSameDayOfferFixed"])
         self.assertEqual(0, second_report["candyAichiSameDayOfferAdded"])
+
+    def test_candy_fukuoka_same_day_sale_is_restored_with_distinct_queue_and_sale_times(self):
+        performance = {
+            "id": "fukuoka", "group": "CANDY TUNE",
+            "title": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -",
+            "eventDate": "2026-11-30", "venue": "福岡サンパレス",
+            "openTime": "17:30", "startTime": "18:30",
+            "url": CANDY_FUKUOKA_SCHEDULE, "urls": [CANDY_FUKUOKA_SCHEDULE],
+        }
+        corrected, report = apply_known_corrections([performance])
+        self.assertEqual(1, report["candyFukuokaSameDayOfferAdded"])
+        sale = next(row for row in corrected if row["id"] == "known-candy-fukuoka-20261130-same-day")
+        self.assertEqual("2026-11-30T17:00", sale["applyStart"])
+        self.assertEqual("2026-11-30T17:30", sale["saleStart"])
+        self.assertIsNone(sale["applyEnd"])
+        self.assertEqual(CANDY_FUKUOKA_SAME_DAY_NEWS, sale["applicationWindowSource"])
+        again, second_report = apply_known_corrections(corrected)
+        self.assertEqual(corrected, again)
+        self.assertEqual(0, second_report["candyFukuokaSameDayOfferAdded"])
+        self.assertEqual(0, second_report["candyFukuokaSameDayOfferFixed"])
+
+    def test_candy_fukuoka_generic_collector_row_is_upgraded_without_duplication(self):
+        generic = {
+            "id": "official-news-candy-fukuoka", "group": "CANDY TUNE",
+            "title": "福岡公演 当日券販売のお知らせ", "eventDate": "2026-11-30",
+            "venue": "福岡サンパレス", "startTime": "18:30", "ticketType": "当日券",
+            "applyStart": "2026-11-30T17:00", "applyEnd": None,
+            "url": CANDY_FUKUOKA_SAME_DAY_NEWS,
+        }
+        corrected, report = apply_known_corrections([generic])
+        sales = [row for row in corrected if CANDY_FUKUOKA_SAME_DAY_NEWS in (row.get("urls") or [row.get("url")])]
+        self.assertEqual(1, len(sales))
+        self.assertEqual(1, report["candyFukuokaSameDayOfferFixed"])
+        self.assertEqual(0, report["candyFukuokaSameDayOfferAdded"])
+        self.assertEqual("known-candy-fukuoka-20261130-same-day", sales[0]["id"])
+        self.assertEqual("2026-11-30T17:30", sales[0]["saleStart"])
 
     def test_more_star_pacifico_hmv_reservation_is_restored_once(self):
         schedule_only = {
