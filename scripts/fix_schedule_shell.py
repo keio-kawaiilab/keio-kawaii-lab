@@ -79,7 +79,8 @@ TITLE_DISPLAY_NEW = "function title(e){var t=String(e.displayTitle||e.eventTitle
 OFFER_LABEL_OLD = "label:providerName(e),url:u,ticketType:e.ticketType||'受付'"
 OFFER_LABEL_NEW = "label:(e.sourceGroup&&e.sourceGroup!=='KAWAII LAB.合同'?e.sourceGroup+' / ':'')+providerName(e),url:u,ticketType:e.ticketType||'受付'"
 EXTERNAL_PARTICIPANTS_OLD = "}else{if(!playguide(e)&&!online(e)){m.event=e;m.title=title(e);m.venue=o.venue||m.venue}"
-EXTERNAL_PARTICIPANTS_NEW = "}else{parts(e).forEach(function(g){if(m.participants.indexOf(g)<0)m.participants.push(g)});if(m.participants.length>1)m.group='KAWAII LAB.合同';if(!playguide(e)&&!online(e)){m.event=e;m.title=title(e);m.venue=o.venue||m.venue}"
+EXTERNAL_PARTICIPANTS_LEGACY = "}else{parts(e).forEach(function(g){if(m.participants.indexOf(g)<0)m.participants.push(g)});if(m.participants.length>1)m.group='KAWAII LAB.合同';if(!playguide(e)&&!online(e)){m.event=e;m.title=title(e);m.venue=o.venue||m.venue}"
+EXTERNAL_PARTICIPANTS_NEW = "}else{parts(e).forEach(function(g){if(m.participants.indexOf(g)<0)m.participants.push(g)});var kawaiiParticipants=m.participants.filter(function(g){return['FRUITS ZIPPER','CANDY TUNE','SWEET STEADY','CUTIE STREET','MORE STAR'].indexOf(g)>=0});if(kawaiiParticipants.length>1)m.group='KAWAII LAB.合同';if(!playguide(e)&&!online(e)){m.event=e;m.title=title(e);m.venue=o.venue||m.venue}"
 
 # A playguide row may share its group/date with more than one official event.
 # In that case, date overlap alone is not enough to borrow the official venue:
@@ -281,6 +282,8 @@ def install_joint_offer_labels(page: str) -> str:
 def install_external_participant_merge(page: str) -> str:
     if EXTERNAL_PARTICIPANTS_NEW in page:
         return page
+    if EXTERNAL_PARTICIPANTS_LEGACY in page:
+        return page.replace(EXTERNAL_PARTICIPANTS_LEGACY, EXTERNAL_PARTICIPANTS_NEW, 1)
     if EXTERNAL_PARTICIPANTS_OLD not in page:
         raise RuntimeError("schedule performance model merger changed")
     return page.replace(EXTERNAL_PARTICIPANTS_OLD, EXTERNAL_PARTICIPANTS_NEW, 1)
@@ -363,7 +366,7 @@ def main() -> int:
         "return new Date(Date.UTC(+m[1],+m[2]-1,+m[3],h-9,min,sec,0))",
         "function officialCandidateIdentity(e)",
         "if(scopeOf(e)==='external')return ['EXTERNAL'",
-        "if(m.participants.length>1)m.group='KAWAII LAB.合同'",
+        "if(kawaiiParticipants.length>1)m.group='KAWAII LAB.合同'",
     )
     missing = [token for token in required if token not in page]
     if missing:
