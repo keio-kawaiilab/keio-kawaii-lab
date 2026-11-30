@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "horizonDays": 7,
-  "generatedAt": "2026-11-30T11:10+09:00",
+  "generatedAt": "2026-11-30T17:24+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -18,36 +18,25 @@
         "504fdf94991b8530",
         "87ecbf19d8bdb1c8",
         "cca8ae0528d6d9d4",
-        "fce68d78b0a66809"
+        "fce68d78b0a66809",
+        "known-candy-fukuoka-20261130-same-day"
       ],
       "areaCode": "400010",
       "areaName": "福岡地方",
       "precision": "mesh5km",
       "label": "晴れ",
-      "max": 17.0,
-      "min": 17.0,
+      "max": null,
+      "min": null,
       "pop": "0",
       "popLabel": "18〜00時",
-      "issuedAt": "2026-11-30T11:00:00+09:00",
-      "meshTime": "18:00",
+      "issuedAt": "2026-11-30T17:00:00+09:00",
+      "meshTime": "21:00",
       "meshTempBand": "15〜19℃",
       "coordinates": {
         "lat": 33.603218,
         "lon": 130.401825
       },
       "meshTimeline": [
-        {
-          "time": "15:00",
-          "label": "晴れ",
-          "validAt": "2026-11-30T15:00+09:00",
-          "temp": 17
-        },
-        {
-          "time": "18:00",
-          "label": "晴れ",
-          "validAt": "2026-11-30T18:00+09:00",
-          "temp": 16
-        },
         {
           "time": "21:00",
           "label": "晴れ",
@@ -58,19 +47,7 @@
           "time": "24:00",
           "label": "晴れ",
           "validAt": "2026-12-01T00:00+09:00",
-          "temp": 14
-        }
-      ],
-      "hourlyRain": [
-        {
-          "time": "19:00",
-          "rain": false,
-          "validAt": "2026-11-30T19:00+09:00"
-        },
-        {
-          "time": "20:00",
-          "rain": false,
-          "validAt": "2026-11-30T20:00+09:00"
+          "temp": 15
         }
       ]
     },
@@ -96,7 +73,7 @@
       "min": 9.0,
       "pop": "0",
       "popLabel": "18〜00時",
-      "issuedAt": "2026-11-30T11:00:00+09:00",
+      "issuedAt": "2026-11-30T17:00:00+09:00",
       "meshTime": "18:00",
       "meshTempBand": "15〜19℃",
       "coordinates": {
@@ -144,7 +121,7 @@
           "time": "24:00",
           "label": "晴れ",
           "validAt": "2026-12-02T00:00+09:00",
-          "temp": 11
+          "temp": 12
         }
       ]
     },
@@ -163,7 +140,27 @@
       "min": 9.0,
       "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2026-11-30T11:00:00+09:00",
+      "issuedAt": "2026-11-30T17:00:00+09:00",
+      "meshTime": null,
+      "meshTempBand": null,
+      "coordinates": null
+    },
+    {
+      "date": "2026-12-03",
+      "venue": "東京都 SGCホール有明",
+      "venueKey": "sgcホール有明",
+      "eventIds": [
+        "1a44bbbef5fe94eb"
+      ],
+      "areaCode": "130010",
+      "areaName": "東京地方",
+      "precision": "area",
+      "label": "くもり時々晴れ",
+      "max": 18.0,
+      "min": 9.0,
+      "pop": "30",
+      "popLabel": "1日",
+      "issuedAt": "2026-11-30T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -187,7 +184,7 @@
       "min": 12.0,
       "pop": "60",
       "popLabel": "1日",
-      "issuedAt": "2026-11-30T11:00:00+09:00",
+      "issuedAt": "2026-11-30T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -207,7 +204,7 @@
       "min": 10.0,
       "pop": "20",
       "popLabel": "1日",
-      "issuedAt": "2026-11-30T11:00:00+09:00",
+      "issuedAt": "2026-11-30T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -247,7 +244,7 @@
       "min": 12.0,
       "pop": "50",
       "popLabel": "1日",
-      "issuedAt": "2026-11-30T11:00:00+09:00",
+      "issuedAt": "2026-11-30T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -271,7 +268,7 @@
       "min": 11.0,
       "pop": "50",
       "popLabel": "1日",
-      "issuedAt": "2026-11-30T11:00:00+09:00",
+      "issuedAt": "2026-11-30T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -291,7 +288,7 @@
       "min": 14.0,
       "pop": "50",
       "popLabel": "1日",
-      "issuedAt": "2026-11-30T11:00:00+09:00",
+      "issuedAt": "2026-11-30T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -311,21 +308,21 @@
       "min": 14.0,
       "pop": "50",
       "popLabel": "1日",
-      "issuedAt": "2026-11-30T11:00:00+09:00",
+      "issuedAt": "2026-11-30T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
     }
   ],
   "stats": {
-    "occurrencesInRange": 53,
-    "uniqueVenueDates": 11,
-    "weatherEntries": 9,
+    "occurrencesInRange": 55,
+    "uniqueVenueDates": 12,
+    "weatherEntries": 10,
     "meshEntries": 2,
     "failures": 2,
     "meshTimelineEntries": 2,
-    "meshExactTempSlots": 11,
-    "hourlyRainEntries": 1
+    "meshExactTempSlots": 9,
+    "hourlyRainEntries": 0
   },
   "failures": [
     {
