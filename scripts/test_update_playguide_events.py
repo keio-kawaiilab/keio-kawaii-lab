@@ -112,6 +112,24 @@ class PlayguideEventTests(unittest.TestCase):
             ),
         )
 
+    def test_lawson_retries_one_read_timeout(self):
+        calls = []
+
+        class Session:
+            def get(self, url, **kwargs):
+                calls.append((url, kwargs))
+                if len(calls) == 1:
+                    raise playguides.requests.exceptions.ReadTimeout("slow edge")
+                return SimpleNamespace(text="<html>ok</html>", raise_for_status=lambda: None)
+
+        with patch.object(playguides.time, "sleep") as sleep:
+            response = playguides._lawson_get(Session(), "https://l-tike.com/artist/test/")
+
+        self.assertEqual("<html>ok</html>", response.text)
+        self.assertEqual(2, len(calls))
+        self.assertEqual(playguides.LAWSON_TIMEOUT, calls[1][1]["timeout"])
+        sleep.assert_called_once_with(0.75)
+
 
     def test_dedupe_never_collapses_different_providers(self):
         common = dict(

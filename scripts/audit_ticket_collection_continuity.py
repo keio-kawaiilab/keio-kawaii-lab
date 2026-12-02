@@ -25,6 +25,16 @@ USER_AGENT = "KeioKawaiiLabTicketIntegrityBot/1.1 (+https://keio-kawaiilab.githu
 HTTP_TIMEOUT = 10
 HTTP_ATTEMPTS = 2
 MAX_WORKERS = 8
+PLAYGUIDE_HOSTS = {"t.pia.jp", "eplus.jp", "l-tike.com"}
+PLAYGUIDE_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "ja,en-US;q=0.8,en;q=0.7",
+}
+LAWSON_HTTP_TIMEOUT = (10, 30)
 
 
 def load(path: Path, fallback: dict | None = None) -> dict:
@@ -133,9 +143,13 @@ def source_endpoints(registry: dict) -> list[dict]:
 
 def fetch_check(url: str, marker: str | None = None) -> tuple[bool, str, int | None]:
     last_error = "unknown"
+    source_host = host(url)
+    is_playguide = any(source_host == known or source_host.endswith("." + known) for known in PLAYGUIDE_HOSTS)
+    headers = PLAYGUIDE_HEADERS if is_playguide else {"User-Agent": USER_AGENT}
+    timeout = LAWSON_HTTP_TIMEOUT if source_host == "l-tike.com" or source_host.endswith(".l-tike.com") else HTTP_TIMEOUT
     for attempt in range(HTTP_ATTEMPTS):
         try:
-            response = requests.get(url, timeout=HTTP_TIMEOUT, headers={"User-Agent": USER_AGENT})
+            response = requests.get(url, timeout=timeout, headers=headers)
             status = response.status_code
             response.raise_for_status()
             text = response.text

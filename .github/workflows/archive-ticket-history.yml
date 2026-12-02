@@ -53,7 +53,7 @@ jobs:
 
       - name: Test append-only history rules
         working-directory: scripts
-        run: python -m unittest -v test_archive_ticket_history.py test_update_live_events_v2.py test_update_playguide_events.py
+        run: python -m unittest -v test_archive_ticket_history.py test_update_live_events_v2.py test_update_playguide_events.py test_audit_ticket_collection_continuity.py
 
       - name: Backfill verified historical ticket phases
         run: python scripts/backfill_ticket_history.py

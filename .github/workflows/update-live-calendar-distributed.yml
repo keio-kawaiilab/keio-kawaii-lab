@@ -205,7 +205,7 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.frozen != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     outputs:
       degraded: ${{ steps.collect.outputs.degraded }}
     steps:
@@ -230,14 +230,14 @@ jobs:
         run: |
           set -euo pipefail
           cd scripts
-          python -m unittest -v test_update_playguide_events.py test_update_playguide_events_parallel.py
+          python -m unittest -v test_update_playguide_events.py test_update_playguide_events_parallel.py test_audit_ticket_collection_continuity.py
           cd ..
 
           cp data/live-events.json /tmp/live-events-before-playguide.json
           playguide_ok=false
           for attempt in 1 2; do
             echo "Parallel playguide attempt ${attempt}/2"
-            if ! timeout --signal=TERM --kill-after=10s 90s python scripts/update_playguide_events_parallel.py --workers 10; then
+            if ! timeout --signal=TERM --kill-after=10s 300s python scripts/update_playguide_events_parallel.py --workers 10; then
               echo "::warning::Playguide collector attempt ${attempt} failed or timed out."
               cp /tmp/live-events-before-playguide.json data/live-events.json
               if [ "$attempt" = "1" ]; then sleep 15; fi

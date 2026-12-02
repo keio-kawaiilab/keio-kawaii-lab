@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import sys
+import time
 import unicodedata
 from collections import Counter
 from datetime import date, datetime
@@ -37,7 +38,8 @@ LAWSON_SEARCH_HEADERS = {
     "Accept-Language": "ja,en-US;q=0.8,en;q=0.7",
     "Referer": "https://l-tike.com/",
 }
-LAWSON_TIMEOUT = (8, 18)
+LAWSON_TIMEOUT = (10, 30)
+LAWSON_ATTEMPTS = 2
 
 EPLUS_ARTIST_URLS = {
     "FRUITS ZIPPER": "https://eplus.jp/sf/word/0000152889",
@@ -312,6 +314,24 @@ def _lawson_artist_ticket_type(anchor_text: str) -> str:
     return "ローチケ受付"
 
 
+def _lawson_get(session: requests.Session, url: str):
+    """Fetch a public Lawson page with one bounded retry for a slow edge."""
+    for attempt in range(LAWSON_ATTEMPTS):
+        try:
+            response = session.get(
+                url,
+                headers=LAWSON_SEARCH_HEADERS,
+                timeout=LAWSON_TIMEOUT,
+            )
+            response.raise_for_status()
+            return response
+        except requests.exceptions.ReadTimeout:
+            if attempt + 1 >= LAWSON_ATTEMPTS:
+                raise
+            time.sleep(0.75)
+    raise AssertionError("unreachable")
+
+
 def collect_lawson(session: requests.Session, group: str, today: date) -> list[dict]:
     """Collect Lawson tickets from the group's canonical artist page.
 
@@ -321,12 +341,7 @@ def collect_lawson(session: requests.Session, group: str, today: date) -> list[d
     direct order links, dates, venues and sale states without keyword matching.
     """
     artist_url = LAWSON_ARTIST_URLS[group]
-    response = session.get(
-        artist_url,
-        headers=LAWSON_SEARCH_HEADERS,
-        timeout=LAWSON_TIMEOUT,
-    )
-    response.raise_for_status()
+    response = _lawson_get(session, artist_url)
     soup = BeautifulSoup(response.text, "html.parser")
     results: list[dict] = []
     seen_urls: set[str] = set()
@@ -340,12 +355,7 @@ def collect_lawson(session: requests.Session, group: str, today: date) -> list[d
             continue
         seen_urls.add(detail_url)
 
-        detail = session.get(
-            detail_url,
-            headers=LAWSON_SEARCH_HEADERS,
-            timeout=LAWSON_TIMEOUT,
-        )
-        detail.raise_for_status()
+        detail = _lawson_get(session, detail_url)
         detail_text = norm(BeautifulSoup(detail.text, "html.parser").get_text(" ", strip=True))
         apply_start, apply_end = iso_window(detail_text)
         if not (apply_start and apply_end):
