@@ -483,6 +483,69 @@ def propagate_ticket_scopes(events: list[dict], rows: list[OfficialRow]) -> int:
     return changed
 
 
+def propagate_official_schedule_urls(events: list[dict], rows: list[OfficialRow]) -> int:
+    """Attach the one authoritative daily SCHEDULE URL to single-day rows.
+
+    Ticket and resale collectors can create several rows for the same physical
+    performance before the official SCHEDULE pass runs.  Matching only one of
+    those rows leaves stale links on the others (most visibly when consecutive
+    tour dates share a ticket article).  A scalar officialScheduleUrl is safe
+    only for a single-day row, so reconcile every matching row after the daily
+    schedule index has been collected.
+    """
+    changed = 0
+    for event in events:
+        days = event_days(event)
+        if len(days) != 1:
+            continue
+        day = days[0]
+        event_groups = set(participants(event))
+        if not event_groups:
+            continue
+        title = event.get("eventTitle") or event.get("title")
+        key = event_key(title)
+        family = event_family(title)
+        candidates = [
+            row for row in rows
+            if row.day == day
+            and row.event_scope != EXTERNAL
+            and row.group in event_groups
+            and event_key(row.title) == key
+        ]
+        if not candidates and family:
+            candidates = [
+                row for row in rows
+                if row.day == day
+                and row.event_scope != EXTERNAL
+                and row.group in event_groups
+                and event_family(row.title) == family
+            ]
+        urls = list(dict.fromkeys(row.url for row in candidates if row.url))
+        if len(urls) != 1:
+            continue
+        official_url = urls[0]
+        values = [str(event.get("url") or ""), *(str(value) for value in event.get("urls") or [])]
+        values = [value for value in dict.fromkeys(values) if value]
+        official_hosts = {
+            GROUPS[group] for group in event_groups if group in GROUPS
+        }
+        values = [
+            value for value in values
+            if not (
+                "/live_information/detail/" in value
+                and any(value.startswith(host) for host in official_hosts)
+                and value != official_url
+            )
+        ]
+        if official_url not in values:
+            values.append(official_url)
+        if event.get("officialScheduleUrl") != official_url or event.get("urls") != values:
+            event["officialScheduleUrl"] = official_url
+            event["urls"] = values
+            changed += 1
+    return changed
+
+
 def merge(payload: dict, rows: list[OfficialRow], session: requests.Session) -> tuple[dict, dict]:
     events = [dict(event) for event in payload.get("events", []) if isinstance(event, dict)]
     events = [event for event in events if event.get("sourceType") != "official-schedule"]
@@ -525,6 +588,7 @@ def merge(payload: dict, rows: list[OfficialRow], session: requests.Session) -> 
 
     events = remove_redundant_rows(events)
     propagated = propagate_ticket_scopes(events, rows)
+    official_urls_propagated = propagate_official_schedule_urls(events, rows)
     events = [apply_event_scope(event) for event in events]
     out = dict(payload)
     out["events"] = events
@@ -535,6 +599,7 @@ def merge(payload: dict, rows: list[OfficialRow], session: requests.Session) -> 
         "addedEvents": len(added),
         "detailPages": len(detail_cache),
         "ticketScopesPropagated": propagated,
+        "officialScheduleUrlsPropagated": official_urls_propagated,
         "detailFailures": detail_failures,
     }
     return out, diagnostics
@@ -544,8 +609,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--reconcile-ticket-scopes", action="store_true")
+    parser.add_argument("--reconcile-official-schedule-urls", action="store_true")
     args = parser.parse_args()
-    if args.reconcile_ticket_scopes:
+    if args.reconcile_ticket_scopes or args.reconcile_official_schedule_urls:
         payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
         index = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
         rows = [
@@ -558,10 +624,15 @@ def main() -> int:
             for entry in index.get("entries") or [] if isinstance(entry, dict)
         ]
         events = [dict(event) for event in payload.get("events", []) if isinstance(event, dict)]
-        changed = propagate_ticket_scopes(events, rows)
+        if args.reconcile_official_schedule_urls:
+            changed = propagate_official_schedule_urls(events, rows)
+            label = "official SCHEDULE URLs"
+        else:
+            changed = propagate_ticket_scopes(events, rows)
+            label = "ticket-row scopes"
         payload["events"] = events
         DATA_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"Reconciled {changed} ticket-row scopes from the official schedule index")
+        print(f"Reconciled {changed} {label} from the official schedule index")
         return 0
     today = datetime.now(JST).date()
     session = make_session()

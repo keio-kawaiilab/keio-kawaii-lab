@@ -112,6 +112,7 @@ jobs:
           cp data/live-events.json /tmp/live-events-before-resale.json
           python scripts/update_resale_events.py
           python scripts/enrich_event_metadata.py
+          python scripts/update_official_schedule.py --reconcile-official-schedule-urls
           python scripts/apply_event_scopes.py
           python scripts/archive_ticket_history.py
           python scripts/prepare_release_candidate.py --previous /tmp/live-events-before-resale.json

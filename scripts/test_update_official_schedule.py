@@ -4,7 +4,7 @@ from datetime import date
 from update_official_schedule import (
     OfficialRow, build_event, collapse_missing, enrich_existing, event_key, merge,
     match_existing, parse_detail, parse_schedule_list, physical_venue_from_title,
-    propagate_ticket_scopes,
+    propagate_official_schedule_urls, propagate_ticket_scopes,
 )
 
 
@@ -310,6 +310,64 @@ class OfficialScheduleTests(unittest.TestCase):
             },
             {event["eventDate"]: event["url"] for event in built},
         )
+
+    def test_daily_schedule_url_is_propagated_to_every_matching_ticket_row(self):
+        events = [
+            {
+                "id": "resale-day-1",
+                "group": "CANDY TUNE",
+                "eventTitle": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS",
+                "eventDate": "2026-12-08",
+                "sourceType": "auto",
+                "officialScheduleUrl": "https://candytune.asobisystem.com/live_information/detail/40743",
+                "urls": [
+                    "https://kawaiilab.asobisystem.com/news/detail/88214",
+                    "https://candytune.asobisystem.com/live_information/detail/40743",
+                ],
+            },
+            {
+                "id": "resale-day-2",
+                "group": "CANDY TUNE",
+                "eventTitle": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS",
+                "eventDate": "2026-12-09",
+                "sourceType": "auto",
+                "officialScheduleUrl": "https://candytune.asobisystem.com/live_information/detail/40743",
+                "urls": ["https://candytune.asobisystem.com/live_information/detail/40743"],
+            },
+        ]
+        rows = [
+            OfficialRow(
+                "CANDY TUNE", day, "LIVE", "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -",
+                f"https://candytune.asobisystem.com/live_information/detail/{detail_id}",
+                "kawaii-lab",
+            )
+            for day, detail_id in (("2026-12-08", "40742"), ("2026-12-09", "40743"))
+        ]
+
+        self.assertEqual(1, propagate_official_schedule_urls(events, rows))
+        self.assertEqual(rows[0].url, events[0]["officialScheduleUrl"])
+        self.assertIn(rows[0].url, events[0]["urls"])
+        self.assertNotIn(rows[1].url, events[0]["urls"])
+        self.assertEqual(rows[1].url, events[1]["officialScheduleUrl"])
+
+    def test_multi_date_bundle_keeps_its_existing_scalar_link(self):
+        event = {
+            "group": "CANDY TUNE",
+            "eventTitle": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -",
+            "eventDates": ["2026-12-08", "2026-12-09"],
+            "officialScheduleUrl": "https://candytune.asobisystem.com/live_information/detail/40743",
+        }
+        rows = [
+            OfficialRow(
+                "CANDY TUNE", day, "LIVE", event["eventTitle"],
+                f"https://candytune.asobisystem.com/live_information/detail/{detail_id}",
+                "kawaii-lab",
+            )
+            for day, detail_id in (("2026-12-08", "40742"), ("2026-12-09", "40743"))
+        ]
+
+        self.assertEqual(0, propagate_official_schedule_urls([event], rows))
+        self.assertEqual(rows[1].url, event["officialScheduleUrl"])
 
     def test_unmatched_official_schedule_row_is_automatically_added(self):
         row = OfficialRow(
