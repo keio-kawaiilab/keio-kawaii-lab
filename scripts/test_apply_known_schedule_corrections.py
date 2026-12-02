@@ -150,7 +150,9 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             "venue": "東京都",
         }
 
-        corrected, report = apply_known_corrections([unrelated])
+        corrected, report = apply_known_corrections(
+            [unrelated], include_missing_verified=True
+        )
         matches = [row for row in corrected if row.get("eventDate") == "2027-03-17"]
 
         self.assertEqual(1, len(matches))
