@@ -2100,8 +2100,6 @@ def _collapse_cutie_generations_two_man(events: list[dict]) -> tuple[list[dict],
         )
 
     matches = [deepcopy(event) for event in events if is_match(event)]
-    if not matches:
-        return events, 0
 
     all_urls = [CUTIE_GENERATIONS_NEWS, CUTIE_GENERATIONS_SCHEDULE]
     for event in matches:
@@ -2163,6 +2161,9 @@ def _collapse_cutie_generations_two_man(events: list[dict]) -> tuple[list[dict],
         "officialScheduleUrl": CUTIE_GENERATIONS_SCHEDULE,
         "discoverySourceUrl": CUTIE_GENERATIONS_NEWS,
     }
+
+    if not matches:
+        return [*events, canonical], 1
 
     result: list[dict] = []
     inserted = False
