@@ -316,6 +316,31 @@ def _lawson_artist_ticket_type(anchor_text: str) -> str:
     return "ローチケ受付"
 
 
+def _lawson_admission_band_row(value: object) -> bool:
+    """Reject museum admission bands that are not physical performances.
+
+    Lawson artist pages expose each date-range inventory band (for example
+    ``12.19 ~ 12.29 ... ★一般発売:12/19~29 入場分``) through the same order
+    anchors as concerts.  The leading date is the first admission date for a
+    ticket batch, not a performance date, and the text following it is not a
+    venue.  Publishing those anchors creates duplicate exhibitions and can
+    roll the inferred year forward on later batches.
+    """
+    text = norm(value)
+    return bool(
+        "入場分" in text
+        and re.search(r"\d{1,2}\.\d{2}\s*[～〜~-]\s*\d{1,2}\.\d{2}", text)
+        and re.search(r"★(?:一般発売|当日券)[:：]", text)
+    )
+
+
+def _malformed_lawson_admission_event(event: dict) -> bool:
+    """Identify admission-band rows emitted by older collector versions."""
+    provider = str(event.get("ticketProvider") or event.get("sourceType") or "").lower()
+    venue = norm(event.get("venue"))
+    return provider == "lawson" and "入場分" in venue and venue.startswith("~")
+
+
 def _lawson_get(session: requests.Session, url: str):
     """Fetch a public Lawson page with one bounded retry for a slow edge."""
     fetch_url = url.replace(LAWSON_CANONICAL_ORIGIN, LAWSON_FETCH_ORIGIN, 1)
@@ -351,7 +376,7 @@ def collect_lawson(session: requests.Session, group: str, today: date) -> list[d
 
     for anchor in soup.select('a[href*="/order/"]'):
         anchor_text = norm(anchor.get_text(" ", strip=True))
-        if not anchor_text or "受付終了" in anchor_text:
+        if not anchor_text or "受付終了" in anchor_text or _lawson_admission_band_row(anchor_text):
             continue
         detail_url = urljoin("https://l-tike.com", str(anchor.get("href") or ""))
         if not detail_url or detail_url in seen_urls:
@@ -469,6 +494,12 @@ def main() -> int:
         if (provider, group) not in refreshed:
             # Network/source failure: fail safe and keep the previous observation unchanged.
             retained.append(event)
+            continue
+        if _malformed_lawson_admission_event(event):
+            # The source was refreshed successfully and this row is a ticket
+            # inventory band misparsed by an older collector, not a missing
+            # active performance.  Do not retain it as a stale fallback.
+            expired_pruned += 1
             continue
         if identity(event) in fresh_identity:
             # Current observation replaces every older window on the same provider/detail/performance.

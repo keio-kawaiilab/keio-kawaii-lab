@@ -119,6 +119,35 @@ class PlayguideEventTests(unittest.TestCase):
             ),
         )
 
+    def test_lawson_skips_museum_admission_inventory_bands(self):
+        calls = []
+
+        class Session:
+            def get(self, url, **kwargs):
+                calls.append(url)
+                html = """
+                <h3>~KAWAII LAB.衣装展~ KAWAII CLOSET 2026</h3>
+                <a href="/order/?gLcode=38282">
+                  12.19 ~ 12.29 火曜日 東京都 hmv museum 渋谷 ★一般発売:12/19~29 入場分
+                </a>
+                """
+                return SimpleNamespace(text=html, raise_for_status=lambda: None)
+
+        rows = playguides.collect_lawson(Session(), "FRUITS ZIPPER", date(2026, 12, 2))
+
+        self.assertEqual([], rows)
+        self.assertEqual(1, len(calls), "a rejected band must not open its order page")
+
+    def test_old_lawson_admission_band_row_is_classified_for_pruning(self):
+        self.assertTrue(playguides._malformed_lawson_admission_event({
+            "ticketProvider": "lawson",
+            "venue": "~ 01.21 木曜日 東京都 hmv museum 渋谷 ★当日券:1/11~21 入場分",
+        }))
+        self.assertFalse(playguides._malformed_lawson_admission_event({
+            "ticketProvider": "lawson",
+            "venue": "ツインメッセ静岡 北館大展示場",
+        }))
+
     def test_lawson_retries_one_read_timeout(self):
         calls = []
 

@@ -55,6 +55,14 @@ def text(value: object) -> str:
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
 
+def known_invalid_lawson_admission_band(event: dict) -> bool:
+    """Reject Lawson museum admission ranges previously parsed as performances."""
+    if playguide_provider(event) != "lawson":
+        return False
+    venue = text(event.get("venue"))
+    return venue.startswith("~") and "入場分" in venue
+
+
 def richness(event: dict) -> tuple[int, int, int, int]:
     source = str(event.get("sourceType") or event.get("primarySource") or "").lower()
     source_score = {
@@ -614,7 +622,25 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
     excluded_source_urls = {
         text(value) for value in candidate.get("outOfScopeScheduleUrls", []) if text(value)
     }
-    source_events = [dict(event) for event in candidate.get("events", []) if isinstance(event, dict)]
+    all_source_events = [dict(event) for event in candidate.get("events", []) if isinstance(event, dict)]
+    invalid_candidate = [
+        str(event.get("id") or "")
+        for event in all_source_events
+        if known_invalid_lawson_admission_band(event)
+    ]
+    source_events = [
+        event for event in all_source_events
+        if not known_invalid_lawson_admission_band(event)
+    ]
+    source_public_events = [
+        dict(event) for event in candidate.get("publicEvents", [])
+        if isinstance(event, dict)
+    ]
+    invalid_public = [
+        str(event.get("id") or "")
+        for event in source_public_events
+        if known_invalid_lawson_admission_band(event)
+    ]
     excluded_candidate = [
         str(event.get("id") or "")
         for event in source_events
@@ -639,10 +665,14 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
 
     retained = []
     excluded_previous = []
+    invalid_previous = []
     superseded_legacy_release_series = []
     today = now.astimezone(JST).date()
     for old in previous.get("events", []):
         if not isinstance(old, dict) or not should_retain_previous(old, today):
+            continue
+        if known_invalid_lawson_admission_band(old):
+            invalid_previous.append(str(old.get("id") or ""))
             continue
         if excluded_source_urls.intersection(urls(old)):
             excluded_previous.append(str(old.get("id") or ""))
@@ -687,6 +717,11 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
     duplicate_resale_windows_removed = before_resale_dedupe - len(events)
     out = dict(candidate)
     out["events"] = events
+    if isinstance(candidate.get("publicEvents"), list):
+        out["publicEvents"] = [
+            event for event in source_public_events
+            if not known_invalid_lawson_admission_band(event)
+        ]
     out["releasePreparation"] = {
         "preparedAt": now.astimezone(JST).isoformat(timespec="seconds"),
         "normalizedSpecialEvents": normalized,
@@ -700,6 +735,12 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
         "outOfScopeCandidateRowIds": excluded_candidate,
         "outOfScopePreviousRowsExcluded": len(excluded_previous),
         "outOfScopePreviousRowIds": excluded_previous,
+        "invalidLawsonAdmissionBandCandidateRowsRemoved": len(invalid_candidate),
+        "invalidLawsonAdmissionBandCandidateRowIds": invalid_candidate,
+        "invalidLawsonAdmissionBandPreviousRowsRemoved": len(invalid_previous),
+        "invalidLawsonAdmissionBandPreviousRowIds": invalid_previous,
+        "invalidLawsonAdmissionBandPublicRowsRemoved": len(invalid_public),
+        "invalidLawsonAdmissionBandPublicRowIds": invalid_public,
         "expandedPreviousSpecialEntities": previous_expand.get("expandedSpecialEntities", 0),
         "expandedCandidateSpecialEntities": candidate_expand.get("expandedSpecialEntities", 0),
         "supersededStaleJointRowsRemoved": len(superseded_joint_rows),

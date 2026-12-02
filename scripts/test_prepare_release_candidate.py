@@ -241,6 +241,25 @@ class PrepareReleaseCandidateTests(unittest.TestCase):
         self.assertEqual(report["retainedPreviousRows"], 1)
         self.assertTrue(prepared["events"][0]["sourceStale"])
 
+    def test_malformed_lawson_admission_band_is_not_restored(self):
+        old = {
+            "id": "lawson-admission-band", "group": "FRUITS ZIPPER",
+            "title": "KAWAII CLOSET 2026", "eventDate": "2027-01-11",
+            "venue": "~ 01.21 木曜日 東京都 hmv museum 渋谷 ★当日券:1/11~21 入場分",
+            "ticketProvider": "lawson", "applicationStatus": "none",
+            "url": "https://l-tike.com/event/mevent/?mid=778536",
+        }
+
+        prepared, report = prep.prepare(
+            {"events": [old]}, {"events": [old], "publicEvents": [old]}, self.NOW
+        )
+
+        self.assertEqual([], prepared["events"])
+        self.assertEqual([], prepared["publicEvents"])
+        self.assertEqual(1, report["invalidLawsonAdmissionBandCandidateRowsRemoved"])
+        self.assertEqual(1, report["invalidLawsonAdmissionBandPreviousRowsRemoved"])
+        self.assertEqual(1, report["invalidLawsonAdmissionBandPublicRowsRemoved"])
+
     def test_verified_out_of_scope_source_is_not_restored_by_retention(self):
         url = "https://kawaiilab.asobisystem.com/live_information/detail/47302"
         old = {
