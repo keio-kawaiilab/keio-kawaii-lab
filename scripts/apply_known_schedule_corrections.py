@@ -2084,8 +2084,10 @@ def _upsert_cutie_asia_tour(events: list[dict]) -> tuple[list[dict], int]:
     return (original, 0) if rebuilt == original else (rebuilt, len(CUTIE_ASIA_TOUR_PERFORMANCES))
 
 
-def _collapse_cutie_generations_two_man(events: list[dict]) -> tuple[list[dict], int]:
-    """Upsert one source-backed performance with the verified OPEN/START pair."""
+def _collapse_cutie_generations_two_man(
+    events: list[dict], *, upsert_missing: bool = False
+) -> tuple[list[dict], int]:
+    """Collapse matching rows and optionally upsert the verified performance."""
     title = "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda"
 
     def is_match(event: dict) -> bool:
@@ -2163,7 +2165,9 @@ def _collapse_cutie_generations_two_man(events: list[dict]) -> tuple[list[dict],
     }
 
     if not matches:
-        return [*events, canonical], 1
+        if upsert_missing:
+            return [*events, canonical], 1
+        return events, 0
 
     result: list[dict] = []
     inserted = False
@@ -2258,7 +2262,9 @@ def _upsert_candy_tokyo_goods_reservations(events: list[dict]) -> tuple[list[dic
     return out, len(CANDY_TOKYO_GOODS_RESERVATIONS)
 
 
-def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
+def apply_known_corrections(
+    events: Iterable[dict], *, include_missing_verified: bool = False
+) -> tuple[list[dict], dict]:
     source = [deepcopy(event) for event in events if isinstance(event, dict)]
     has_joint_christmas = any(_is_joint_christmas(event) for event in source)
     out: list[dict] = []
@@ -3645,7 +3651,9 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
     out, cutie_asia_added = _upsert_cutie_asia_tour(out)
     report["cutieAsiaTourPerformancesAdded"] = cutie_asia_added
 
-    out, cutie_generations_collapsed = _collapse_cutie_generations_two_man(out)
+    out, cutie_generations_collapsed = _collapse_cutie_generations_two_man(
+        out, upsert_missing=include_missing_verified
+    )
     report["cutieGenerationsRowsCollapsed"] = cutie_generations_collapsed
 
     out, candy_tokyo_goods_upserted = _upsert_candy_tokyo_goods_reservations(out)
@@ -3659,7 +3667,9 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
 
 def apply_payload(payload: dict) -> tuple[dict, dict]:
     out = deepcopy(payload)
-    events, report = apply_known_corrections(out.get("events") or [])
+    events, report = apply_known_corrections(
+        out.get("events") or [], include_missing_verified=True
+    )
     out["events"] = events
     return out, report
 
