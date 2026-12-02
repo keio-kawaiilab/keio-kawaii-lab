@@ -249,6 +249,13 @@ def match_existing(row: OfficialRow, events: list[dict]) -> dict | None:
     candidates = [
         event for event in events
         if row.day in event_days(event)
+        # Hosted official SCHEDULE entries are day-specific physical
+        # performances.  A ticket/resale row can bundle several tour dates;
+        # matching that bundle to multiple daily rows makes the last official
+        # URL overwrite every earlier date.  Keep multi-date bundles available
+        # for external shared events only, and add one schedule-backed event per
+        # hosted occurrence so later reconciliation can join on venue/time.
+        and (row.event_scope == EXTERNAL or len(event_days(event)) == 1)
         and (
             row.group in participants(event)
             or (

@@ -277,6 +277,40 @@ class OfficialScheduleTests(unittest.TestCase):
         self.assertEqual(merged["events"][0]["title"], merged["events"][0]["eventTitle"])
         self.assertEqual(row.url, merged["events"][0]["officialScheduleUrl"])
 
+    def test_hosted_daily_rows_do_not_share_a_multi_date_ticket_bundle(self):
+        bundled = {
+            "id": "candy-resale-tour-bundle",
+            "group": "CANDY TUNE",
+            "eventTitle": "CANDY TUNE JAPAN TOUR 2026 - TUNE UP! -",
+            "sourceType": "pia-resale",
+            "schedule": [
+                {"date": "2026-12-08", "venue": "東京ガーデンシアター"},
+                {"date": "2026-12-09", "venue": "東京ガーデンシアター"},
+            ],
+            "eventScope": "kawaii-lab",
+        }
+        rows = [
+            OfficialRow(
+                "CANDY TUNE", day, "LIVE", "CANDY TUNE JAPAN TOUR 2026 - TUNE UP! -",
+                f"https://candytune.asobisystem.com/live_information/detail/{detail_id}",
+                "kawaii-lab",
+            )
+            for day, detail_id in (("2026-12-08", "40742"), ("2026-12-09", "40743"))
+        ]
+
+        self.assertIsNone(match_existing(rows[0], [bundled]))
+        self.assertIsNone(match_existing(rows[1], [bundled]))
+        self.assertEqual(2, len(collapse_missing(rows)))
+
+        built = [build_event(cluster, {}) for cluster in collapse_missing(rows)]
+        self.assertEqual(
+            {
+                "2026-12-08": "https://candytune.asobisystem.com/live_information/detail/40742",
+                "2026-12-09": "https://candytune.asobisystem.com/live_information/detail/40743",
+            },
+            {event["eventDate"]: event["url"] for event in built},
+        )
+
     def test_unmatched_official_schedule_row_is_automatically_added(self):
         row = OfficialRow(
             "CANDY TUNE",
