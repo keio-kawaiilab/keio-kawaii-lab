@@ -143,6 +143,29 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(corrected, again)
         self.assertEqual(0, second_report["cutieGenerationsRowsCollapsed"])
 
+    def test_cutie_generations_two_man_is_upserted_when_collectors_miss_it(self):
+        unrelated = {
+            "id": "unrelated", "group": "CUTIE STREET",
+            "title": "unrelated event", "eventDate": "2027-03-18",
+            "venue": "東京都",
+        }
+
+        corrected, report = apply_known_corrections([unrelated])
+        matches = [row for row in corrected if row.get("eventDate") == "2027-03-17"]
+
+        self.assertEqual(1, len(matches))
+        event = matches[0]
+        self.assertEqual("17:30", event["openTime"])
+        self.assertEqual("18:30", event["startTime"])
+        self.assertEqual({CUTIE_GENERATIONS_NEWS, CUTIE_GENERATIONS_SCHEDULE}, set(event["urls"]))
+        self.assertEqual("2026-11-30T15:00", event["offers"][0]["applyStart"])
+        self.assertEqual("2026-12-06T23:00", event["offers"][0]["applyEnd"])
+        self.assertEqual(1, report["cutieGenerationsRowsCollapsed"])
+
+        again, second_report = apply_known_corrections(corrected)
+        self.assertEqual(corrected, again)
+        self.assertEqual(0, second_report["cutieGenerationsRowsCollapsed"])
+
     def test_kawacolle_shizuoka_is_one_joint_performance_with_verified_rounds(self):
         rows = [
             {
