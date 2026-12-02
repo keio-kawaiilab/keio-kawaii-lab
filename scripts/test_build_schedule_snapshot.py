@@ -7,6 +7,21 @@ import fix_schedule_shell as shell
 
 
 class ScheduleSnapshotTests(unittest.TestCase):
+    def test_online_card_displays_verified_start_time(self):
+        event = {
+            "id": "online-reschedule",
+            "group": "CANDY TUNE",
+            "title": "オンライン特典会 振替実施",
+            "eventDate": "2026-12-07",
+            "startTime": "18:00",
+            "venue": "オンライン",
+            "eventCategory": "online-benefit",
+            "ticketType": "振替実施（既存購入者対象）",
+            "url": "https://candytune.asobisystem.com/news/detail/98402",
+        }
+        card = b.build_card(event, datetime(2026, 12, 2, 18, 0, tzinfo=b.JST))
+        self.assertIn("<b>配信日時</b>2026/12/7 ／ 開始 18:00", card)
+
     def test_external_co_performer_does_not_turn_single_group_into_joint(self):
         patched = shell.install_external_participant_merge(
             shell.EXTERNAL_PARTICIPANTS_LEGACY

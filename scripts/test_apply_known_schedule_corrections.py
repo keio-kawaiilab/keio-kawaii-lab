@@ -9,6 +9,7 @@ from apply_known_schedule_corrections import (
     CANDY_FUKUOKA_SCHEDULE,
     CANDY_TOKYO_GOODS_NEWS,
     CANDY_KYUSHU_LAWSON_SALES,
+    CANDY_ONLINE_RESCHEDULE_NEWS,
     CUTIE_PACIFICO_SCHEDULE,
     CUTIE_FUKUOKA_DAYS,
     CUTIE_FUKUOKA_PIA,
@@ -20,6 +21,8 @@ from apply_known_schedule_corrections import (
     MORE_STAR_7TH_FC,
     MORE_STAR_7TH_NEWS,
     MORE_STAR_7TH_SCHEDULE,
+    MORE_STAR_8TH_FC,
+    MORE_STAR_8TH_NEWS,
     MORE_STAR_DREAMY_ONLINE_SCHEDULE,
     MORE_STAR_DREAMY_ONLINE_TITLE,
     MORE_STAR_PACIFICO_HMV,
@@ -1330,6 +1333,69 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             {"original-fc", "announcement-current"},
             {event["id"] for event in corrected},
         )
+
+    def test_more_star_eighth_restores_distinct_kawaii_lab_fc_reception(self):
+        group_fc = {
+            "id": "more-star-8th-group-fc",
+            "group": "MORE STAR",
+            "title": "MORE STAR 単独ライブ 8th STAR 〜きらきらクリスマス会☆〜",
+            "eventTitle": "MORE STAR 単独ライブ 8th STAR 〜きらきらクリスマス会☆〜",
+            "eventDate": "2026-12-22",
+            "venue": "東京都 ヒューリックホール東京",
+            "openTime": "17:00",
+            "startTime": "18:00",
+            "ticketType": "FC先行",
+            "applyStart": "2026-11-25T20:00",
+            "applyEnd": "2026-11-29T23:59",
+            "url": MORE_STAR_8TH_NEWS,
+        }
+
+        corrected, report = apply_known_corrections([group_fc])
+
+        self.assertEqual(2, len(corrected))
+        umbrella = next(row for row in corrected if row.get("url") == MORE_STAR_8TH_FC)
+        self.assertEqual("KAWAII LAB. FC先行", umbrella["ticketType"])
+        self.assertEqual("2026-12-02T18:00", umbrella["applyStart"])
+        self.assertEqual("2026-12-06T23:59", umbrella["applyEnd"])
+        self.assertIsNone(umbrella.get("resultDate"))
+        self.assertIsNone(umbrella.get("paymentEnd"))
+        self.assertEqual(MORE_STAR_8TH_FC, umbrella["applicationWindowSource"])
+        self.assertEqual(1, report["moreStarEighthFcOfferAdded"])
+
+        again, second_report = apply_known_corrections(corrected)
+        self.assertEqual(corrected, again)
+        self.assertEqual(0, second_report["moreStarEighthFcOfferAdded"])
+
+    def test_candy_online_reschedule_is_schedule_only_on_full_calendar(self):
+        groups = ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "MORE STAR"]
+        calendar = [
+            {
+                "id": f"fixture-{index}",
+                "group": groups[index % len(groups)],
+                "title": f"Fixture {index}",
+                "eventDate": "2027-12-31",
+                "ticketType": "現在受付なし",
+                "applicationStatus": "none",
+            }
+            for index in range(50)
+        ]
+
+        corrected, report = apply_known_corrections(calendar)
+
+        rescheduled = next(row for row in corrected if row.get("url") == CANDY_ONLINE_RESCHEDULE_NEWS)
+        self.assertEqual("2026-12-07", rescheduled["eventDate"])
+        self.assertEqual("18:00", rescheduled["startTime"])
+        self.assertEqual("オンライン", rescheduled["venue"])
+        self.assertEqual("振替実施（既存購入者対象）", rescheduled["ticketType"])
+        self.assertEqual("schedule-only", rescheduled["applicationDisplayMode"])
+        self.assertNotIn("applyStart", rescheduled)
+        self.assertNotIn("applyEnd", rescheduled)
+        self.assertIn("村川緋杏・桐原美月", rescheduled["title"])
+        self.assertEqual(1, report["candyOnlineRescheduleUpserted"])
+
+        again, second_report = apply_known_corrections(corrected)
+        self.assertEqual(corrected, again)
+        self.assertEqual(0, second_report["candyOnlineRescheduleUpserted"])
 
     def test_disaster_relief_concert_gets_verified_joint_facts_and_reception(self):
         row = {

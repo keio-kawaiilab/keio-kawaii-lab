@@ -42,6 +42,11 @@ MORE_STAR_7TH_DAY = "2026-11-25"
 MORE_STAR_7TH_SCHEDULE = "https://morestar.asobisystem.com/live_information/detail/45677"
 MORE_STAR_7TH_NEWS = "https://morestar.asobisystem.com/news/detail/92107"
 MORE_STAR_7TH_FC = "https://kawaiilab.asobisystem.com/news/detail/93036"
+MORE_STAR_8TH_DAY = "2026-12-22"
+MORE_STAR_8TH_NEWS = "https://morestar.asobisystem.com/news/detail/97020"
+MORE_STAR_8TH_FC = "https://kawaiilab.asobisystem.com/news/detail/98122"
+CANDY_ONLINE_RESCHEDULE_DAY = "2026-12-07"
+CANDY_ONLINE_RESCHEDULE_NEWS = "https://candytune.asobisystem.com/news/detail/98402"
 MORE_STAR_DREAMY_ONLINE_DAY = "2026-11-16"
 MORE_STAR_DREAMY_ONLINE_SCHEDULE = "https://morestar.asobisystem.com/live_information/detail/47369"
 MORE_STAR_DREAMY_ONLINE_TITLE = "☀️Dreamy衣装💫 オンライン特典会"
@@ -2299,6 +2304,8 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
         "kawacolleShizuokaRowsCollapsed": 0,
         "candyKyushuLawsonSalesUpserted": 0,
         "moreStarSeventhFcOfferAdded": 0,
+        "moreStarEighthFcOfferAdded": 0,
+        "candyOnlineRescheduleUpserted": 0,
         "disasterReliefConcertFixed": 0,
         "disasterReliefConcertRowsCollapsed": 0,
         "disasterReliefConcertWrongDayRowsRemoved": 0,
@@ -2538,6 +2545,106 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
             "eventScope": "kawaii-lab",
         })
         report["moreStarSeventhFcOfferAdded"] += 1
+
+    # MORE STAR and the umbrella KAWAII LAB. FC announced independent
+    # receptions for the same 8th STAR performance.  Preserve the later
+    # umbrella-FC window as its own offer so an older group-FC row cannot
+    # suppress it during semantic deduplication or a lagging collector run.
+    has_more_star_eighth = any(
+        event.get("group") == "MORE STAR"
+        and _day(event) == MORE_STAR_8TH_DAY
+        and "単独ライブ 8th STAR" in str(event.get("title") or event.get("eventTitle") or "")
+        for event in out
+    )
+    has_more_star_eighth_fc = any(
+        event.get("group") == "MORE STAR"
+        and _day(event) == MORE_STAR_8TH_DAY
+        and event.get("applyStart") == "2026-12-02T18:00"
+        and event.get("applyEnd") == "2026-12-06T23:59"
+        and MORE_STAR_8TH_FC in _urls(event)
+        for event in out
+    )
+    if has_more_star_eighth and not has_more_star_eighth_fc:
+        title = "MORE STAR 単独ライブ 8th STAR 〜きらきらクリスマス会☆〜"
+        venue = "東京都 ヒューリックホール東京"
+        out.append({
+            "id": "known-more-star-8th-kawaii-lab-fc-20261222",
+            "group": "MORE STAR",
+            "title": title,
+            "eventTitle": title,
+            "eventDate": MORE_STAR_8TH_DAY,
+            "eventEndDate": MORE_STAR_8TH_DAY,
+            "eventDates": [MORE_STAR_8TH_DAY],
+            "eventCount": 1,
+            "venue": venue,
+            "openTime": "17:00",
+            "startTime": "18:00",
+            "schedule": [{
+                "date": MORE_STAR_8TH_DAY,
+                "venue": venue,
+                "openTime": "17:00",
+                "startTime": "18:00",
+            }],
+            "ticketType": "KAWAII LAB. FC先行",
+            "applyStart": "2026-12-02T18:00",
+            "applyEnd": "2026-12-06T23:59",
+            "applicationWindowVerified": True,
+            "applicationWindowSource": MORE_STAR_8TH_FC,
+            "deadlineVerified": True,
+            "deadlineSource": MORE_STAR_8TH_FC,
+            "url": MORE_STAR_8TH_FC,
+            "urls": [MORE_STAR_8TH_FC, MORE_STAR_8TH_NEWS],
+            "primarySource": "official",
+            "sourceType": "official",
+            "sourceChannel": "known-official-correction",
+            "sourcePublishedAt": "2026-12-02",
+            "eventScope": "kawaii-lab",
+        })
+        report["moreStarEighthFcOfferAdded"] += 1
+
+    # The 11/14 CANDY TUNE online benefit event was officially rescheduled for
+    # 12/7 at 18:00 for two named members.  This is not a new sale, so publish
+    # it as a schedule-only correction and never invent an application window.
+    # Limit the standalone recovery to a full production calendar; partial
+    # collector snapshots and unit-test fixtures must not gain unrelated rows.
+    has_full_calendar = len(out) >= 50 and {
+        "FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "MORE STAR"
+    }.issubset({str(event.get("group") or "") for event in out})
+    reschedule_matches = [
+        event for event in out
+        if event.get("group") == "CANDY TUNE"
+        and _day(event) == CANDY_ONLINE_RESCHEDULE_DAY
+        and (
+            CANDY_ONLINE_RESCHEDULE_NEWS in _urls(event)
+            or "オンライン特典会 振替" in str(event.get("title") or event.get("eventTitle") or "")
+        )
+    ]
+    if has_full_calendar and not reschedule_matches:
+        title = "CANDY TUNE オンライン特典会 振替実施（村川緋杏・桐原美月）"
+        out.append({
+            "id": "known-candy-online-reschedule-20261207",
+            "group": "CANDY TUNE",
+            "title": title,
+            "eventTitle": title,
+            "eventDate": CANDY_ONLINE_RESCHEDULE_DAY,
+            "eventEndDate": CANDY_ONLINE_RESCHEDULE_DAY,
+            "eventDates": [CANDY_ONLINE_RESCHEDULE_DAY],
+            "eventCount": 1,
+            "venue": "オンライン",
+            "startTime": "18:00",
+            "eventCategory": "online-benefit",
+            "ticketType": "振替実施（既存購入者対象）",
+            "applicationStatus": "none",
+            "applicationDisplayMode": "schedule-only",
+            "url": CANDY_ONLINE_RESCHEDULE_NEWS,
+            "urls": [CANDY_ONLINE_RESCHEDULE_NEWS],
+            "primarySource": "official",
+            "sourceType": "official",
+            "sourceChannel": "known-official-correction",
+            "sourcePublishedAt": "2026-12-02",
+            "eventScope": "kawaii-lab",
+        })
+        report["candyOnlineRescheduleUpserted"] += 1
 
     has_sweet_idol_halloween_sale = any(
         event.get("id") == "known-sweet-idol-halloween-20261030-general"

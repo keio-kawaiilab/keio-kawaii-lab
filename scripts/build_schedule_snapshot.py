@@ -325,6 +325,10 @@ def build_card(event: dict, now=None) -> str:
     pia = is_pia(event)
     dates = event_dates(event)
     date_text = "・".join(fmt(value) for value in dates) if dates else "未定"
+    date_label = "配信日" if online else "開催日"
+    if online and event.get("startTime"):
+        date_label = "配信日時"
+        date_text = f"{date_text} ／ 開始 {event['startTime']}"
     group = str(event.get("group") or "KAWAII LAB.")
     color = GROUP_VAR.get(group, "--lab")
     url = source_url(event)
@@ -346,7 +350,7 @@ def build_card(event: dict, now=None) -> str:
         f'<h3>{icon} {esc(display_title(event))}</h3>',
         '<div class="meta">',
         f'<div><b>グループ</b>{esc(group)}</div>',
-        f'<div><b>{"配信日" if online else "開催日"}</b>{esc(date_text)}</div>',
+        f'<div><b>{date_label}</b>{esc(date_text)}</div>',
         f'<div><b>会場</b>{venue_html(event, online)}</div>',
         f'<div><b>受付</b>{esc(ticket_text)}</div>',
         f'<div><b>申込開始</b>{esc(start_text)}</div>',
