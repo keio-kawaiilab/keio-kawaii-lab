@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-02T14:20:58.634288+09:00",
-  "candidateUpdatedAt": "2026-12-02T14:20:58+09:00",
-  "previousEventCount": 178,
-  "candidateEventCount": 181,
-  "protectedPreviousCount": 167,
+  "generatedAt": "2026-12-02T14:33:41.336191+09:00",
+  "candidateUpdatedAt": "2026-12-02T14:33:40+09:00",
+  "previousEventCount": 181,
+  "candidateEventCount": 230,
+  "protectedPreviousCount": 170,
   "errorCount": 0,
   "warningCount": 22,
   "errors": [],
@@ -32,7 +32,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売"
   ],
-  "candidateSha256": "0115aa7b16ab2f6550d42c2da5d013c9c7f9f7d055312d9c3449fa0f9540c2e0",
+  "candidateSha256": "4e1002599190d89db7b265c330ba442d106195a0adcfb50a77a1079856b87d15",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -327,7 +327,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 17,
+  "quarantineCount": 18,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: CANDY TUNE / CANDY TUNE 村川緋杏 生誕祭 2026 / 一般発売",
@@ -352,7 +352,7 @@
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
       "action": "restored previous row",
-      "restoredPreviousRows": 1
+      "restoredPreviousRows": 4
     },
     {
       "error": "deadline moved earlier for url:https://sukisuki-shop.com/goods/6500000005847: 2026-12-02T13:30 -> None (manual review required)",
@@ -368,6 +368,11 @@
       "error": "future performance dates disappeared for pia:event:2628180:006: 2026-12-09",
       "action": "restored previous rows for pia:event:2628180:006",
       "restoredPreviousRows": 1
+    },
+    {
+      "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
+      "restoredPreviousRows": 8
     },
     {
       "error": "future performance dates disappeared for url:https://w.pia.jp/v/kls-xmas26upg6/?_normalbrowse_=1: 2026-12-13",
