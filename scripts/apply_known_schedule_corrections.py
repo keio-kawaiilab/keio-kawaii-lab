@@ -2085,7 +2085,7 @@ def _upsert_cutie_asia_tour(events: list[dict]) -> tuple[list[dict], int]:
 
 
 def _collapse_cutie_generations_two_man(events: list[dict]) -> tuple[list[dict], int]:
-    """Keep one source-backed performance with the verified OPEN/START pair."""
+    """Upsert one source-backed performance with the verified OPEN/START pair."""
     title = "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda"
 
     def is_match(event: dict) -> bool:
