@@ -40,6 +40,8 @@ LAWSON_SEARCH_HEADERS = {
 }
 LAWSON_TIMEOUT = (10, 30)
 LAWSON_ATTEMPTS = 2
+LAWSON_CANONICAL_ORIGIN = "https://l-tike.com/"
+LAWSON_FETCH_ORIGIN = "https://cdn.l-tike.com/"
 
 EPLUS_ARTIST_URLS = {
     "FRUITS ZIPPER": "https://eplus.jp/sf/word/0000152889",
@@ -316,10 +318,11 @@ def _lawson_artist_ticket_type(anchor_text: str) -> str:
 
 def _lawson_get(session: requests.Session, url: str):
     """Fetch a public Lawson page with one bounded retry for a slow edge."""
+    fetch_url = url.replace(LAWSON_CANONICAL_ORIGIN, LAWSON_FETCH_ORIGIN, 1)
     for attempt in range(LAWSON_ATTEMPTS):
         try:
             response = session.get(
-                url,
+                fetch_url,
                 headers=LAWSON_SEARCH_HEADERS,
                 timeout=LAWSON_TIMEOUT,
             )

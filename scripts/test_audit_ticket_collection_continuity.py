@@ -18,6 +18,7 @@ class TicketCollectionContinuityTests(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual("ok", message)
         self.assertEqual(200, status)
+        self.assertEqual("https://cdn.l-tike.com/artist/test/", get.call_args.args[0])
         self.assertEqual(audit.LAWSON_HTTP_TIMEOUT, get.call_args.kwargs["timeout"])
         self.assertIn("Mozilla/5.0", get.call_args.kwargs["headers"]["User-Agent"])
 

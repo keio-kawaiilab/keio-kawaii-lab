@@ -35,6 +35,8 @@ PLAYGUIDE_HEADERS = {
     "Accept-Language": "ja,en-US;q=0.8,en;q=0.7",
 }
 LAWSON_HTTP_TIMEOUT = (10, 30)
+LAWSON_CANONICAL_ORIGIN = "https://l-tike.com/"
+LAWSON_FETCH_ORIGIN = "https://cdn.l-tike.com/"
 
 
 def load(path: Path, fallback: dict | None = None) -> dict:
@@ -147,9 +149,10 @@ def fetch_check(url: str, marker: str | None = None) -> tuple[bool, str, int | N
     is_playguide = any(source_host == known or source_host.endswith("." + known) for known in PLAYGUIDE_HOSTS)
     headers = PLAYGUIDE_HEADERS if is_playguide else {"User-Agent": USER_AGENT}
     timeout = LAWSON_HTTP_TIMEOUT if source_host == "l-tike.com" or source_host.endswith(".l-tike.com") else HTTP_TIMEOUT
+    request_url = url.replace(LAWSON_CANONICAL_ORIGIN, LAWSON_FETCH_ORIGIN, 1)
     for attempt in range(HTTP_ATTEMPTS):
         try:
-            response = requests.get(url, timeout=timeout, headers=headers)
+            response = requests.get(request_url, timeout=timeout, headers=headers)
             status = response.status_code
             response.raise_for_status()
             text = response.text

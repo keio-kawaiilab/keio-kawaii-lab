@@ -98,7 +98,14 @@ class PlayguideEventTests(unittest.TestCase):
         self.assertEqual("2099-09-01T10:00", rows[0]["applyStart"])
         self.assertEqual("2099-10-08T23:59", rows[0]["applyEnd"])
         self.assertEqual("open", rows[0]["applicationStatus"])
-        self.assertEqual(playguides.LAWSON_ARTIST_URLS["CANDY TUNE"], calls[0][0])
+        self.assertEqual(
+            playguides.LAWSON_ARTIST_URLS["CANDY TUNE"].replace(
+                playguides.LAWSON_CANONICAL_ORIGIN,
+                playguides.LAWSON_FETCH_ORIGIN,
+                1,
+            ),
+            calls[0][0],
+        )
         self.assertIn("/order/?gLcode=12345", calls[1][0])
         self.assertEqual(playguides.LAWSON_TIMEOUT, calls[0][1]["timeout"])
         self.assertIn("Mozilla/5.0", calls[0][1]["headers"]["User-Agent"])
@@ -127,6 +134,7 @@ class PlayguideEventTests(unittest.TestCase):
 
         self.assertEqual("<html>ok</html>", response.text)
         self.assertEqual(2, len(calls))
+        self.assertEqual("https://cdn.l-tike.com/artist/test/", calls[1][0])
         self.assertEqual(playguides.LAWSON_TIMEOUT, calls[1][1]["timeout"])
         sleep.assert_called_once_with(0.75)
 
