@@ -5,16 +5,21 @@ on:
     paths:
       - "scripts/update_live_events_deep.py"
       - "scripts/update_sukisuki_events.py"
+      - "scripts/update_official_schedule.py"
       - "scripts/test_update_live_events_deep.py"
+      - "scripts/test_update_official_schedule.py"
       - "scripts/reconcile_physical_performance_times.py"
       - ".github/workflows/backfill-live-calendar.yml"
   push:
     branches:
+      - "main"
       - "feature/live-ticket-calendar"
     paths:
       - "scripts/update_live_events_deep.py"
       - "scripts/update_sukisuki_events.py"
+      - "scripts/update_official_schedule.py"
       - "scripts/test_update_live_events_deep.py"
+      - "scripts/test_update_official_schedule.py"
       - "scripts/reconcile_physical_performance_times.py"
       - ".github/workflows/backfill-live-calendar.yml"
   schedule:
@@ -51,7 +56,7 @@ jobs:
 
       - name: Run deep discovery tests
         working-directory: scripts
-        run: python -m unittest -v test_update_live_events_deep.py test_update_live_events_v2.py test_sanitize_live_events.py
+        run: python -m unittest -v test_update_live_events_deep.py test_update_live_events_v2.py test_sanitize_live_events.py test_update_official_schedule.py
 
       - name: Verify deep official and SUKISUKI source scan on pull requests
         if: github.event_name == 'pull_request'
