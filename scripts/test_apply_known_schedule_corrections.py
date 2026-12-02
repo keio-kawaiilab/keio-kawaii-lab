@@ -1102,18 +1102,27 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             for day in ("2026-12-12", "2026-12-13")
         ]
         corrected, report = apply_known_corrections(events)
-        self.assertEqual(2, report["christmasPiaPresaleOffersAdded"])
+        self.assertEqual(4, report["christmasPiaPresaleOffersAdded"])
         self.assertEqual({"2026-12-12", "2026-12-13"}, {row["eventDate"] for row in corrected})
         for event in corrected:
-            self.assertEqual(1, len(event["offers"]))
-            offer = event["offers"][0]
-            self.assertEqual("プレリザーブ3次", offer["ticketType"])
-            self.assertEqual("2026-10-21T18:00", offer["applyStart"])
-            self.assertEqual("2026-10-25T23:59", offer["applyEnd"])
-            self.assertEqual("2026-10-29T18:00", offer["resultDate"])
+            self.assertEqual(2, len(event["offers"]))
+            presale3, presale4 = event["offers"]
+            self.assertEqual("プレリザーブ3次", presale3["ticketType"])
+            self.assertEqual("2026-10-21T18:00", presale3["applyStart"])
+            self.assertEqual("2026-10-25T23:59", presale3["applyEnd"])
+            self.assertEqual("2026-10-29T18:00", presale3["resultDate"])
+            self.assertEqual("ended", presale3["applicationStatus"])
             self.assertEqual(
                 "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30327",
-                offer["url"],
+                presale3["url"],
+            )
+            self.assertEqual("プレリザーブ4次", presale4["ticketType"])
+            self.assertEqual("2026-11-28T12:00", presale4["applyStart"])
+            self.assertEqual("2026-12-02T23:59", presale4["applyEnd"])
+            self.assertEqual("2026-12-05T18:00", presale4["resultDate"])
+            self.assertEqual(
+                "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=45715",
+                presale4["url"],
             )
 
         again, report = apply_known_corrections(corrected)
@@ -1130,6 +1139,23 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         corrected, report = apply_known_corrections([unrelated])
         self.assertEqual([unrelated], corrected)
         self.assertEqual(0, report["christmasPiaPresaleOffersAdded"])
+
+    def test_christmas_session_updates_ended_phase_and_adds_new_phase(self):
+        event = {
+            "id": "christmas-day1",
+            "group": "KAWAII LAB.合同",
+            "title": "KAWAII LAB. Christmas SESSION 2026",
+            "eventDate": "2026-12-12",
+            "offers": [{
+                "sourceRowId": "known-kawaiilab-christmas-pia-presale3-2026",
+                "ticketType": "プレリザーブ3次",
+                "applicationStatus": "open",
+            }],
+        }
+        corrected, report = apply_known_corrections([event])
+        self.assertEqual(1, report["christmasPiaPresaleOffersAdded"])
+        self.assertEqual("ended", corrected[0]["offers"][0]["applicationStatus"])
+        self.assertEqual("プレリザーブ4次", corrected[0]["offers"][1]["ticketType"])
 
     def test_candy_online_official_and_sukisuki_rows_become_one_event(self):
         official = {

@@ -79,7 +79,8 @@ FRUITS_SYNERGY_GOODS = {
     "https://sukisuki-shop.com/goods/6500000004943",
 }
 CHRISTMAS_SESSION_OFFICIAL = "https://kawaiilab.asobisystem.com/news/detail/84218"
-CHRISTMAS_SESSION_PIA = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30327"
+CHRISTMAS_SESSION_PIA_PRESALE3 = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30327"
+CHRISTMAS_SESSION_PIA_PRESALE4 = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=45715"
 CHRISTMAS_SESSION_DAYS = {"2026-12-12", "2026-12-13"}
 KAWACOLLE_SHIZUOKA_DAY = "2027-01-10"
 KAWACOLLE_SHIZUOKA_NEWS = "https://kawaiilab.asobisystem.com/news/detail/95751"
@@ -3426,31 +3427,53 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
             report["kawaiilabFcFreeLiveOffersUpdated"] = 1
 
 
-    # Ticket Pia's live sales page, checked 2026-10-24, lists one current
-    # Playguide presale for both Christmas SESSION performances.  Keep the
-    # physical performances separate and attach the same verified reception to
-    # each occurrence.  This is intentionally independent from the older FC
-    # article so a lagging ticket collector cannot hide a closing reception.
-    christmas_offer = {
-        "sourceRowId": "known-kawaiilab-christmas-pia-presale3-2026",
-        "provider": "pia",
-        "ticketProvider": "pia",
-        "ticketType": "プレリザーブ3次",
-        "url": CHRISTMAS_SESSION_PIA,
-        "urls": [CHRISTMAS_SESSION_PIA, CHRISTMAS_SESSION_OFFICIAL],
-        "applyStart": "2026-10-21T18:00",
-        "applyEnd": "2026-10-25T23:59",
-        "resultDate": "2026-10-29T18:00",
-        "applicationWindowVerified": True,
-        "applicationWindowSource": CHRISTMAS_SESSION_PIA,
-        "deadlineVerified": True,
-        "deadlineSource": CHRISTMAS_SESSION_PIA,
-        "resultDateSource": CHRISTMAS_SESSION_PIA,
-        "applicationStatus": "open",
-        "sourceType": "pia",
-        "primarySource": "pia",
-        "sourceChannel": "known-official-correction",
-    }
+    # Ticket Pia uses a distinct lot page for every presale phase under the
+    # same event page.  Keep every verified phase (rather than treating the
+    # shared event as one reception), and attach it to both physical
+    # performances.  This is intentionally independent from the older FC
+    # article so a lagging ticket collector cannot hide a newly opened phase.
+    christmas_offers = [
+        {
+            "sourceRowId": "known-kawaiilab-christmas-pia-presale3-2026",
+            "provider": "pia",
+            "ticketProvider": "pia",
+            "ticketType": "プレリザーブ3次",
+            "url": CHRISTMAS_SESSION_PIA_PRESALE3,
+            "urls": [CHRISTMAS_SESSION_PIA_PRESALE3, CHRISTMAS_SESSION_OFFICIAL],
+            "applyStart": "2026-10-21T18:00",
+            "applyEnd": "2026-10-25T23:59",
+            "resultDate": "2026-10-29T18:00",
+            "applicationWindowVerified": True,
+            "applicationWindowSource": CHRISTMAS_SESSION_PIA_PRESALE3,
+            "deadlineVerified": True,
+            "deadlineSource": CHRISTMAS_SESSION_PIA_PRESALE3,
+            "resultDateSource": CHRISTMAS_SESSION_PIA_PRESALE3,
+            "applicationStatus": "ended",
+            "sourceType": "pia",
+            "primarySource": "pia",
+            "sourceChannel": "known-official-correction",
+        },
+        {
+            "sourceRowId": "known-kawaiilab-christmas-pia-presale4-2026",
+            "provider": "pia",
+            "ticketProvider": "pia",
+            "ticketType": "プレリザーブ4次",
+            "url": CHRISTMAS_SESSION_PIA_PRESALE4,
+            "urls": [CHRISTMAS_SESSION_PIA_PRESALE4, CHRISTMAS_SESSION_OFFICIAL],
+            "applyStart": "2026-11-28T12:00",
+            "applyEnd": "2026-12-02T23:59",
+            "resultDate": "2026-12-05T18:00",
+            "applicationWindowVerified": True,
+            "applicationWindowSource": CHRISTMAS_SESSION_PIA_PRESALE4,
+            "deadlineVerified": True,
+            "deadlineSource": CHRISTMAS_SESSION_PIA_PRESALE4,
+            "resultDateSource": CHRISTMAS_SESSION_PIA_PRESALE4,
+            "applicationStatus": "open",
+            "sourceType": "pia",
+            "primarySource": "pia",
+            "sourceChannel": "known-official-correction",
+        },
+    ]
     for event in out:
         title = str(event.get("eventTitle") or event.get("title") or "")
         event_days = {str(event.get("eventDate") or "")[:10], *(
@@ -3463,17 +3486,27 @@ def apply_known_corrections(events: Iterable[dict]) -> tuple[list[dict], dict]:
         ):
             continue
         offers = [deepcopy(offer) for offer in (event.get("offers") or []) if isinstance(offer, dict)]
-        if any(
-            str(offer.get("url") or "").split("?")[0] == CHRISTMAS_SESSION_PIA
-            or offer.get("sourceRowId") == christmas_offer["sourceRowId"]
-            for offer in offers
-        ):
+        existing_by_id = {offer.get("sourceRowId"): offer for offer in offers}
+        added = []
+        updated = False
+        for verified_offer in christmas_offers:
+            existing = existing_by_id.get(verified_offer["sourceRowId"])
+            if existing is None:
+                added.append(verified_offer)
+                continue
+            if any(existing.get(key) != value for key, value in verified_offer.items()):
+                existing.update(deepcopy(verified_offer))
+                updated = True
+        if not added and not updated:
             continue
-        offers.append(deepcopy(christmas_offer))
+        offers.extend(deepcopy(added))
         event["offers"] = offers
         event["applicationDisplayMode"] = "offers"
-        event["urls"] = list(dict.fromkeys([*_urls(event), CHRISTMAS_SESSION_OFFICIAL, CHRISTMAS_SESSION_PIA]))
-        report["christmasPiaPresaleOffersAdded"] += 1
+        event["urls"] = list(dict.fromkeys([
+            *_urls(event), CHRISTMAS_SESSION_OFFICIAL,
+            CHRISTMAS_SESSION_PIA_PRESALE3, CHRISTMAS_SESSION_PIA_PRESALE4,
+        ]))
+        report["christmasPiaPresaleOffersAdded"] += len(added)
 
     out, candy_online_removed = _collapse_candy_online_20261020(out)
     report["candyOnline20261020RowsCollapsed"] = candy_online_removed
