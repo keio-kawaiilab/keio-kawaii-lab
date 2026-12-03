@@ -1,5 +1,6 @@
 name: Distributed live ticket calendar
 # Verified source corrections are rebuilt and audited before publication.
+# Keep push dispatch available as a scheduler recovery path.
 
 on:
   workflow_dispatch:
