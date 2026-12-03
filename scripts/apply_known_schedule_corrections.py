@@ -28,6 +28,7 @@ CUTIE_ASIA_TOUR_PERFORMANCES = {
 SWEET_FC_SECOND_ARTICLE = "https://sweetsteady.asobisystem.com/news/detail/89498"
 SWEETEST_STORY_DECEMBER_NEWS = "https://sweetsteady.asobisystem.com/news/detail/96557"
 SWEETEST_STORY_DECEMBER_SCHEDULE = "https://sweetsteady.asobisystem.com/live_information/detail/47682"
+SWEETEST_STORY_DECEMBER_PROMOTER = "https://sweeteststory.jp/"
 SWEETEST_STORY_DECEMBER_PARTS = {
     "15:30": {"part": 1, "openTime": "14:30", "feature": "c096a1bd2a9d62d9f69bffa83187e511"},
     "18:30": {"part": 2, "openTime": "17:30", "feature": "c5e90b25a00125a27f203ce0ea10ffa3"},
@@ -2333,6 +2334,7 @@ def apply_known_corrections(
         "sweetestStoryPerformancesAdded": 0,
         "sweetestStoryDecemberOffersFixed": 0,
         "sweetestStoryDecemberDuplicatesRemoved": 0,
+        "sweetestStoryDecemberPromoterOffersAdded": 0,
         "fruitsJoyFanclubLiveAdded": 0,
         "fruitsJoyFcOfferAdded": 0,
         "kawaiilabFcFreeLiveAdded": 0,
@@ -2955,6 +2957,41 @@ def apply_known_corrections(
             existing["url"] = SWEETEST_STORY_DECEMBER_NEWS
             report["sweetestStoryDecemberDuplicatesRemoved"] += 1
         out = deduped
+        # The FC notice supplied only the first round. The promoter publishes
+        # two additional windows and links a separate LivePocket page per part.
+        source = SWEETEST_STORY_DECEMBER_PROMOTER
+        for start, event in kept_by_start.items():
+            part_suffix, general_end = {
+                "15:30": ("1st", "16:00"), "18:30": ("2nd", "19:00")
+            }[start]
+            url = f"https://livepocket.jp/e/sweetest_story_261226_{part_suffix}"
+            offers = list(event.get("offers") or [])
+            for key, label, begin, end, result in (
+                ("presale", "オフィシャル先行（抽選）", "2026-11-28T10:00",
+                 "2026-12-06T23:59", "2026-12-10T18:00"),
+                ("general", "一般発売（先着）", "2026-12-12T10:00",
+                 f"{december_day}T{general_end}", None),
+            ):
+                if any(
+                    isinstance(o, dict) and o.get("applyStart") == begin
+                    and o.get("applyEnd") == end and url in _urls(o)
+                    for o in offers
+                ):
+                    continue
+                offer = {
+                    "sourceRowId": f"sweetest-story-20261226-{part_suffix}-{key}",
+                    "provider": "official", "ticketType": label, "url": url,
+                    "urls": [url, source], "applyStart": begin, "applyEnd": end,
+                    "applicationWindowVerified": True, "applicationWindowSource": source,
+                    "deadlineVerified": True, "deadlineSource": source,
+                    "sourceType": "official", "primarySource": "official",
+                    "sourceChannel": "known-official-correction",
+                }
+                if result:
+                    offer.update(resultDate=result, resultDateSource=source)
+                offers.append(offer)
+                event["offers"] = offers
+                report["sweetestStoryDecemberPromoterOffersAdded"] += 1
 
     # Official NEWS 92529 (rechecked 2026-10-20): the FC reception ended
     # October 18, not the November 15 performances. Preserve the two starts
