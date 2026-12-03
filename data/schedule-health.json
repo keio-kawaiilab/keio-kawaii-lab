@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-03T17:53:18.029512+09:00",
-  "candidateUpdatedAt": "2026-12-03T17:53:17+09:00",
+  "generatedAt": "2026-12-03T18:43:19.777775+09:00",
+  "candidateUpdatedAt": "2026-12-03T18:43:19+09:00",
   "previousEventCount": 145,
-  "candidateEventCount": 142,
+  "candidateEventCount": 144,
   "protectedPreviousCount": 134,
   "errorCount": 0,
-  "warningCount": 45,
+  "warningCount": 47,
   "errors": [],
   "warnings": [
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -30,6 +30,8 @@
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://sweetsteady.asobisystem.com/live_information/detail/43908 [SWEET STEADY]: 2026-12-03, 2026-12-18",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://sweetsteady.asobisystem.com/live_information/detail/43909 [SWEET STEADY]: 2026-12-03, 2026-12-06",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://sweetsteady.asobisystem.com/live_information/detail/46636 [KAWAII LAB.合同]: 2026-12-12, 2026-12-13",
+    "quarantined one event/source update and kept the previous known-good data: protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
+    "quarantined one event/source update and kept the previous known-good data: protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CANDY TUNE / CANDY TUNE 村川緋杏 生誕祭 2026 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 ～ The Girl I Dreamed Of ～ / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
@@ -55,7 +57,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし"
   ],
-  "candidateSha256": "9b926aeda223dbc64fdb9ffc1968bab84844d2e885cf1c5e0fa9d41f8f53688b",
+  "candidateSha256": "ea441cd3611319ca3dbe31c2b68dcc49d0e34af05536c711eb2b453a8c10a488",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -122,6 +124,8 @@
     "url:https://sweetsteady.asobisystem.com/live_information/detail/44467",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/46635",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/46636",
+    "url:https://sweetsteady.asobisystem.com/live_information/detail/47116",
+    "url:https://sweetsteady.asobisystem.com/live_information/detail/47117",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47119",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47120",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47121",
@@ -208,6 +212,8 @@
     "url:https://sweetsteady.asobisystem.com/live_information/detail/44467",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/46635",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/46636",
+    "url:https://sweetsteady.asobisystem.com/live_information/detail/47116",
+    "url:https://sweetsteady.asobisystem.com/live_information/detail/47117",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47119",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47120",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47121",
@@ -348,7 +354,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 21,
+  "quarantineCount": 23,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -454,6 +460,16 @@
       "error": "future performance dates disappeared for url:https://sweetsteady.asobisystem.com/live_information/detail/46636 [KAWAII LAB.合同]: 2026-12-12, 2026-12-13",
       "action": "restored previous rows for url:https://sweetsteady.asobisystem.com/live_information/detail/46636",
       "restoredPreviousRows": 2
+    },
+    {
+      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
+      "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
+      "action": "restored previous row",
+      "restoredPreviousRows": 1
     }
   ],
   "rowFailuresCanBlockRelease": false,
@@ -483,7 +499,7 @@
         "date": "2026-12-09",
         "url": "https://candytune.asobisystem.com/live_information/detail/40743",
         "candidateIds": [
-          "7c915a5ea0812a46",
+          "47365286c9595afe",
           "f641c49b15d0f20a",
           "3f4ad4c1b602984b",
           "known-candy-tokyo-presale-20261209"
