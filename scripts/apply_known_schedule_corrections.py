@@ -2335,6 +2335,7 @@ def apply_known_corrections(
         "sweetestStoryDecemberOffersFixed": 0,
         "sweetestStoryDecemberDuplicatesRemoved": 0,
         "sweetestStoryDecemberPromoterOffersAdded": 0,
+        "sweetestStoryDecemberWrongPartOffersRemoved": 0,
         "fruitsJoyFanclubLiveAdded": 0,
         "fruitsJoyFcOfferAdded": 0,
         "kawaiilabFcFreeLiveAdded": 0,
@@ -2965,7 +2966,16 @@ def apply_known_corrections(
                 "15:30": ("1st", "16:00"), "18:30": ("2nd", "19:00")
             }[start]
             url = f"https://livepocket.jp/e/sweetest_story_261226_{part_suffix}"
-            offers = list(event.get("offers") or [])
+            other_suffix = "2nd" if part_suffix == "1st" else "1st"
+            other_url = f"https://livepocket.jp/e/sweetest_story_261226_{other_suffix}"
+            existing = list(event.get("offers") or [])
+            # A release rebase may preserve a nested offer from a former row
+            # that resolved to the other occurrence. Strip only the verified
+            # other-part application URL before deduplicating this part.
+            offers = [o for o in existing if not isinstance(o, dict) or o.get("url") != other_url]
+            if len(offers) != len(existing):
+                event["offers"] = offers
+                report["sweetestStoryDecemberWrongPartOffersRemoved"] += len(existing) - len(offers)
             for key, label, begin, end, result in (
                 ("presale", "オフィシャル先行（抽選）", "2026-11-28T10:00",
                  "2026-12-06T23:59", "2026-12-10T18:00"),
