@@ -244,6 +244,20 @@ def _kawacolle_shizuoka_offers() -> list[dict]:
             "sourceChannel": "known-official-correction",
             **({"sourcePublishedAt": "2026-11-17"} if source_group != "KAWAII LAB. upgrade" else {}),
         })
+    # No fixed deadline has been announced; the organizer says until sold out.
+    offers.append({
+        "sourceRowId": "known-kawacolle-shizuoka-20270110-ticket-board-general",
+        "sourceGroup": "KAWAII LAB.合同",
+        "provider": "official", "ticketType": "一般発売（先着・ticket board）",
+        "url": KAWACOLLE_SHIZUOKA_ORGANIZER,
+        "urls": [KAWACOLLE_SHIZUOKA_ORGANIZER, "https://ticket.tickebo.jp/"],
+        "applyStart": "2026-12-09T18:00", "applyEnd": None,
+        "applicationWindowVerified": True,
+        "applicationWindowSource": KAWACOLLE_SHIZUOKA_ORGANIZER,
+        "windowCompleteness": "start-only-capacity-limited",
+        "sourceType": "official-organizer", "primarySource": "official",
+        "sourceChannel": "known-official-correction",
+    })
     return offers
 
 
@@ -3741,6 +3755,40 @@ def apply_known_corrections(
         out, upsert_missing=include_missing_verified
     )
     report["cutieGenerationsRowsCollapsed"] = cutie_generations_collapsed
+
+    # The promoter and the group's announcement confirm only date and venue.
+    # Once an official schedule or sale exists, it owns this occurrence.
+    solo_date = "2027-02-04"
+    solo_page = "https://red-hot.ne.jp/play/detail.php?pid=py29027"
+    solo_announcement = "https://x.com/FRUITS_ZIPPER/status/2128081808675967404"
+    solo_venue = "東京都 東京国際フォーラム ホールA"
+    solo_id = "known-sakurai-yui-2nd-solo-20270204"
+    solo_confirmed = any(
+        _day(row) == solo_date and row.get("id") != solo_id and (
+            solo_page in _urls(row) or (
+                "櫻井優衣" in str(row.get("eventTitle") or row.get("title") or "")
+                and "ソロコンサート" in str(row.get("eventTitle") or row.get("title") or "")
+            )
+        )
+        for row in out
+    )
+    report["sakuraiSecondSoloAdded"] = 0
+    if solo_confirmed:
+        out = [row for row in out if row.get("id") != solo_id]
+    elif include_missing_verified and not any(row.get("id") == solo_id for row in out):
+        title = "櫻井優衣 2nd ソロコンサート（仮）"
+        out.append({
+            "id": solo_id, "group": "FRUITS ZIPPER", "title": title, "eventTitle": title,
+            "eventDate": solo_date, "venue": solo_venue,
+            "schedule": [{"date": solo_date, "venue": solo_venue}],
+            "url": solo_page, "urls": [solo_page, solo_announcement],
+            "ticketType": "現在受付なし", "applicationStatus": "none",
+            "applicationDisplayMode": "schedule-only",
+            "eventScope": "kawaii-lab", "sourceType": "official-schedule",
+            "sourceChannel": "known-official-correction", "primarySource": "official",
+            "sourcePublishedAt": "2026-12-02",
+        })
+        report["sakuraiSecondSoloAdded"] = 1
 
     out, candy_tokyo_goods_upserted = _upsert_candy_tokyo_goods_reservations(out)
     report["candyTokyoGoodsReservationsUpserted"] = candy_tokyo_goods_upserted

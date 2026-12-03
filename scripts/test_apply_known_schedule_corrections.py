@@ -168,6 +168,20 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(corrected, again)
         self.assertEqual(0, second_report["cutieGenerationsRowsCollapsed"])
 
+    def test_sakurai_solo_is_schedule_only_and_yields_to_official_sale(self):
+        rows, report = apply_known_corrections([], include_missing_verified=True)
+        solo = next(row for row in rows if "櫻井優衣" in row.get("title", ""))
+        self.assertEqual(1, report["sakuraiSecondSoloAdded"])
+        self.assertEqual("2027-02-04", solo["eventDate"])
+        self.assertEqual("東京都 東京国際フォーラム ホールA", solo["venue"])
+        self.assertNotIn("startTime", solo)
+        self.assertNotIn("applyStart", solo)
+        self.assertEqual("schedule-only", solo["applicationDisplayMode"])
+        self.assertEqual(rows, apply_known_corrections(rows, include_missing_verified=True)[0])
+        official = {**solo, "id": "later-source", "startTime": "18:00"}
+        corrected, _ = apply_known_corrections([*rows, official], include_missing_verified=True)
+        self.assertEqual(["later-source"], [r["id"] for r in corrected if r.get("eventDate") == solo["eventDate"]])
+
     def test_fifth_tour_pia_repair_scopes_stale_rows_to_exact_application(self):
         base = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd="
         fixture = {"group": "FRUITS ZIPPER", "title": "KAWAII LAB. 5th ANNIVERSARY TOUR",
@@ -216,17 +230,21 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual("12:00", event["openTime"])
         self.assertEqual("14:00", event["startTime"])
         self.assertEqual(7, len(event["participants"]))
-        self.assertEqual(9, len(event["offers"]))
+        self.assertEqual(10, len(event["offers"]))
         self.assertEqual("現在受付なし", event["ticketType"])
         self.assertEqual("none", event["applicationStatus"])
         self.assertEqual("2026-11-17T18:00", event["offers"][0]["applyStart"])
-        self.assertEqual("2026-12-06T23:59", event["offers"][-2]["applyEnd"])
-        upgrade = event["offers"][-1]
+        self.assertEqual("2026-12-06T23:59", event["offers"][-3]["applyEnd"])
+        upgrade = event["offers"][-2]
         self.assertIn("先行購入者限定", upgrade["ticketType"])
         self.assertEqual("2026-12-05T18:00", upgrade["applyStart"])
         self.assertEqual("2026-12-11T23:59", upgrade["applyEnd"])
         self.assertEqual("2026-12-16T18:00", upgrade["resultDate"])
         self.assertEqual("https://tgc.girlswalker.com/kawacolle/", upgrade["applicationWindowSource"])
+        general = event["offers"][-1]
+        self.assertEqual("2026-12-09T18:00", general["applyStart"])
+        self.assertIsNone(general["applyEnd"])
+        self.assertIn("ticket board", general["ticketType"])
         self.assertEqual(2, report["kawacolleShizuokaRowsCollapsed"])
 
         again, second_report = apply_known_corrections(corrected)
