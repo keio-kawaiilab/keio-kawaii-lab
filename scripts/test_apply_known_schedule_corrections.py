@@ -168,6 +168,19 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(corrected, again)
         self.assertEqual(0, second_report["cutieGenerationsRowsCollapsed"])
 
+    def test_fifth_tour_pia_repair_scopes_stale_rows_to_exact_application(self):
+        base = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd="
+        fixture = {"group": "FRUITS ZIPPER", "title": "KAWAII LAB. 5th ANNIVERSARY TOUR",
+                   "eventDate": "2027-01-30", "sourceType": "pia", "ticketType": "プレイガイド最速先行"}
+        urls = [base + x for x in ("44981", "38202", "36564")]
+        rows, _ = apply_known_corrections([{**fixture, "id": str(i), "url": url} for i, url in enumerate(urls)])
+        by_url = {row["url"]: row for row in rows}
+        self.assertEqual("プレリザーブ", by_url[urls[0]]["ticketType"])
+        self.assertEqual("2026-12-17T23:59", by_url[urls[0]]["applyEnd"])
+        self.assertEqual("2026-11-29T23:59", by_url[urls[1]]["applyEnd"])
+        self.assertNotIn("applyEnd", by_url[urls[2]])
+        self.assertEqual(rows, apply_known_corrections(rows)[0])
+
     def test_kawacolle_shizuoka_is_one_joint_performance_with_verified_rounds(self):
         rows = [
             {
