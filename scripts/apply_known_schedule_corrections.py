@@ -3734,6 +3734,23 @@ def apply_known_corrections(
     out, candy_tokyo_goods_upserted = _upsert_candy_tokyo_goods_reservations(out)
     report["candyTokyoGoodsReservationsUpserted"] = candy_tokyo_goods_upserted
 
+    # The artist's role is the 18:15 pre-match performance, not the
+    # later football kickoff. Leave the existing external-event classification.
+    report["moreStarFcTokyoPerformanceTimeFixed"] = 0
+    more_star_schedule = "https://morestar.asobisystem.com/live_information/detail/47519"
+    fc_tokyo_timetable = "https://www.fctokyo.co.jp/match/schedule/info/20261204/"
+    for event in out:
+        if (event.get("group") != "MORE STAR" or _day(event) != "2026-12-04"
+                or more_star_schedule not in _urls(event)):
+            continue
+        before = deepcopy(event)
+        event["startTime"] = "18:15"
+        event["schedule"] = [{
+            "date": "2026-12-04", "venue": event.get("venue"), "startTime": "18:15",
+        }]
+        event["urls"] = list(dict.fromkeys([*_urls(event), fc_tokyo_timetable]))
+        if event != before:
+            report["moreStarFcTokyoPerformanceTimeFixed"] += 1
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
 
     out, removed, removed_ids = _dedupe_ticket_rows(out)
