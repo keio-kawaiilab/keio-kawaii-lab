@@ -2262,6 +2262,44 @@ def _upsert_candy_tokyo_goods_reservations(events: list[dict]) -> tuple[list[dic
     return out, len(CANDY_TOKYO_GOODS_RESERVATIONS)
 
 
+def _attach_countdown_japan_2627_resale(events: list[dict]) -> int:
+    """Apply the promoter's festival-wide resale only to verified artist dates."""
+    source = "https://countdownjapan.jp/2627/news/5987/"
+    dates = {
+        "2026-12-26": {
+            "https://fruitszipper.asobisystem.com/live_information/detail/46325",
+            "https://candytune.asobisystem.com/live_information/detail/46912",
+        },
+        "2026-12-27": {"https://cutiestreet.asobisystem.com/live_information/detail/46324"},
+    }
+    n = 0
+    for event in events:
+        day = _day(event)
+        if day not in dates or not (set(_urls(event)) & dates[day]):
+            continue
+        if "COUNTDOWN JAPAN 26/27" not in str(event.get("eventTitle") or event.get("title") or ""):
+            continue
+        offers = list(event.get("offers") or [])
+        if any(isinstance(o, dict) and "リセール" in str(o.get("ticketType") or "")
+               and o.get("applyStart") == "2026-12-07T16:00"
+               and o.get("applyEnd") == "2026-12-14T16:00" for o in offers):
+            continue
+        offers.append({
+            "sourceRowId": "countdown-japan-2627-official-resale-" + day,
+            "provider": "resale", "ticketProvider": "resale", "saleFamily": "resale",
+            "ticketType": "公式リセール（抽選）", "url": source, "urls": [source],
+            "applyStart": "2026-12-07T16:00", "applyEnd": "2026-12-14T16:00",
+            "applicationWindowVerified": True, "applicationWindowSource": source,
+            "deadlineVerified": True, "deadlineSource": source, "sourceType": "resale-official",
+            "primarySource": "official", "sourceChannel": "known-official-correction",
+            "sourcePublishedAt": "2026-11-06",
+        })
+        event["offers"] = offers
+        event["applicationDisplayMode"] = "offers"
+        n += 1
+    return n
+
+
 def apply_known_corrections(
     events: Iterable[dict], *, include_missing_verified: bool = False
 ) -> tuple[list[dict], dict]:
@@ -3658,6 +3696,8 @@ def apply_known_corrections(
 
     out, candy_tokyo_goods_upserted = _upsert_candy_tokyo_goods_reservations(out)
     report["candyTokyoGoodsReservationsUpserted"] = candy_tokyo_goods_upserted
+
+    report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
 
     out, removed, removed_ids = _dedupe_ticket_rows(out)
     report["semanticTicketDuplicatesRemoved"] = removed
