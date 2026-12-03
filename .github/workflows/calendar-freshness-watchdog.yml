@@ -119,7 +119,7 @@ jobs:
           # queued runs can otherwise keep the watchdog saying "active" while
           # the public timestamp remains frozen.
           mapfile -t old_queued_ids < <(jq -r --argjson now "$now" '.[]
-            | select(.status == "queued")
+            | select(.status == "queued" or .status == "pending")
             | select(($now - (.createdAt | fromdateiso8601)) >= 300)
             | .databaseId' <<<"$runs")
           for run_id in "${old_queued_ids[@]}"; do
@@ -161,7 +161,7 @@ jobs:
           fi
 
           very_fresh_queue="$(jq --argjson now "$now" '[.[]
-            | select(.status == "queued")
+            | select(.status == "queued" or .status == "pending")
             | select(($now - (.createdAt | fromdateiso8601)) < 180)] | length' <<<"$runs")"
           if [ "$very_fresh_queue" -gt 0 ]; then
             echo "A distributed refresh has just queued; allowing at most a 3-minute queue grace."
@@ -169,10 +169,27 @@ jobs:
             exit 0
           fi
 
-          # Avoid retry storms after a just-completed deterministic failure.
+          # A cancelled run that never acquired a job is not an ingestion
+          # attempt. GitHub supersedes pending runs in a concurrency group;
+          # do not let those cancellations suppress the only recovery wake.
+          mapfile -t recent_cancelled < <(jq -r --argjson now "$now" '.[]
+            | select(.status == "completed" and .conclusion == "cancelled")
+            | select(($now - (.updatedAt | fromdateiso8601)) < 300)
+            | .databaseId' <<<"$runs")
           recent_completed="$(jq --argjson now "$now" '[.[]
-            | select(.status == "completed")
-            | select(($now - (.createdAt | fromdateiso8601)) < 300)] | length' <<<"$runs")"
+            | select(.status == "completed" and .conclusion != "cancelled")
+            | select(($now - (.updatedAt | fromdateiso8601)) < 300)] | length' <<<"$runs")"
+          if [ "$recent_completed" -eq 0 ]; then
+            for run_id in "${recent_cancelled[@]}"; do
+              if ! jobs="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs?per_page=100")" \
+                || ! jq -e '.total_count == 0' <<<"$jobs" >/dev/null; then
+                # A cancellation after jobs started, or an unverified run,
+                # retains the cooldown so this does not override intervention.
+                recent_completed=1
+                break
+              fi
+            done
+          fi
           if [ "$recent_completed" -gt 0 ]; then
             echo "A distributed attempt completed within the last 5 minutes; allowing one short cooldown."
             echo "action=cooldown" >> "$GITHUB_OUTPUT"
