@@ -54,6 +54,26 @@ class SukisukiParserTests(unittest.TestCase):
             ("2026-08-20T18:00", "2026-08-22T23:59"),
         )
 
+    def test_serial_video_talk_application_window_uses_the_explicit_heading(self):
+        url = "https://sukisuki-shop.com/goods/6500000005012"
+        html = """<html><nav>オンライン特典会</nav>
+        <h1>CUTIE STREET 1st アルバム『CUTIE LAND』発売記念 スペシャル抽選イベント</h1>
+        <p>シリアルコードでビデオトーク会の抽選に応募できます。</p>
+        <p>■開催日</p><p>2026年12月17日(木)</p>
+        <p>■応募期間</p><p>2026年12月1日(火)12:00 ～ 12月13日(日)23:59</p>
+        <p>■当選発表</p><p>2026年12月15日(火)中</p></html>"""
+        event = s.parse_goods(FakeSession({url: html}), url, date(2026, 12, 4))
+        self.assertEqual("2026-12-01T12:00", event["applyStart"])
+        self.assertEqual("2026-12-13T23:59", event["applyEnd"])
+        self.assertEqual("2026-12-15", event["resultDate"])
+        self.assertEqual("02b9980443559372", event["id"])
+        self.assertTrue(event["deadlineVerified"])
+        self.assertEqual(url, event["deadlineSource"])
+        missing_end = html.replace(" ～ 12月13日(日)23:59", "")
+        event = s.parse_goods(FakeSession({url: missing_end}), url, date(2026, 12, 4))
+        self.assertIsNone(event["applyEnd"])
+        self.assertNotIn("deadlineVerified", event)
+
     def test_stream_time_is_kept(self):
         url = "https://sukisuki-shop.com/goods/6500000004999"
         html = """<html><h1>2026年8月24日 CANDY TUNE オンライン特典会</h1>
