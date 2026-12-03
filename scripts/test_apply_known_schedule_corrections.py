@@ -39,6 +39,23 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_more_star_match_counter_sale_does_not_change_artist_time(self):
+        performance = {
+            "id": "more-star-fctokyo", "group": "MORE STAR", "eventDate": "2026-12-04",
+            "url": "https://morestar.asobisystem.com/live_information/detail/47519",
+            "eventScope": "external", "startTime": "18:30",
+        }
+        rows, _ = apply_known_corrections([performance])
+        event, = rows
+        self.assertEqual("18:15", event["startTime"])
+        self.assertEqual("external", event["eventScope"])
+        offer, = event["offers"]
+        self.assertEqual(("2026-12-04T16:00", "2026-12-04T19:00"),
+                         (offer["applyStart"], offer["applyEnd"]))
+        self.assertEqual("https://www.fctokyo.co.jp/news/details/344907/", offer["url"])
+        self.assertIn("試合の当日券", offer["ticketType"])
+        self.assertEqual(rows, apply_known_corrections(rows)[0])
+
     def test_candy_tokyo_general_sale_uses_official_time_for_each_day(self):
         general_sale = {
             "id": "pia-multiday", "group": "CANDY TUNE",

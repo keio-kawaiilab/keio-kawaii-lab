@@ -3798,6 +3798,9 @@ def apply_known_corrections(
     report["moreStarFcTokyoPerformanceTimeFixed"] = 0
     more_star_schedule = "https://morestar.asobisystem.com/live_information/detail/47519"
     fc_tokyo_timetable = "https://www.fctokyo.co.jp/match/schedule/info/20261204/"
+    fc_tokyo_sale = "https://www.fctokyo.co.jp/news/details/344907/"
+    fc_tokyo_counter_id = "more-star-fctokyo-20261204-match-counter"
+    report["moreStarFcTokyoMatchCounterOffersAdded"] = 0
     for event in out:
         if (event.get("group") != "MORE STAR" or _day(event) != "2026-12-04"
                 or more_star_schedule not in _urls(event)):
@@ -3810,6 +3813,26 @@ def apply_known_corrections(
         event["urls"] = list(dict.fromkeys([*_urls(event), fc_tokyo_timetable]))
         if event != before:
             report["moreStarFcTokyoPerformanceTimeFixed"] += 1
+        offers = event.get("offers") or []
+        # This is match admission sold at the stadium, not a separate ticket
+        # for MORE STAR. The vendor announces no online end time in this notice.
+        if not any(isinstance(offer, dict) and (
+            offer.get("sourceRowId") == fc_tokyo_counter_id
+            or (offer.get("url") == fc_tokyo_sale and offer.get("applyStart") == "2026-12-04T16:00"
+                and offer.get("applyEnd") == "2026-12-04T19:00")
+        ) for offer in offers):
+            event["offers"] = [*offers, {
+                "sourceRowId": fc_tokyo_counter_id,
+                "ticketType": "試合の当日券（スタジアム窓口・販売時間は予定）",
+                "provider": "official", "ticketProvider": "official",
+                "url": fc_tokyo_sale, "urls": [fc_tokyo_sale],
+                "applyStart": "2026-12-04T16:00", "applyEnd": "2026-12-04T19:00",
+                "applicationWindowVerified": True, "applicationWindowSource": fc_tokyo_sale,
+                "deadlineVerified": True, "deadlineSource": fc_tokyo_sale,
+                "sourceType": "official", "primarySource": "official",
+            }]
+            report["moreStarFcTokyoMatchCounterOffersAdded"] += 1
+        event["applicationDisplayMode"] = "offers"
     # A fetch miss can retain an older Pia row with the bundle-wide label.
     # Map the verified detail URLs, not the bundle landing page, even when
     # the publisher reuses previous collection data.
