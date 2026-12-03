@@ -172,6 +172,27 @@ def date_window_after(text: str, labels: tuple[str, ...], default_year: int | No
     return None, None
 
 
+def serial_application_window(text: str) -> tuple[str | None, str | None]:
+    """Read a labeled, timed serial-code application range, not nearby dates."""
+    if not all(word in text for word in ("シリアルコード", "ビデオトーク会", "抽選")):
+        return None, None
+    for heading in re.finditer(r"(?:^|\n)\s*■?\s*応募期間\s*[：:]?\s*", text):
+        start_match = DATE_RE.match(text, heading.end())
+        if not start_match or not start_match.group(1) or not start_match.group(4):
+            continue
+        delimiter = re.match(r"\s*[〜～~]\s*", text[start_match.end():])
+        if not delimiter:
+            continue
+        end_match = DATE_RE.match(text, start_match.end() + delimiter.end())
+        if not end_match or not end_match.group(4):
+            continue
+        start = to_iso(start_match)
+        end = to_iso(end_match, int(start_match.group(1)))
+        if start and end and start < end:
+            return start, end
+    return None, None
+
+
 def clean_event_title(title: str) -> str:
     text = normalize_space(title)
     text = re.sub(r"^[〖【][^〗】]+[〗】]\s*", "", text)
@@ -303,9 +324,21 @@ def parse_goods(session: requests.Session, url: str, today) -> dict | None:
     payment_end = first_date_after(text, ("入金期限", "支払期限", "お支払い期限"), year)
     ticket_type = sale_type(title, text)
     cleaned_title = clean_event_title(title)
+    event_id = stable_id("sukisuki", group, url, event_date, apply_start, apply_end, ticket_type)
+    serial_window = False
+    if not (apply_start or apply_end):
+        # Keep the existing event ID when enriching this already-listed event.
+        apply_start, apply_end = serial_application_window(text)
+        serial_window = bool(apply_start and apply_end and apply_end[:10] <= event_date)
+        if not serial_window:
+            apply_start, apply_end = None, None
 
     return {
-        "id": stable_id("sukisuki", group, url, event_date, apply_start, apply_end, ticket_type),
+        "id": event_id,
+        **({
+            "applicationWindowVerified": True, "applicationWindowSource": url,
+            "deadlineVerified": True, "deadlineSource": url,
+        } if serial_window else {}),
         "group": group,
         "title": cleaned_title,
         "ticketType": ticket_type,
