@@ -24,6 +24,8 @@ SSUGGOI_2026_FAMILY = "ssuggoi-8th-2026"
 DISASTER_RELIEF_2027_FAMILY = "disaster-relief-concert-2027"
 HIROSHIMA_2026_FAMILY = "hiroshima-continew-fes-2026"
 HIROSHIMA_KAWAIILAB_DAY = "2026-12-05"
+UNIHARU_2027_FAMILY = "uniharu-live-2027"
+UNIHARU_2027_DAYS = {"2027-02-27": "CUTIE STREET", "2027-02-28": "CANDY TUNE"}
 
 KAWACOLLE_RE = re.compile(r"(?:KAWAII\s*LAB\.?\s*)?COLLECTION\s+produced\s+by\s+TGC", re.I)
 LIVE_OR_TREAT_RE = re.compile(r"FM(?:大阪|\s*OSAKA).*Live\s*or\s*Treat\s*2026", re.I)
@@ -37,7 +39,13 @@ DISASTER_RELIEF_2027_RE = re.compile(r"(?:日本)?災害支援基金\s*コンサ
 ANNOUNCEMENT_RE = re.compile(r"開催決定|出演決定|受付開始|抽選受付|お知らせ", re.I)
 HIROSHIMA_2026_RE = re.compile(r"HIROSHIMA\s+CONTI[\s‐‑–—-]*NEW\s+FES\s*2026", re.I)
 
+UNIHARU_2027_RE = re.compile(r"ユニ春[!！]?\s*ライブ\s*2027")
 FAMILY_PROVENANCE = {
+    UNIHARU_2027_FAMILY: {
+        "correctionId": "external-uniharu-live-2027-lawson-performances",
+        "sourceUrl": "https://l-tike.com/leisure/mevent/?mid=770073",
+        "organizer": "ユニバーサル・スタジオ・ジャパン",
+    },
     HIROSHIMA_2026_FAMILY: {
         "correctionId": "external-hiroshima-continew-fes-2026-performer-day",
         "sourceUrl": "https://hiroshima-continew.com/music/",
@@ -104,6 +112,9 @@ def _title_text(event: dict[str, Any]) -> str:
 
 def _family(event: dict[str, Any]) -> str:
     text = _title_text(event)
+    uniharu_group = UNIHARU_2027_DAYS.get(_day(event)) if UNIHARU_2027_RE.search(text) else None
+    if uniharu_group and event.get("group") == uniharu_group:
+        return UNIHARU_2027_FAMILY
     if HIROSHIMA_2026_RE.search(text):
         return HIROSHIMA_2026_FAMILY
     if KAWACOLLE_RE.search(text):
@@ -162,6 +173,7 @@ def _merge_unique(values: list[Any]) -> list[str]:
 def _candidate_titles(rows: list[dict[str, Any]], family: str) -> list[str]:
     candidates: list[str] = []
     matcher = {
+        UNIHARU_2027_FAMILY: UNIHARU_2027_RE,
         HIROSHIMA_2026_FAMILY: HIROSHIMA_2026_RE,
         KAWACOLLE_FAMILY: KAWACOLLE_RE,
         LIVE_OR_TREAT_FAMILY: LIVE_OR_TREAT_RE,
@@ -180,6 +192,8 @@ def _candidate_titles(rows: list[dict[str, Any]], family: str) -> list[str]:
 
 
 def _canonical_title(rows: list[dict[str, Any]], family: str) -> str:
+    if family == UNIHARU_2027_FAMILY:
+        return "ユニ春！ライブ 2027 " + UNIHARU_2027_DAYS[_day(rows[0])]
     if family == HIROSHIMA_2026_FAMILY:
         return "HIROSHIMA CONTI-NeW FeS 2026"
     candidates = _candidate_titles(rows, family)
@@ -308,7 +322,17 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
     opened = _text(base.get("openTime")) or next((_text(row.get("openTime")) for row in rows if _text(row.get("openTime"))), "")
     venue = _text(base.get("venue")) or next((_text(row.get("venue")) for row in rows if _text(row.get("venue"))), "")
 
-    if family == HIROSHIMA_2026_FAMILY:
+    if family == UNIHARU_2027_FAMILY:
+        opened, start, venue = "10:00", "11:15", "大阪府 ユニバーサル・スタジオ・ジャパン グラマシーパーク特設会場"
+        participants = [UNIHARU_2027_DAYS[day]]
+        stages = {"2027-01-20T18:00": "プレリクエスト1次先行（抽選）",
+                  "2027-01-27T18:00": "プレリクエスト2次先行（抽選）"}
+        for offer in offers:
+            if _text(offer.get("provider")).casefold() == "lawson" and "プレリク" in _text(offer.get("ticketType")):
+                label = stages.get(offer.get("applyStart"))
+                if label:
+                    offer["ticketType"] = label
+    elif family == HIROSHIMA_2026_FAMILY:
         day, opened, start, venue = HIROSHIMA_KAWAIILAB_DAY, "09:30", "11:00", "広島県 広島グリーンアリーナ"
         participants = ["FRUITS ZIPPER", "CUTIE STREET", "MORE STAR"]
 
@@ -364,7 +388,9 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
     )
     public_ids = _merge_unique([row.get("id") for row in rows])
     urls = _merge_unique([value for row in rows for value in _event_urls(row)])
-    if family == HIROSHIMA_2026_FAMILY:
+    if family == UNIHARU_2027_FAMILY:
+        urls = _merge_unique([provenance["sourceUrl"], *urls])
+    elif family == HIROSHIMA_2026_FAMILY:
         urls = _merge_unique([provenance["sourceUrl"], *[url for url in urls if not _hiroshima_second_day_url(url)]])
 
     for field in TOP_LEVEL_TICKET_FIELDS:
@@ -428,6 +454,9 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
 
     if family in {KAWACOLLE_FAMILY, TGC_TOYAMA_FAMILY, CHIKAPPA_2026_FAMILY, GIFT_2026_FAMILY, DISASTER_RELIEF_2027_FAMILY, HIROSHIMA_2026_FAMILY}:
         base["group"] = "KAWAII LAB.合同"
+        base["participants"] = participants
+    elif family == UNIHARU_2027_FAMILY:
+        base["group"] = participants[0]
         base["participants"] = participants
     elif family == SSUGGOI_2026_FAMILY:
         base["group"] = "MORE STAR"
@@ -540,6 +569,11 @@ def _replace_static_cards(page: str) -> str:
 
 
 def _validate_known_public_events(events: list[dict[str, Any]]) -> None:
+    for day, group in UNIHARU_2027_DAYS.items():
+        rows = [event for event in events if _family(event) == UNIHARU_2027_FAMILY and _day(event) == day]
+        if rows and (len(rows) != 1 or rows[0].get("group") != group
+                     or rows[0].get("openTime") != "10:00" or rows[0].get("startTime") != "11:15"):
+            raise RuntimeError(f"Uniharu Live 2027 {day} does not match the verified group and times")
     hiroshima = [event for event in events if _family(event) == HIROSHIMA_2026_FAMILY]
     if hiroshima:
         expected = {"FRUITS ZIPPER", "CUTIE STREET", "MORE STAR"}
