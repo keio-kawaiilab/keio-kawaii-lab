@@ -41,6 +41,8 @@ ALL_NAMED_GROUPS = (*ticket.GROUPS.keys(), *EXTRA_GROUPS)
 # rows and future rediscovery of the same page are removed at collection time.
 OUT_OF_SCOPE_SCHEDULE_URLS = {
     "https://kawaiilab.asobisystem.com/live_information/detail/47302",
+    # 12/22 ONE AND ONLY Vol.48: Lawson and Zepp list MATES but none of the five covered groups.
+    "https://kawaiilab.asobisystem.com/live_information/detail/48258",
 }
 
 

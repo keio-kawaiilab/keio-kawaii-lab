@@ -129,32 +129,28 @@ class KawaiiLabUmbrellaDiscoveryTests(unittest.TestCase):
         self.assertEqual(infer_target_groups("KAWAII LAB.からのお知らせ"), [])
 
     def test_excludes_verified_mates_only_schedule_page_and_existing_neutral_row(self):
-        url = "https://kawaiilab.asobisystem.com/live_information/detail/47302"
-        payload = {
-            "events": [{
-                "id": "wrong-neutral-row",
-                "group": "KAWAII LAB.",
-                "eventTitle": "らぶちゃんと!vol.4@浅草花劇場",
-                "eventDate": "2026-12-06",
-                "url": url,
-                "urls": [url],
-            }]
-        }
-        row = OfficialRow(
-            group="KAWAII LAB.",
-            day="2026-12-06",
-            category="LIVE/EVENT",
-            title="らぶちゃんと!vol.4@浅草花劇場",
-            url=url,
-            event_scope="external",
+        fixtures = (
+            ("47302", "2026-12-06", "らぶちゃんと!vol.4@浅草花劇場"),
+            ("48258", "2026-12-22", "ONE AND ONLY Vol.48 Xmas SP@Zepp Shinjuku"),
         )
+        for detail_id, day, title in fixtures:
+            with self.subTest(detail_id=detail_id):
+                url = f"https://kawaiilab.asobisystem.com/live_information/detail/{detail_id}"
+                payload = {"events": [{
+                    "id": "wrong-neutral-row", "group": "KAWAII LAB.",
+                    "eventTitle": title, "eventDate": day, "url": url, "urls": [url],
+                }]}
+                row = OfficialRow(
+                    group="KAWAII LAB.", day=day, category="LIVE/EVENT",
+                    title=title, url=url, event_scope="external",
+                )
 
-        result, diagnostics = augment_schedule(payload, [(row, "<html></html>")])
+                result, diagnostics = augment_schedule(payload, [(row, "<html></html>")])
 
-        self.assertEqual(result["events"], [])
-        self.assertEqual(result["outOfScopeScheduleUrls"], [url])
-        self.assertEqual(diagnostics["scheduleEventsExcluded"], 2)
-        self.assertEqual(diagnostics["scheduleEventsAdded"], 0)
+                self.assertEqual(result["events"], [])
+                self.assertIn(url, result["outOfScopeScheduleUrls"])
+                self.assertEqual(diagnostics["scheduleEventsExcluded"], 2)
+                self.assertEqual(diagnostics["scheduleEventsAdded"], 0)
 
 
 if __name__ == "__main__":
