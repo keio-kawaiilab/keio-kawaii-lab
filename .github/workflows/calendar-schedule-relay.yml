@@ -28,8 +28,7 @@ jobs:
   recover-missed-schedule:
     if: >-
       github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event != 'schedule')
+      github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -57,16 +56,10 @@ jobs:
             exit 0
           fi
 
+          # GitHub's scheduled delivery can be delayed or dropped. Keep the
+          # workflow_run chain alive and use published-data age as the source
+          # of truth, regardless of whether the previous run was scheduled.
           now="$(date -u +%s)"
-          latest_schedule="$(jq -r '[.[] | select(.event == "schedule")][0].createdAt // empty' <<<"$runs")"
-          if [ -n "$latest_schedule" ]; then
-            schedule_epoch="$(date -u -d "$latest_schedule" +%s)"
-            schedule_age="$((now - schedule_epoch))"
-            if [ "$schedule_age" -lt 1200 ]; then
-              echo "Primary scheduled trigger is healthy (${schedule_age}s old); relay stands down."
-              exit 0
-            fi
-          fi
 
           updated_at="$(gh api "repos/$GITHUB_REPOSITORY/contents/data/live-events.json?ref=main" \
             --jq .content | tr -d '\n' | base64 -d | jq -r '.updatedAt // empty')"
