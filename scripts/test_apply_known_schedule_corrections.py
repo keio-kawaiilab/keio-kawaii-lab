@@ -931,6 +931,15 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             )
             self.assertIn((start, "SWEET STEADY FC先行"), actual)
         self.assertEqual(6, len(actual))
+        # A rebase that mixes nested offers must not expose the matinee
+        # application link on the evening show (including same-window sales).
+        part1 = next(row for row in parts if row["startTime"] == "15:30")
+        part2 = next(row for row in parts if row["startTime"] == "18:30")
+        contaminated = [{**row, "offers": [*row["offers"], *part1["offers"]]}
+                        if row is part2 else row for row in corrected]
+        repaired, repaired_report = apply_known_corrections(contaminated)
+        self.assertEqual(corrected, repaired)
+        self.assertEqual(2, repaired_report["sweetestStoryDecemberWrongPartOffersRemoved"])
         again, second_report = apply_known_corrections(corrected)
         self.assertEqual(corrected, again)
         self.assertEqual(0, second_report["sweetestStoryDecemberOffersFixed"])
