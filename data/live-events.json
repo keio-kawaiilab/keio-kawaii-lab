@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T03:48:26+09:00",
+  "checkedAt": "2026-12-04T03:54:30+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-03T01:11:53+09:00",
     "scannedPages": {
@@ -294,7 +294,6 @@
       ],
       "url": "https://kawaiilab.asobisystem.com/news/detail/93695",
       "urls": [
-        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://candytune.asobisystem.com/news/detail/93706",
         "https://candytune.asobisystem.com/feature/6eb8e3c96d6f97adcc18f9bebd263edc?_normalbrowse_=1",
         "https://sweetsteady.asobisystem.com/news/detail/93708",
@@ -303,6 +302,7 @@
         "https://cutiestreet.asobisystem.com/feature/b0da2ae3d091956d61d96b98551c772a?_normalbrowse_=1",
         "https://morestar.asobisystem.com/news/detail/93710",
         "https://morestar.asobisystem.com/feature/4887f2d087c4dd1ed6a0f466e46d1b56?_normalbrowse_=1",
+        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://kawaiilab.asobisystem.com/feature/952c3d505aa47ae5719a9a05de62fff8?_normalbrowse_=1"
       ],
       "ticketType": "現在受付なし",
@@ -5256,6 +5256,25 @@
           "sourceType": "official-organizer",
           "primarySource": "official",
           "sourceChannel": "known-official-correction"
+        },
+        {
+          "sourceRowId": "known-kawacolle-shizuoka-20270110-ticket-board-general",
+          "sourceGroup": "KAWAII LAB.合同",
+          "provider": "official",
+          "ticketType": "一般発売（先着・ticket board）",
+          "url": "https://tgc.girlswalker.com/kawacolle/",
+          "urls": [
+            "https://tgc.girlswalker.com/kawacolle/",
+            "https://ticket.tickebo.jp/"
+          ],
+          "applyStart": "2026-12-09T18:00",
+          "applyEnd": null,
+          "applicationWindowVerified": true,
+          "applicationWindowSource": "https://tgc.girlswalker.com/kawacolle/",
+          "windowCompleteness": "start-only-capacity-limited",
+          "sourceType": "official-organizer",
+          "primarySource": "official",
+          "sourceChannel": "known-official-correction"
         }
       ],
       "ticketType": "現在受付なし",
@@ -6322,6 +6341,33 @@
       "sourceStale": true,
       "sourceStaleSince": "2026-12-03T22:20:19+09:00",
       "releaseRetentionReason": "missing-from-current-refresh"
+    },
+    {
+      "id": "known-sakurai-yui-2nd-solo-20270204",
+      "group": "FRUITS ZIPPER",
+      "title": "櫻井優衣 2nd ソロコンサート（仮）",
+      "eventTitle": "櫻井優衣 2nd ソロコンサート（仮）",
+      "eventDate": "2027-02-04",
+      "venue": "東京都 東京国際フォーラム ホールA",
+      "schedule": [
+        {
+          "date": "2027-02-04",
+          "venue": "東京都 東京国際フォーラム ホールA"
+        }
+      ],
+      "url": "https://red-hot.ne.jp/play/detail.php?pid=py29027",
+      "urls": [
+        "https://red-hot.ne.jp/play/detail.php?pid=py29027",
+        "https://x.com/FRUITS_ZIPPER/status/2128081808675967404"
+      ],
+      "ticketType": "現在受付なし",
+      "applicationStatus": "none",
+      "applicationDisplayMode": "schedule-only",
+      "eventScope": "kawaii-lab",
+      "sourceType": "official-schedule",
+      "sourceChannel": "known-official-correction",
+      "primarySource": "official",
+      "sourcePublishedAt": "2026-12-02"
     },
     {
       "id": "0ad20fb66edd6283",
@@ -8737,12 +8783,12 @@
     "failures": []
   },
   "publicEventModelReport": {
-    "rawEventCount": 179,
+    "rawEventCount": 180,
     "passthroughEventCount": 58,
-    "performanceEntityCount": 47,
-    "sourceOccurrenceCount": 194,
+    "performanceEntityCount": 48,
+    "sourceOccurrenceCount": 195,
     "mergedSourceOccurrences": 147,
-    "offerCount": 104,
+    "offerCount": 105,
     "outOfScopeSoloEventCount": 0
   },
   "publicEventModelVersion": 1,
@@ -8904,7 +8950,7 @@
   },
   "renderWarnings": [
     {
-      "checkedAt": "2026-12-04T03:48:26+09:00",
+      "checkedAt": "2026-12-04T03:54:30+09:00",
       "scope": "CANDY TUNE tour render verification",
       "message": "expected one CANDY TUNE tour performance for 2026-10-04 OPEN 16:30 / START 17:30, found 0"
     }
@@ -21324,7 +21370,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-04T03:48:26+09:00",
+  "updatedAt": "2026-12-04T03:54:30+09:00",
   "specialEventNormalization": {
     "sourceSpecialRows": 1,
     "canonicalSpecialEvents": 1,
@@ -21339,7 +21385,23 @@
     "duplicateEventRowsCollapsed": 0,
     "duplicateEventIdsDisambiguated": 0,
     "duplicateEventIdRepairs": [],
-    "onlinePlaceholderOccurrencesMerged": 0
+    "onlinePlaceholderOccurrencesMerged": 0,
+    "publicEvents": {
+      "sourceSpecialRows": 1,
+      "canonicalSpecialEvents": 1,
+      "rowsCollapsed": 0,
+      "releaseEventEntities": 0,
+      "largeBenefitEntities": 1,
+      "onlineBenefitEntities": 3,
+      "onlineSaleRowsCollapsed": 0,
+      "alreadyCanonicalRows": 1,
+      "internalScheduleRowsCollapsed": 0,
+      "duplicateEventIdCollisions": 0,
+      "duplicateEventRowsCollapsed": 0,
+      "duplicateEventIdsDisambiguated": 0,
+      "duplicateEventIdRepairs": [],
+      "onlinePlaceholderOccurrencesMerged": 0
+    }
   },
   "publicEvents": [
     {
@@ -24506,6 +24568,45 @@
       "applicationStatus": "offers"
     },
     {
+      "id": "performance-FRUITS-ZIPPER-2027-02-04-fallback-a-2nd",
+      "group": "FRUITS ZIPPER",
+      "title": "櫻井優衣 2nd ソロコンサート（仮）",
+      "eventTitle": "櫻井優衣 2nd ソロコンサート（仮）",
+      "eventDate": "2027-02-04",
+      "venue": "東京都 東京国際フォーラム ホールA",
+      "schedule": [
+        {
+          "date": "2027-02-04",
+          "venue": "東京都 東京国際フォーラム ホールA"
+        }
+      ],
+      "url": "https://red-hot.ne.jp/play/detail.php?pid=py29027",
+      "urls": [
+        "https://red-hot.ne.jp/play/detail.php?pid=py29027",
+        "https://x.com/FRUITS_ZIPPER/status/2128081808675967404"
+      ],
+      "eventScope": "kawaii-lab",
+      "sourceType": "official-schedule",
+      "sourceChannel": "known-official-correction",
+      "primarySource": "official",
+      "sourcePublishedAt": "2026-12-02",
+      "entityType": "performance",
+      "performanceEntityVersion": 1,
+      "performanceKey": "FRUITS ZIPPER|2027-02-04|fallback|東京国際フォーラムホールa|櫻井優衣2ndソロコンサート仮",
+      "sourceRowIds": [
+        "known-sakurai-yui-2nd-solo-20270204"
+      ],
+      "offers": [],
+      "eventEndDate": "2027-02-04",
+      "eventDates": [
+        "2027-02-04"
+      ],
+      "eventCount": 1,
+      "ticketType": "現在受付なし",
+      "applicationDisplayMode": "schedule-only",
+      "applicationStatus": "none"
+    },
+    {
       "id": "performance-KAWAII-LAB-2026-11-06-time-18-00",
       "group": "KAWAII LAB.合同",
       "participants": [
@@ -25229,6 +25330,25 @@
           "deadlineVerified": true,
           "deadlineSource": "https://tgc.girlswalker.com/kawacolle/",
           "resultDateSource": "https://tgc.girlswalker.com/kawacolle/",
+          "sourceType": "official-organizer",
+          "primarySource": "official",
+          "sourceChannel": "known-official-correction"
+        },
+        {
+          "sourceRowId": "known-kawacolle-shizuoka-20270110-ticket-board-general",
+          "sourceGroup": "KAWAII LAB.合同",
+          "provider": "official",
+          "ticketType": "一般発売（先着・ticket board）",
+          "url": "https://tgc.girlswalker.com/kawacolle/",
+          "urls": [
+            "https://tgc.girlswalker.com/kawacolle/",
+            "https://ticket.tickebo.jp/"
+          ],
+          "applyStart": "2026-12-09T18:00",
+          "applyEnd": null,
+          "applicationWindowVerified": true,
+          "applicationWindowSource": "https://tgc.girlswalker.com/kawacolle/",
+          "windowCompleteness": "start-only-capacity-limited",
           "sourceType": "official-organizer",
           "primarySource": "official",
           "sourceChannel": "known-official-correction"
