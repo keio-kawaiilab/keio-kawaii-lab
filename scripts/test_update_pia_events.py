@@ -60,9 +60,14 @@ class PiaParserTests(unittest.TestCase):
             "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028"
         )
         self.assertEqual("KAWAII LAB. 5th ANNIVERSARY TOUR", override["title"])
-        self.assertEqual("プレイガイド最速先行", override["ticketType"])
-        self.assertEqual("2026-11-19T12:00", override["applyStart"])
-        self.assertEqual("2026-11-29T23:59", override["applyEnd"])
+        base = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd="
+        earliest = p.verified_offer_override(override, base + "38202")
+        current = p.verified_offer_override(override, base + "44981")
+        self.assertEqual(("プレイガイド最速先行", "2026-11-29T23:59"),
+                         (earliest["ticketType"], earliest["applyEnd"]))
+        self.assertEqual(("プレリザーブ", "2026-12-17T23:59", "2026-12-24T18:00"),
+                         (current["ticketType"], current["applyEnd"], current["resultDate"]))
+        self.assertIsNone(p.verified_offer_override(override, base + "36564"))
 
     def test_more_star_anniversary_verified_event_override(self):
         override = p.verified_event_page_override(
