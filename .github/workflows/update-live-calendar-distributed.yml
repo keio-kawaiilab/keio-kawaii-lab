@@ -1,6 +1,7 @@
 name: Distributed live ticket calendar
 # Verified source corrections are rebuilt and audited before publication.
 # Keep push dispatch available as a scheduler recovery path.
+# Offset the quarter-hour schedule to avoid GitHub Actions peak-minute drops.
 
 on:
   workflow_dispatch:
@@ -50,7 +51,7 @@ on:
       - "scripts/test_performance_entities.py"
       - "scripts/test_special_event_entities.py"
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
 
 concurrency:
   group: distributed-live-calendar
