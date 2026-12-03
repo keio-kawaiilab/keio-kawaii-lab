@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-03T21:07:49.575437+09:00",
-  "candidateUpdatedAt": "2026-12-03T21:07:49+09:00",
+  "generatedAt": "2026-12-03T21:22:41.455312+09:00",
+  "candidateUpdatedAt": "2026-12-03T21:22:41+09:00",
   "previousEventCount": 147,
   "candidateEventCount": 144,
   "protectedPreviousCount": 136,
@@ -25,7 +25,7 @@
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for pia:event:2628180:006: 2026-12-09",
     "quarantined one event/source update and kept the previous known-good data: active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
-    "quarantined one event/source update and kept the previous known-good data: deadline moved earlier for pia:event:2628180:007: 2026-12-03T23:59 -> 2026-10-24T10:00 (manual review required)",
+    "quarantined one event/source update and kept the previous known-good data: deadline moved earlier for id:47365286c9595afe: 2026-12-03T23:59 -> 2026-10-24T10:00 (manual review required)",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://candytune.asobisystem.com/live_information/detail/44994 [KAWAII LAB.合同]: 2026-12-12, 2026-12-13",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://sweetsteady.asobisystem.com/live_information/detail/43907 [SWEET STEADY]: 2026-12-06, 2026-12-18",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://sweetsteady.asobisystem.com/live_information/detail/43908 [SWEET STEADY]: 2026-12-03, 2026-12-18",
@@ -58,7 +58,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし"
   ],
-  "candidateSha256": "92456a0c23175bf53377b0ac59174baf6246ee7a08b87b037525db6936a54f8c",
+  "candidateSha256": "67a77356d078df81d07bf38f42e02af8164dd8fa43bd047450fbc9e3c5d7c1fd",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -438,8 +438,8 @@
       "restoredPreviousRows": 5
     },
     {
-      "error": "deadline moved earlier for pia:event:2628180:007: 2026-12-03T23:59 -> 2026-10-24T10:00 (manual review required)",
-      "action": "restored previous rows for pia:event:2628180:007",
+      "error": "deadline moved earlier for id:47365286c9595afe: 2026-12-03T23:59 -> 2026-10-24T10:00 (manual review required)",
+      "action": "restored previous rows for id:47365286c9595afe",
       "restoredPreviousRows": 1
     },
     {
