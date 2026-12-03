@@ -219,13 +219,14 @@ def _kawacolle_shizuoka_offers() -> list[dict]:
         ("MORE STAR", "MORE STAR FC先行", "2026-11-26T10:00", "2026-11-29T23:59", "2026-12-03T18:00"),
         ("TGC Premium", "TGC Premium会員先行", "2026-11-26T10:00", "2026-11-29T23:59", "2026-12-03T18:00"),
         ("TGC公式LINE", "TGC公式LINE先行", "2026-12-03T10:00", "2026-12-06T23:59", "2026-12-09T18:00"),
+        ("KAWAII LAB. upgrade", "アップグレード抽選（KAWAII LAB. OFFICIAL FANCLUB先行購入者限定）", "2026-12-05T18:00", "2026-12-11T23:59", "2026-12-16T18:00"),
     ]
     offers = []
     for source_group, ticket_type, apply_start, apply_end, result_date in rows:
         slug = re.sub(r"[^a-z0-9]+", "-", source_group.casefold()).strip("-") or "joint"
         offers.append({
             "sourceRowId": f"known-kawacolle-shizuoka-20270110-{slug}",
-            "sourceGroup": source_group,
+            "sourceGroup": "KAWAII LAB.合同" if source_group == "KAWAII LAB. upgrade" else source_group,
             "provider": "official",
             "ticketType": ticket_type,
             "url": KAWACOLLE_SHIZUOKA_ORGANIZER,
@@ -241,7 +242,7 @@ def _kawacolle_shizuoka_offers() -> list[dict]:
             "sourceType": "official-organizer",
             "primarySource": "official",
             "sourceChannel": "known-official-correction",
-            "sourcePublishedAt": "2026-11-17",
+            **({"sourcePublishedAt": "2026-11-17"} if source_group != "KAWAII LAB. upgrade" else {}),
         })
     return offers
 
