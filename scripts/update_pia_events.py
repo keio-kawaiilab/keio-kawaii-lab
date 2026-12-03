@@ -8,7 +8,7 @@ import re
 import unicodedata
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, urljoin, urlsplit, urlunsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -49,9 +49,16 @@ SEEDED_EVENT_PAGES = {
 VERIFIED_EVENT_PAGE_OVERRIDES = {
     "b2672028": {
         "title": "KAWAII LAB. 5th ANNIVERSARY TOUR",
-        "ticketType": "プレイガイド最速先行",
-        "applyStart": "2026-11-19T12:00",
-        "applyEnd": "2026-11-29T23:59",
+        "detailOffers": {
+            "38202": {
+                "ticketType": "プレイガイド最速先行", "applyStart": "2026-11-19T12:00",
+                "applyEnd": "2026-11-29T23:59", "resultDate": "2026-12-04T18:00",
+            },
+            "44981": {
+                "ticketType": "プレリザーブ", "applyStart": "2026-12-02T12:00",
+                "applyEnd": "2026-12-17T23:59", "resultDate": "2026-12-24T18:00",
+            },
+        },
     },
     "2643345": {
         "title": "MORE STAR 1st ANNIVERSARY LIVE",
@@ -97,6 +104,19 @@ def verified_event_page_override(url: str) -> dict | None:
         if f"eventBundleCd={event_id}" in normalized or f"eventCd={event_id}" in normalized:
             return dict(override)
     return None
+
+
+def verified_offer_override(event_override: dict | None, url: str) -> dict | None:
+    if not event_override:
+        return None
+    by_lot = event_override.get("detailOffers")
+    if by_lot is None:
+        return event_override
+    parts = urlsplit(url)
+    if parts.hostname != "t.pia.jp" or parts.path != "/pia/ticketInformation.do":
+        return None
+    lot_ids = parse_qs(parts.query).get("lotRlsCd", [])
+    return by_lot.get(lot_ids[0]) if len(lot_ids) == 1 else None
 
 
 def to_iso(match: re.Match) -> str:
@@ -386,7 +406,12 @@ def parse_event_page(
 
     for anchor in candidate_anchors(soup):
         context = context_for_detail(anchor)
+        href = canonical_url(urljoin(event_url, str(anchor.get("href") or "")))
+        offer_override = verified_offer_override(verified_override, href)
         application_status = availability_status(context)
+        if (application_status is None and offer_override and verified_override.get("detailOffers")
+                and any(hint in context for hint in ENDED_HINTS)):
+            application_status = "ended"
         if application_status is None:
             continue
 
@@ -400,11 +425,10 @@ def parse_event_page(
             continue
 
         kind = ticket_type(context)
-        href = canonical_url(urljoin(event_url, str(anchor.get("href") or "")))
         apply_start, apply_end = sale_window(context)
 
         detail_start, detail_end = (None, None)
-        if href and (apply_start is None or apply_end is None) and not verified_override:
+        if href and (apply_start is None or apply_end is None) and not offer_override:
             if href not in detail_windows:
                 detail_windows[href] = detail_sale_window(session, href)
             detail_start, detail_end = detail_windows[href]
@@ -415,10 +439,10 @@ def parse_event_page(
         # organizer announcement and Pia's listing. Avoid mistaking unrelated
         # detail-page UI dates (for example result/display deadlines) for the
         # application window.
-        if verified_override:
-            kind = verified_override["ticketType"]
-            apply_start = verified_override["applyStart"]
-            apply_end = verified_override["applyEnd"]
+        if offer_override:
+            kind = offer_override["ticketType"]
+            apply_start = offer_override["applyStart"]
+            apply_end = offer_override["applyEnd"]
 
         schedule = official_schedule(existing, group, live_title, start, end)
         if not schedule:
@@ -445,7 +469,7 @@ def parse_event_page(
             "ticketType": kind,
             "applyStart": apply_start,
             "applyEnd": apply_end,
-            "resultDate": verified_override.get("resultDate") if verified_override else None,
+            "resultDate": offer_override.get("resultDate") if offer_override else None,
             "paymentEnd": None,
             "eventDate": event_dates[0],
             "eventEndDate": event_dates[-1] if len(event_dates) > 1 else None,
