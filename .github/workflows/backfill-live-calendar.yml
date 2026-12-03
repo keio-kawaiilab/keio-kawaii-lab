@@ -30,10 +30,10 @@ permissions:
   contents: write
 
 # Production backfill writes the same canonical schedule data as the regular
-# publisher and therefore shares its lock. Pull-request validation is read-only,
+# publisher and therefore shares its lock. Validation outside main is read-only,
 # so keep it on a separate lock and never let development checks block ingestion.
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('backfill-pr-{0}', github.event.pull_request.number) || 'distributed-live-calendar' }}
+  group: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && 'distributed-live-calendar' || format('backfill-validation-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
@@ -58,33 +58,46 @@ jobs:
         working-directory: scripts
         run: python -m unittest -v test_update_live_events_deep.py test_update_live_events_v2.py test_sanitize_live_events.py test_update_official_schedule.py
 
-      - name: Verify deep official and SUKISUKI source scan on pull requests
-        if: github.event_name == 'pull_request'
+      - name: Verify deep official and SUKISUKI source scan outside main
+        if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
         run: |
           python scripts/update_live_events_deep.py --check
           python scripts/update_sukisuki_events.py --check
 
-      - name: Deep backfill calendar data
-        if: github.event_name != 'pull_request'
-        run: |
-          python scripts/update_live_events_deep.py
-          python scripts/update_sukisuki_events.py
-          python scripts/sanitize_live_events.py
-          python scripts/update_official_schedule.py
-          python scripts/reconcile_physical_performance_times.py --data data/live-events.json
-          python scripts/apply_event_scopes.py
-          python scripts/audit_official_schedule_coverage.py
-
-      - name: Commit when data changed
-        if: github.event_name != 'pull_request'
+      - name: Rebuild and publish deep backfill on latest main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
-          if git diff --quiet -- data/live-events.json data/official-schedule-index.json; then
-            echo "No deep-backfill changes."
-            exit 0
-          fi
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/live-events.json data/official-schedule-index.json
-          git commit -m "chore: deep backfill live ticket calendar"
-          git push
+          for attempt in 1 2; do
+            git fetch origin main
+            base="$(git rev-parse origin/main)"
+            git reset --hard "$base"
+
+            python scripts/update_live_events_deep.py
+            python scripts/update_sukisuki_events.py
+            python scripts/sanitize_live_events.py
+            python scripts/update_official_schedule.py
+            python scripts/reconcile_physical_performance_times.py --data data/live-events.json
+            python scripts/apply_event_scopes.py
+            python scripts/audit_official_schedule_coverage.py
+
+            if git diff --quiet -- data/live-events.json data/official-schedule-index.json; then
+              echo "No deep-backfill changes."
+              exit 0
+            fi
+            git add data/live-events.json data/official-schedule-index.json
+            git commit -m "chore: deep backfill live ticket calendar"
+            if git push origin HEAD:main; then exit 0; fi
+
+            git fetch origin main
+            if [ "$(git rev-parse origin/main)" = "$base" ]; then
+              echo "Push failed without a concurrent main update." >&2
+              exit 1
+            fi
+            echo "main advanced during backfill attempt $attempt; discarding stale output."
+          done
+          echo "Could not publish backfill after two concurrent-update attempts." >&2
+          exit 1
