@@ -912,6 +912,25 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             },
             {next(url for url in row["urls"] if "/feature/" in url) for row in parts},
         )
+        from performance_entities import build_public_events
+        public, _ = build_public_events(corrected)
+        self.assertEqual(4, report["sweetestStoryDecemberPromoterOffersAdded"])
+        actual = {
+            (event["startTime"], o["ticketType"]): (o["url"], o["applyEnd"], o.get("resultDate"))
+            for event in public for o in event.get("offers", [])
+            if event.get("eventDate") == "2026-12-26"
+        }
+        for start, suffix, end in (("15:30", "1st", "16:00"), ("18:30", "2nd", "19:00")):
+            url = f"https://livepocket.jp/e/sweetest_story_261226_{suffix}"
+            self.assertEqual(
+                (url, "2026-12-06T23:59", "2026-12-10T18:00"),
+                actual[start, "オフィシャル先行（抽選）"],
+            )
+            self.assertEqual(
+                (url, f"2026-12-26T{end}", None), actual[start, "一般発売（先着）"],
+            )
+            self.assertIn((start, "SWEET STEADY FC先行"), actual)
+        self.assertEqual(6, len(actual))
         again, second_report = apply_known_corrections(corrected)
         self.assertEqual(corrected, again)
         self.assertEqual(0, second_report["sweetestStoryDecemberOffersFixed"])
