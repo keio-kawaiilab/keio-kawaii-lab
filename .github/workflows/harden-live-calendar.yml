@@ -20,6 +20,8 @@ on:
       - "scripts/build_schedule_snapshot.py"
       - "scripts/fix_schedule_shell.py"
       - "scripts/strip_schedule_explanations.py"
+      - "scripts/normalize_public_event_titles.py"
+      - "scripts/test_normalize_public_event_titles.py"
       - "scripts/guard_schedule_latest_data_loading.py"
 
 permissions:
@@ -35,6 +37,9 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+
+      - name: Test public title normalization
+        run: python -m unittest discover -s scripts -p test_normalize_public_event_titles.py
 
       - name: Harden data and physical-performance identity
         shell: bash
