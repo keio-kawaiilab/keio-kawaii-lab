@@ -3762,6 +3762,30 @@ def apply_known_corrections(
         event["urls"] = list(dict.fromkeys([*_urls(event), fc_tokyo_timetable]))
         if event != before:
             report["moreStarFcTokyoPerformanceTimeFixed"] += 1
+    # A fetch miss can retain an older Pia row with the bundle-wide label.
+    # Map the verified detail URLs, not the bundle landing page, even when
+    # the publisher reuses previous collection data.
+    report["fifthTourPiaRoundsCorrected"] = 0
+    pia_detail = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd="
+    pia_rounds = {
+        pia_detail + "38202": ("プレイガイド最速先行", "2026-11-19T12:00", "2026-11-29T23:59", "2026-12-04T18:00"),
+        pia_detail + "44981": ("プレリザーブ", "2026-12-02T12:00", "2026-12-17T23:59", "2026-12-24T18:00"),
+    }
+    for event in out:
+        if "KAWAII LAB. 5th ANNIVERSARY TOUR" not in str(event.get("eventTitle") or event.get("title") or ""):
+            continue
+        for sale in (event, *(event.get("offers") or [])):
+            if not isinstance(sale, dict) or sale.get("url") not in pia_rounds:
+                continue
+            before = deepcopy(sale)
+            label, begin, end, result = pia_rounds[sale["url"]]
+            sale.update(ticketType=label, applyStart=begin, applyEnd=end, resultDate=result,
+                        applicationWindowVerified=True, deadlineVerified=True,
+                        applicationWindowSource=sale["url"], deadlineSource=sale["url"],
+                        resultDateSource=sale["url"])
+            if sale != before:
+                report["fifthTourPiaRoundsCorrected"] += 1
+
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
 
     out, removed, removed_ids = _dedupe_ticket_rows(out)
