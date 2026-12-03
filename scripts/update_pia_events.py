@@ -25,6 +25,8 @@ ARTIST_URLS = {
 
 # Artist pages occasionally omit or defer individual bundle links. Keep high-confidence
 # public event bundles as seeds, then merge them with the normal discovery result.
+ANNX_YOKOHAMA_PIA = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825"
+ANNX_YOKOHAMA_TITLE = "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ"
 SEEDED_EVENT_PAGES = {
     "SWEET STEADY": [("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670866", "SWEET STEADY 単独公演 お花見会")],
     "CUTIE STREET": [("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669981", "CUTIE STREET JAPAN ARENA TOUR 2026 -AUTUMN-")],
@@ -32,6 +34,7 @@ SEEDED_EVENT_PAGES = {
         ("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669827", "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -"),
     ],
     "FRUITS ZIPPER": [
+        (ANNX_YOKOHAMA_PIA, ANNX_YOKOHAMA_TITLE),
         ("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669209", "FRUITS ZIPPER"),
         (
             "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
@@ -47,6 +50,23 @@ SEEDED_EVENT_PAGES = {
 }
 
 VERIFIED_EVENT_PAGE_OVERRIDES = {
+    "b2670825": {
+        "title": ANNX_YOKOHAMA_TITLE,
+        "detailOffers": {
+            # Pia's bundle and the broadcaster independently give the same
+            # window (the broadcaster writes 12/7 24:00–12/21 25:00).
+            "46654": {
+                "ticketType": "最終先行", "applyStart": "2026-12-08T00:00",
+                "applyEnd": "2026-12-22T01:00", "windowEvidenceUrl": ANNX_YOKOHAMA_PIA,
+                "resultDate": "2026-12-25T18:00", "resultDeliveryNotice": "18:00頃から順次",
+            },
+            "36115": {
+                "ticketType": "3次先行", "applyStart": "2026-11-10T00:00",
+                "applyEnd": "2026-11-24T01:00", "resultDate": "2026-11-27T18:00",
+                "resultDeliveryNotice": "18:00頃から順次",
+            },
+        },
+    },
     "b2672028": {
         "title": "KAWAII LAB. 5th ANNIVERSARY TOUR",
         "detailOffers": {
@@ -72,10 +92,10 @@ VERIFIED_EVENT_PAGE_OVERRIDES = {
 SALE_HINTS = (
     "一般発売", "一般販売", "プレリザーブ", "プレイガイド", "プリセール",
     "先行", "発売前", "販売期間中", "抽選受付中", "ぴあNICOS",
-    "まもなく抽選受付", "まもなく受付", "まもなく発売", "本日発売初日",
+    "まもなく抽選受付", "近日抽選受付", "まもなく受付", "まもなく発売", "本日発売初日",
 )
 ACTIVE_HINTS = ("抽選受付中", "販売期間中", "受付中", "本日発売初日")
-UPCOMING_HINTS = ("発売前", "まもなく抽選受付", "まもなく受付", "まもなく発売")
+UPCOMING_HINTS = ("発売前", "まもなく抽選受付", "近日抽選受付", "まもなく受付", "まもなく発売")
 ENDED_HINTS = (
     "抽選受付終了", "販売終了", "予定枚数終了",
     "抽選結果発表前", "抽選結果発表中", "抽選結果発表済",
@@ -117,6 +137,16 @@ def verified_offer_override(event_override: dict | None, url: str) -> dict | Non
         return None
     lot_ids = parse_qs(parts.query).get("lotRlsCd", [])
     return by_lot.get(lot_ids[0]) if len(lot_ids) == 1 else None
+
+
+def verified_bundle_window(event: dict) -> dict | None:
+    """Accept only a reviewed bundle window for this exact sale-detail URL."""
+    for source in event.get("urls") or ():
+        override = verified_event_page_override(str(source))
+        match = verified_offer_override(override, str(event.get("url") or ""))
+        if match and match.get("windowEvidenceUrl") == source:
+            return match
+    return None
 
 
 def to_iso(match: re.Match) -> str:
@@ -238,7 +268,7 @@ def _range_from_tail(tail: str) -> tuple[str | None, str | None]:
 
 
 def sale_window(context: str) -> tuple[str | None, str | None]:
-    for token in ("まもなく抽選受付", "まもなく受付", "まもなく発売"):
+    for token in ("まもなく抽選受付", "近日抽選受付", "まもなく受付", "まもなく発売"):
         pos = context.find(token)
         if pos >= 0:
             start, end = _range_from_tail(context[pos:pos + 320])
@@ -470,6 +500,8 @@ def parse_event_page(
             "applyStart": apply_start,
             "applyEnd": apply_end,
             "resultDate": offer_override.get("resultDate") if offer_override else None,
+            **({"resultDateSource": href, "resultDeliveryNotice": offer_override["resultDeliveryNotice"]}
+               if offer_override and offer_override.get("resultDeliveryNotice") else {}),
             "paymentEnd": None,
             "eventDate": event_dates[0],
             "eventEndDate": event_dates[-1] if len(event_dates) > 1 else None,

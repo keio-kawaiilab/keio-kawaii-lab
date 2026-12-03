@@ -20,6 +20,27 @@ class DummySession:
 
 
 class HardenPiaEventsTests(unittest.TestCase):
+    def test_verified_annx_bundle_preserves_exact_midnight_window(self):
+        from audit_schedule_release import source_evidence_for_deadline
+        from update_pia_events import ANNX_YOKOHAMA_PIA, ANNX_YOKOHAMA_TITLE
+
+        lot = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46654"
+        sale = {
+            "id": "annx", "group": "FRUITS ZIPPER", "title": ANNX_YOKOHAMA_TITLE,
+            "eventDate": "2027-01-23", "sourceType": "pia", "ticketType": "最終先行",
+            "applicationStatus": "upcoming", "url": lot, "urls": [lot, ANNX_YOKOHAMA_PIA],
+        }
+        normalized, rejected = h.harden([sale], DummySession("アクセスが集中しております"))
+        self.assertFalse(rejected)
+        final, = normalized
+        self.assertEqual(("2026-12-08T00:00", "2026-12-22T01:00"),
+                         (final["applyStart"], final["applyEnd"]))
+        self.assertTrue(source_evidence_for_deadline(final))
+        self.assertFalse(source_evidence_for_deadline({**final, "applyStart": "2026-12-08T01:00"}))
+        unrelated = {**sale, "url": lot.replace("46654", "99999")}
+        other, _ = h.harden([unrelated], DummySession("アクセスが集中しております"))
+        self.assertFalse(other[0]["applicationWindowVerified"])
+
     def test_exact_period_requires_both_bounds(self):
         text = "抽選受付期間 2026/8/15(土) 11:00 ～ 2026/8/25(火) 23:59"
         self.assertEqual(

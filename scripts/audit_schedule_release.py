@@ -205,7 +205,15 @@ def future_or_active(event: dict, today: date) -> bool:
 def source_evidence_for_deadline(event: dict) -> bool:
     if is_pia(event):
         source = str(event.get("deadlineSource") or event.get("applicationWindowSource") or "")
-        return bool(event.get("deadlineVerified") is True and "t.pia.jp" in source and "ticketInformation.do" in source)
+        if event.get("deadlineVerified") is not True:
+            return False
+        if "t.pia.jp" in source and "ticketInformation.do" in source:
+            return True
+        from update_pia_events import verified_bundle_window
+        bundle = verified_bundle_window(event)
+        return bool(bundle and source == bundle["windowEvidenceUrl"]
+                    and event.get("applyStart") == bundle["applyStart"]
+                    and event.get("applyEnd") == bundle["applyEnd"])
     provider = playguide_provider(event)
     source = str(event.get("deadlineSource") or event.get("applicationWindowSource") or "")
     if provider == "lawson":

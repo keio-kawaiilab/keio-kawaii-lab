@@ -24,6 +24,8 @@ SSUGGOI_2026_FAMILY = "ssuggoi-8th-2026"
 DISASTER_RELIEF_2027_FAMILY = "disaster-relief-concert-2027"
 HIROSHIMA_2026_FAMILY = "hiroshima-continew-fes-2026"
 HIROSHIMA_KAWAIILAB_DAY = "2026-12-05"
+ANNX_YOKOHAMA_2027_FAMILY = "fruits-zipper-annx-yokohama-2027"
+ANNX_YOKOHAMA_2027_TITLE = "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ"
 UNIHARU_2027_FAMILY = "uniharu-live-2027"
 UNIHARU_2027_DAYS = {"2027-02-27": "CUTIE STREET", "2027-02-28": "CANDY TUNE"}
 
@@ -41,6 +43,11 @@ HIROSHIMA_2026_RE = re.compile(r"HIROSHIMA\s+CONTI[\s‐‑–—-]*NEW\s+FES\s*
 
 UNIHARU_2027_RE = re.compile(r"ユニ春[!！]?\s*ライブ\s*2027")
 FAMILY_PROVENANCE = {
+    ANNX_YOKOHAMA_2027_FAMILY: {
+        "correctionId": "external-annx-yokohama-2027-organizer",
+        "sourceUrl": "https://event.1242.com/events/fzannx/",
+        "organizer": "ニッポン放送",
+    },
     UNIHARU_2027_FAMILY: {
         "correctionId": "external-uniharu-live-2027-lawson-performances",
         "sourceUrl": "https://l-tike.com/leisure/mevent/?mid=770073",
@@ -112,6 +119,9 @@ def _title_text(event: dict[str, Any]) -> str:
 
 def _family(event: dict[str, Any]) -> str:
     text = _title_text(event)
+    if (event.get("group") == "FRUITS ZIPPER" and _day(event) == "2027-01-23"
+            and re.search(r"オールナイトニッポン[XＸ].{0,28}横浜アリーナ", text, re.I)):
+        return ANNX_YOKOHAMA_2027_FAMILY
     uniharu_group = UNIHARU_2027_DAYS.get(_day(event)) if UNIHARU_2027_RE.search(text) else None
     if uniharu_group and event.get("group") == uniharu_group:
         return UNIHARU_2027_FAMILY
@@ -192,6 +202,8 @@ def _candidate_titles(rows: list[dict[str, Any]], family: str) -> list[str]:
 
 
 def _canonical_title(rows: list[dict[str, Any]], family: str) -> str:
+    if family == ANNX_YOKOHAMA_2027_FAMILY:
+        return ANNX_YOKOHAMA_2027_TITLE
     if family == UNIHARU_2027_FAMILY:
         return "ユニ春！ライブ 2027 " + UNIHARU_2027_DAYS[_day(rows[0])]
     if family == HIROSHIMA_2026_FAMILY:
@@ -322,7 +334,10 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
     opened = _text(base.get("openTime")) or next((_text(row.get("openTime")) for row in rows if _text(row.get("openTime"))), "")
     venue = _text(base.get("venue")) or next((_text(row.get("venue")) for row in rows if _text(row.get("venue"))), "")
 
-    if family == UNIHARU_2027_FAMILY:
+    if family == ANNX_YOKOHAMA_2027_FAMILY:
+        opened, start, venue = "15:00", "16:30", "神奈川県 横浜アリーナ"
+        participants = ["FRUITS ZIPPER"]
+    elif family == UNIHARU_2027_FAMILY:
         opened, start, venue = "10:00", "11:15", "大阪府 ユニバーサル・スタジオ・ジャパン グラマシーパーク特設会場"
         participants = [UNIHARU_2027_DAYS[day]]
         stages = {"2027-01-20T18:00": "プレリクエスト1次先行（抽選）",
@@ -440,7 +455,7 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
             if preferred not in urls:
                 urls.append(preferred)
                 base["urls"] = urls
-        if family in {GIFT_2026_FAMILY, SSUGGOI_2026_FAMILY, DISASTER_RELIEF_2027_FAMILY}:
+        if family in {GIFT_2026_FAMILY, SSUGGOI_2026_FAMILY, DISASTER_RELIEF_2027_FAMILY, ANNX_YOKOHAMA_2027_FAMILY}:
             preferred = provenance["sourceUrl"]
             if preferred not in urls:
                 urls.append(preferred)

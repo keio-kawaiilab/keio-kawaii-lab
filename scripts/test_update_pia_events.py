@@ -33,6 +33,18 @@ class PiaParserTests(unittest.TestCase):
         self.assertEqual(p.sale_window(context), ("2026-08-15T11:00", "2026-08-23T23:59"))
         self.assertEqual(p.availability_status(context), "upcoming")
 
+    def test_annx_bundle_and_upcoming_lottery_text(self):
+        self.assertIn((p.ANNX_YOKOHAMA_PIA, p.ANNX_YOKOHAMA_TITLE),
+                      p.SEEDED_EVENT_PAGES["FRUITS ZIPPER"])
+        text = "最終先行 2027/1/23(土) 横浜アリーナ 近日抽選受付 2026/12/8(火) 0:00 ～ 2026/12/22(火) 1:00"
+        self.assertEqual("upcoming", p.availability_status(text))
+        self.assertEqual(("2026-12-08T00:00", "2026-12-22T01:00"), p.sale_window(text))
+        self.assertEqual(("2027-01-23", None), p.event_window(text))
+        bundle = p.verified_event_page_override(p.ANNX_YOKOHAMA_PIA)
+        final = p.verified_offer_override(bundle, "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46654")
+        self.assertEqual("2026-12-25T18:00", final["resultDate"])
+        self.assertEqual("18:00頃から順次", final["resultDeliveryNotice"])
+
     def test_result_phase_is_not_active(self):
         context = "プレリザーブ 2026/8/29(土) ～ 2026/12/9(水) 抽選結果発表前2026/8/11(火) 20:00 詳細はこちら"
         self.assertIsNone(p.availability_status(context))

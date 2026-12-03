@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, urlparse
 import requests
 from bs4 import BeautifulSoup
 from clean_pia_refresh import is_ticket_pia_listing
+from update_pia_events import verified_bundle_window
 
 DATA_PATH = Path("data/live-events.json")
 TICKET_HISTORY_PATH = Path("data/ticket-history.json")
@@ -291,6 +292,10 @@ def harden(events: list[dict], session: requests.Session, history: list[dict] | 
         event = repair_title_and_schedule(event, events)
         ended = str(event.get("applicationStatus") or "").strip().lower() in ENDED_STATUSES
         detail_start, detail_end, detail_deadline, detail_result, evidence_url = fetch_detail_evidence(session, event)
+
+        if not (detail_start and detail_end) and (bundle := verified_bundle_window(event)):
+            detail_start, detail_end = bundle["applyStart"], bundle["applyEnd"]
+            evidence_url = bundle["windowEvidenceUrl"]
 
         if not (detail_start and detail_end):
             history_start, history_end, history_result, history_url = history_evidence(event, history or [])

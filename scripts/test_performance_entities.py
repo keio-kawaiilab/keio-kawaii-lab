@@ -13,6 +13,28 @@ from normalize_external_event_public_view import normalize_public_events
 
 
 class PerformanceEntitiesTest(unittest.TestCase):
+    def test_annx_same_day_external_rounds_join_one_performance(self):
+        title = "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ"
+        base = {"group": "FRUITS ZIPPER", "title": title, "eventDate": "2027-01-23",
+                "venue": "横浜アリーナ", "eventScope": "external", "startTime": "16:30"}
+        rows = [
+            {**base, "id": "schedule", "ticketType": "現在受付なし"},
+            {**base, "id": "final", "sourceType": "pia", "ticketType": "最終先行",
+             "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46654",
+             "applyStart": "2026-12-08T00:00", "applyEnd": "2026-12-22T01:00"},
+            {**base, "id": "third", "sourceType": "pia", "ticketType": "3次先行",
+             "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=36115",
+             "applyStart": "2026-11-10T00:00", "applyEnd": "2026-11-24T01:00"},
+            {**base, "id": "unrelated", "eventDate": "2027-01-24"},
+        ]
+        result, _ = normalize_public_events(rows)
+        self.assertEqual(2, len(result))
+        first, unrelated = result
+        self.assertEqual("unrelated", unrelated["id"])
+        self.assertEqual("external", first["eventScope"])
+        self.assertEqual("https://event.1242.com/events/fzannx/", first["url"])
+        self.assertEqual(["最終先行", "3次先行"], [a["ticketType"] for a in first["offers"]])
+
     def test_verified_gift_group_rows_collapse_by_official_day(self):
         candy = {
             "id": "gift-candy", "group": "CANDY TUNE",
