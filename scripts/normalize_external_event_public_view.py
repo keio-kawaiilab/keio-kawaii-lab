@@ -22,6 +22,8 @@ CHIKAPPA_2026_FAMILY = "chikappa-2026"
 GIFT_2026_FAMILY = "gift-idol-2026"
 SSUGGOI_2026_FAMILY = "ssuggoi-8th-2026"
 DISASTER_RELIEF_2027_FAMILY = "disaster-relief-concert-2027"
+HIROSHIMA_2026_FAMILY = "hiroshima-continew-fes-2026"
+HIROSHIMA_KAWAIILAB_DAY = "2026-12-05"
 
 KAWACOLLE_RE = re.compile(r"(?:KAWAII\s*LAB\.?\s*)?COLLECTION\s+produced\s+by\s+TGC", re.I)
 LIVE_OR_TREAT_RE = re.compile(r"FM(?:大阪|\s*OSAKA).*Live\s*or\s*Treat\s*2026", re.I)
@@ -33,8 +35,14 @@ GIFT_2026_RE = re.compile(r"GIFT\s*[〜~～-]*\s*Girls\s+Idol\s+Festival\s+Tokyo
 SSUGGOI_2026_RE = re.compile(r"ッスッゴイライブ\s*-?\s*8th\s+Anniv(?:ersary|arsry)\s+SP", re.I)
 DISASTER_RELIEF_2027_RE = re.compile(r"(?:日本)?災害支援基金\s*コンサート", re.I)
 ANNOUNCEMENT_RE = re.compile(r"開催決定|出演決定|受付開始|抽選受付|お知らせ", re.I)
+HIROSHIMA_2026_RE = re.compile(r"HIROSHIMA\s+CONTI[\s‐‑–—-]*NEW\s+FES\s*2026", re.I)
 
 FAMILY_PROVENANCE = {
+    HIROSHIMA_2026_FAMILY: {
+        "correctionId": "external-hiroshima-continew-fes-2026-performer-day",
+        "sourceUrl": "https://hiroshima-continew.com/music/",
+        "organizer": "HIROSHIMA CONTI-NeW FeS実行委員会",
+    },
     KAWACOLLE_FAMILY: {
         "correctionId": "P2-external-kawacolle-tgc",
         "sourceUrl": "https://tgc.girlswalker.com/kawacolle/",
@@ -96,6 +104,8 @@ def _title_text(event: dict[str, Any]) -> str:
 
 def _family(event: dict[str, Any]) -> str:
     text = _title_text(event)
+    if HIROSHIMA_2026_RE.search(text):
+        return HIROSHIMA_2026_FAMILY
     if KAWACOLLE_RE.search(text):
         return KAWACOLLE_FAMILY
     if LIVE_OR_TREAT_RE.search(text):
@@ -152,6 +162,7 @@ def _merge_unique(values: list[Any]) -> list[str]:
 def _candidate_titles(rows: list[dict[str, Any]], family: str) -> list[str]:
     candidates: list[str] = []
     matcher = {
+        HIROSHIMA_2026_FAMILY: HIROSHIMA_2026_RE,
         KAWACOLLE_FAMILY: KAWACOLLE_RE,
         LIVE_OR_TREAT_FAMILY: LIVE_OR_TREAT_RE,
         TGC_TOYAMA_FAMILY: TGC_TOYAMA_RE,
@@ -169,6 +180,8 @@ def _candidate_titles(rows: list[dict[str, Any]], family: str) -> list[str]:
 
 
 def _canonical_title(rows: list[dict[str, Any]], family: str) -> str:
+    if family == HIROSHIMA_2026_FAMILY:
+        return "HIROSHIMA CONTI-NeW FeS 2026"
     candidates = _candidate_titles(rows, family)
     if not candidates:
         return _text(rows[0].get("eventTitle") or rows[0].get("displayTitle") or rows[0].get("title"))
@@ -217,7 +230,17 @@ def _prefer_offer_url(current: str, candidate: str, family: str) -> str:
     return current
 
 
+def _hiroshima_second_day_url(value: Any) -> bool:
+    # The Lawson event-series link includes both dates, but this purchase
+    # deep link selects the Sunday-only performance with none of our acts.
+    url = _text(value)
+    return "l-tike.com/order/" in url and re.search(r"[?&]gScheduleNo=2(?:&|$)", url) is not None
+
+
 def _merged_offers(rows: list[dict[str, Any]], family: str) -> list[dict[str, Any]]:
+    def wrong_hiroshima_day(offer: dict[str, Any]) -> bool:
+        return family == HIROSHIMA_2026_FAMILY and _hiroshima_second_day_url(offer.get("url"))
+
     merged: dict[tuple[str, ...], dict[str, Any]] = {}
     order: list[tuple[str, ...]] = []
     for row in rows:
@@ -227,6 +250,8 @@ def _merged_offers(rows: list[dict[str, Any]], family: str) -> list[dict[str, An
             if generated is not None:
                 offers.append(generated)
         for offer in offers:
+            if wrong_hiroshima_day(offer):
+                continue
             marker = _offer_marker(offer)
             if marker not in merged:
                 merged[marker] = offer
@@ -283,6 +308,10 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
     opened = _text(base.get("openTime")) or next((_text(row.get("openTime")) for row in rows if _text(row.get("openTime"))), "")
     venue = _text(base.get("venue")) or next((_text(row.get("venue")) for row in rows if _text(row.get("venue"))), "")
 
+    if family == HIROSHIMA_2026_FAMILY:
+        day, opened, start, venue = HIROSHIMA_KAWAIILAB_DAY, "09:30", "11:00", "広島県 広島グリーンアリーナ"
+        participants = ["FRUITS ZIPPER", "CUTIE STREET", "MORE STAR"]
+
     if family == TGC_TOYAMA_FAMILY:
         day = "2026-11-21"
         opened = "12:30"
@@ -335,6 +364,8 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
     )
     public_ids = _merge_unique([row.get("id") for row in rows])
     urls = _merge_unique([value for row in rows for value in _event_urls(row)])
+    if family == HIROSHIMA_2026_FAMILY:
+        urls = _merge_unique([provenance["sourceUrl"], *[url for url in urls if not _hiroshima_second_day_url(url)]])
 
     for field in TOP_LEVEL_TICKET_FIELDS:
         base.pop(field, None)
@@ -395,7 +426,7 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
         base["eventTitle"] = title
         base["displayTitle"] = title
 
-    if family in {KAWACOLLE_FAMILY, TGC_TOYAMA_FAMILY, CHIKAPPA_2026_FAMILY, GIFT_2026_FAMILY, DISASTER_RELIEF_2027_FAMILY}:
+    if family in {KAWACOLLE_FAMILY, TGC_TOYAMA_FAMILY, CHIKAPPA_2026_FAMILY, GIFT_2026_FAMILY, DISASTER_RELIEF_2027_FAMILY, HIROSHIMA_2026_FAMILY}:
         base["group"] = "KAWAII LAB.合同"
         base["participants"] = participants
     elif family == SSUGGOI_2026_FAMILY:
@@ -431,6 +462,9 @@ def _mark_raw_external(events: list[dict[str, Any]]) -> tuple[list[dict[str, Any
 
 def normalize_public_events(events: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, int]]:
     rows = [deepcopy(event) for event in events if isinstance(event, dict)]
+    # A festival-wide sales listing is not evidence that all billed artists
+    # appear on both dates. Keep 2-day passes on the verified appearance day.
+    rows = [row for row in rows if not (_family(row) == HIROSHIMA_2026_FAMILY and _day(row) == "2026-12-06")]
     buckets: dict[tuple[str, str], list[int]] = {}
     for index, row in enumerate(rows):
         family = _family(row)
@@ -506,6 +540,16 @@ def _replace_static_cards(page: str) -> str:
 
 
 def _validate_known_public_events(events: list[dict[str, Any]]) -> None:
+    hiroshima = [event for event in events if _family(event) == HIROSHIMA_2026_FAMILY]
+    if hiroshima:
+        expected = {"FRUITS ZIPPER", "CUTIE STREET", "MORE STAR"}
+        if len(hiroshima) != 1 or _day(hiroshima[0]) != HIROSHIMA_KAWAIILAB_DAY:
+            raise RuntimeError("Hiroshima CONTI-NeW FeS must have one card on the verified artist day")
+        if set(hiroshima[0].get("participants") or []) != expected:
+            raise RuntimeError("Hiroshima CONTI-NeW FeS has incorrect KAWAII LAB. participants")
+        if any(_hiroshima_second_day_url(offer.get("url")) for offer in hiroshima[0].get("offers") or []):
+            raise RuntimeError("Hiroshima CONTI-NeW FeS links to the wrong ticket date")
+
     kawacolle = [
         event for event in events
         if _family(event) == KAWACOLLE_FAMILY and _day(event) == "2026-10-12"
