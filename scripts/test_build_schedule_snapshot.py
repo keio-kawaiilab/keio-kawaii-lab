@@ -22,6 +22,24 @@ class ScheduleSnapshotTests(unittest.TestCase):
         card = b.build_card(event, datetime(2026, 12, 2, 18, 0, tzinfo=b.JST))
         self.assertIn("<b>配信日時</b>2026/12/7 ／ 開始 18:00", card)
 
+    def test_special_with_archived_windows_keeps_published_participation_details(self):
+        event = {
+            "group": "CUTIE STREET", "title": "大特典会", "eventDate": "2026-12-06",
+            "venue": "インテックス大阪 3号館", "eventCategory": "large-benefit",
+            "ticketType": "現在受付なし", "specialDetailsStatus": "awaiting-details",
+            "url": "https://cutiestreet.asobisystem.com/news/detail/96353",
+        }
+        now = datetime(2026, 12, 4, 6, 0, tzinfo=b.JST)
+        thin = b.build_card(event, now)
+        self.assertIn("新規受付の詳細は公式発表をご確認ください。", thin)
+        rich = b.build_card({
+            **event, "deadlineVerified": True, "purchaseMethod": "対象商品を購入",
+            "ticketIssueMethod": "購入者に電子参加券を付与",
+        }, now)
+        self.assertIn("現在、掲載中の新規受付はありません。", rich)
+        self.assertIn("購入者に電子参加券を付与", rich)
+        self.assertNotIn("開催日と会場のみ", rich)
+
     def test_external_co_performer_does_not_turn_single_group_into_joint(self):
         patched = shell.install_external_participant_merge(
             shell.EXTERNAL_PARTICIPANTS_LEGACY

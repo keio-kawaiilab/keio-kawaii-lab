@@ -372,8 +372,15 @@ def build_card(event: dict, now=None) -> str:
         if event.get("ticketName"):
             detail.append(f'<div><b>必要な整理券・参加券</b>{esc(event["ticketName"])}</div>')
         detail.append('</div>')
-        if event.get("specialDetailsStatus") == "awaiting-details":
-            detail.append('<p class="special-method"><b>受付情報：</b>公式の詳細発表待ちです。開催日と会場のみ確認済みです。</p>')
+        if event.get("specialDetailsStatus") == "awaiting-details" and not offer_rows:
+            # The release guard may keep a schedule-only record after verified
+            # purchase windows are archived. Don't claim its published
+            # participation details are still unannounced.
+            if event.get("deadlineVerified") is True and event.get("purchaseMethod") and event.get("ticketIssueMethod"):
+                reception_note = "現在、掲載中の新規受付はありません。参加方法は下記をご確認ください。"
+            else:
+                reception_note = "新規受付の詳細は公式発表をご確認ください。"
+            detail.append(f'<p class="special-method"><b>受付情報：</b>{reception_note}</p>')
         if event.get("purchaseMethod"):
             detail.append(f'<p class="special-method"><b>参加方法：</b>{esc(event["purchaseMethod"])}</p>')
         if event.get("ticketIssueMethod"):
