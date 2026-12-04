@@ -39,6 +39,25 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_osaka_benefit_onsite_lottery_is_separate_from_admission(self):
+        osaka = {
+            "id": "osaka", "group": "CUTIE STREET", "eventDate": "2026-12-06",
+            "eventCategory": "large-benefit",
+            "url": "https://cutiestreet.asobisystem.com/news/detail/96353",
+            "parts": [{"part": "第1部", "start": "10:00"}], "ticketType": "現在受付なし",
+        }
+        other_day = {**osaka, "id": "other-day", "eventDate": "2026-12-05"}
+        corrected, _ = apply_known_corrections([osaka, other_day])
+        result = next(row for row in corrected if row["id"] == "osaka")
+        self.assertEqual(osaka["parts"], result["parts"])
+        self.assertEqual("現在受付なし", result["ticketType"])
+        offer, = result["offers"]
+        self.assertIn("参加券不要", offer["ticketType"])
+        self.assertEqual(("2026-12-06T10:00", "2026-12-06T18:30"),
+                         (offer["applyStart"], offer["applyEnd"]))
+        self.assertFalse(next(row for row in corrected if row["id"] == "other-day").get("offers"))
+        self.assertEqual(corrected, apply_known_corrections(corrected)[0])
+
     def test_more_star_match_counter_sale_does_not_change_artist_time(self):
         performance = {
             "id": "more-star-fctokyo", "group": "MORE STAR", "eventDate": "2026-12-04",

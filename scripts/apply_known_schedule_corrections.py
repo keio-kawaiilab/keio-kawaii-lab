@@ -3857,6 +3857,38 @@ def apply_known_corrections(
             if sale != before:
                 report["fifthTourPiaRoundsCorrected"] += 1
 
+    # The on-site purchase lottery is open without a main benefit ticket.
+    # Attach it to the verified Osaka occurrence without changing its six parts.
+    lottery_source = "https://cutiestreet.asobisystem.com/news/detail/98516"
+    lottery_id = "cutie-osaka-20261206-onsite-cd-lottery"
+    osaka_sources = {
+        "https://cutiestreet.asobisystem.com/news/detail/96353",
+        "https://cutiestreet.asobisystem.com/live_information/detail/46743",
+    }
+    report["cutieOsakaOnsiteLotteryOffersAdded"] = 0
+    for event in out:
+        if (event.get("group") != "CUTIE STREET" or _day(event) != "2026-12-06"
+                or event.get("eventCategory") != "large-benefit"
+                or not (osaka_sources & set(_urls(event)))):
+            continue
+        offers = event.get("offers") or []
+        if not any(isinstance(offer, dict) and (
+            offer.get("sourceRowId") == lottery_id or offer.get("url") == lottery_source
+        ) for offer in offers):
+            event["offers"] = [*offers, {
+                "sourceRowId": lottery_id, "provider": "official", "ticketProvider": "official",
+                "ticketType": "会場CD購入・特別抽選（大特典会の参加券不要・販売時間は予定）",
+                "url": lottery_source, "urls": [lottery_source],
+                "applyStart": "2026-12-06T10:00", "applyEnd": "2026-12-06T18:30",
+                "applicationWindowVerified": True, "applicationWindowSource": lottery_source,
+                "deadlineVerified": True, "deadlineSource": lottery_source,
+                "sourceType": "official", "primarySource": "official",
+                "purchaseMethod": "会場の抽選会ブースで対象CDを購入",
+                "ticketName": "S賞：TikTok撮影会（第3部または第6部終了後に実施予定）",
+            }]
+            report["cutieOsakaOnsiteLotteryOffersAdded"] += 1
+        event["applicationDisplayMode"] = "offers"
+
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
 
     out, removed, removed_ids = _dedupe_ticket_rows(out)
