@@ -2487,6 +2487,25 @@ class December4VerifiedOffersTest(unittest.TestCase):
         self.assertEqual((rows, 0), reconcile(rows))
 
 
+    def test_korea_keeps_one_occurrence_and_distinct_seller_windows(self):
+        from apply_known_schedule_corrections import _attach_cutie_korea_ticket_offers as attach
+        row = {"id": "korea", "group": "CUTIE STREET", "eventDate": "2027-01-23", "venue": "KINTEX Hall 9A",
+               "url": "https://cutiestreet.asobisystem.com/live_information/detail/42855", "eventScope": "kawaii-lab"}
+        local = dict(row, id="other", url="https://cutiestreet.asobisystem.com/live_information/detail/42856")
+        self.assertEqual(1, attach([row, local]))
+        self.assertEqual("18:00", row["startTime"])
+        self.assertNotIn("openTime", row)
+        self.assertNotIn("offers", local)
+        offers = {o["sourceRowId"].removeprefix("cutie-korea-20270123-"): o for o in row["offers"]}
+        self.assertEqual(4, len(offers))
+        self.assertEqual("2027-01-22T11:00", offers["melon-general"]["applyEnd"])
+        self.assertIn("prodId=213705", offers["melon-general"]["deadlineSource"])
+        self.assertEqual("2026-08-13T19:00", offers["weverse-fc-lottery"]["resultDate"])
+        self.assertEqual("2026-08-23T23:59", offers["melon-fc-sale"]["applyEnd"])
+        self.assertEqual("2026-09-15T23:59", offers["jtb-ticket-package"]["paymentEnd"])
+        self.assertEqual(0, attach([row, local]))
+
+
 
 if __name__ == "__main__":
     unittest.main()

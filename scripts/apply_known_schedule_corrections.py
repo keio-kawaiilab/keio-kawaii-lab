@@ -2487,6 +2487,60 @@ def _reconcile_candy_fukuyama_birthday_offers(events: list[dict]) -> tuple[list[
     return out, changes
 
 
+def _attach_cutie_korea_ticket_offers(events: list[dict]) -> int:
+    """Apply the authoritative Korean sale notices to the exact official occurrence."""
+    day = "2027-01-23"
+    anchor = "https://cutiestreet.asobisystem.com/live_information/detail/42855"
+    article = "https://cutiestreet.asobisystem.com/news/detail/86456"
+    weverse = "https://weverse.io/kawaii_lab/notice/37857"
+    guide = "https://weverse.io/kawaii_lab/notice/37858"
+    melon = "https://ticket.melon.com/performance/index.htm?prodId=213705"
+    global_melon = "https://tkglobal.melon.com/performance/index.htm?langCd=EN&prodId=213705"
+    jtb = "https://www.jtb.co.jp/entertainment/tour/2027/cutiestreet_sel/tkt.php"
+    # Korea and Japan share UTC+09:00. Melon explicitly gives a booking
+    # cutoff of 11:00 the day before, not just a cancellation deadline.
+    facts = (
+        ("weverse-fc-lottery", "グローバルFC先行参加抽選", "Weverse", weverse, article, article,
+         "2026-08-04T18:00", "2026-08-09T23:59", "2026-08-13T19:00", None),
+        ("melon-fc-sale", "グローバルFC先行販売（抽選当選・事前認証済みの方）",
+         "Melon Ticket", melon, article, article, "2026-08-21T20:00", "2026-08-23T23:59", None, None),
+        ("melon-general", "一般発売（先着）", "Melon Ticket", melon, article, melon,
+         "2026-08-24T20:00", "2027-01-22T11:00", None, None),
+        ("jtb-ticket-package", "JTBチケット付きツアー抽選（グループFC会員）", "JTB", jtb, jtb, jtb,
+         "2026-08-28T12:00", "2026-09-06T23:59", "2026-09-10T12:00", "2026-09-15T23:59"),
+    )
+    changes = 0
+    for row in events:
+        if row.get("group") != "CUTIE STREET" or _day(row) != day or anchor not in _urls(row):
+            continue
+        before = deepcopy(row)
+        row["startTime"] = "18:00"
+        row["schedule"] = [{"date": day, "venue": row.get("venue"), "startTime": "18:00"}]
+        row["performanceFactSources"] = list(dict.fromkeys([*(row.get("performanceFactSources") or []), article, melon]))
+        known = {f"cutie-korea-20270123-{fact[0]}" for fact in facts}
+        current = [o for o in row.get("offers") or [] if isinstance(o, dict)]
+        past_states = {o.get("sourceRowId"): o.get("applicationStatus") for o in current}
+        row["offers"] = [o for o in current if o.get("sourceRowId") not in known]
+        for suffix, label, provider, url, source, deadline, begin, end, result, pay_by in facts:
+            ident = f"cutie-korea-20270123-{suffix}"
+            status = past_states.get(ident)
+            row["offers"].append({
+                "sourceRowId": ident, "ticketType": label, "ticketProvider": provider,
+                "provider": "official", "sourceType": "official", "primarySource": "official",
+                "url": url, "urls": list(dict.fromkeys([url, source, *([global_melon, guide] if url == melon else [])])),
+                "applyStart": begin, "applyEnd": end,
+                "applicationWindowVerified": True, "deadlineVerified": True,
+                "applicationWindowSource": source, "deadlineSource": deadline,
+                **({"applicationStatus": status} if status in {"closed", "sold_out", "sold-out"} else {}),
+                **({"resultDate": result, "resultDateSource": source} if result else {}),
+                **({"paymentEnd": pay_by, "paymentEndSource": source} if pay_by else {}),
+            })
+        row["applicationDisplayMode"] = "offers"
+        if row != before:
+            changes += 1
+    return changes
+
+
 def _attach_countdown_japan_2627_resale(events: list[dict]) -> int:
     """Apply the promoter's festival-wide resale only to verified artist dates."""
     source = "https://countdownjapan.jp/2627/news/5987/"
@@ -4135,6 +4189,7 @@ def apply_known_corrections(
     report["candyTokyoPiaGeneralClosureReconciled"] = candy_general_closed
     out, fukuyama_offers = _reconcile_candy_fukuyama_birthday_offers(out)
     report["candyFukuyamaBirthdayOffersReconciled"] = fukuyama_offers
+    report["cutieKoreaTicketOffersAttached"] = _attach_cutie_korea_ticket_offers(out)
 
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
 
