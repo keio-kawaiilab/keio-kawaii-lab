@@ -28,6 +28,37 @@ class ContinuousDiscoveryTests(unittest.TestCase):
         self.assertIsNone(review)
         self.assertEqual("index-only", status)
 
+    def test_article_retries_a_gateway_error_only_once(self):
+        candidate = discovery.parser.Candidate(
+            "SWEET STEADY", "会員証のお知らせ",
+            "https://sweetsteady.asobisystem.com/news/detail/94087",
+        )
+
+        def response(status, text=""):
+            value = discovery.requests.Response()
+            value.status_code = status
+            value.url = candidate.url
+            value._content = text.encode("utf-8")
+            value.encoding = "utf-8"
+            return value
+
+        ok = response(200, "<h1>会員証のお知らせ</h1>")
+        with patch.object(discovery.time, "sleep") as sleep, patch.object(
+            discovery.requests.Session, "get", side_effect=[response(502), ok],
+        ) as get:
+            self.assertEqual(([], None, "irrelevant"), discovery.read_candidate(candidate, {}, {}))
+        self.assertEqual(2, get.call_count)
+        sleep.assert_called_once_with(0.5)
+
+        for statuses, attempts in (([502, 503], 2), ([404], 1), ([429], 1)):
+            with self.subTest(statuses=statuses), patch.object(discovery.time, "sleep"), patch.object(
+                discovery.requests.Session, "get", side_effect=[response(code) for code in statuses],
+            ) as get:
+                with self.assertRaises(discovery.requests.HTTPError) as failed:
+                    discovery.read_candidate(candidate, {}, {})
+                self.assertEqual(statuses[-1], failed.exception.response.status_code)
+                self.assertEqual(attempts, get.call_count)
+
     def test_schedule_day_is_not_the_year_of_its_prior_year_ticket_window(self):
         candidate = discovery.parser.Candidate(
             "FRUITS ZIPPER", "カワコレTGC静岡",

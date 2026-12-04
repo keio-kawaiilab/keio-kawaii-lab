@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
@@ -20,6 +21,7 @@ import update_live_events as parser
 import update_live_events_v2 as retention
 
 WORKERS = 24
+TRANSIENT_ARTICLE_HTTP = {502, 503, 504}
 SALE_RE = re.compile(r"一般(?:発売|販売)|当日券|リセール")
 RETRACTED_SOURCES_PATH = "data/retracted-ticket-sources.json"
 FRUITS_ROLLING_TICKET_SUMMARY = "https://fruitszipper.asobisystem.com/news/detail/43696"
@@ -889,7 +891,16 @@ def read_candidate(candidate, existing, headers):
     with requests.Session() as session:
         session.headers.update(headers)
         response = session.get(candidate.url, timeout=18)
-        response.raise_for_status()
+        try:
+            response.raise_for_status()
+        except requests.HTTPError as exc:
+            if exc.response is None or exc.response.status_code not in TRANSIENT_ARTICLE_HTTP:
+                raise
+            # Retry one upstream gateway failure on this article only. Leave a
+            # second failure visible to collection health and retain old data.
+            time.sleep(0.5)
+            response = session.get(candidate.url, timeout=18)
+            response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
     soup = soup.select_one(".section--detail") or soup
     for node in soup.select("header, footer, nav, script, style"):
