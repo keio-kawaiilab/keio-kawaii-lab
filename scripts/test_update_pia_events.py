@@ -1,3 +1,4 @@
+from datetime import date
 import unittest
 
 import update_pia_events as p
@@ -153,6 +154,20 @@ class PiaParserTests(unittest.TestCase):
                 "startTime": "18:30",
             }],
         )
+
+    def test_follows_incomplete_promoter_general_sale_exact_pia_link(self):
+        anchor = {"group": "CANDY TUNE", "title": "福山梨乃 生誕祭 2026", "eventDate": "2026-12-16",
+                  "sourceChannel": "promoter-general-sale", "ticketType": "一般発売",
+                  "ticketProvider": "pia", "applyStart": "2026-11-15T10:00",
+                  "urls": ["https://t.pia.jp/", "https://t.pia.jp/pia/event/event.do?eventCd=2637488&tid=abc"]}
+        suspect = dict(anchor, urls=["https://t.pia.jp.example.com/pia/event/event.do?eventCd=9999999"])
+        complete = dict(anchor, applyEnd="2026-12-10T23:59",
+                        urls=["https://t.pia.jp/pia/event/event.do?eventCd=9999997"])
+        expired = dict(anchor, eventDate="2026-12-03", urls=["https://t.pia.jp/pia/event/event.do?eventCd=9999998"])
+        self.assertEqual({"CANDY TUNE": [("https://t.pia.jp/pia/event/event.do?eventCd=2637488",
+                                         "福山梨乃 生誕祭 2026")]},
+                         p.linked_pia_event_pages([anchor, suspect, complete, expired, anchor], date(2026, 12, 4)))
+
 
 
 if __name__ == "__main__":

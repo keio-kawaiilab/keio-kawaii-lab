@@ -2467,6 +2467,26 @@ class December4VerifiedOffersTest(unittest.TestCase):
         self.assertEqual((rows, 0), update(rows))
 
 
+    def test_fukuyama_deadline_and_earlier_rounds_are_separate(self):
+        from apply_known_schedule_corrections import _reconcile_candy_fukuyama_birthday_offers as reconcile
+
+        promoter = {"id": "old", "group": "CANDY TUNE", "title": "福山梨乃 生誕祭",
+                    "eventDate": "2026-12-16", "url": "https://red-hot.ne.jp/play/detail.php?pid=py28763",
+                    "ticketProvider": "pia", "ticketType": "一般発売", "applyStart": "2026-11-15T10:00"}
+        other = dict(promoter, id="other", eventDate="2026-12-17")
+        rows, n = reconcile([promoter, other])
+        self.assertEqual(5, n)
+        self.assertNotIn(promoter, rows)
+        self.assertIn(other, rows)
+        offers = {r["ticketType"]: r for r in rows if r is not other}
+        self.assertEqual("2026-12-10T23:59", offers["一般発売"]["applyEnd"])
+        self.assertEqual("2026-11-07T20:00", offers["プレリザーブ"]["resultDate"])
+        self.assertEqual("2026-11-16T23:59", offers["アップグレード抽選"]["applyEnd"])
+        self.assertEqual("2026-10-22T23:59", offers["KAWAII LAB. FC先行"]["applyEnd"])
+        self.assertEqual("2026-10-14T23:59", offers["FC先行"]["applyEnd"])
+        self.assertEqual((rows, 0), reconcile(rows))
+
+
 
 if __name__ == "__main__":
     unittest.main()

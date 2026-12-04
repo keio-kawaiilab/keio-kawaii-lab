@@ -546,6 +546,46 @@ def discover_event_pages(session: requests.Session, group: str, artist_url: str)
     return list(found.items())
 
 
+def linked_pia_event_pages(existing: list[dict], today) -> dict[str, list[tuple[str, str]]]:
+    """Follow explicit Pia event links on incomplete upcoming promoter offers.
+
+    Artist index pages omit some member solo shows. Look at already-linked
+    exact event pages first; do not crawl provider home pages or fan links.
+    The bounded list keeps the scheduled collector within its time budget.
+    """
+    out: dict[str, list[tuple[str, str]]] = {}
+    seen: set[str] = set()
+    for event in sorted(existing, key=lambda row: str(row.get("eventDate") or "")):
+        group = str(event.get("group") or "")
+        day = str(event.get("eventDate") or "")[:10]
+        title = norm(event.get("eventTitle") or event.get("title"))
+        if (group not in ARTIST_URLS or not day or day < today.isoformat() or not title
+                or event.get("sourceChannel") != "promoter-general-sale"
+                or event.get("ticketProvider") != "pia" or "一般" not in str(event.get("ticketType") or "")
+                or not event.get("applyStart") or event.get("applyEnd")
+                or event.get("soldOutObserved") or event.get("applicationStatus") in {"ended", "closed", "sold_out"}):
+            continue
+        for value in [event.get("url"), *(event.get("urls") or [])]:
+            url = canonical_url(str(value or ""))
+            parts = urlsplit(url)
+            if parts.scheme != "https" or parts.netloc != "t.pia.jp" or parts.path != "/pia/event/event.do":
+                continue
+            params = parse_qs(parts.query)
+            element = params.get("eventCd") or params.get("eventBundleCd") or []
+            if len(element) != 1 or not re.fullmatch(r"(?:b)?[0-9]{7}", element[0]):
+                continue
+            key = "eventCd" if "eventCd" in params else "eventBundleCd"
+            target_url = f"{PIA_BASE}/pia/event/event.do?{key}={element[0]}"
+            if target_url in seen:
+                continue
+            out.setdefault(group, []).append((target_url, title))
+            seen.add(target_url)
+            break
+        if len(seen) >= 5:
+            break
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Merge active public Ticket Pia sales into the calendar.")
     parser.add_argument("--check", action="store_true")
@@ -567,6 +607,7 @@ def main() -> int:
     succeeded: set[str] = set()
     failures: list[str] = []
     discovered = 0
+    linked_pages = linked_pia_event_pages(existing, today)
 
     for group, artist_url in ARTIST_URLS.items():
         pages: list[tuple[str, str]] = list(SEEDED_EVENT_PAGES.get(group, []))
@@ -584,7 +625,7 @@ def main() -> int:
 
         unique_pages = []
         page_seen = set()
-        for event_url, fallback in pages:
+        for event_url, fallback in [*linked_pages.get(group, []), *pages]:
             event_url = canonical_url(event_url)
             if event_url in page_seen:
                 continue

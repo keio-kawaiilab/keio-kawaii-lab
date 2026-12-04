@@ -2421,6 +2421,72 @@ def _reconcile_candy_tokyo_ended_general_sales(events: list[dict]) -> tuple[list
     return out, changes
 
 
+def _reconcile_candy_fukuyama_birthday_offers(events: list[dict]) -> tuple[list[dict], int]:
+    """Keep the verified rounds distinct even if Pia discovery is delayed."""
+    group = "CANDY TUNE"
+    title = "CANDY TUNE 福山梨乃 生誕祭 2026"
+    day = "2026-12-16"
+    venue = "東京都 SGCホール有明"
+    organizer = "https://red-hot.ne.jp/play/detail.php?pid=py28763"
+    pia_event = "https://t.pia.jp/pia/event/event.do?eventCd=2637488"
+    direct = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2637488&rlsCd=001"
+    central = "https://kawaiilab.asobisystem.com/news/detail/92964"
+    official = "https://candytune.asobisystem.com"
+    schedule = official + "/live_information/detail/45890"
+    facts = (
+        ("group-fc", "FC先行", official + "/news/detail/92279", "2026-10-10T18:00", "2026-10-14T23:59", None),
+        ("central-fc", "KAWAII LAB. FC先行", central, "2026-10-17T18:00", "2026-10-22T23:59", None),
+        ("pia-presale", "プレリザーブ", "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30732",
+         "2026-10-28T12:00", "2026-11-03T23:59", "2026-11-07T20:00"),
+        ("upgrade", "アップグレード抽選", official + "/news/detail/95730",
+         "2026-11-10T18:00", "2026-11-16T23:59", None),
+        ("pia-general", "一般発売", direct, "2026-11-15T10:00", "2026-12-10T23:59", None),
+    )
+    matching = [row for row in events if row.get("group") == group and _day(row) == day
+                and "福山梨乃" in str(row.get("eventTitle") or row.get("title") or "")]
+    if not any({organizer, schedule, direct}.intersection(_urls(row)) for row in matching):
+        return events, 0
+    out = list(events)
+    changes = 0
+    for suffix, label, url, begin, end, result in facts:
+        ident = "candy-fukuyama-20261216-" + suffix
+        is_pia = suffix.startswith("pia-")
+        old = [row for row in matching if row.get("id") == ident or (
+            row.get("applyStart") == begin
+            and (row.get("url") == url or (suffix == "pia-general" and row.get("url") == organizer
+                 and row.get("ticketType") == "一般発売" and row.get("ticketProvider") == "pia"))
+        )]
+        status = next((row.get("applicationStatus") or "sold_out" for row in old if row.get("soldOutObserved")
+                       or row.get("applicationStatus") in {"closed", "sold_out", "sold-out"}), None)
+        # Do not propagate alternate FC or upgrade article links mixed into
+        # the old aggregate across rounds. Keep each offer's own evidence.
+        urls = [url, organizer, pia_event, schedule] if suffix == "pia-general" else [url, schedule]
+        row = {
+            "id": ident, "group": group, "title": title, "eventTitle": title,
+            "eventDate": day, "eventDates": [day], "eventCount": 1, "venue": venue,
+            "openTime": "17:30", "startTime": "19:00",
+            "schedule": [{"date": day, "venue": venue, "openTime": "17:30", "startTime": "19:00"}],
+            "eventScope": "kawaii-lab", "sourceType": "pia" if is_pia else "official",
+            "primarySource": "pia" if is_pia else "official", "sourceChannel": "known-official-correction",
+            "ticketType": label, **({"ticketProvider": "pia"} if is_pia else {}),
+            "url": url, "urls": urls, "applyStart": begin, "applyEnd": end,
+            "applicationWindowVerified": True, "deadlineVerified": True,
+            "applicationWindowSource": url, "deadlineSource": url,
+            **({"applicationStatus": status, "soldOutObserved": True} if status else {}),
+            **({"resultDate": result, "resultDateSource": url, "resultDeliveryNotice": "20:00頃から順次"}
+               if result else {}),
+        }
+        if old == [row]:
+            continue
+        if old:
+            first = next(i for i, record in enumerate(out) if record in old)
+            out = [row if i == first else record for i, record in enumerate(out) if i == first or record not in old]
+        else:
+            out.append(row)
+        changes += 1
+    return out, changes
+
+
 def _attach_countdown_japan_2627_resale(events: list[dict]) -> int:
     """Apply the promoter's festival-wide resale only to verified artist dates."""
     source = "https://countdownjapan.jp/2627/news/5987/"
@@ -4067,6 +4133,8 @@ def apply_known_corrections(
 
     out, candy_general_closed = _reconcile_candy_tokyo_ended_general_sales(out)
     report["candyTokyoPiaGeneralClosureReconciled"] = candy_general_closed
+    out, fukuyama_offers = _reconcile_candy_fukuyama_birthday_offers(out)
+    report["candyFukuyamaBirthdayOffersReconciled"] = fukuyama_offers
 
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
 
