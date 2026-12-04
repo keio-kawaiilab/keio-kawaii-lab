@@ -1,15 +1,14 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-04T19:15:52.802329+09:00",
-  "candidateUpdatedAt": "2026-12-04T19:15:52+09:00",
-  "previousEventCount": 206,
-  "candidateEventCount": 204,
-  "protectedPreviousCount": 191,
+  "generatedAt": "2026-12-04T19:31:11.282541+09:00",
+  "candidateUpdatedAt": "2026-12-04T19:31:10+09:00",
+  "previousEventCount": 204,
+  "candidateEventCount": 200,
+  "protectedPreviousCount": 190,
   "errorCount": 0,
-  "warningCount": 28,
+  "warningCount": 25,
   "errors": [],
   "warnings": [
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: missing or invalid eventScope: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 -AUTUMN- CANDY CIRCUS / ぴあプレミアム先行",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
@@ -34,11 +33,9 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: missing or invalid eventScope: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / プレリザーブ",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: missing or invalid eventScope: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / ぴあ先行",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: missing or invalid eventScope: FRUITS ZIPPER / KAWAII LAB. 5th ANNIVERSARY TOUR / いち早プレリザーブ"
+    "ended playguide row removed: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 -AUTUMN- CANDY CIRCUS / ぴあプレミアム先行"
   ],
-  "candidateSha256": "70bbbc2f7aa1cae37f9c2efaa08abd6e48e6005701b24a3b8e45f11db05a942b",
+  "candidateSha256": "08188e8a36109fb956f6620353eb508c1b7ee697f3127bceab484373780ea127",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -250,15 +247,10 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96833",
     "url:https://x.com/CANDY_TUNE_/status/2128383735334683084"
   ],
-  "reconciledBaseDateMessageCount": 4,
-  "downgradedFalsePositiveCount": 0,
-  "legacyProtectedErrorCount": 28,
+  "reconciledBaseDateMessageCount": 0,
+  "downgradedFalsePositiveCount": 1,
+  "legacyProtectedErrorCount": 24,
   "legacyProtectedErrors": [
-    {
-      "error": "missing or invalid eventScope: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 -AUTUMN- CANDY CIRCUS / ぴあプレミアム先行",
-      "label": "CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 -AUTUMN- CANDY CIRCUS / ぴあプレミアム先行",
-      "action": "retained unchanged previous row; validator regression downgraded to warning"
-    },
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
       "label": "SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -377,21 +369,6 @@
     {
       "error": "Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
       "label": "KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-      "action": "retained unchanged previous row; validator regression downgraded to warning"
-    },
-    {
-      "error": "missing or invalid eventScope: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / プレリザーブ",
-      "label": "FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / プレリザーブ",
-      "action": "retained unchanged previous row; validator regression downgraded to warning"
-    },
-    {
-      "error": "missing or invalid eventScope: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / ぴあ先行",
-      "label": "FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / ぴあ先行",
-      "action": "retained unchanged previous row; validator regression downgraded to warning"
-    },
-    {
-      "error": "missing or invalid eventScope: FRUITS ZIPPER / KAWAII LAB. 5th ANNIVERSARY TOUR / いち早プレリザーブ",
-      "label": "FRUITS ZIPPER / KAWAII LAB. 5th ANNIVERSARY TOUR / いち早プレリザーブ",
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
