@@ -2278,6 +2278,89 @@ def _upsert_candy_tokyo_goods_reservations(events: list[dict]) -> tuple[list[dic
     return out, len(CANDY_TOKYO_GOODS_RESERVATIONS)
 
 
+def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], int]:
+    """Exact public notices with separately verified occurrence and terms.
+
+    The Pia general sale covers one-day and two-day tickets through one
+    URL; only Saturday has the target acts. The Tokyo CD lottery is not
+    merchandise queue admission: only its pre-show sale hours are fixed.
+    """
+    candy = "https://candytune.asobisystem.com/news/detail/98561"
+    sakina = "https://kawaiilab.asobisystem.com/news/detail/98311"
+    sakina_entry = "https://kawaiilab.asobisystem.com/feature/3ee4582a05e5c20368493c9ef04e35f5?_normalbrowse_=1"
+    hiroshima = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2629025&rlsCd=003"
+    candidates = (
+        ("candy-tokyo-cd-lottery-20261208", "CANDY TUNE", "CANDY TUNE JAPAN TOUR 2026",
+         "2026-12-08", "東京都 東京ガーデンシアター", "17:30", "19:00",
+         candy, "CD購入特別抽選会（先行販売 13:30〜17:00予定）", "2026-12-08T13:30", None),
+        ("candy-tokyo-cd-lottery-20261209", "CANDY TUNE", "CANDY TUNE JAPAN TOUR 2026",
+         "2026-12-09", "東京都 東京ガーデンシアター", "17:00", "18:30",
+         candy, "CD購入特別抽選会（先行販売 13:00〜16:30予定）", "2026-12-09T13:00", None),
+        ("sweet-sakina-central-fc-20270228", "SWEET STEADY", "山内咲奈",
+         "2027-02-28", "東京都 SGCホール有明", "17:30", "19:00",
+         sakina, "KAWAII LAB. FC先行", "2026-12-04T12:00", "2026-12-09T23:59"),
+        ("hiroshima-continew-20261205-pia-general", "FRUITS ZIPPER", "HIROSHIMA CONTI-NEW FES",
+         "2026-12-05", "広島県 広島グリーンアリーナ", "09:30", "11:00",
+         hiroshima, "一般発売（12/5 1日券・2日通し券）", "2026-10-22T12:00", "2026-12-04T23:59"),
+    )
+    out = list(events)
+    count = 0
+    for ident, group, title_hint, day, venue, opened, start, url, kind, begin, end in candidates:
+        def matches_occurrence(row):
+            return (
+                row.get("group") == group
+                and (_day(row) == day or day in (row.get("eventDates") or []))
+                and title_hint.upper() in str(row.get("eventTitle") or row.get("title") or "").upper()
+            )
+
+        anchors = [row for row in events if matches_occurrence(row)]
+        if not anchors:
+            continue
+        published_at = "2026-12-04" if url != hiroshima else None
+        source_type = "pia" if url == hiroshima else "official"
+        title = (
+            "CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS" if url == candy else
+            "SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027" if url == sakina else
+            "HIROSHIMA CONTI-NeW FeS 2026"
+        )
+        scope = "external" if url == hiroshima else "kawaii-lab"
+        if url == hiroshima:
+            # Respect a subsequent sold-out or suspended status from the exact
+            # same sales page, should a normal collector provide one.
+            observed = next((row.get("applicationStatus") for row in anchors
+                             if url in _urls(row) and row.get("applicationStatus") in
+                             {"sold-out", "sold_out", "ended", "closed"}), None)
+        else:
+            observed = None
+        canonical = {
+            "id": ident, "group": group, "title": title, "eventTitle": title,
+            "eventDate": day, "eventDates": [day], "eventCount": 1,
+            "venue": venue, "openTime": opened, "startTime": start,
+            "schedule": [{"date": day, "venue": venue, "openTime": opened, "startTime": start}],
+            "eventScope": scope, "sourceType": "official-ticket" if url == candy else source_type,
+            "primarySource": source_type, "sourceChannel": "known-official-correction",
+            "ticketType": kind, "url": url,
+            "urls": [url, sakina_entry] if url == sakina else [url],
+            "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
+            "applicationWindowVerified": True, "applicationWindowSource": url,
+            **({"applicationStatus": observed} if observed else {}),
+            **({"deadlineVerified": True, "deadlineSource": url} if end else {
+                "applicationStatus": "observed", "applicationDisplayMode": "offers"}),
+            **({"sourcePublishedAt": published_at} if published_at else {}),
+        }
+        # A parser can relabel this exact article as generic FC, or merge a
+        # multi-date lottery into one row. Only replace that source's sale;
+        # separate articles such as the group FC and merchandise keep their rows.
+        old = [row for row in anchors if row.get("id") == ident or
+               row.get("url") == url and (url != candy or str(row.get("ticketType") or "") != "現在受付なし")]
+        if old == [canonical]:
+            continue
+        out = [row for row in out if row not in old]
+        out.append(canonical)
+        count += 1
+    return out, count
+
+
 def _attach_countdown_japan_2627_resale(events: list[dict]) -> int:
     """Apply the promoter's festival-wide resale only to verified artist dates."""
     source = "https://countdownjapan.jp/2627/news/5987/"
@@ -3792,6 +3875,8 @@ def apply_known_corrections(
 
     out, candy_tokyo_goods_upserted = _upsert_candy_tokyo_goods_reservations(out)
     report["candyTokyoGoodsReservationsUpserted"] = candy_tokyo_goods_upserted
+    out, new_verified = _upsert_december4_verified_offers(out)
+    report["december4VerifiedOffersUpserted"] = new_verified
 
     # The artist's role is the 18:15 pre-match performance, not the
     # later football kickoff. Leave the existing external-event classification.

@@ -2403,5 +2403,45 @@ class FruitsSynergyOnlineTests(unittest.TestCase):
         self.assertEqual(0, report["fruitsSynergy20261101RowsCollapsed"])
 
 
+class December4VerifiedOffersTest(unittest.TestCase):
+    def test_separate_occurrences_and_vendor_windows(self):
+        from apply_known_schedule_corrections import _upsert_december4_verified_offers as update
+
+        eplus = {"id": "eplus", "group": "FRUITS ZIPPER",
+                 "title": "HIROSHIMA CONTI-NeW FeS 2026", "eventDate": "2026-12-05",
+                 "url": "https://eplus.jp/festival", "applyEnd": "2026-12-04T20:00"}
+        next_day = dict(eplus, id="sunday", eventDate="2026-12-06")
+        fc = {"id": "group-fc", "group": "SWEET STEADY",
+              "title": "SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027",
+              "eventDate": "2027-02-28", "ticketType": "FC先行",
+              "url": "https://sweetsteady.asobisystem.com/news/detail/96996"}
+        lottery = {"id": "merged-lottery", "group": "CANDY TUNE",
+                   "title": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN",
+                   "eventDate": "2026-12-08", "eventDates": ["2026-12-08", "2026-12-09"],
+                   "url": "https://candytune.asobisystem.com/news/detail/98561",
+                   "ticketType": "特別抽選会"}
+        corrected, count = update([eplus, next_day, fc, lottery])
+        self.assertEqual(4, count)
+        by_id = {row["id"]: row for row in corrected}
+        for unchanged in (eplus, next_day, fc):
+            self.assertEqual(unchanged, by_id[unchanged["id"]])
+        self.assertNotIn(lottery["id"], by_id)
+        pia = by_id["hiroshima-continew-20261205-pia-general"]
+        self.assertEqual(("2026-12-05", "2026-12-04T23:59", "pia"),
+                         (pia["eventDate"], pia["applyEnd"], pia["primarySource"]))
+        sakina = by_id["sweet-sakina-central-fc-20270228"]
+        self.assertEqual(("KAWAII LAB. FC先行", "2026-12-04T12:00", "2026-12-09T23:59"),
+                         (sakina["ticketType"], sakina["applyStart"], sakina["applyEnd"]))
+        self.assertNotIn("resultDate", sakina)
+        for day, times in (("08", ("13:30", "17:00")), ("09", ("13:00", "16:30"))):
+            item = by_id[f"candy-tokyo-cd-lottery-202612{day}"]
+            self.assertEqual(f"2026-12-{day}T{times[0]}", item["applyStart"])
+            self.assertIn("〜" + times[1], item["ticketType"])
+            self.assertIsNone(item["applyEnd"])
+        self.assertEqual((corrected, 0), update(corrected))
+        self.assertEqual(([next_day], 0), update([next_day]))
+
+
+
 if __name__ == "__main__":
     unittest.main()
