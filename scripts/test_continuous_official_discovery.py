@@ -28,6 +28,35 @@ class ContinuousDiscoveryTests(unittest.TestCase):
         self.assertIsNone(review)
         self.assertEqual("index-only", status)
 
+    def test_schedule_day_is_not_the_year_of_its_prior_year_ticket_window(self):
+        candidate = discovery.parser.Candidate(
+            "FRUITS ZIPPER", "カワコレTGC静岡",
+            "https://fruitszipper.asobisystem.com/live_information/detail/47619",
+        )
+        html = """<div class="section--detail"><h1>カワコレTGC静岡</h1>
+        <dl><dt>公演日</dt><dd>2027.01.10<span>[SUN]</span></dd></dl>
+        <p>KAWAII LAB. OFFICIAL FANCLUB先行受付期間</p>
+        <p>11/17(火)18:00～11/22(日)23:59</p></div>"""
+        rows, review = discovery.parser.parse_candidate(discovery.CachedArticle(html), candidate)
+        self.assertEqual([], rows)
+        self.assertEqual("2026-11-17T18:00", review["applyStart"])
+        self.assertEqual("2026-11-22T23:59", review["applyEnd"])
+        self.assertTrue(discovery.review_is_expired(review, date(2026, 12, 5)))
+
+        # Do not move an explicitly written year or an unmatched weekday.
+        for modified, expected in (
+            (html.replace("11/17(火)", "2027年11月17日(水)"), "2027-11-17T18:00"),
+            (html.replace("11/22(日)", "11/22(月)"), "2027-11-17T18:00"),
+        ):
+            _, review = discovery.parser.parse_candidate(discovery.CachedArticle(modified), candidate)
+            self.assertEqual(expected, review["applyStart"])
+
+        news = discovery.parser.Candidate(candidate.group, candidate.title, candidate.url.replace(
+            "/live_information/detail/", "/news/detail/",
+        ))
+        _, review = discovery.parser.parse_candidate(discovery.CachedArticle(html), news)
+        self.assertEqual("2027-11-17T18:00", review["applyStart"])
+
     def test_publication_audit_accepts_verified_halloween_window_correction(self):
         expected = {
             "group": "SWEET STEADY", "eventDate": "2026-10-30", "ticketType": "チケット受付",

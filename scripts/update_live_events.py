@@ -102,7 +102,31 @@ def _iso_datetime(value: str) -> datetime:
     return datetime.strptime(value, "%Y-%m-%dT%H:%M" if "T" in value else "%Y-%m-%d")
 
 
-def extract_windows(text: str, default_year: int | None = None) -> list[tuple[str, str]]:
+def _previous_year_window(matches: list[re.Match], show_day: str) -> tuple[str, str] | None:
+    """Resolve an impossible yearless schedule-page window using both printed weekdays."""
+    year = int(show_day[:4]) - 1
+    values = []
+    for match in matches:
+        weekday = re.search(r"[（(]([月火水木金土日])(?:・祝)?[）)]", match.group(0))
+        if match.group(1) or not match.group(4) or not weekday:
+            return None
+        if values and int(match.group(2)) < int(matches[0].group(2)):
+            year += 1
+        value = date_match_to_iso(match, year)
+        if not value:
+            return None
+        printed_day = datetime(year, int(match.group(2)), int(match.group(3)))
+        if "月火水木金土日"[printed_day.weekday()] != weekday.group(1):
+            return None
+        values.append(value)
+    if values[0] <= values[1] and values[1][:10] <= show_day:
+        return values[0], values[1]
+    return None
+
+
+def extract_windows(
+    text: str, default_year: int | None = None, *, schedule_day: str | None = None,
+) -> list[tuple[str, str]]:
     windows: list[tuple[str, str]] = []
     for label in WINDOW_LABEL_RE.finditer(text):
         segment = text[label.end():label.end() + 300]
@@ -121,6 +145,12 @@ def extract_windows(text: str, default_year: int | None = None) -> list[tuple[st
             end = end_dt.replace(year=end_dt.year + 1).strftime("%Y-%m-%dT%H:%M" if "T" in end else "%Y-%m-%d")
 
         pair = (start, end)
+        if schedule_day and start[:10] > schedule_day:
+            # A Fanplus calendar date can be read as the article's dateline.
+            # Only repair a labeled range with two explicit weekday checks.
+            gap = segment[matches[0].end():matches[1].start()]
+            if re.fullmatch(r"\s*[〜～~–—−-]\s*", gap):
+                pair = _previous_year_window(matches[:2], schedule_day) or pair
         if pair not in windows:
             windows.append(pair)
     return windows
@@ -317,7 +347,13 @@ def parse_candidate(session: requests.Session, candidate: Candidate) -> tuple[li
 
     article_date = article_date_from_text(text)
     default_year = int(article_date[:4]) if article_date else datetime.now(JST).year
-    windows = extract_windows(text, default_year)
+    schedule_day = None
+    if article_date and "/live_information/detail/" in urlparse(candidate.url).path:
+        for index, line in enumerate(lines[:-1]):
+            if line == "公演日" and article_date_from_text(lines[index + 1]) == article_date:
+                schedule_day = article_date
+                break
+    windows = extract_windows(text, default_year, schedule_day=schedule_day)
     if not windows:
         return [], None
 
