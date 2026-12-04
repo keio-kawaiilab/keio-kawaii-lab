@@ -2466,6 +2466,32 @@ class December4VerifiedOffersTest(unittest.TestCase):
         self.assertEqual(([next_day], 0), update([next_day]))
 
 
+    def test_sweet_aichi_cd_lottery_is_not_admission_or_a_fixed_deadline(self):
+        from apply_known_schedule_corrections import _upsert_december4_verified_offers as update
+
+        anchor = {"id": "aichi-resale", "group": "SWEET STEADY",
+                  "title": "SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle",
+                  "venue": "愛知県 Niterra日本特殊陶業市民会館フォレストホール",
+                  "eventDate": "2026-12-06", "ticketType": "公式リセール",
+                  "applyEnd": "2026-12-05T23:59"}
+        tokyo = dict(anchor, id="tokyo", eventDate="2026-12-18", venue="東京都 SGCホール有明")
+        stale = dict(anchor, id="early-close-misread", ticketType="特別抽選会",
+                     url="https://sweetsteady.asobisystem.com/news/detail/98220",
+                     applyEnd="2026-12-06T15:30")
+        self.assertEqual(([tokyo], 0), update([tokyo]))
+        rows, count = update([anchor, tokyo, stale])
+        self.assertEqual(1, count)
+        self.assertEqual([anchor, tokyo], rows[:-1])
+        lottery = rows[-1]
+        self.assertEqual(("2026-12-06T12:00", None, "offers", "observed"),
+                         (lottery["applyStart"], lottery["applyEnd"],
+                          lottery["applicationDisplayMode"], lottery["applicationStatus"]))
+        self.assertNotIn("deadlineVerified", lottery)
+        self.assertIn("12:00〜15:30予定", lottery["ticketType"])
+        self.assertIn("S賞は前売券所持者のみ", lottery["ticketType"])
+        self.assertIn("https://sweetsteady.asobisystem.com/news/detail/96141", lottery["urls"])
+        self.assertEqual((rows, 0), update(rows))
+
     def test_closed_candy_general_is_not_an_open_promoter_offer(self):
         from apply_known_schedule_corrections import _reconcile_candy_tokyo_ended_general_sales as update
 
