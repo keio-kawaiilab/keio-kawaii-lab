@@ -39,6 +39,31 @@ class GeneralSalesTest(unittest.TestCase):
         apply_verified_general_sales(public, self.observations)
         self.assertEqual(offer['applicationStatus'], 'open')
 
+    def test_exact_pia_offer_replaces_same_round_promoter_stub(self):
+        row = next(r for r in self.observations if r['id'] == 'verified-general-SWEET-STEADY-2026-12-18-1830')
+        public, _ = build_public_events(self.raw)
+        event = next(e for e in public if e.get('group') == 'SWEET STEADY' and e.get('eventDate') == row['eventDate'])
+        start = row['offer']['applyStart']
+        direct = row['offer']['url']
+        host = 'https://red-hot.ne.jp/play/detail.php?pid=py28632'
+        event['offers'] = [
+            dict(provider='pia', url=host, applyStart=start, ticketType='一般発売', sourceChannel='promoter-general-sale'),
+            dict(provider='pia', url=direct, applyStart=start, ticketType='一般発売',
+                 sourceObservedAt='2026-12-05T12:00:00+09:00', applicationStatus='sold_out'),
+            dict(provider='lawson', url='https://l-tike.com/', applyStart=start, ticketType='一般発売'),
+            dict(provider='pia', url='https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=35682',
+                 applyStart='2026-11-07T11:00', ticketType='プレリザーブ2次'),
+        ]
+        apply_verified_general_sales(public, [row])
+        self.assertEqual(len(event['offers']), 3)
+        exact, = [o for o in event['offers'] if o.get('url') == direct]
+        self.assertEqual(exact['applyEnd'], '2026-12-13T23:59')
+        self.assertEqual(exact['applicationStatus'], 'sold_out')
+        self.assertIn(host, exact['urls'])
+        once = deepcopy(event)
+        apply_verified_general_sales(public, [row])
+        self.assertEqual(event, once)
+
     def test_furusawa_birthday_general_sale_is_registered_once(self):
         public, _ = build_public_events(self.raw)
         apply_verified_general_sales(public, self.observations)

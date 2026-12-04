@@ -37,13 +37,19 @@ def apply_verified_general_sales(events, observations=None):
         review = deepcopy(row['offer'])
         review['sourceRowId'] = row['id']
         review['sourceChannel'] = 'verified-general-sale'
-        existing = next((o for o in offers if o.get('provider') == review['provider']
-                         and (ticket_key(o.get('url')) == ticket_key(review['url'])
-                              or (o.get('sourceChannel') == 'promoter-general-sale' and o.get('applyStart') == review['applyStart']))), None)
+        exact = [o for o in offers if o.get('provider') == review['provider']
+                 and ticket_key(o.get('url')) == ticket_key(review['url'])]
+        promoter = [o for o in offers if o.get('provider') == review['provider']
+                    and o.get('sourceChannel') == 'promoter-general-sale'
+                    and o.get('applyStart') == review['applyStart']
+                    and o not in exact]
+        # Prefer the live seller's exact offer when a promoter's summary for
+        # that same window also exists. Never merge a different seller/round.
+        exact.sort(key=lambda o: str(o.get('sourceObservedAt') or ''), reverse=True)
+        existing = next(iter(exact or promoter), None)
         if existing is None:
             offers.append(review)
         else:
-            # Missing facts are filled; a live collector's newer availability is preserved.
             for key, value in review.items():
                 if not existing.get(key) and value is not None:
                     existing[key] = value
@@ -53,6 +59,12 @@ def apply_verified_general_sales(events, observations=None):
             if str(existing.get('sourceObservedAt') or '') <= review['sourceObservedAt']:
                 existing['applicationStatus'] = review['applicationStatus']
                 existing['sourceObservedAt'] = review['sourceObservedAt']
+            existing['urls'] = list(dict.fromkeys(u for u in [
+                existing['url'], *(existing.get('urls') or []), *(review.get('urls') or []),
+                *(u for o in [*exact, *promoter] for u in [o.get('url'), *(o.get('urls') or [])]),
+            ] if u))
+            redundant = {id(o) for o in [*exact, *promoter] if o is not existing}
+            offers[:] = [o for o in offers if id(o) not in redundant]
         event['ticketType'] = '複数受付' if len(offers) > 1 else offers[0]['ticketType']
         event['applicationDisplayMode'] = 'offers'
         event['applicationStatus'] = 'offers'
