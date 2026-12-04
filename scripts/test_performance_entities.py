@@ -102,9 +102,18 @@ class PerformanceEntitiesTest(unittest.TestCase):
         event = normalized[0]
         self.assertEqual("MORE STAR", event["group"])
         self.assertEqual(["MORE STAR"], event["participants"])
-        self.assertEqual(("11:30", "12:15"), (event["openTime"], event["startTime"]))
-        self.assertEqual("https://ticketdive.com/event/1210_ssuggoi_8th_lovez", event["url"])
-        self.assertEqual(1, len(event["offers"]))
+        self.assertEqual(("11:15", "12:15"), (event["openTime"], event["startTime"]))
+        self.assertEqual(("18:10", "18:35"), (event["performanceTime"], event["performanceEndTime"]))
+        self.assertEqual({"startTime": "18:45", "endTime": "19:45", "area": "A"},
+                         event["artistBenefitTime"])
+        self.assertEqual("https://x.com/ssuggoi_live/status/2128459240415322301", event["url"])
+        sale, = event["offers"]
+        self.assertEqual("2026-12-09T23:59", sale["applyEnd"])
+        self.assertEqual("ticketdive", sale["provider"])
+        self.assertEqual("https://ticketdive.com/event/1210_ssuggoi_8th_lovez", sale["url"])
+        again, _ = normalize_public_events(normalized)
+        for key in ("url", "openTime", "startTime", "performanceTime", "artistBenefitTime", "offers"):
+            self.assertEqual(event[key], again[0][key])
 
     def test_verified_disaster_relief_rows_collapse_and_repair_time(self):
         joint = {

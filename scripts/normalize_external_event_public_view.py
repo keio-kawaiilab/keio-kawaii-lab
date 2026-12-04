@@ -21,6 +21,9 @@ TGC_TOYAMA_FAMILY = "tgc-toyama-2026"
 CHIKAPPA_2026_FAMILY = "chikappa-2026"
 GIFT_2026_FAMILY = "gift-idol-2026"
 SSUGGOI_2026_FAMILY = "ssuggoi-8th-2026"
+SSUGGOI_TIMETABLE = "https://x.com/ssuggoi_live/status/2128459240415322301"
+SSUGGOI_ARTIST_TIMETABLE = "https://x.com/MORE_STAR_/status/2128840493874475357"
+SSUGGOI_TICKET = "https://ticketdive.com/event/1210_ssuggoi_8th_lovez"
 DISASTER_RELIEF_2027_FAMILY = "disaster-relief-concert-2027"
 HIROSHIMA_2026_FAMILY = "hiroshima-continew-fes-2026"
 HIROSHIMA_KAWAIILAB_DAY = "2026-12-05"
@@ -85,7 +88,7 @@ FAMILY_PROVENANCE = {
     },
     SSUGGOI_2026_FAMILY: {
         "correctionId": "P2-external-ssuggoi-8th-2026",
-        "sourceUrl": "https://ticketdive.com/event/1210_ssuggoi_8th_lovez",
+        "sourceUrl": SSUGGOI_TIMETABLE,
         "organizer": "ッスッゴイ株式会社",
     },
     DISASTER_RELIEF_2027_FAMILY: {
@@ -396,11 +399,21 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
         if day in facts:
             opened, start, venue = facts[day]
     elif family == SSUGGOI_2026_FAMILY:
+        # The organizer's later timetable explicitly changes doors from
+        # TicketDive's original 11:30 without changing its application window.
         day = "2026-12-10"
-        opened = "11:30"
+        opened = "11:15"
         start = "12:15"
         venue = "東京都 渋谷LOVEZ"
         participants = ["MORE STAR"]
+        base["performanceTime"] = "18:10"
+        base["performanceEndTime"] = "18:35"
+        base["performanceTimeSourceUrl"] = SSUGGOI_ARTIST_TIMETABLE
+        base["artistBenefitTime"] = {"startTime": "18:45", "endTime": "19:45", "area": "A"}
+        for offer in offers:
+            if (offer.get("applyStart"), offer.get("applyEnd")) == ("2026-11-09T21:00", "2026-12-09T23:59"):
+                offer.update(url=SSUGGOI_TICKET, provider="ticketdive", ticketProvider="ticketdive")
+                offer["urls"] = _merge_unique([SSUGGOI_TICKET, *(offer.get("urls") or [])])
     elif family == DISASTER_RELIEF_2027_FAMILY:
         day = "2027-01-19"
         opened = "17:00"
@@ -421,6 +434,8 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
         urls = _merge_unique([provenance["sourceUrl"], *urls])
     elif family == HIROSHIMA_2026_FAMILY:
         urls = _merge_unique([provenance["sourceUrl"], *[url for url in urls if not _hiroshima_second_day_url(url)]])
+    elif family == SSUGGOI_2026_FAMILY:
+        urls = _merge_unique([SSUGGOI_TIMETABLE, SSUGGOI_ARTIST_TIMETABLE, *urls])
 
     for field in TOP_LEVEL_TICKET_FIELDS:
         base.pop(field, None)
@@ -597,6 +612,28 @@ def _replace_static_cards(page: str) -> str:
     return page
 
 
+def _display_artist_timetable(page: str) -> str:
+    # Keep performance and benefit times in the existing date/time field,
+    # independent of door and overall show times, with no layout change.
+    old = "dateAndTime=performanceDate(m.date)+' ／ '+time,venue="
+    new = ("dateAndTime=performanceDate(m.date)+' ／ '+time"
+           "+(e.artistBenefitTime&&e.performanceTime?"
+           "' ／ 出演 '+e.performanceTime+'〜'+e.performanceEndTime"
+           "+' ／ 特典会 '+e.artistBenefitTime.startTime+'〜'+e.artistBenefitTime.endTime"
+           "+'（'+e.artistBenefitTime.area+'）':''),venue=")
+    for before, after in (
+        (old, new),
+        ("source=m.sources[0]||'',cardClass=",
+         "source=(e.artistBenefitTime&&e.eventScopeSourceUrl)||m.sources[0]||'',cardClass="),
+    ):
+        if after in page:
+            continue
+        if before not in page:
+            raise RuntimeError("could not locate the public card's timetable fields")
+        page = page.replace(before, after, 1)
+    return page
+
+
 def _validate_known_public_events(events: list[dict[str, Any]]) -> None:
     for day, group in UNIHARU_2027_DAYS.items():
         rows = [event for event in events if _family(event) == UNIHARU_2027_FAMILY and _day(event) == day]
@@ -681,6 +718,7 @@ def main() -> int:
     page = PAGE.read_text(encoding="utf-8")
     page = _replace_snapshot(page, public_events)
     page = _replace_static_cards(page)
+    page = _display_artist_timetable(page)
     PAGE.write_text(page, encoding="utf-8")
 
     print(json.dumps({"externalRawScopesCorrected": raw_changed, **report}, ensure_ascii=False))

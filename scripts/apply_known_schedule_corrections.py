@@ -4244,7 +4244,7 @@ def apply_known_corrections(
             }]
         elif (day == "2026-12-10" and event.get("group") == "KAWAII LAB." and ssuggoi_fc in _urls(event)
               and event.get("applyStart") == "2026-11-09T21:00" and event.get("applyEnd") == "2026-12-09T23:59"):
-            event.update(openTime="11:30", startTime="12:15", url=ssuggoi_seller,
+            event.update(openTime="11:15", startTime="12:15", url=ssuggoi_seller,
                          ticketType="一般販売（先着・前方／一般）", applicationWindowSource=ssuggoi_seller,
                          deadlineSource=ssuggoi_seller, deadlineVerified=True)
             event["urls"] = list(dict.fromkeys([ssuggoi_seller, *_urls(event), ssuggoi_fc]))
