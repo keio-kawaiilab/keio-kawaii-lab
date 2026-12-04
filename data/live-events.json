@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T23:04:02+09:00",
+  "checkedAt": "2026-12-04T23:06:13+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-04T05:13:53+09:00",
     "scannedPages": {
@@ -97,7 +97,6 @@
         "2b611de7ce6e0292",
         "fdbef6fe4dc52f4d"
       ],
-      "offers": [],
       "participants": [
         "CANDY TUNE",
         "SWEET STEADY",
@@ -116,7 +115,8 @@
       "eventEndDate": "2026-10-11",
       "venues": [
         "西日本総合展示場"
-      ]
+      ],
+      "offers": []
     },
     {
       "id": "f641c49b15d0f20a",
@@ -2124,6 +2124,26 @@
       "startTime": "10:00",
       "parts": [],
       "partsStatus": "awaiting-details",
+      "entityType": "special-event",
+      "specialEventEntityVersion": 1,
+      "sourceRowIds": [
+        "d32c114ec61b2d9c"
+      ],
+      "schedule": [
+        {
+          "date": "2026-12-06",
+          "venue": "インテックス大阪 3号館",
+          "startTime": "10:00"
+        }
+      ],
+      "eventCount": 1,
+      "eventDates": [
+        "2026-12-06"
+      ],
+      "eventEndDate": "2026-12-06",
+      "venues": [
+        "インテックス大阪 3号館"
+      ],
       "offers": [
         {
           "sourceRowId": "cutie-osaka-20261206-onsite-cd-lottery",
@@ -2209,26 +2229,6 @@
           "ticketName": "第5部 メンバー個別プリントチェキお渡し会参加券",
           "sourceGroup": "CUTIE STREET"
         }
-      ],
-      "entityType": "special-event",
-      "specialEventEntityVersion": 1,
-      "sourceRowIds": [
-        "d32c114ec61b2d9c"
-      ],
-      "schedule": [
-        {
-          "date": "2026-12-06",
-          "venue": "インテックス大阪 3号館",
-          "startTime": "10:00"
-        }
-      ],
-      "eventCount": 1,
-      "eventDates": [
-        "2026-12-06"
-      ],
-      "eventEndDate": "2026-12-06",
-      "venues": [
-        "インテックス大阪 3号館"
       ]
     },
     {
@@ -9846,14 +9846,14 @@
       "duplicateEventIdRepairs": [],
       "onlinePlaceholderOccurrencesMerged": 0,
       "publicEvents": {
-        "sourceSpecialRows": 1,
-        "canonicalSpecialEvents": 1,
+        "sourceSpecialRows": 2,
+        "canonicalSpecialEvents": 2,
         "rowsCollapsed": 0,
         "releaseEventEntities": 0,
-        "largeBenefitEntities": 1,
+        "largeBenefitEntities": 2,
         "onlineBenefitEntities": 3,
         "onlineSaleRowsCollapsed": 0,
-        "alreadyCanonicalRows": 1,
+        "alreadyCanonicalRows": 2,
         "internalScheduleRowsCollapsed": 0,
         "duplicateEventIdCollisions": 0,
         "duplicateEventRowsCollapsed": 0,
@@ -9944,8 +9944,8 @@
     "failures": []
   },
   "releasePreparation": {
-    "preparedAt": "2026-12-04T23:03:57+09:00",
-    "normalizedSpecialEvents": 4,
+    "preparedAt": "2026-12-04T23:06:11+09:00",
+    "normalizedSpecialEvents": 6,
     "duplicateIdsRemoved": 0,
     "duplicateOfficialFcOffersRemoved": 0,
     "duplicateOfficialFcOfferIdsRemoved": [],
@@ -9962,8 +9962,8 @@
     "invalidLawsonAdmissionBandPreviousRowIds": [],
     "invalidLawsonAdmissionBandPublicRowsRemoved": 0,
     "invalidLawsonAdmissionBandPublicRowIds": [],
-    "expandedPreviousSpecialEntities": 1,
-    "expandedCandidateSpecialEntities": 0,
+    "expandedPreviousSpecialEntities": 2,
+    "expandedCandidateSpecialEntities": 2,
     "supersededStaleJointRowsRemoved": 0,
     "supersededStaleJointRowIds": [],
     "supersededLegacyReleaseSeriesRemoved": 0,
@@ -9980,32 +9980,32 @@
       "cutieHiroshimaPiaFixed": 0,
       "candyBirthdayFactsFilled": 0,
       "cutieUpgradeReceptionFixed": 0,
-      "titleDeclaredUpgradeReceptionFixed": 1,
+      "titleDeclaredUpgradeReceptionFixed": 0,
       "cutieSanoUpgradeReceptionFixed": 0,
       "cutieSanoScheduleTimeFixed": 0,
       "cutieSanoUpgradeOfferAdded": 0,
       "sweetShiraishiCentralFcFixed": 0,
       "piaResultNoticesAttached": 0,
       "sweetWinterUpgradeOffersFixed": 0,
-      "sweetWinterUpgradeOffersAdded": 2,
+      "sweetWinterUpgradeOffersAdded": 0,
       "sweetWinterTicketFactsFixed": 0,
-      "sweetWinterPresaleOffersAdded": 2,
-      "sweetWinterPresale2OffersAdded": 2,
+      "sweetWinterPresaleOffersAdded": 0,
+      "sweetWinterPresale2OffersAdded": 0,
       "sweetWinterIncompletePresaleRowsRemoved": 0,
       "candyOitaEplusLinkFixed": 0,
       "candyNiigataVenueFixed": 0,
       "candyTokyoGeneralSaleScheduleFixed": 0,
       "candyTokyoPresaleAdded": 0,
-      "sweetestStoryPerformancesAdded": 2,
+      "sweetestStoryPerformancesAdded": 0,
       "sweetestStoryDecemberOffersFixed": 0,
       "sweetestStoryDecemberDuplicatesRemoved": 0,
       "sweetestStoryDecemberPromoterOffersAdded": 0,
       "sweetestStoryDecemberWrongPartOffersRemoved": 0,
-      "fruitsJoyFanclubLiveAdded": 1,
-      "fruitsJoyFcOfferAdded": 1,
-      "kawaiilabFcFreeLiveAdded": 1,
+      "fruitsJoyFanclubLiveAdded": 0,
+      "fruitsJoyFcOfferAdded": 0,
+      "kawaiilabFcFreeLiveAdded": 0,
       "kawaiilabFcFreeLiveOffersUpdated": 0,
-      "christmasPiaPresaleOffersAdded": 4,
+      "christmasPiaPresaleOffersAdded": 0,
       "staleChristmasRowsRemoved": 0,
       "fmAichiFixed": 0,
       "sweetFcSecondStartFixed": 0,
@@ -10013,13 +10013,13 @@
       "giftMoreStarAdded": 0,
       "moreStarSeventhFixed": 0,
       "moreStarDreamyOnlineTitleFixed": 0,
-      "pollutedFruitsTicketSummaryRemoved": 1,
-      "kawacolleShizuokaRowsCollapsed": 12,
-      "candyKyushuLawsonSalesUpserted": 1,
+      "pollutedFruitsTicketSummaryRemoved": 0,
+      "kawacolleShizuokaRowsCollapsed": 0,
+      "candyKyushuLawsonSalesUpserted": 0,
       "moreStarSeventhFcOfferAdded": 0,
       "moreStarEighthFcOfferAdded": 0,
       "candyOnlineRescheduleUpserted": 0,
-      "disasterReliefConcertFixed": 1,
+      "disasterReliefConcertFixed": 0,
       "disasterReliefConcertRowsCollapsed": 0,
       "disasterReliefConcertWrongDayRowsRemoved": 0,
       "disasterReliefConcertGeneralSalesAdded": 0,
@@ -10035,43 +10035,48 @@
       "moreStarPacificoHmvOfferAdded": 0,
       "cutieMorePacificoRowsCollapsed": 0,
       "candyAichiSameDayOfferFixed": 0,
-      "candyAichiSameDayOfferAdded": 1,
+      "candyAichiSameDayOfferAdded": 0,
       "candyFukuokaSameDayOfferFixed": 0,
-      "candyFukuokaSameDayOfferAdded": 1,
-      "candyTokyoGoodsReservationsUpserted": 2,
+      "candyFukuokaSameDayOfferAdded": 0,
+      "candyTokyoGoodsReservationsUpserted": 0,
       "cutieFukuokaDoorExchangeOffersAdded": 0,
       "itakuraOfficialResaleFixed": 0,
       "cutieAsiaTourPerformancesAdded": 3,
-      "cutieGenerationsRowsCollapsed": 1,
+      "cutieGenerationsRowsCollapsed": 0,
       "fruitsSynergy20261101RowsCollapsed": 0,
       "sakuraiSecondSoloAdded": 0,
       "candyAgestock2027Added": 0,
-      "december4VerifiedOffersUpserted": 5,
+      "december4VerifiedOffersUpserted": 0,
       "moreStarFcTokyoPerformanceTimeFixed": 0,
       "moreStarFcTokyoMatchCounterOffersAdded": 0,
       "externalDecemberPromoterFactsFixed": 0,
       "fifthTourPiaRoundsCorrected": 0,
-      "cutieOsakaOnsiteLotteryOffersAdded": 1,
-      "cutieOsakaDayTicketOffersAdded": 3,
-      "candyTokyoPiaGeneralClosureReconciled": 2,
-      "decemberSoloLotteriesReconciled": 2,
-      "candyFukuyamaBirthdayOffersReconciled": 5,
+      "cutieOsakaOnsiteLotteryOffersAdded": 5,
+      "cutieOsakaDayTicketOffersAdded": 15,
+      "candyTokyoPiaGeneralClosureReconciled": 0,
+      "decemberSoloLotteriesReconciled": 0,
+      "candyFukuyamaBirthdayOffersReconciled": 0,
       "cutieKoreaTicketOffersAttached": 0,
       "countdownJapan2627ResaleAdded": 0
     },
-    "redundantOfficialScheduleShadowsRemoved": 0,
-    "redundantOfficialScheduleShadowIds": [],
+    "redundantOfficialScheduleShadowsRemoved": 4,
+    "redundantOfficialScheduleShadowIds": [
+      "cutie-osaka-20261206-day-ticket-2",
+      "cutie-osaka-20261206-day-ticket-4",
+      "cutie-osaka-20261206-day-ticket-5",
+      "cutie-osaka-20261206-onsite-cd-lottery"
+    ],
     "guardRejectedRowsQuarantined": 0,
     "physicalEventInvariant": {
       "semanticNormalization": {
-        "sourceSpecialRows": 4,
+        "sourceSpecialRows": 2,
         "canonicalSpecialEvents": 2,
-        "rowsCollapsed": 2,
+        "rowsCollapsed": 0,
         "releaseEventEntities": 0,
         "largeBenefitEntities": 2,
         "onlineBenefitEntities": 3,
         "onlineSaleRowsCollapsed": 0,
-        "alreadyCanonicalRows": 0,
+        "alreadyCanonicalRows": 2,
         "internalScheduleRowsCollapsed": 0,
         "duplicateEventIdCollisions": 0,
         "duplicateEventRowsCollapsed": 0,
@@ -10079,14 +10084,14 @@
         "duplicateEventIdRepairs": [],
         "onlinePlaceholderOccurrencesMerged": 0,
         "publicEvents": {
-          "sourceSpecialRows": 1,
-          "canonicalSpecialEvents": 1,
+          "sourceSpecialRows": 2,
+          "canonicalSpecialEvents": 2,
           "rowsCollapsed": 0,
           "releaseEventEntities": 0,
-          "largeBenefitEntities": 1,
+          "largeBenefitEntities": 2,
           "onlineBenefitEntities": 3,
           "onlineSaleRowsCollapsed": 0,
-          "alreadyCanonicalRows": 1,
+          "alreadyCanonicalRows": 2,
           "internalScheduleRowsCollapsed": 0,
           "duplicateEventIdCollisions": 0,
           "duplicateEventRowsCollapsed": 0,
@@ -10107,12 +10112,12 @@
     "redundantSpecialOffersRemoved": 0,
     "redundantSpecialOfferIds": [],
     "eventPayloadChanged": true,
-    "publicUpdatedAt": "2026-12-04T23:03:57+09:00",
-    "checkedAt": "2026-12-04T23:03:57+09:00"
+    "publicUpdatedAt": "2026-12-04T23:06:11+09:00",
+    "checkedAt": "2026-12-04T23:06:11+09:00"
   },
   "renderWarnings": [
     {
-      "checkedAt": "2026-12-04T23:04:02+09:00",
+      "checkedAt": "2026-12-04T23:06:13+09:00",
       "scope": "CANDY TUNE tour render verification",
       "message": "expected one CANDY TUNE tour performance for 2026-10-04 OPEN 16:30 / START 17:30, found 0"
     }
@@ -22542,7 +22547,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-04T23:04:02+09:00",
+  "updatedAt": "2026-12-04T23:06:13+09:00",
   "publicEvents": [
     {
       "id": "special-06f94c5ab6c32d1b",
@@ -22580,7 +22585,6 @@
         "2b611de7ce6e0292",
         "fdbef6fe4dc52f4d"
       ],
-      "offers": [],
       "participants": [
         "CANDY TUNE",
         "SWEET STEADY",
@@ -22599,7 +22603,8 @@
       "eventEndDate": "2026-10-11",
       "venues": [
         "西日本総合展示場"
-      ]
+      ],
+      "offers": []
     },
     {
       "id": "known-sweetest-story-20261115-part1",
@@ -23058,6 +23063,26 @@
       "startTime": "10:00",
       "parts": [],
       "partsStatus": "awaiting-details",
+      "entityType": "special-event",
+      "specialEventEntityVersion": 1,
+      "sourceRowIds": [
+        "d32c114ec61b2d9c"
+      ],
+      "schedule": [
+        {
+          "date": "2026-12-06",
+          "venue": "インテックス大阪 3号館",
+          "startTime": "10:00"
+        }
+      ],
+      "eventCount": 1,
+      "eventDates": [
+        "2026-12-06"
+      ],
+      "eventEndDate": "2026-12-06",
+      "venues": [
+        "インテックス大阪 3号館"
+      ],
       "offers": [
         {
           "sourceRowId": "cutie-osaka-20261206-onsite-cd-lottery",
@@ -23143,26 +23168,6 @@
           "ticketName": "第5部 メンバー個別プリントチェキお渡し会参加券",
           "sourceGroup": "CUTIE STREET"
         }
-      ],
-      "entityType": "special-event",
-      "specialEventEntityVersion": 1,
-      "sourceRowIds": [
-        "d32c114ec61b2d9c"
-      ],
-      "schedule": [
-        {
-          "date": "2026-12-06",
-          "venue": "インテックス大阪 3号館",
-          "startTime": "10:00"
-        }
-      ],
-      "eventCount": 1,
-      "eventDates": [
-        "2026-12-06"
-      ],
-      "eventEndDate": "2026-12-06",
-      "venues": [
-        "インテックス大阪 3号館"
       ]
     },
     {
@@ -30168,14 +30173,14 @@
     "duplicateEventIdRepairs": [],
     "onlinePlaceholderOccurrencesMerged": 0,
     "publicEvents": {
-      "sourceSpecialRows": 1,
-      "canonicalSpecialEvents": 1,
+      "sourceSpecialRows": 2,
+      "canonicalSpecialEvents": 2,
       "rowsCollapsed": 0,
       "releaseEventEntities": 0,
-      "largeBenefitEntities": 1,
+      "largeBenefitEntities": 2,
       "onlineBenefitEntities": 3,
       "onlineSaleRowsCollapsed": 0,
-      "alreadyCanonicalRows": 1,
+      "alreadyCanonicalRows": 2,
       "internalScheduleRowsCollapsed": 0,
       "duplicateEventIdCollisions": 0,
       "duplicateEventRowsCollapsed": 0,
