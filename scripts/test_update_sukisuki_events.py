@@ -82,6 +82,35 @@ class SukisukiParserTests(unittest.TestCase):
         event = s.parse_goods(FakeSession({url: html}), url, date(2026, 8, 19))
         self.assertEqual("18:00", event["startTime"])
 
+    def test_two_explicit_stream_days_share_one_application_and_keep_id(self):
+        url = "https://sukisuki-shop.com/goods/6500000005940"
+        html = """<html>
+        <h1>【抽選販売】2026年12月17日/18日 FRUITS ZIPPER クリスマス オンライン特典会</h1>
+        <p>抽選申込期間</p><p>2026年12月5日 16:00〜2026年12月6日 23:59</p>
+        <p>入金期限</p><p>当落発表〜2026年12月9日 23:59</p>
+        <p>配信予定日</p><p>2026年12月17日 12:00
+2026年12月18日 12:00</p>
+        <p>対象商品</p><p>2026年12月21日 18:00</p></html>"""
+        session = FakeSession({url: html})
+        event = s.parse_goods(session, url, date(2026, 12, 5))
+        self.assertEqual("8edf3194f81148de", event["id"])
+        self.assertEqual("FRUITS ZIPPER クリスマス オンライン特典会", event["title"])
+        self.assertEqual("2026-12-17", event["eventDate"])
+        self.assertEqual("2026-12-18", event["eventEndDate"])
+        self.assertEqual(2, event["eventCount"])
+        self.assertEqual([
+            {"date": "2026-12-17", "startTime": "12:00"},
+            {"date": "2026-12-18", "startTime": "12:00"},
+        ], event["schedule"])
+        self.assertEqual("2026-12-05T16:00", event["applyStart"])
+        self.assertEqual("2026-12-06T23:59", event["applyEnd"])
+        self.assertEqual(event, s.parse_goods(session, url, date(2026, 12, 18)))
+        self.assertIsNone(s.parse_goods(session, url, date(2026, 12, 19)))
+
+    def test_stream_date_parser_does_not_borrow_another_fields_date(self):
+        text = "配信予定日：2026年12月17日 12:00\n入金期限\n2026年12月18日 12:00"
+        self.assertEqual([], s.explicit_stream_schedule(text, "2026-12-17"))
+
     def test_online_release_event_is_parsed(self):
         url = "https://sukisuki-shop.com/goods/6500000005001"
         html = """<html><h1>〖抽選販売〗2026年9月8日 CANDY TUNE オンラインリリイベ</h1>

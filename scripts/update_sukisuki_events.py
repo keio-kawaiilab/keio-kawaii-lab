@@ -196,7 +196,11 @@ def serial_application_window(text: str) -> tuple[str | None, str | None]:
 def clean_event_title(title: str) -> str:
     text = normalize_space(title)
     text = re.sub(r"^[〖【][^〗】]+[〗】]\s*", "", text)
-    text = re.sub(r"^20\d{2}年\d{1,2}月\d{1,2}日\s*", "", text)
+    text = re.sub(
+        r"^20\d{2}年\s*\d{1,2}月\s*\d{1,2}日"
+        r"(?:\s*[/／]\s*(?:(?:20\d{2}年\s*)?\d{1,2}月\s*)?\d{1,2}日)*\s*",
+        "", text,
+    )
     return text.strip() or "オンライン特典会"
 
 
@@ -253,6 +257,32 @@ def discover(session: requests.Session) -> tuple[list[str], list[str]]:
 
     ordered = sorted(urls, key=lambda url: (goods_rank(url), url), reverse=True)
     return ordered[:MAX_DISCOVERED_GOODS], failures
+
+
+def explicit_stream_schedule(text: str, first_day: str) -> list[dict[str, str]]:
+    """Read consecutive, explicit timestamps from the streaming schedule field."""
+    for heading in re.finditer(r"(?:^|\n)配信予定日[ \t]*(?:[：:])?\s*", text):
+        rows = {}
+        pos = heading.end()
+        while match := DATE_RE.match(text, pos):
+            if not match.group(1) or not match.group(4):
+                break
+            value = to_iso(match)
+            if not value:
+                break
+            day, time = value.split("T")
+            if day in rows and rows[day] != time:
+                # Don't choose between multiple showtimes for a single date.
+                rows = {}
+                break
+            rows[day] = time
+            separator = re.match(r"[ \t]*\n\s*", text[match.end():])
+            if not separator:
+                break
+            pos = match.end() + separator.end()
+        if len(rows) > 1 and min(rows) == first_day:
+            return [{"date": day, "startTime": rows[day]} for day in sorted(rows)]
+    return []
 
 
 def parse_goods(session: requests.Session, url: str, today) -> dict | None:
@@ -315,8 +345,12 @@ def parse_goods(session: requests.Session, url: str, today) -> dict | None:
         event_day = datetime.strptime(event_date, "%Y-%m-%d").date()
     except ValueError:
         return None
-    if event_day < today:
+    schedule = explicit_stream_schedule(text, event_date)
+    last_day = datetime.strptime(schedule[-1]["date"], "%Y-%m-%d").date() if schedule else event_day
+    if last_day < today:
         return None
+    if schedule:
+        stream_time = schedule[0]["startTime"]
 
     year = int(event_date[:4])
     apply_start, apply_end = date_window_after(text, ("抽選申込期間", "申込期間", "販売期間"), year)
@@ -347,6 +381,7 @@ def parse_goods(session: requests.Session, url: str, today) -> dict | None:
         "resultDate": result_date,
         "paymentEnd": payment_end,
         "eventDate": event_date,
+        **({"eventEndDate": schedule[-1]["date"], "eventCount": len(schedule), "schedule": schedule} if schedule else {}),
         "startTime": stream_time,
         "venue": "オンライン（SUKISUKI）",
         "url": url,
