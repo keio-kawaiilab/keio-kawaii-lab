@@ -35,6 +35,7 @@ SEEDED_EVENT_PAGES = {
     ],
     "FRUITS ZIPPER": [
         (ANNX_YOKOHAMA_PIA, ANNX_YOKOHAMA_TITLE),
+        ("https://t.pia.jp/pia/event/event.do?eventCd=2639364", "FRUITS ZIPPER 早瀬ノエル 生誕祭 2026"),
         ("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669209", "FRUITS ZIPPER"),
         (
             "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
@@ -80,12 +81,25 @@ VERIFIED_EVENT_PAGE_OVERRIDES = {
             },
         },
     },
+    "2639364": {
+        "title": "FRUITS ZIPPER 早瀬ノエル 生誕祭 2026",
+        "detailOffers": {
+            "39527": {
+                "ticketType": "プレリザーブ", "applyStart": "2026-11-21T12:00",
+                "applyEnd": "2026-11-29T23:59", "resultDate": "2026-12-04T20:00",
+                "resultDeliveryNotice": "20:00頃から順次",
+            },
+        },
+    },
     "2643345": {
         "title": "MORE STAR 1st ANNIVERSARY LIVE",
-        "ticketType": "プレイガイド最速先行",
-        "applyStart": "2026-11-28T18:00",
-        "applyEnd": "2026-12-01T23:59",
-        "resultDate": "2026-12-03T18:00",
+        "detailOffers": {
+            "46878": {
+                "ticketType": "プレイガイド最速先行", "applyStart": "2026-11-28T18:00",
+                "applyEnd": "2026-12-01T23:59", "resultDate": "2026-12-03T18:00",
+                "resultDeliveryNotice": "18:00頃から順次",
+            },
+        },
     },
 }
 

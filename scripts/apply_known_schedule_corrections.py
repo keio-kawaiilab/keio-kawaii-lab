@@ -2487,6 +2487,75 @@ def _reconcile_candy_fukuyama_birthday_offers(events: list[dict]) -> tuple[list[
     return out, changes
 
 
+def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], int]:
+    """Separate public Pia lotteries from the distinct FC windows on two shows."""
+    pia = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd="
+    fruit = "https://fruitszipper.asobisystem.com"
+    more = "https://morestar.asobisystem.com"
+    central = "https://kawaiilab.asobisystem.com/news/detail/"
+    shows = (
+        ("noel", "FRUITS ZIPPER", "2026-12-17", "FRUITS ZIPPER 早瀬ノエル 生誕祭 2026",
+         "SGCホール有明", "17:30", "19:00", fruit + "/live_information/detail/46190", (
+            ("annual", "FC年会費コース先行", fruit + "/news/detail/92290", "10-09T12:00", "10-15T23:59", None),
+            ("group", "FRUITS ZIPPER FC先行", fruit + "/news/detail/93430", "10-26T12:00", "11-03T23:59", None),
+            ("central", "KAWAII LAB. FC先行", central + "95172", "11-11T12:00", "11-15T23:59", None),
+            ("upgrade", "アップグレード抽選", fruit + "/news/detail/96781", "11-20T18:00", "11-23T23:59", None),
+            ("pia", "プレリザーブ", pia + "39527", "11-21T12:00", "11-29T23:59", "12-04T20:00"),
+         )),
+        ("more-star-anniversary", "MORE STAR", "2026-12-14", "MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」",
+         "Zepp Shinjuku(TOKYO)", "17:00", "18:00", more + "/live_information/detail/47281", (
+            ("group", "MORE STAR FC先行", more + "/news/detail/95458", "11-08T18:00", "11-15T23:59", None),
+            ("central", "KAWAII LAB. FC先行", central + "96770", "11-20T18:00", "11-25T23:59", None),
+            ("pia", "プレイガイド最速先行", pia + "46878", "11-28T18:00", "12-01T23:59", "12-03T18:00"),
+         )),
+    )
+    changes = 0
+    for slug, group, day, title, venue, opened, start, anchor, facts in shows:
+        dates = {"date": day, "venue": venue, "openTime": opened, "startTime": start}
+        evidence = {anchor, *(fact[2] for fact in facts)}
+        by_window = {"2026-" + fact[3]: fact for fact in facts}
+        matching = [row for row in events if row.get("group") == group and _day(row) == day
+                    and evidence.intersection(_urls(row))]
+        if not any(anchor in _urls(row) for row in matching):
+            continue
+        old_offers = [row for row in matching if row.get("applyStart") in by_window
+                      and (row.get("url") in evidence or str(row.get("id") or "").startswith(slug + "-"))]
+        verified = []
+        for suffix, label, url, begin, end, result in facts:
+            provider = "pia" if suffix == "pia" else "official"
+            verified.append(repair_pia_result_notice({
+                "id": slug + "-" + suffix, "group": group, "title": title, "eventTitle": title,
+                "eventDate": day, "venue": venue, "openTime": opened, "startTime": start,
+                "schedule": [dates], "eventScope": "kawaii-lab",
+                "ticketType": label, "ticketProvider": provider, "url": url, "urls": [url, anchor],
+                "officialScheduleUrl": anchor, "sourceType": provider, "primarySource": provider,
+                "sourceChannel": "known-official-correction",
+                "applyStart": "2026-" + begin, "applyEnd": "2026-" + end, "applicationStatus": "ended",
+                "applicationWindowVerified": True, "applicationWindowSource": url,
+                "deadlineVerified": True, "deadlineSource": url,
+                **({"resultDate": "2026-" + result, "resultDateSource": url,
+                    "resultDeliveryNotice": result[-5:] + "頃から順次"} if result else {}),
+            }))
+        normalized = []
+        inserted = False
+        for row in events:
+            if row in old_offers:
+                if not inserted:
+                    normalized.extend(verified)
+                    inserted = True
+                continue
+            if row in matching and not row.get("applyStart"):
+                row = {**row, "title": title, "eventTitle": title, "venue": venue, "openTime": opened,
+                       "startTime": start, "schedule": [dates]}
+            normalized.append(row)
+        if not inserted:
+            normalized.extend(verified)
+        if normalized != events:
+            changes += 1
+            events = normalized
+    return events, changes
+
+
 def _attach_cutie_korea_ticket_offers(events: list[dict]) -> int:
     """Apply the authoritative Korean sale notices to the exact official occurrence."""
     day = "2027-01-23"
@@ -4224,6 +4293,8 @@ def apply_known_corrections(
 
     out, candy_general_closed = _reconcile_candy_tokyo_ended_general_sales(out)
     report["candyTokyoPiaGeneralClosureReconciled"] = candy_general_closed
+    out, solo_lotteries = _reconcile_december_solo_lotteries(out)
+    report["decemberSoloLotteriesReconciled"] = solo_lotteries
     out, fukuyama_offers = _reconcile_candy_fukuyama_birthday_offers(out)
     report["candyFukuyamaBirthdayOffersReconciled"] = fukuyama_offers
     report["cutieKoreaTicketOffersAttached"] = _attach_cutie_korea_ticket_offers(out)

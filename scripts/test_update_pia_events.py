@@ -110,10 +110,35 @@ class PiaParserTests(unittest.TestCase):
             "https://t.pia.jp/pia/event/event.do?eventCd=2643345"
         )
         self.assertEqual("MORE STAR 1st ANNIVERSARY LIVE", override["title"])
+        title = override["title"]
+        self.assertEqual("MORE STAR 1st ANNIVERSARY LIVE", title)
+        self.assertIsNone(p.verified_offer_override(override, "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=55555"))
+        override = p.verified_offer_override(override, "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46878")
         self.assertEqual("プレイガイド最速先行", override["ticketType"])
         self.assertEqual("2026-11-28T18:00", override["applyStart"])
         self.assertEqual("2026-12-01T23:59", override["applyEnd"])
         self.assertEqual("2026-12-03T18:00", override["resultDate"])
+
+    def test_december_lotteries_preserve_independent_membership_rounds(self):
+        from apply_known_schedule_corrections import _reconcile_december_solo_lotteries
+        origin = "https://fruitszipper.asobisystem.com/news/detail/93430"
+        wrong = dict(id="old", group="FRUITS ZIPPER", eventDate="2026-12-17", url=origin,
+                     applyStart="2026-11-11T12:00", applyEnd="2026-11-15T23:59",
+                     urls=[origin, "https://fruitszipper.asobisystem.com/live_information/detail/46190"])
+        other = dict(wrong, id="another", eventDate="2026-12-18")
+        more = dict(id="show", group="MORE STAR", eventDate="2026-12-14",
+                    url="https://morestar.asobisystem.com/live_information/detail/47281")
+        rows, changes = _reconcile_december_solo_lotteries([wrong, other, more])
+        self.assertEqual(changes, 2)
+        self.assertEqual(rows, _reconcile_december_solo_lotteries(rows)[0])
+        self.assertIn(other, rows)
+        noel = [row for row in rows if row.get("eventDate") == "2026-12-17"]
+        self.assertEqual(len(noel), 5)
+        self.assertEqual(next(row["url"] for row in noel if row["applyStart"] == "2026-10-26T12:00"), origin)
+        pia, = [row for row in noel if row["ticketProvider"] == "pia"]
+        self.assertEqual(("2026-11-29T23:59", "2026-12-04T20:00"),
+                         (pia["applyEnd"], pia["resultDate"]))
+        self.assertEqual(len([row for row in rows if row.get("group") == "MORE STAR" and row.get("applyStart")]), 3)
 
     def test_detail_window_with_deadline_before_sale_start(self):
         text = "販売期間中 ～2026/11/9(月) 23:59 発売開始 2026/10/3(土) 10:00～"
