@@ -2442,6 +2442,31 @@ class December4VerifiedOffersTest(unittest.TestCase):
         self.assertEqual(([next_day], 0), update([next_day]))
 
 
+    def test_closed_candy_general_is_not_an_open_promoter_offer(self):
+        from apply_known_schedule_corrections import _reconcile_candy_tokyo_ended_general_sales as update
+
+        old = {"id": "promoter-summary", "group": "CANDY TUNE",
+               "title": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -",
+               "venue": "東京都 東京ガーデンシアター", "eventDate": "2026-12-08",
+               "eventDates": ["2026-12-08", "2026-12-09"], "ticketType": "一般発売",
+               "sourceChannel": "promoter-general-sale", "ticketProvider": "promoter",
+               "applyStart": "2026-10-24T10:00",
+               "url": "https://red-hot.ne.jp/play/detail.php?pid=py28329"}
+        other = dict(old, id="other-vendor", url="https://example.com/other", ticketProvider="lawson")
+        resale = dict(old, id="resale", ticketType="公式リセール")
+        rows, count = update([old, other, resale])
+        self.assertEqual(3, count)
+        self.assertIn(other, rows)
+        self.assertIn(resale, rows)
+        self.assertNotIn(old, rows)
+        updates = [r for r in rows if r["id"].startswith("candy-tokyo-pia-general-")]
+        self.assertEqual(["006", "007"], [r["url"][-3:] for r in updates])
+        self.assertEqual(["19:00", "18:30"], [r["startTime"] for r in updates])
+        self.assertTrue(all(r["applyEnd"] == "2026-12-03T23:59"
+                            and r["applicationStatus"] == "ended" for r in updates))
+        self.assertEqual((rows, 0), update(rows))
+
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2361,6 +2361,66 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
     return out, count
 
 
+def _reconcile_candy_tokyo_ended_general_sales(events: list[dict]) -> tuple[list[dict], int]:
+    """Replace promoter start-only summaries with the exact ended Pia offers."""
+    pia = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd="
+    official = "https://x.com/CANDY_TUNE_/status/2128383735334683084"
+    tour = "https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026"
+    promoter = "https://red-hot.ne.jp/play/detail.php?pid=py283"
+    start_sale, end_sale = "2026-10-24T10:00", "2026-12-03T23:59"
+    venue = "東京都 東京ガーデンシアター"
+    facts = (
+        ("2026-12-08", "17:30", "19:00", "006", promoter + "29"),
+        ("2026-12-09", "17:00", "18:30", "007", promoter + "30"),
+    )
+    title = "CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS"
+
+    def days(row):
+        return {str(d)[:10] for d in row.get("eventDates") or [_day(row)]}
+
+    def is_tour(row):
+        return (row.get("group") == "CANDY TUNE"
+                and "CANDY TUNE JAPAN TOUR 2026" in str(row.get("eventTitle") or row.get("title") or "")
+                and "東京ガーデンシアター" in str(row.get("venue") or ""))
+
+    stale = [row for row in events if is_tour(row) and row.get("ticketType") == "一般発売"
+             and row.get("applyStart") == start_sale and row.get("sourceChannel") == "promoter-general-sale"
+             and not row.get("applyEnd") and row.get("ticketProvider") in {"promoter", "pia", None}
+             and days(row) <= {f[0] for f in facts}
+             and any(f[4] in _urls(row) for f in facts)]
+    out = [row for row in events if row not in stale]
+    changes = len(stale)
+    for day, opened, start, release, promoter_url in facts:
+        direct = pia + release
+        ident = "candy-tokyo-pia-general-" + day.replace("-", "")
+        old = [row for row in out if row.get("id") == ident or (
+            is_tour(row) and days(row) == {day} and row.get("ticketType") == "一般発売"
+            and str(row.get("url") or "").split("&lotRlsCd=")[0] == direct
+        )]
+        if not old and not any(day in days(row) for row in stale):
+            continue
+        urls = list(dict.fromkeys([direct, official, promoter_url, tour,
+                                   *(u for row in old for u in _urls(row)
+                                     if u.split("&lotRlsCd=")[0] != direct)]))
+        canonical = {
+            "id": ident, "group": "CANDY TUNE", "title": title, "eventTitle": title,
+            "eventDate": day, "eventDates": [day], "eventCount": 1, "venue": venue,
+            "openTime": opened, "startTime": start,
+            "schedule": [{"date": day, "venue": venue, "openTime": opened, "startTime": start}],
+            "eventScope": "kawaii-lab", "sourceType": "pia", "primarySource": "pia",
+            "sourceChannel": "known-official-correction", "applicationStatus": "ended",
+            "ticketType": "一般発売", "ticketProvider": "pia", "url": direct, "urls": urls,
+            "applyStart": start_sale, "applyEnd": end_sale,
+            "applicationWindowVerified": True, "deadlineVerified": True,
+            "applicationWindowSource": direct, "deadlineSource": official,
+        }
+        if old != [canonical]:
+            out = [row for row in out if row not in old]
+            out.append(canonical)
+            changes += 1
+    return out, changes
+
+
 def _attach_countdown_japan_2627_resale(events: list[dict]) -> int:
     """Apply the promoter's festival-wide resale only to verified artist dates."""
     source = "https://countdownjapan.jp/2627/news/5987/"
@@ -4004,6 +4064,9 @@ def apply_known_corrections(
             report["cutieOsakaDayTicketOffersAdded"] += 1
         event["offers"] = offers
         event["applicationDisplayMode"] = "offers"
+
+    out, candy_general_closed = _reconcile_candy_tokyo_ended_general_sales(out)
+    report["candyTokyoPiaGeneralClosureReconciled"] = candy_general_closed
 
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
 
