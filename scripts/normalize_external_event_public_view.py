@@ -350,6 +350,20 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
     elif family == HIROSHIMA_2026_FAMILY:
         day, opened, start, venue = HIROSHIMA_KAWAIILAB_DAY, "09:30", "11:00", "広島県 広島グリーンアリーナ"
         participants = ["FRUITS ZIPPER", "CUTIE STREET", "MORE STAR"]
+        # The organizer announced day tickets for the arena music stage.
+        # The three target acts are on Saturday; the notice did not specify
+        # sales hours, so retain only the day and link to the announcement.
+        notice = "https://x.com/conti_new_fes/status/2128685736626921605"
+        offer_id = "hiroshima-continew-20261205-arena-door"
+        if not any(offer.get("sourceRowId") == offer_id for offer in offers):
+            offers.append({
+                "sourceRowId": offer_id, "provider": "official", "ticketProvider": "official",
+                "ticketType": "当日券（アリーナ音楽ライブ・販売時刻未確認）",
+                "url": notice, "urls": [notice, provenance["sourceUrl"]],
+                "applyStart": day, "applicationWindowSource": notice,
+                "sourceType": "official", "primarySource": "official",
+                "sourceChannel": "known-official-correction",
+            })
 
     if family == TGC_TOYAMA_FAMILY:
         day = "2026-11-21"

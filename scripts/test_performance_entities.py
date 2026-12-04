@@ -13,6 +13,21 @@ from normalize_external_event_public_view import normalize_public_events
 
 
 class PerformanceEntitiesTest(unittest.TestCase):
+    def test_hiroshima_day_ticket_keeps_sale_hours_unknown_and_counts_once(self):
+        a = {"id": "fes-sat", "group": "FRUITS ZIPPER", "title": "HIROSHIMA CONTI-NeW FeS 2026",
+             "eventDate": "2026-12-05", "url": "https://hiroshima-continew.com/music/"}
+        b = {**a, "id": "fes-sun", "eventDate": "2026-12-06"}
+        data, _ = normalize_public_events([a, b])
+        show, = data
+        self.assertEqual("2026-12-05", show["eventDate"])
+        self.assertEqual("external", show["eventScope"])
+        sale, = [x for x in show["offers"] if x.get("sourceRowId") == "hiroshima-continew-20261205-arena-door"]
+        self.assertEqual("2026-12-05", sale["applyStart"])
+        self.assertNotIn("applyEnd", sale)
+        self.assertTrue(sale["url"].endswith("/2128685736626921605"))
+        again, _ = normalize_public_events(data)
+        self.assertEqual(show["offers"], again[0]["offers"])
+
     def test_annx_same_day_external_rounds_join_one_performance(self):
         title = "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ"
         base = {"group": "FRUITS ZIPPER", "title": title, "eventDate": "2027-01-23",
