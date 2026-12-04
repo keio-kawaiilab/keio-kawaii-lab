@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-04T08:56:01.204794+09:00",
-  "candidateUpdatedAt": "2026-12-04T08:56:00+09:00",
-  "previousEventCount": 181,
+  "generatedAt": "2026-12-04T10:21:47.978380+09:00",
+  "candidateUpdatedAt": "2026-12-04T10:21:47+09:00",
+  "previousEventCount": 183,
   "candidateEventCount": 183,
-  "protectedPreviousCount": 167,
+  "protectedPreviousCount": 169,
   "errorCount": 0,
   "warningCount": 23,
   "errors": [],
@@ -33,7 +33,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし"
   ],
-  "candidateSha256": "5ed1c958484c9a2a593fc16cdcd203f27b92ddf23998353cfdaa5accc134ab93",
+  "candidateSha256": "9e51a8c7db6d98f02a325a007ff1671310bd1bf3fc061253b79deccaa232ba7b",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -78,7 +78,6 @@
     "url:https://hearts-as-one.jp/",
     "url:https://kawaiilab.asobisystem.com/news/detail/84218",
     "url:https://kawaiilab.asobisystem.com/news/detail/88214",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92282",
     "url:https://kawaiilab.asobisystem.com/news/detail/93156",
     "url:https://kawaiilab.asobisystem.com/news/detail/93888",
@@ -183,7 +182,6 @@
     "url:https://fruitszipper.asobisystem.com/news/detail/96781",
     "url:https://kawaiilab.asobisystem.com/news/detail/84218",
     "url:https://kawaiilab.asobisystem.com/news/detail/88214",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92282",
     "url:https://kawaiilab.asobisystem.com/news/detail/93156",
     "url:https://kawaiilab.asobisystem.com/news/detail/93888",
@@ -352,7 +350,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 12,
+  "quarantineCount": 13,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 ～ The Girl I Dreamed Of ～ / 一般発売",
@@ -378,6 +376,11 @@
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
       "action": "restored previous row",
       "restoredPreviousRows": 4
+    },
+    {
+      "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
+      "restoredPreviousRows": 10
     },
     {
       "error": "protected future/active item disappeared: SWEET STEADY / 2026.10.16 2027年3月4日(木)「SWEET STEADY 3rd ANNIVERSARY LIVE」@日本武道館 開催決定！FC先行スタート！ / FC先行",
