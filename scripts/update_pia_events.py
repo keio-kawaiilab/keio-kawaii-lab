@@ -185,7 +185,12 @@ def extract_live_title(page_text: str, fallback: str) -> str:
     fallback = norm(fallback)
     head = page_text[:3600]
     quoted = re.findall(r"「([^」]{3,140})」", head)
-    bad_ui = re.compile(r"行きたい|アラート|お気に入り|通知|入場券|特典|チケット|メール")
+    # Pia includes links to its streaming service in the bundle header even
+    # for in-person shows. Do not let that navigation label replace a tour.
+    bad_ui = re.compile(
+        r"行きたい|アラート|お気に入り|通知|入場券|特典|チケット|メール|^PIA LIVE STREAM$",
+        re.IGNORECASE,
+    )
 
     if any(word.lower() in fallback.lower() for word in ("live", "tour", "session", "fest")) or any(
         word in fallback for word in ("フェス", "生誕", "祭")

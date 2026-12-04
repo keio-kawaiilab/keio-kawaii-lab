@@ -11,6 +11,29 @@ class PiaParserTests(unittest.TestCase):
         self.assertEqual(p.ticket_type("一般発売／CUTIE STREET"), "一般発売")
         self.assertEqual(p.ticket_type("先行 プレミアム ぴあNICOSカード限定"), "ぴあNICOSカード限定先行")
 
+    def test_linked_sweet_steady_bundle_ignores_streaming_navigation(self):
+        title = "SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle"
+        bundle = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671721"
+        exact = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2640590&rlsCd=002"
+        page = f"""
+            <nav>配信サービス「PIA LIVE STREAM」</nav>
+            <ul><li><p>一般発売〈12/18(金)公演〉 2026/12/18(金)
+                        SGC HALL ARIAKE 販売期間中 ～2026/12/13(日) 23:59</p>
+                    <a href="{exact}">詳細はこちら</a></li></ul>
+        """
+        sources = {bundle: page, exact: "発売開始 2026/11/21(土) 10:00～"}
+        class Session:
+            def get(self, url, **kwargs):
+                from types import SimpleNamespace
+                return SimpleNamespace(text=sources[url], raise_for_status=lambda: None)
+        existing = [{"group": "SWEET STEADY", "title": title, "eventDate": "2026-12-18",
+                     "venue": "東京都 SGC HALL ARIAKE", "openTime": "17:00", "startTime": "18:30"}]
+        rows = p.parse_event_page(Session(), "SWEET STEADY", bundle, title, existing, date(2026, 12, 4))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]["title"], rows[0]["startTime"], rows[0]["applyEnd"]),
+                         (title, "18:30", "2026-12-13T23:59"))
+        self.assertEqual(rows[0]["url"], exact)
+
     def test_single_event_and_deadline(self):
         context = "一般発売 CUTIE STREET 2026/9/14(月) SGC HALL ARIAKE (東京都) 販売期間中 ～2026/9/13(日) 23:59 詳細へ"
         self.assertEqual(p.event_window(context), ("2026-09-14", None))
