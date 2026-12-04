@@ -45,16 +45,24 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             "eventCategory": "large-benefit",
             "url": "https://cutiestreet.asobisystem.com/news/detail/96353",
             "parts": [{"part": "第1部", "start": "10:00"}], "ticketType": "現在受付なし",
+            "offers": [{"url": "https://cutiestreet.asobisystem.com/news/detail/98519",
+                        "applyStart": "2026-12-06T09:00", "applyEnd": "2026-12-06T18:30"}],
         }
-        other_day = {**osaka, "id": "other-day", "eventDate": "2026-12-05"}
+        other_day = {**osaka, "id": "other-day", "eventDate": "2026-12-05", "offers": []}
         corrected, _ = apply_known_corrections([osaka, other_day])
         result = next(row for row in corrected if row["id"] == "osaka")
         self.assertEqual(osaka["parts"], result["parts"])
         self.assertEqual("現在受付なし", result["ticketType"])
-        offer, = result["offers"]
+        offer, = [item for item in result["offers"] if item["url"].endswith("/98516")]
         self.assertIn("参加券不要", offer["ticketType"])
         self.assertEqual(("2026-12-06T10:00", "2026-12-06T18:30"),
                          (offer["applyStart"], offer["applyEnd"]))
+        day_offers = [item for item in result["offers"] if item["url"].endswith("/98519")]
+        self.assertEqual(["11:40", "15:20", "16:50"],
+                         [item["applyEnd"].split("T")[1] for item in day_offers])
+        self.assertTrue(all(item["applyStart"] == "2026-12-06T09:00" for item in day_offers))
+        self.assertEqual(["第2部", "第4部", "第5部"],
+                         [item["ticketType"].split()[0] for item in day_offers])
         self.assertFalse(next(row for row in corrected if row["id"] == "other-day").get("offers"))
         self.assertEqual(corrected, apply_known_corrections(corrected)[0])
 

@@ -3861,15 +3861,24 @@ def apply_known_corrections(
     # Attach it to the verified Osaka occurrence without changing its six parts.
     lottery_source = "https://cutiestreet.asobisystem.com/news/detail/98516"
     lottery_id = "cutie-osaka-20261206-onsite-cd-lottery"
+    day_sale_source = "https://cutiestreet.asobisystem.com/news/detail/98519"
+    # The venue booth is open later, but individual sales close 20 minutes
+    # before each part's stated reception cutoff (12:00 / 15:40 / 17:10).
+    day_sale_sections = (
+        (2, "11:40", "板倉可奈・真鍋凪咲"),
+        (4, "15:20", "梅田みゆ・真鍋凪咲"),
+        (5, "16:50", "板倉可奈・梅田みゆ・真鍋凪咲"),
+    )
     osaka_sources = {
         "https://cutiestreet.asobisystem.com/news/detail/96353",
         "https://cutiestreet.asobisystem.com/live_information/detail/46743",
     }
     report["cutieOsakaOnsiteLotteryOffersAdded"] = 0
+    report["cutieOsakaDayTicketOffersAdded"] = 0
     for event in out:
         if (event.get("group") != "CUTIE STREET" or _day(event) != "2026-12-06"
                 or event.get("eventCategory") != "large-benefit"
-                or not (osaka_sources & set(_urls(event)))):
+                or not ((osaka_sources | {day_sale_source}) & set(_urls(event)))):
             continue
         offers = event.get("offers") or []
         if not any(isinstance(offer, dict) and (
@@ -3887,6 +3896,28 @@ def apply_known_corrections(
                 "ticketName": "S賞：TikTok撮影会（第3部または第6部終了後に実施予定）",
             }]
             report["cutieOsakaOnsiteLotteryOffersAdded"] += 1
+        ids = {f"cutie-osaka-20261206-day-ticket-{part}" for part, _, _ in day_sale_sections}
+        # Discard a whole-booth band for this article only; it is not a
+        # valid deadline for any of the three sale parts.
+        offers = [offer for offer in event.get("offers") or [] if isinstance(offer, dict)
+                  and (offer.get("url") != day_sale_source or offer.get("sourceRowId") in ids)]
+        for part, end, members in day_sale_sections:
+            offer_id = f"cutie-osaka-20261206-day-ticket-{part}"
+            if any(offer.get("sourceRowId") == offer_id for offer in offers):
+                continue
+            offers.append({
+                "sourceRowId": offer_id, "provider": "official", "ticketProvider": "official",
+                "ticketType": f"第{part}部 参加券当日販売（先着・時間は予定）",
+                "url": day_sale_source, "urls": [day_sale_source],
+                "applyStart": "2026-12-06T09:00", "applyEnd": f"2026-12-06T{end}",
+                "applicationWindowVerified": True, "applicationWindowSource": day_sale_source,
+                "deadlineVerified": True, "deadlineSource": day_sale_source,
+                "sourceType": "official", "primarySource": "official",
+                "purchaseMethod": f"会場で対象CDを購入。当日販売対象：{members}",
+                "ticketName": f"第{part}部 メンバー個別プリントチェキお渡し会参加券",
+            })
+            report["cutieOsakaDayTicketOffersAdded"] += 1
+        event["offers"] = offers
         event["applicationDisplayMode"] = "offers"
 
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
