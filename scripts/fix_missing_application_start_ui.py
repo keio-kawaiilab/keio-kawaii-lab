@@ -18,7 +18,7 @@ START_TEXT_JS = (
 OFFER_HTML_JS = (
     "function offerHtml(o){var missingStart=!!o.synthetic||!o.applyStart,"
     "period=missingStart?('申込開始：日時未取得'+(o.applyEnd?' ／ 締切 '+fmt(o.applyEnd):'')):(fmt(o.applyStart)+(o.applyEnd?' 〜 '+fmt(o.applyEnd):' 〜 終了日時未発表')),"
-    "start=moment(o.applyStart,false),end=moment(o.applyEnd,true),soldOut=(o.event||o).applicationStatus==='sold_out',ended=soldOut||(!!end&&end<now),"
+    "start=moment(o.applyStart,false),end=moment(o.applyEnd,true),soldOut=(o.event||o).applicationStatus==='sold_out',ended=soldOut||(!!end&&end<now)||/^(ended|closed)$/.test((o.event||o).applicationStatus||''),"
     "scheduled=!missingStart&&!!start&&start>now,open=!missingStart&&!ended&&!scheduled,"
     "state=soldOut?'予定枚数終了':ended?'受付終了':missingStart?'開始日時未取得':scheduled?'受付予定':'受付中',"
     "detailOnly=ended||missingStart,"
@@ -168,8 +168,8 @@ def _patch_static_ticket_option(block: str, now: datetime) -> str:
         block = block[: match.start(1)] + normalized_window + block[match.end(1) :]
 
     state_key, state_label, detail_only = _offer_state(original_window, now)
-    if 'data-sale-status="sold_out"' in block:
-        state_key, state_label, detail_only = "ended", "予定枚数終了", True
+    if re.search(r'data-sale-status="(?:sold_out|ended|closed)"', block):
+        return ""
     if state_key == "ended":
         return ""
     block = _set_static_state(block, state_key, state_label)
@@ -211,18 +211,19 @@ def patch_page(page: str, *, now: datetime | None = None) -> str:
     page = ''.join(chunks)
 
     band_start = "function effectiveBand(e){"
-    sold_out_guard = "if(e.applicationStatus==='sold_out')return null;"
+    sold_out_guard = "if(/^(sold_out|ended|closed)$/.test(e.applicationStatus||''))return null;"
     if band_start not in page:
         raise RuntimeError("application band function missing")
+    page = page.replace(band_start + "if(e.applicationStatus==='sold_out')return null;", band_start + sold_out_guard, 1)
     if band_start + sold_out_guard not in page:
         page = page.replace(band_start, band_start + sold_out_guard, 1)
 
     page = _replace_function(page, "startText", "performanceDate", START_TEXT_JS, "missingStart=!e.applyStart")
-    page = _replace_function(page, "offerHtml", "detailList", OFFER_HTML_JS, "ended=soldOut||(!!end&&end<now)")
+    page = _replace_function(page, "offerHtml", "detailList", OFFER_HTML_JS, "ended=soldOut||(!!end&&end<now)||/^(ended|closed)$/.test((o.event||o).applicationStatus||'')")
 
     if "申込開始開始日時未取得" in page:
         raise RuntimeError("duplicate missing-start label remains in schedule.html")
-    if "ended=soldOut||(!!end&&end<now)" not in page:
+    if "ended=soldOut||(!!end&&end<now)||/^(ended|closed)$/.test((o.event||o).applicationStatus||'')" not in page:
         raise RuntimeError("runtime no longer calculates ended receptions from the current time")
     if "scheduled=!missingStart&&!!start&&start>now" not in page:
         raise RuntimeError("runtime no longer calculates future receptions from the current time")

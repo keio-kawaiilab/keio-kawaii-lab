@@ -264,7 +264,7 @@ def current_offer_rows(event: dict, now=None) -> list[tuple[dict, str]]:
         if not isinstance(raw, dict):
             continue
         offer = dict(raw)
-        if str(offer.get("applicationStatus") or "").lower() == "sold_out":
+        if str(offer.get("applicationStatus") or "").lower() in {"sold_out", "ended", "closed"}:
             continue
         start = parse_moment(offer.get("applyStart"))
         end = parse_moment(offer.get("applyEnd"), end_of_day=True)

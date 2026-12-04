@@ -41,9 +41,9 @@ async function main(){
     assert(sale,'missing sale '+row.id);
     const html=h.get('cards').innerHTML;
     const cards=html.match(/<article[\s\S]*?<\/article>/g)||[];
-    if((sale.event||sale).applicationStatus==='sold_out'){
-      assert.equal(h.api.effectiveBand(sale.event||sale),null,'sold-out general sale band remains '+row.id);
-      assert(!html.includes(row.offer.url.replace(/&/g,'&amp;')), 'sold-out application still visible '+row.id);
+    if(['sold_out','ended','closed'].includes((sale.event||sale).applicationStatus)){
+      assert.equal(h.api.effectiveBand(sale.event||sale),null,'closed general sale band remains '+row.id);
+      assert(!html.includes(row.offer.url.replace(/&/g,'&amp;')), 'closed application still visible '+row.id);
       continue;
     }
     const card=cards.find(c=>c.includes(row.offer.url.replace(/&/g,'&amp;'))&&c.includes('開演 '+row.startTime));
@@ -52,6 +52,6 @@ async function main(){
    }
   }
  }
- console.log('Verified general sales: five exact performances, snapshot/latest/offline, open/sold-out display passed');
+ console.log('Verified general sales: exact performances, snapshot/latest/offline, open/closed display passed');
 }
 main().catch(e=>{console.error(e);process.exitCode=1});
