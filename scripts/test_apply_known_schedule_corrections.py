@@ -250,6 +250,26 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         corrected, _ = apply_known_corrections([*rows, official], include_missing_verified=True)
         self.assertEqual(["later-source"], [r["id"] for r in corrected if r.get("eventDate") == solo["eventDate"]])
 
+    def test_candy_agestock2027_uses_external_schedule_before_sale(self):
+        rows, report = apply_known_corrections([], include_missing_verified=True)
+        event = next(r for r in rows if r.get("id") == "known-candy-tune-agestock2027-20270307")
+        self.assertEqual(1, report["candyAgestock2027Added"])
+        self.assertEqual(("2027-03-07", "東京都 国立代々木競技場 第一体育館", "17:00", "18:00"),
+                         (event["eventDate"], event["venue"], event["openTime"], event["startTime"]))
+        self.assertEqual(("CANDY TUNE", "external", "schedule-only", "none"),
+                         (event["group"], event["eventScope"], event["applicationDisplayMode"],
+                          event["applicationStatus"]))
+        self.assertNotIn("applyStart", event)
+        self.assertNotIn("applyEnd", event)
+        self.assertEqual("https://2027.agestock.jp/", event["url"])
+        self.assertEqual(rows, apply_known_corrections(rows, include_missing_verified=True)[0])
+        official = {**event, "id": "seller", "title": "ＡＧＥＳＴＯＣＫ ２０２７", "eventTitle": None,
+                    "url": "https://t.pia.jp/example", "urls": [], "applyStart": "2026-12-20T18:00"}
+        different = {**official, "id": "other-artist", "group": "MORE STAR"}
+        self.assertIn(event, apply_known_corrections([event, different], include_missing_verified=True)[0])
+        corrected, _ = apply_known_corrections([*rows, official], include_missing_verified=True)
+        self.assertEqual([official], [r for r in corrected if r.get("eventDate") == event["eventDate"]])
+
     def test_fifth_tour_pia_repair_scopes_stale_rows_to_exact_application(self):
         base = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd="
         fixture = {"group": "FRUITS ZIPPER", "title": "KAWAII LAB. 5th ANNIVERSARY TOUR",

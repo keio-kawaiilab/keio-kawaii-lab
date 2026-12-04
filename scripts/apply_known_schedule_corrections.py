@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import unicodedata
 from copy import deepcopy
 from pathlib import Path
 from typing import Iterable
@@ -4132,6 +4133,41 @@ def apply_known_corrections(
             "sourcePublishedAt": "2026-12-02",
         })
         report["sakuraiSecondSoloAdded"] = 1
+
+    # The external event first appeared in the artist's and organizer's
+    # announcements, not in a group schedule or a dated ticket offer.
+    # Keep it discoverable without treating the announced presale as open.
+    age_date = "2027-03-07"
+    age_id = "known-candy-tune-agestock2027-20270307"
+    age_page = "https://2027.agestock.jp/"
+    age_artist = "https://x.com/CANDY_TUNE_/status/2128806772177764723"
+    age_organizer = "https://x.com/_AGESTOCK/status/2128806672630206836"
+    age_title = "AGESTOCK2027 in 国立代々木競技場 第一体育館 supported by TGC CAMPUS"
+    age_venue = "東京都 国立代々木競技場 第一体育館"
+    age_other = any(
+        row.get("id") != age_id and (_day(row) == age_date or age_date in (row.get("eventDates") or []))
+        and (row.get("group") == "CANDY TUNE" or "CANDY TUNE" in (row.get("participants") or []))
+        and (age_page.rstrip("/") in {str(url).rstrip("/") for url in _urls(row)}
+             or "AGESTOCK2027" in re.sub(r"\s+", "", unicodedata.normalize(
+                 "NFKC", str(row.get("eventTitle") or row.get("title") or ""))).upper())
+        for row in out
+    )
+    report["candyAgestock2027Added"] = 0
+    if age_other:
+        out = [row for row in out if row.get("id") != age_id]
+    elif include_missing_verified and not any(row.get("id") == age_id for row in out):
+        out.append({
+            "id": age_id, "group": "CANDY TUNE", "title": age_title, "eventTitle": age_title,
+            "eventDate": age_date, "venue": age_venue, "openTime": "17:00", "startTime": "18:00",
+            "schedule": [{"date": age_date, "venue": age_venue, "openTime": "17:00", "startTime": "18:00"}],
+            "url": age_page, "urls": [age_page, age_artist, age_organizer],
+            "ticketType": "受付情報未発表", "applicationStatus": "none",
+            "applicationDisplayMode": "schedule-only",
+            "eventScope": "external", "sourceType": "official-schedule",
+            "sourceChannel": "known-official-correction", "primarySource": "official",
+            "sourcePublishedAt": "2026-12-04",
+        })
+        report["candyAgestock2027Added"] = 1
 
     out, candy_tokyo_goods_upserted = _upsert_candy_tokyo_goods_reservations(out)
     report["candyTokyoGoodsReservationsUpserted"] = candy_tokyo_goods_upserted
