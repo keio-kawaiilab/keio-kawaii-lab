@@ -39,6 +39,30 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_external_december_promoter_facts_use_the_exact_dates(self):
+        grand = dict(id="grand", group="CANDY TUNE", eventDate="2026-12-29",
+                     url="https://candytune.asobisystem.com/live_information/detail/47738", eventScope="external")
+        wrong_day = dict(grand, id="other", eventDate="2026-12-30")
+        ticket = dict(id="ssuggoi", group="KAWAII LAB.", eventDate="2026-12-10", startTime="11:30",
+                      applyStart="2026-11-09T21:00", applyEnd="2026-12-09T23:59",
+                      url="https://kawaiilab.asobisystem.com/live_information/detail/47375", eventScope="external")
+        corrected, _ = apply_known_corrections([grand, wrong_day, ticket])
+        by_id = {row["id"]: row for row in corrected}
+        show = by_id["grand"]
+        self.assertEqual(("19:40", "20:30", "external"),
+                         (show["openTime"], show["startTime"], show["eventScope"]))
+        priority, = show["offers"]
+        self.assertEqual("2026-12-29T10:00", priority["applyStart"])
+        self.assertNotIn("applyEnd", priority)
+        self.assertIn("入園券別途", priority["ticketType"])
+        self.assertNotIn("offers", by_id["other"])
+        sale = by_id["ssuggoi"]
+        self.assertEqual("12:15", sale["startTime"])
+        self.assertEqual("2026-12-09T23:59", sale["applyEnd"])
+        self.assertEqual("https://ticketdive.com/event/1210_ssuggoi_8th_lovez", sale["url"])
+        twice, _ = apply_known_corrections(corrected)
+        self.assertEqual(corrected, twice)
+
     def test_osaka_benefit_onsite_lottery_is_separate_from_admission(self):
         osaka = {
             "id": "osaka", "group": "CUTIE STREET", "eventDate": "2026-12-06",

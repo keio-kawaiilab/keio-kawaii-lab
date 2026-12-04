@@ -4098,6 +4098,43 @@ def apply_known_corrections(
             }]
             report["moreStarFcTokyoMatchCounterOffersAdded"] += 1
         event["applicationDisplayMode"] = "offers"
+    # External promoters can publish purchase bands and performance times
+    # separately from the artist calendar. Match the exact source and date.
+    report["externalDecemberPromoterFactsFixed"] = 0
+    candy_grand_artist = "https://candytune.asobisystem.com/live_information/detail/47738"
+    candy_grand_host = "https://www.huistenbosch.co.jp/event/countdown/2026-2027/"
+    candy_grand_band = "candy-grand-finale-20261229-priority-viewing"
+    ssuggoi_fc = "https://kawaiilab.asobisystem.com/live_information/detail/47375"
+    ssuggoi_seller = "https://ticketdive.com/event/1210_ssuggoi_8th_lovez"
+    for event in out:
+        day = _day(event)
+        before = deepcopy(event)
+        if day == "2026-12-29" and event.get("group") == "CANDY TUNE" and candy_grand_artist in _urls(event):
+            event.update(openTime="19:40", startTime="20:30", applicationDisplayMode="offers")
+            event["schedule"] = [{"date": day, "venue": event.get("venue"),
+                                  "openTime": "19:40", "startTime": "20:30"}]
+            event["urls"] = list(dict.fromkeys([*_urls(event), candy_grand_host]))
+            offers = [o for o in (event.get("offers") or []) if o.get("sourceRowId") != candy_grand_band]
+            # Park entry is required; free viewing areas do not need this pass.
+            # 18:30 is the gathering time, not an announced booking deadline.
+            event["offers"] = [*offers, {
+                "sourceRowId": candy_grand_band,
+                "ticketType": "整理券（整理券対象エリアのみ・入園券別途・先着）",
+                "provider": "official", "ticketProvider": "official",
+                "url": candy_grand_host + "#spend", "urls": [candy_grand_host],
+                "applyStart": "2026-12-29T10:00", "applicationWindowVerified": True,
+                "applicationWindowSource": candy_grand_host,
+                "sourceType": "official", "primarySource": "official",
+            }]
+        elif (day == "2026-12-10" and event.get("group") == "KAWAII LAB." and ssuggoi_fc in _urls(event)
+              and event.get("applyStart") == "2026-11-09T21:00" and event.get("applyEnd") == "2026-12-09T23:59"):
+            event.update(openTime="11:30", startTime="12:15", url=ssuggoi_seller,
+                         ticketType="一般販売（先着・前方／一般）", applicationWindowSource=ssuggoi_seller,
+                         deadlineSource=ssuggoi_seller, deadlineVerified=True)
+            event["urls"] = list(dict.fromkeys([ssuggoi_seller, *_urls(event), ssuggoi_fc]))
+        if event != before:
+            report["externalDecemberPromoterFactsFixed"] += 1
+
     # A fetch miss can retain an older Pia row with the bundle-wide label.
     # Map the verified detail URLs, not the bundle landing page, even when
     # the publisher reuses previous collection data.
