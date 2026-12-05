@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-05T19:29:20.400635+09:00",
-  "candidateUpdatedAt": "2026-12-05T19:29:20+09:00",
-  "previousEventCount": 200,
-  "candidateEventCount": 198,
-  "protectedPreviousCount": 186,
+  "generatedAt": "2026-12-05T19:35:17.512896+09:00",
+  "candidateUpdatedAt": "2026-12-05T19:35:17+09:00",
+  "previousEventCount": 198,
+  "candidateEventCount": 194,
+  "protectedPreviousCount": 184,
   "errorCount": 0,
   "warningCount": 22,
   "errors": [],
@@ -21,18 +21,18 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 ～ The Girl I Dreamed Of ～ / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 ～ The Girl I Dreamed Of ～ / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし"
   ],
-  "candidateSha256": "e5a145bb0288a73a262318f662f6c033a1198f81d265dc6c052589f04e899c44",
+  "candidateSha256": "0c98aa51cf3073e711d25633c15e44d074027ce067c2b7467e0463f61731c3e0",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -302,21 +302,6 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     },
     {
-      "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 ～ The Girl I Dreamed Of ～ / 一般発売",
-      "label": "SWEET STEADY / SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 ～ The Girl I Dreamed Of ～ / 一般発売",
-      "action": "retained unchanged previous row; validator regression downgraded to warning"
-    },
-    {
-      "error": "duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
-      "label": "KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
-      "action": "retained unchanged previous row; validator regression downgraded to warning"
-    },
-    {
-      "error": "duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
-      "label": "KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
-      "action": "retained unchanged previous row; validator regression downgraded to warning"
-    },
-    {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
       "label": "SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
       "action": "retained unchanged previous row; validator regression downgraded to warning"
@@ -337,6 +322,11 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     },
     {
+      "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 ～ The Girl I Dreamed Of ～ / 一般発売",
+      "label": "SWEET STEADY / SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 ～ The Girl I Dreamed Of ～ / 一般発売",
+      "action": "retained unchanged previous row; validator regression downgraded to warning"
+    },
+    {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
       "label": "SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
       "action": "retained unchanged previous row; validator regression downgraded to warning"
@@ -350,9 +340,165 @@
       "error": "Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
       "label": "KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
       "action": "retained unchanged previous row; validator regression downgraded to warning"
+    },
+    {
+      "error": "duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
+      "label": "KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
+      "action": "retained unchanged previous row; validator regression downgraded to warning"
+    },
+    {
+      "error": "duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
+      "label": "KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
+      "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 0,
-  "quarantineActions": [],
-  "rowFailuresCanBlockRelease": false
+  "quarantineCount": 21,
+  "quarantineActions": [
+    {
+      "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 ～ The Girl I Dreamed Of ～ / 一般発売",
+      "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
+      "action": "restored previous Pia lot rows",
+      "restoredPreviousRows": 3
+    },
+    {
+      "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
+      "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
+      "action": "restored previous row",
+      "restoredPreviousRows": 4
+    },
+    {
+      "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
+      "restoredPreviousRows": 8
+    },
+    {
+      "error": "future performance dates disappeared for url:https://kawaiilab.asobisystem.com/news/detail/93888 [SWEET STEADY]: 2026-12-08",
+      "action": "restored previous rows for url:https://kawaiilab.asobisystem.com/news/detail/93888",
+      "restoredPreviousRows": 2
+    },
+    {
+      "error": "future performance dates disappeared for url:https://kawaiilab.asobisystem.com/news/detail/95985 [MORE STAR]: 2026-12-12, 2026-12-13",
+      "action": "restored previous rows for url:https://kawaiilab.asobisystem.com/news/detail/95985",
+      "restoredPreviousRows": 14
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/45679 [MORE STAR]: 2026-12-12",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/45679",
+      "restoredPreviousRows": 4
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46449 [MORE STAR]: 2027-01-30",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46449",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46450 [MORE STAR]: 2027-02-13",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46450",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46451 [MORE STAR]: 2027-01-31",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46451",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46452 [MORE STAR]: 2027-02-20",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46452",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46454 [MORE STAR]: 2027-02-21",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46454",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46455 [MORE STAR]: 2027-03-20",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46455",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46456 [MORE STAR]: 2027-03-21",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46456",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46457 [MORE STAR]: 2027-04-03",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46457",
+      "restoredPreviousRows": 3
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46458 [MORE STAR]: 2027-04-04",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46458",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46459 [MORE STAR]: 2027-02-14",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46459",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/news/detail/96004 [MORE STAR]: 2026-12-12",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/news/detail/96004",
+      "restoredPreviousRows": 4
+    },
+    {
+      "error": "protected future/active official FC offer disappeared: SWEET STEADY / 2026.11.10 2027年1月18日(月)「SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027」開催決定！FC会員先行開始！ / FC先行",
+      "action": "last-chance restored implicated previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "protected future/active official FC offer disappeared: SWEET STEADY / 2026.10.16 2027年3月4日(木)「SWEET STEADY 3rd ANNIVERSARY LIVE」@日本武道館 開催決定！FC先行スタート！ / FC先行",
+      "action": "last-chance restored implicated previous row",
+      "restoredPreviousRows": 1
+    }
+  ],
+  "rowFailuresCanBlockRelease": false,
+  "officialIndexReconciledAfterQuarantine": {
+    "projectedJointParticipantCount": 0,
+    "reassignedCount": 0,
+    "hydratedCount": 0,
+    "restoredFromSourceSnapshotCount": 0,
+    "ambiguousCount": 1,
+    "unresolvedCount": 2,
+    "reassigned": [],
+    "hydrated": [],
+    "restoredFromSourceSnapshot": [],
+    "ambiguous": [
+      {
+        "group": "FRUITS ZIPPER",
+        "date": "2026-12-17",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46190",
+        "candidateIds": [
+          "noel-central",
+          "noel-group",
+          "noel-pia",
+          "noel-upgrade",
+          "noel-annual"
+        ]
+      }
+    ],
+    "unresolved": [
+      {
+        "group": "CUTIE STREET",
+        "date": "2027-05-09",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48080",
+        "representedBy": "0d0464decae0798b"
+      },
+      {
+        "group": "CUTIE STREET",
+        "date": "2027-05-22",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48081",
+        "representedBy": "0d0464decae0798b"
+      }
+    ],
+    "duplicateOfficialResaleWindowsRemoved": 0
+  }
 }
