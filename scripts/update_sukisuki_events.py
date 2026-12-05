@@ -26,6 +26,8 @@ OFFICIALLY_ANNOUNCED_GOODS = {
     "https://sukisuki-shop.com/goods/6500000005935": "2026-12-10",
     # https://x.com/SWEET_STEADY/status/2129161445615313244
     "https://sukisuki-shop.com/goods/6500000005944": "2026-12-15",
+    # https://x.com/sukisuki_info/status/2129184009703874748
+    "https://sukisuki-shop.com/goods/6500000005940": "2026-12-18",
 }
 GROUPS = (
     "FRUITS ZIPPER",
