@@ -1,15 +1,15 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-06T03:48:56.839976+09:00",
-  "candidateUpdatedAt": "2026-12-06T03:48:56+09:00",
-  "previousEventCount": 175,
-  "candidateEventCount": 173,
+  "generatedAt": "2026-12-06T04:38:47.814470+09:00",
+  "candidateUpdatedAt": "2026-12-06T04:38:47+09:00",
+  "previousEventCount": 173,
+  "candidateEventCount": 175,
   "protectedPreviousCount": 161,
   "errorCount": 0,
-  "warningCount": 38,
+  "warningCount": 23,
   "errors": [],
   "warnings": [
-    "quarantined one event/source update and kept the previous known-good data: active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
+    "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
@@ -31,24 +31,9 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-    "performance dates added for url:https://candytune.asobisystem.com/live_information/detail/44993 [CANDY TUNE]: 2026-12-12",
-    "performance dates added for url:https://cutiestreet.asobisystem.com/live_information/detail/46376 [CUTIE STREET]: 2026-12-12",
-    "performance dates added for url:https://fruitszipper.asobisystem.com/live_information/detail/42961 [FRUITS ZIPPER]: 2026-12-12",
-    "performance dates added for url:https://morestar.asobisystem.com/live_information/detail/45679 [MORE STAR]: 2026-12-12",
-    "performance dates added for url:https://morestar.asobisystem.com/live_information/detail/46449 [MORE STAR]: 2027-01-30",
-    "performance dates added for url:https://morestar.asobisystem.com/live_information/detail/46450 [MORE STAR]: 2027-02-13",
-    "performance dates added for url:https://morestar.asobisystem.com/live_information/detail/46451 [MORE STAR]: 2027-01-31",
-    "performance dates added for url:https://morestar.asobisystem.com/live_information/detail/46452 [MORE STAR]: 2027-02-20",
-    "performance dates added for url:https://morestar.asobisystem.com/live_information/detail/46454 [MORE STAR]: 2027-02-21",
-    "performance dates added for url:https://morestar.asobisystem.com/live_information/detail/46455 [MORE STAR]: 2027-03-20",
-    "performance dates added for url:https://morestar.asobisystem.com/live_information/detail/46456 [MORE STAR]: 2027-03-21",
-    "performance dates added for url:https://morestar.asobisystem.com/live_information/detail/46457 [MORE STAR]: 2027-04-03",
-    "performance dates added for url:https://morestar.asobisystem.com/live_information/detail/46458 [MORE STAR]: 2027-04-04",
-    "performance dates added for url:https://morestar.asobisystem.com/live_information/detail/46459 [MORE STAR]: 2027-02-14",
-    "performance dates added for url:https://sweetsteady.asobisystem.com/live_information/detail/44467 [SWEET STEADY]: 2026-12-12"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売"
   ],
-  "candidateSha256": "242a226451c2047bc7925db176bfddf49aec779f6e2b4efd0f5ff873453ca904",
+  "candidateSha256": "e68723bdbdf914eb1a38200af3b26115dddd7bc42840ecd619cdc2950d9b2a6e",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -146,6 +131,8 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
     "url:https://t.pia.jp/",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669827",
+    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
+    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=009",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30327",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=45715",
@@ -366,31 +353,28 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
+  "residualLocalIsolationCount": 1,
+  "residualLocalIsolations": [
+    "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行"
+  ],
+  "rowFailuresCanBlockRelease": false,
   "quarantineCount": 1,
   "quarantineActions": [
     {
-      "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
-      "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
-      "restoredPreviousRows": 7
+      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
+      "action": "restored previous row",
+      "restoredPreviousRows": 1
     }
   ],
-  "rowFailuresCanBlockRelease": false,
   "officialIndexReconciledAfterQuarantine": {
     "projectedJointParticipantCount": 0,
     "reassignedCount": 0,
-    "hydratedCount": 1,
+    "hydratedCount": 0,
     "restoredFromSourceSnapshotCount": 0,
     "ambiguousCount": 1,
     "unresolvedCount": 2,
     "reassigned": [],
-    "hydrated": [
-      {
-        "group": "SWEET STEADY",
-        "date": "2026-12-06",
-        "url": "https://sweetsteady.asobisystem.com/live_information/detail/43908",
-        "eventId": "sweet-winter-aichi-cd-lottery-20261206"
-      }
-    ],
+    "hydrated": [],
     "restoredFromSourceSnapshot": [],
     "ambiguous": [
       {
