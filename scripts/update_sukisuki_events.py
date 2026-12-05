@@ -19,6 +19,12 @@ LIST_URLS = (
     "https://sukisuki-shop.com/goods",
     "https://sukisuki-shop.com/",
 )
+# Directly announced product pages can briefly be missing from the shop index.
+# Fetch the exact announced URL and still validate its live content, not its ID.
+OFFICIALLY_ANNOUNCED_GOODS = {
+    # https://x.com/SWEET_STEADY/status/2129093409986211936
+    "https://sukisuki-shop.com/goods/6500000005935": "2026-12-10",
+}
 GROUPS = (
     "FRUITS ZIPPER",
     "CANDY TUNE",
@@ -221,7 +227,8 @@ def sale_type(title: str, text: str) -> str:
     else:
         kind = "オンライン特典会"
     if "抽選販売" in corpus or "抽選申込" in corpus:
-        return f"{kind}・抽選販売"
+        round_label = "2次抽選販売" if re.match(r"^[〖【]\s*(?:二|2|２)次抽選販売[〗】]", title) else "抽選販売"
+        return f"{kind}・{round_label}"
     if "先着販売" in corpus or "先着" in corpus:
         return f"{kind}・先着販売"
     return kind
@@ -283,6 +290,13 @@ def explicit_stream_schedule(text: str, first_day: str) -> list[dict[str, str]]:
         if len(rows) > 1 and min(rows) == first_day:
             return [{"date": day, "startTime": rows[day]} for day in sorted(rows)]
     return []
+
+
+def announced_goods_urls(listed: list[str], today) -> list[str]:
+    """Prioritize live detail checks of exact artist/store-announced URLs."""
+    directly_announced = [url for url, last_day in OFFICIALLY_ANNOUNCED_GOODS.items()
+                          if last_day >= today.isoformat()]
+    return list(dict.fromkeys([*directly_announced, *listed]))
 
 
 def parse_goods(session: requests.Session, url: str, today) -> dict | None:
@@ -405,7 +419,7 @@ def main() -> int:
     today = datetime.now(JST).date()
     parsed: list[dict] = []
     failures = list(discovery_failures)
-    for url in urls:
+    for url in announced_goods_urls(urls, today):
         try:
             event = parse_goods(session, url, today)
             if event:

@@ -158,6 +158,17 @@ class SukisukiParserTests(unittest.TestCase):
             urls,
         )
 
+    def test_announced_goods_are_exact_deduplicated_and_expire(self):
+        announced = "https://sukisuki-shop.com/goods/6500000005935"
+        listed = "https://sukisuki-shop.com/goods/6500000005934"
+        self.assertEqual([announced, listed], s.announced_goods_urls([listed], date(2026, 12, 5)))
+        self.assertEqual([announced, listed], s.announced_goods_urls([announced, listed], date(2026, 12, 10)))
+        self.assertEqual([listed], s.announced_goods_urls([listed], date(2026, 12, 11)))
+
+    def test_explicit_second_round_lottery_is_not_first_round(self):
+        self.assertEqual("オンライン特典会・2次抽選販売",
+                         s.sale_type("【二次抽選販売】白石まゆみ 生誕 オンライン特典会", "抽選販売"))
+
     def test_detail_page_does_the_actual_online_event_classification(self):
         url = "https://sukisuki-shop.com/goods/6500000005002"
         html = """<html><h1>2026年9月8日 CANDY TUNE オンライン特典会</h1>
