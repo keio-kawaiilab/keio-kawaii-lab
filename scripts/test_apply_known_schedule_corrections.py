@@ -88,6 +88,15 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertTrue(all(item["applyStart"] == "2026-12-06T09:00" for item in day_offers))
         self.assertEqual(["第2部", "第4部", "第5部"],
                          [item["ticketType"].split()[0] for item in day_offers])
+        self.assertIn("板倉可奈は欠席", result["ticketBenefits"][0])
+        self.assertIn("2129327880832491535", " ".join(result["urls"]))
+        self.assertEqual(["真鍋凪咲", "梅田みゆ・真鍋凪咲", "梅田みゆ・真鍋凪咲"],
+                         [item["purchaseMethod"].split("：")[1] for item in day_offers])
+        day_offers[0]["purchaseMethod"] = "会場で対象CDを購入。当日販売対象：板倉可奈・真鍋凪咲"
+        corrected, _ = apply_known_corrections(corrected)
+        new_osaka = next(row for row in corrected if row["id"] == "osaka")
+        self.assertNotIn("板倉可奈", next(o for o in new_osaka["offers"]
+                                        if o.get("sourceRowId", "").endswith("-ticket-2"))["purchaseMethod"])
         self.assertFalse(next(row for row in corrected if row["id"] == "other-day").get("offers"))
         self.assertEqual(corrected, apply_known_corrections(corrected)[0])
 

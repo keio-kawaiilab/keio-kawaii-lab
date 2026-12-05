@@ -4353,12 +4353,15 @@ def apply_known_corrections(
     lottery_source = "https://cutiestreet.asobisystem.com/news/detail/98516"
     lottery_id = "cutie-osaka-20261206-onsite-cd-lottery"
     day_sale_source = "https://cutiestreet.asobisystem.com/news/detail/98519"
+    absence_source = "https://x.com/CUTIE_STREET_/status/2129327880832491535"
+    absence_note = "【12/6 当日変更】板倉可奈は欠席（公式X告知）。板倉の当日販売はありません。"
+    sale_members_note = "当日販売対象：第2部 真鍋凪咲／第4・5部 梅田みゆ・真鍋凪咲"
     # The venue booth is open later, but individual sales close 20 minutes
     # before each part's stated reception cutoff (12:00 / 15:40 / 17:10).
     day_sale_sections = (
-        (2, "11:40", "板倉可奈・真鍋凪咲"),
+        (2, "11:40", "真鍋凪咲"),
         (4, "15:20", "梅田みゆ・真鍋凪咲"),
-        (5, "16:50", "板倉可奈・梅田みゆ・真鍋凪咲"),
+        (5, "16:50", "梅田みゆ・真鍋凪咲"),
     )
     osaka_sources = {
         "https://cutiestreet.asobisystem.com/news/detail/96353",
@@ -4371,6 +4374,10 @@ def apply_known_corrections(
                 or event.get("eventCategory") != "large-benefit"
                 or not ((osaka_sources | {day_sale_source}) & set(_urls(event)))):
             continue
+        event["ticketBenefits"] = list(dict.fromkeys([
+            absence_note, sale_members_note, *(event.get("ticketBenefits") or []),
+        ]))
+        event["urls"] = list(dict.fromkeys([*_urls(event), absence_source]))
         offers = event.get("offers") or []
         if not any(isinstance(offer, dict) and (
             offer.get("sourceRowId") == lottery_id or offer.get("url") == lottery_source
@@ -4394,17 +4401,21 @@ def apply_known_corrections(
                   and (offer.get("url") != day_sale_source or offer.get("sourceRowId") in ids)]
         for part, end, members in day_sale_sections:
             offer_id = f"cutie-osaka-20261206-day-ticket-{part}"
-            if any(offer.get("sourceRowId") == offer_id for offer in offers):
+            purchase_method = f"会場で対象CDを購入。当日販売対象：{members}"
+            existing = next((offer for offer in offers if offer.get("sourceRowId") == offer_id), None)
+            if existing is not None:
+                existing["purchaseMethod"] = purchase_method
+                existing["urls"] = list(dict.fromkeys([*_urls(existing), absence_source]))
                 continue
             offers.append({
                 "sourceRowId": offer_id, "provider": "official", "ticketProvider": "official",
                 "ticketType": f"第{part}部 参加券当日販売（先着・時間は予定）",
-                "url": day_sale_source, "urls": [day_sale_source],
+                "url": day_sale_source, "urls": [day_sale_source, absence_source],
                 "applyStart": "2026-12-06T09:00", "applyEnd": f"2026-12-06T{end}",
                 "applicationWindowVerified": True, "applicationWindowSource": day_sale_source,
                 "deadlineVerified": True, "deadlineSource": day_sale_source,
                 "sourceType": "official", "primarySource": "official",
-                "purchaseMethod": f"会場で対象CDを購入。当日販売対象：{members}",
+                "purchaseMethod": purchase_method,
                 "ticketName": f"第{part}部 メンバー個別プリントチェキお渡し会参加券",
             })
             report["cutieOsakaDayTicketOffersAdded"] += 1
