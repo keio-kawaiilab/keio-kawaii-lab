@@ -91,6 +91,7 @@ CHRISTMAS_SESSION_PIA_PRESALE4 = "https://t.pia.jp/pia/ticketInformation.do?lotR
 CHRISTMAS_SESSION_DAYS = {"2026-12-12", "2026-12-13"}
 KAWACOLLE_SHIZUOKA_DAY = "2027-01-10"
 KAWACOLLE_SHIZUOKA_NEWS = "https://kawaiilab.asobisystem.com/news/detail/95751"
+KAWACOLLE_SHIZUOKA_UPGRADE_NEWS = "https://kawaiilab.asobisystem.com/news/detail/98314"
 KAWACOLLE_SHIZUOKA_ORGANIZER = "https://tgc.girlswalker.com/kawacolle/"
 KAWACOLLE_SHIZUOKA_SCHEDULES = {
     "https://kawaiilab.asobisystem.com/live_information/detail/47618",
@@ -230,8 +231,9 @@ def _kawacolle_shizuoka_offers() -> list[dict]:
             "sourceGroup": "KAWAII LAB.合同" if source_group == "KAWAII LAB. upgrade" else source_group,
             "provider": "official",
             "ticketType": ticket_type,
-            "url": KAWACOLLE_SHIZUOKA_ORGANIZER,
-            "urls": [KAWACOLLE_SHIZUOKA_ORGANIZER, KAWACOLLE_SHIZUOKA_NEWS],
+            "url": KAWACOLLE_SHIZUOKA_UPGRADE_NEWS if source_group == "KAWAII LAB. upgrade" else KAWACOLLE_SHIZUOKA_ORGANIZER,
+            "urls": ([KAWACOLLE_SHIZUOKA_UPGRADE_NEWS, KAWACOLLE_SHIZUOKA_ORGANIZER]
+                     if source_group == "KAWAII LAB. upgrade" else [KAWACOLLE_SHIZUOKA_ORGANIZER, KAWACOLLE_SHIZUOKA_NEWS]),
             "applyStart": apply_start,
             "applyEnd": apply_end,
             "resultDate": result_date,
@@ -2290,6 +2292,8 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
     candy = "https://candytune.asobisystem.com/news/detail/98561"
     sweet_aichi = "https://sweetsteady.asobisystem.com/news/detail/98220"
     sweet_rules = "https://sweetsteady.asobisystem.com/news/detail/96141"
+    sweet_shiraishi = "https://sweetsteady.asobisystem.com/news/detail/98658"
+    cd_lottery_sources = {candy, sweet_aichi, sweet_shiraishi}
     sakina = "https://kawaiilab.asobisystem.com/news/detail/98311"
     sakina_entry = "https://kawaiilab.asobisystem.com/feature/3ee4582a05e5c20368493c9ef04e35f5?_normalbrowse_=1"
     hiroshima = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2629025&rlsCd=003"
@@ -2305,6 +2309,10 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
          "愛知県 Niterra日本特殊陶業市民会館フォレストホール", "16:00", "17:00",
          sweet_aichi, "CD予約特別抽選会（先行販売 12:00〜15:30予定・S賞は前売券所持者のみ）",
          "2026-12-06T12:00", None),
+        ("sweet-shiraishi-cd-lottery-20261208", "SWEET STEADY", "白石まゆみ BIRTHDAY LIVE 2026",
+         "2026-12-08", "東京都 SGCホール有明", "17:30", "19:00",
+         sweet_shiraishi, "CD購入特別抽選会（先行販売 14:30〜17:00予定・先行は公演券不要）",
+         "2026-12-08T14:30", None),
         ("sweet-sakina-central-fc-20270228", "SWEET STEADY", "山内咲奈",
          "2027-02-28", "東京都 SGCホール有明", "17:30", "19:00",
          sakina, "KAWAII LAB. FC先行", "2026-12-04T12:00", "2026-12-09T23:59"),
@@ -2326,11 +2334,12 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
         anchors = [row for row in events if matches_occurrence(row)]
         if not anchors:
             continue
-        published_at = "2026-12-04" if url != hiroshima else None
+        published_at = None if url == hiroshima else "2026-12-05" if url == sweet_shiraishi else "2026-12-04"
         source_type = "pia" if url == hiroshima else "official"
         title = (
             "CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS" if url == candy else
             "SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle" if url == sweet_aichi else
+            "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 〜 The Girl I Dreamed Of 〜" if url == sweet_shiraishi else
             "SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027" if url == sakina else
             "HIROSHIMA CONTI-NeW FeS 2026"
         )
@@ -2348,7 +2357,7 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
             "eventDate": day, "eventDates": [day], "eventCount": 1,
             "venue": venue, "openTime": opened, "startTime": start,
             "schedule": [{"date": day, "venue": venue, "openTime": opened, "startTime": start}],
-            "eventScope": scope, "sourceType": "official-ticket" if url in {candy, sweet_aichi} else source_type,
+            "eventScope": scope, "sourceType": "official-ticket" if url in cd_lottery_sources else source_type,
             "primarySource": source_type, "sourceChannel": "known-official-correction",
             "ticketType": kind, "url": url,
             "urls": [url, sakina_entry] if url == sakina else [url, sweet_rules] if url == sweet_aichi else [url],
@@ -2363,7 +2372,7 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
         # multi-date lottery into one row. Only replace that source's sale;
         # separate articles such as the group FC and merchandise keep their rows.
         old = [row for row in anchors if row.get("id") == ident or
-               row.get("url") == url and (url not in {candy, sweet_aichi}
+               row.get("url") == url and (url not in cd_lottery_sources
                                            or str(row.get("ticketType") or "") != "現在受付なし")]
         if old == [canonical]:
             continue

@@ -328,6 +328,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual("2026-12-05T18:00", upgrade["applyStart"])
         self.assertEqual("2026-12-11T23:59", upgrade["applyEnd"])
         self.assertEqual("2026-12-16T18:00", upgrade["resultDate"])
+        self.assertEqual("https://kawaiilab.asobisystem.com/news/detail/98314", upgrade["url"])
         self.assertEqual("https://tgc.girlswalker.com/kawacolle/", upgrade["applicationWindowSource"])
         general = event["offers"][-1]
         self.assertEqual("2026-12-09T18:00", general["applyStart"])
@@ -2510,6 +2511,26 @@ class December4VerifiedOffersTest(unittest.TestCase):
         self.assertIn("12:00〜15:30予定", lottery["ticketType"])
         self.assertIn("S賞は前売券所持者のみ", lottery["ticketType"])
         self.assertIn("https://sweetsteady.asobisystem.com/news/detail/96141", lottery["urls"])
+        self.assertEqual((rows, 0), update(rows))
+
+    def test_shiraishi_venue_lottery_does_not_change_admission_or_invent_deadline(self):
+        from apply_known_schedule_corrections import _upsert_december4_verified_offers as update
+
+        admission = {"id": "pia", "group": "SWEET STEADY",
+                     "title": "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026",
+                     "eventDate": "2026-12-08", "ticketType": "一般発売"}
+        url = "https://sweetsteady.asobisystem.com/news/detail/98658"
+        misread = dict(admission, id="lottery", url=url, ticketType="特別抽選会",
+                       applyEnd="2026-12-08T17:00")
+        rows, count = update([admission, misread])
+        self.assertEqual(1, count)
+        self.assertEqual(admission, rows[0])
+        self.assertEqual(2, len(rows))
+        lottery = rows[1]
+        self.assertEqual(url, lottery["url"])
+        self.assertEqual("2026-12-08T14:30", lottery["applyStart"])
+        self.assertIsNone(lottery["applyEnd"])
+        self.assertIn("先行は公演券不要", lottery["ticketType"])
         self.assertEqual((rows, 0), update(rows))
 
     def test_closed_candy_general_is_not_an_open_promoter_offer(self):
