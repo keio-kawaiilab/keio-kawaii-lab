@@ -1,7 +1,7 @@
 {
   "date": "2026-12-05",
   "horizonDays": 7,
-  "generatedAt": "2026-12-05T07:26+09:00",
+  "generatedAt": "2026-12-05T11:38+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -25,7 +25,7 @@
       "min": 18.0,
       "pop": "40",
       "popLabel": "当日最大",
-      "issuedAt": "2026-12-05T05:00:00+09:00",
+      "issuedAt": "2026-12-05T11:00:00+09:00",
       "meshTime": "15:00",
       "meshTempBand": "15〜19℃",
       "coordinates": {
@@ -33,18 +33,6 @@
         "lon": 132.456482
       },
       "meshTimeline": [
-        {
-          "time": "09:00",
-          "label": "くもり",
-          "validAt": "2026-12-05T09:00+09:00",
-          "temp": 10
-        },
-        {
-          "time": "12:00",
-          "label": "くもり",
-          "validAt": "2026-12-05T12:00+09:00",
-          "temp": 14
-        },
         {
           "time": "15:00",
           "label": "くもり",
@@ -105,7 +93,7 @@
       "min": 18.0,
       "pop": "40",
       "popLabel": "当日最大",
-      "issuedAt": "2026-12-05T05:00:00+09:00",
+      "issuedAt": "2026-12-05T11:00:00+09:00",
       "meshTime": "15:00",
       "meshTempBand": "15〜19℃",
       "coordinates": {
@@ -113,18 +101,6 @@
         "lon": 132.456482
       },
       "meshTimeline": [
-        {
-          "time": "09:00",
-          "label": "くもり",
-          "validAt": "2026-12-05T09:00+09:00",
-          "temp": 10
-        },
-        {
-          "time": "12:00",
-          "label": "くもり",
-          "validAt": "2026-12-05T12:00+09:00",
-          "temp": 14
-        },
         {
           "time": "15:00",
           "label": "くもり",
@@ -148,6 +124,18 @@
           "label": "雨",
           "validAt": "2026-12-06T00:00+09:00",
           "temp": 16
+        }
+      ],
+      "hourlyRain": [
+        {
+          "time": "10:00",
+          "rain": false,
+          "validAt": "2026-12-05T10:00+09:00"
+        },
+        {
+          "time": "11:00",
+          "rain": false,
+          "validAt": "2026-12-05T11:00+09:00"
         }
       ]
     },
@@ -173,7 +161,7 @@
       "min": 12.0,
       "pop": "50",
       "popLabel": "12〜18時",
-      "issuedAt": "2026-12-05T05:00:00+09:00",
+      "issuedAt": "2026-12-05T11:00:00+09:00",
       "meshTime": "18:00",
       "meshTempBand": "15〜19℃",
       "coordinates": {
@@ -191,19 +179,19 @@
           "time": "09:00",
           "label": "雨",
           "validAt": "2026-12-06T09:00+09:00",
-          "temp": 15
+          "temp": 14
         },
         {
           "time": "12:00",
-          "label": "雨",
+          "label": "くもり",
           "validAt": "2026-12-06T12:00+09:00",
-          "temp": 17
+          "temp": 18
         },
         {
           "time": "15:00",
-          "label": "雨",
+          "label": "くもり",
           "validAt": "2026-12-06T15:00+09:00",
-          "temp": 18
+          "temp": 19
         },
         {
           "time": "18:00",
@@ -215,7 +203,7 @@
           "time": "21:00",
           "label": "雨",
           "validAt": "2026-12-06T21:00+09:00",
-          "temp": 14
+          "temp": 15
         },
         {
           "time": "24:00",
@@ -240,7 +228,7 @@
       "min": 16.0,
       "pop": "80",
       "popLabel": "06〜12時",
-      "issuedAt": "2026-12-05T05:00:00+09:00",
+      "issuedAt": "2026-12-05T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -260,7 +248,7 @@
       "min": 15.0,
       "pop": "80",
       "popLabel": "06〜12時",
-      "issuedAt": "2026-12-05T05:00:00+09:00",
+      "issuedAt": "2026-12-05T11:00:00+09:00",
       "meshTime": "12:00",
       "meshTempBand": "15〜19℃",
       "coordinates": {
@@ -278,7 +266,7 @@
           "time": "09:00",
           "label": "雨",
           "validAt": "2026-12-06T09:00+09:00",
-          "temp": 16
+          "temp": 17
         },
         {
           "time": "12:00",
@@ -288,7 +276,7 @@
         },
         {
           "time": "15:00",
-          "label": "雨",
+          "label": "くもり",
           "validAt": "2026-12-06T15:00+09:00",
           "temp": 18
         },
@@ -327,7 +315,7 @@
       "min": 11.0,
       "pop": "50",
       "popLabel": "1日",
-      "issuedAt": "2026-12-04T17:00:00+09:00",
+      "issuedAt": "2026-12-05T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -337,7 +325,6 @@
       "venue": "SGCホール有明",
       "venueKey": "sgcホール有明",
       "eventIds": [
-        "ad3714e52fd39895",
         "e60956f0decd9a50"
       ],
       "areaCode": "130010",
@@ -348,7 +335,7 @@
       "min": 11.0,
       "pop": "50",
       "popLabel": "1日",
-      "issuedAt": "2026-12-04T17:00:00+09:00",
+      "issuedAt": "2026-12-05T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -358,10 +345,15 @@
       "venue": "東京都 東京ガーデンシアター",
       "venueKey": "東京ガーデンシアター",
       "eventIds": [
+        "960fda0ccfa073c9",
+        "9dfde12963eddb40",
+        "ac1228324b5a2910",
+        "cde8a2920f62d533",
         "f641c49b15d0f20a",
-        "3126375ff1fbe776",
         "3ec7b2716c3af44e",
+        "97ae0b8a1c797b00",
         "candy-tokyo-cd-lottery-20261208",
+        "candy-tokyo-pia-general-20261208",
         "known-candy-tokyo-goods-reservation-20261208",
         "known-candy-tokyo-presale-20261208"
       ],
@@ -373,7 +365,7 @@
       "min": 11.0,
       "pop": "50",
       "popLabel": "1日",
-      "issuedAt": "2026-12-04T17:00:00+09:00",
+      "issuedAt": "2026-12-05T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -393,7 +385,7 @@
       "min": 11.0,
       "pop": "50",
       "popLabel": "1日",
-      "issuedAt": "2026-12-04T17:00:00+09:00",
+      "issuedAt": "2026-12-05T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -403,10 +395,15 @@
       "venue": "東京都 東京ガーデンシアター",
       "venueKey": "東京ガーデンシアター",
       "eventIds": [
+        "960fda0ccfa073c9",
+        "9dfde12963eddb40",
+        "ac1228324b5a2910",
+        "cde8a2920f62d533",
         "f641c49b15d0f20a",
-        "3126375ff1fbe776",
         "3f8b13439f88571e",
+        "5460ead0356157bf",
         "candy-tokyo-cd-lottery-20261209",
+        "candy-tokyo-pia-general-20261209",
         "known-candy-tokyo-goods-reservation-20261209",
         "known-candy-tokyo-presale-20261209"
       ],
@@ -414,11 +411,11 @@
       "areaName": "東京地方",
       "precision": "area",
       "label": "くもり",
-      "max": 14.0,
+      "max": 15.0,
       "min": 9.0,
       "pop": "40",
       "popLabel": "1日",
-      "issuedAt": "2026-12-04T17:00:00+09:00",
+      "issuedAt": "2026-12-05T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -434,11 +431,11 @@
       "areaName": "東京地方",
       "precision": "area",
       "label": "くもり",
-      "max": 14.0,
+      "max": 15.0,
       "min": 9.0,
       "pop": "40",
       "popLabel": "1日",
-      "issuedAt": "2026-12-04T17:00:00+09:00",
+      "issuedAt": "2026-12-05T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -456,30 +453,46 @@
       "precision": "area",
       "label": "くもり一時雨",
       "max": 13.0,
-      "min": 8.0,
-      "pop": "50",
+      "min": 9.0,
+      "pop": "60",
       "popLabel": "1日",
-      "issuedAt": "2026-12-04T17:00:00+09:00",
+      "issuedAt": "2026-12-05T11:00:00+09:00",
+      "meshTime": null,
+      "meshTempBand": null,
+      "coordinates": null
+    },
+    {
+      "date": "2026-12-12",
+      "venue": "東京都 有明アリーナ",
+      "venueKey": "有明アリーナ",
+      "eventIds": [
+        "50b9854365caddd1",
+        "71c8e4138f04f23b",
+        "f48fb67870a10a40"
+      ],
+      "areaCode": "130010",
+      "areaName": "東京地方",
+      "precision": "area",
+      "label": "くもり",
+      "max": 12.0,
+      "min": 7.0,
+      "pop": "40",
+      "popLabel": "1日",
+      "issuedAt": "2026-12-05T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
     }
   ],
   "stats": {
-    "occurrencesInRange": 56,
+    "occurrencesInRange": 65,
     "uniqueVenueDates": 13,
-    "weatherEntries": 12,
+    "weatherEntries": 13,
     "meshEntries": 4,
-    "failures": 1,
+    "failures": 0,
     "meshTimelineEntries": 4,
-    "meshExactTempSlots": 26,
-    "hourlyRainEntries": 0
+    "meshExactTempSlots": 22,
+    "hourlyRainEntries": 1
   },
-  "failures": [
-    {
-      "date": "2026-12-12",
-      "venue": "東京都 有明アリーナ",
-      "reason": "開催日の予報がまだありません"
-    }
-  ]
+  "failures": []
 }
