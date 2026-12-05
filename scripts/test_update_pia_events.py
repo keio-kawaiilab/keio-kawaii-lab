@@ -119,6 +119,36 @@ class PiaParserTests(unittest.TestCase):
         self.assertEqual("2026-12-01T23:59", override["applyEnd"])
         self.assertEqual("2026-12-03T18:00", override["resultDate"])
 
+    def test_okuda_pia_seed_and_distinct_rounds(self):
+        self.assertIn((p.OKUDA_BIRTHDAY_PIA, p.OKUDA_BIRTHDAY_TITLE),
+                      p.SEEDED_EVENT_PAGES["SWEET STEADY"])
+        override = p.verified_event_page_override(p.OKUDA_BIRTHDAY_PIA)
+        self.assertEqual("2026-11-30T23:59", override["detailOffers"]["42817"]["applyEnd"])
+        current = override["detailOffers"]["46031"]
+        self.assertEqual(("プレリザーブ2次", "2026-12-05T12:00", "2026-12-09T23:59", "2026-12-12T20:00"),
+                         tuple(current[k] for k in ("ticketType", "applyStart", "applyEnd", "resultDate")))
+
+    def test_okuda_pia_reconciliation_keeps_fc_and_upgrade_distinct(self):
+        from apply_known_schedule_corrections import _reconcile_december_solo_lotteries
+        anchor = "https://sweetsteady.asobisystem.com/live_information/detail/47116"
+        base = dict(group="SWEET STEADY", eventDate="2027-01-07", venue="SGCホール有明",
+                    title="「SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027」 アップグレード抽選受付のお知らせ")
+        upgrade = dict(base, id="upgrade", url="https://sweetsteady.asobisystem.com/news/detail/98310",
+                       urls=[anchor], applyStart="2026-12-03T18:00", ticketType="アップグレード抽選")
+        fc = dict(base, id="fc", url="https://sweetsteady.asobisystem.com/news/detail/94087",
+                  urls=[anchor], applyStart="2026-10-27T20:00", ticketType="FC先行")
+        duplicate = dict(base, id="bad-window", url="https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46031",
+                         applyEnd="2026-12-12T20:00")
+        unrelated = dict(base, id="other", eventDate="2027-01-08", url=anchor)
+        rows, changes = _reconcile_december_solo_lotteries([upgrade, fc, duplicate, unrelated])
+        self.assertEqual(1, changes)
+        self.assertEqual((rows, 0), _reconcile_december_solo_lotteries(rows))
+        self.assertIn(unrelated, rows)
+        self.assertEqual(["アップグレード抽選", "FC先行", "プレリザーブ", "プレリザーブ2次"],
+                         [r["ticketType"] for r in rows if r != unrelated])
+        self.assertTrue(all(r["title"] == p.OKUDA_BIRTHDAY_TITLE for r in rows if r != unrelated))
+        self.assertNotIn("applicationStatus", next(r for r in rows if r.get("id") == "okuda-birthday-pia2"))
+
     def test_december_lotteries_preserve_independent_membership_rounds(self):
         from apply_known_schedule_corrections import _reconcile_december_solo_lotteries
         origin = "https://fruitszipper.asobisystem.com/news/detail/93430"

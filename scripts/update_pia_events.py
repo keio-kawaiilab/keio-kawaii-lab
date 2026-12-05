@@ -27,8 +27,13 @@ ARTIST_URLS = {
 # public event bundles as seeds, then merge them with the normal discovery result.
 ANNX_YOKOHAMA_PIA = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825"
 ANNX_YOKOHAMA_TITLE = "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ"
+OKUDA_BIRTHDAY_PIA = "https://t.pia.jp/pia/event/event.do?eventCd=2643526"
+OKUDA_BIRTHDAY_TITLE = "SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027"
 SEEDED_EVENT_PAGES = {
-    "SWEET STEADY": [("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670866", "SWEET STEADY 単独公演 お花見会")],
+    "SWEET STEADY": [
+        (OKUDA_BIRTHDAY_PIA, OKUDA_BIRTHDAY_TITLE),
+        ("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670866", "SWEET STEADY 単独公演 お花見会"),
+    ],
     "CUTIE STREET": [("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669981", "CUTIE STREET JAPAN ARENA TOUR 2026 -AUTUMN-")],
     "CANDY TUNE": [
         ("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669827", "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -"),
@@ -65,6 +70,21 @@ VERIFIED_EVENT_PAGE_OVERRIDES = {
                 "ticketType": "3次先行", "applyStart": "2026-11-10T00:00",
                 "applyEnd": "2026-11-24T01:00", "resultDate": "2026-11-27T18:00",
                 "resultDeliveryNotice": "18:00頃から順次",
+            },
+        },
+    },
+    "2643526": {
+        "title": OKUDA_BIRTHDAY_TITLE,
+        "detailOffers": {
+            "42817": {
+                "ticketType": "プレリザーブ", "applyStart": "2026-11-22T12:00",
+                "applyEnd": "2026-11-30T23:59", "resultDate": "2026-12-04T20:00",
+                "resultDeliveryNotice": "20:00頃から順次",
+            },
+            "46031": {
+                "ticketType": "プレリザーブ2次", "applyStart": "2026-12-05T12:00",
+                "applyEnd": "2026-12-09T23:59", "resultDate": "2026-12-12T20:00",
+                "resultDeliveryNotice": "20:00頃から順次",
             },
         },
     },

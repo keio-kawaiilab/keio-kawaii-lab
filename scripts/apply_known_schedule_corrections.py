@@ -2500,7 +2500,7 @@ def _reconcile_candy_fukuyama_birthday_offers(events: list[dict]) -> tuple[list[
 
 
 def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], int]:
-    """Separate public Pia lotteries from the distinct FC windows on two shows."""
+    """Keep verified public Pia lotteries separate from FC/upgrade offers."""
     pia = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd="
     fruit = "https://fruitszipper.asobisystem.com"
     more = "https://morestar.asobisystem.com"
@@ -2520,6 +2520,12 @@ def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], 
             ("central", "KAWAII LAB. FC先行", central + "96770", "11-20T18:00", "11-25T23:59", None),
             ("pia", "プレイガイド最速先行", pia + "46878", "11-28T18:00", "12-01T23:59", "12-03T18:00"),
          )),
+        ("okuda-birthday", "SWEET STEADY", "2027-01-07", "SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027",
+         "SGCホール有明", "17:30", "19:00",
+         "https://sweetsteady.asobisystem.com/live_information/detail/47116", (
+            ("pia", "プレリザーブ", pia + "42817", "11-22T12:00", "11-30T23:59", "12-04T20:00"),
+            ("pia2", "プレリザーブ2次", pia + "46031", "12-05T12:00", "12-09T23:59", "12-12T20:00"),
+         )),
     )
     changes = 0
     for slug, group, day, title, venue, opened, start, anchor, facts in shows:
@@ -2532,9 +2538,12 @@ def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], 
             continue
         old_offers = [row for row in matching if row.get("applyStart") in by_window
                       and (row.get("url") in evidence or str(row.get("id") or "").startswith(slug + "-"))]
+        if slug == "okuda-birthday":
+            offer_urls = {fact[2] for fact in facts}
+            old_offers = [row for row in matching if row in old_offers or row.get("url") in offer_urls]
         verified = []
         for suffix, label, url, begin, end, result in facts:
-            provider = "pia" if suffix == "pia" else "official"
+            provider = "pia" if suffix.startswith("pia") else "official"
             verified.append(repair_pia_result_notice({
                 "id": slug + "-" + suffix, "group": group, "title": title, "eventTitle": title,
                 "eventDate": day, "venue": venue, "openTime": opened, "startTime": start,
@@ -2542,7 +2551,9 @@ def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], 
                 "ticketType": label, "ticketProvider": provider, "url": url, "urls": [url, anchor],
                 "officialScheduleUrl": anchor, "sourceType": provider, "primarySource": provider,
                 "sourceChannel": "known-official-correction",
-                "applyStart": "2026-" + begin, "applyEnd": "2026-" + end, "applicationStatus": "ended",
+                "applyStart": "2026-" + begin, "applyEnd": "2026-" + end,
+                # The second round expires by its window, not a fixed "open" status.
+                **({"applicationStatus": "ended"} if suffix != "pia2" else {}),
                 "applicationWindowVerified": True, "applicationWindowSource": url,
                 "deadlineVerified": True, "deadlineSource": url,
                 **({"resultDate": "2026-" + result, "resultDateSource": url,
@@ -2556,9 +2567,10 @@ def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], 
                     normalized.extend(verified)
                     inserted = True
                 continue
-            if row in matching and not row.get("applyStart"):
+            if row in matching and (slug == "okuda-birthday" or not row.get("applyStart")):
                 row = {**row, "title": title, "eventTitle": title, "venue": venue, "openTime": opened,
-                       "startTime": start, "schedule": [dates]}
+                       "startTime": start, "schedule": [dates],
+                       **({"displayTitle": title} if slug == "okuda-birthday" else {})}
             normalized.append(row)
         if not inserted:
             normalized.extend(verified)
