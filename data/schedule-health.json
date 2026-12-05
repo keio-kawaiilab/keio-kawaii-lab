@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-05T11:45:00.409540+09:00",
-  "candidateUpdatedAt": "2026-12-05T11:45:00+09:00",
-  "previousEventCount": 179,
-  "candidateEventCount": 167,
-  "protectedPreviousCount": 165,
+  "generatedAt": "2026-12-05T12:10:09.008114+09:00",
+  "candidateUpdatedAt": "2026-12-05T12:10:08+09:00",
+  "previousEventCount": 172,
+  "candidateEventCount": 172,
+  "protectedPreviousCount": 158,
   "errorCount": 0,
-  "warningCount": 38,
+  "warningCount": 35,
   "errors": [],
   "warnings": [
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -21,7 +21,6 @@
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-    "quarantined one event/source update and kept the previous known-good data: active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://morestar.asobisystem.com/news/detail/96004 [KAWAII LAB.合同]: 2026-12-12, 2026-12-13",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 ～ The Girl I Dreamed Of ～ / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
@@ -44,11 +43,9 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし"
   ],
-  "candidateSha256": "5e41938a48675f21259c53b062c27c93e62e53f34cef11f4d8a9eb0f20499664",
+  "candidateSha256": "6ac847c17acc073055f24c47ed2ef84442b5637e3ea31d33bd7eb385373c100c",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -151,8 +148,7 @@
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=39527",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=45715",
     "url:https://w.pia.jp/t/charityconcert2027/",
-    "url:https://w.pia.jp/t/sweetsteady-winter2026/",
-    "url:https://x.com/CANDY_TUNE_/status/2128383735334683084"
+    "url:https://w.pia.jp/t/sweetsteady-winter2026/"
   ],
   "officialXSharedSourceKeysReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
@@ -244,12 +240,11 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/92636",
     "url:https://sweetsteady.asobisystem.com/news/detail/93491",
     "url:https://sweetsteady.asobisystem.com/news/detail/93737",
-    "url:https://sweetsteady.asobisystem.com/news/detail/96557",
-    "url:https://x.com/CANDY_TUNE_/status/2128383735334683084"
+    "url:https://sweetsteady.asobisystem.com/news/detail/96557"
   ],
   "reconciledBaseDateMessageCount": 0,
   "downgradedFalsePositiveCount": 0,
-  "legacyProtectedErrorCount": 24,
+  "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 ～ The Girl I Dreamed Of ～ / 一般発売",
@@ -357,22 +352,12 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     },
     {
-      "error": "Pia deadline claims verified without detail-page evidence: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS / 一般発売",
-      "label": "CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS / 一般発売",
-      "action": "retained unchanged previous row; validator regression downgraded to warning"
-    },
-    {
-      "error": "Pia deadline claims verified without detail-page evidence: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS / 一般発売",
-      "label": "CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS / 一般発売",
-      "action": "retained unchanged previous row; validator regression downgraded to warning"
-    },
-    {
       "error": "duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
       "label": "KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 14,
+  "quarantineCount": 13,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -435,11 +420,6 @@
       "restoredPreviousRows": 4
     },
     {
-      "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
-      "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
-      "restoredPreviousRows": 7
-    },
-    {
       "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/news/detail/96004 [KAWAII LAB.合同]: 2026-12-12, 2026-12-13",
       "action": "restored previous rows for url:https://morestar.asobisystem.com/news/detail/96004",
       "restoredPreviousRows": 2
@@ -451,7 +431,7 @@
     "reassignedCount": 0,
     "hydratedCount": 0,
     "restoredFromSourceSnapshotCount": 0,
-    "ambiguousCount": 3,
+    "ambiguousCount": 1,
     "unresolvedCount": 2,
     "reassigned": [],
     "hydrated": [],
@@ -467,26 +447,6 @@
           "noel-group",
           "noel-pia",
           "noel-upgrade"
-        ]
-      },
-      {
-        "group": "CANDY TUNE",
-        "date": "2026-12-08",
-        "url": "https://candytune.asobisystem.com/live_information/detail/40742",
-        "candidateIds": [
-          "97ae0b8a1c797b00",
-          "f641c49b15d0f20a",
-          "cd5483c6c103b41a"
-        ]
-      },
-      {
-        "group": "CANDY TUNE",
-        "date": "2026-12-09",
-        "url": "https://candytune.asobisystem.com/live_information/detail/40743",
-        "candidateIds": [
-          "ba92b4466cc2a328",
-          "f641c49b15d0f20a",
-          "3f4ad4c1b602984b"
         ]
       }
     ],
