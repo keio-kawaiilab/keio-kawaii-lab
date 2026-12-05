@@ -105,6 +105,16 @@ def _same_ticket_kind(expected, offer, entity):
             and offer.get("applicationWindowVerified") is True):
         return True
 
+    # Joint-show upgrades retain an eligibility qualifier in the public label.
+    # Require the same primary official notice and a verified application
+    # window; audit() separately checks the occurrence and both endpoints.
+    if (expected.get("ticketType") == "アップグレード抽選"
+            and str(offer.get("ticketType") or "").startswith("アップグレード抽選（")
+            and "/news/detail/" in expected_url
+            and expected_url == offer.get("url")
+            and offer.get("applicationWindowVerified") is True):
+        return True
+
     # Official SCHEDULE pages sometimes expose a generic ``チケット受付``
     # row for a physical special event.  The special-event parser intentionally
     # replaces that label with the concrete, verified purchase method (for

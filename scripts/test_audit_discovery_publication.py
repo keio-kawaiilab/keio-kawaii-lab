@@ -178,6 +178,27 @@ class DiscoveryPublicationTest(unittest.TestCase):
         changed_window["offers"][0]["applyStart"] = "2099-10-27T18:00"
         self.assertEqual(1, len(audit(state, {"publicEvents": [changed_window]})["missingOffers"]))
 
+    def test_verified_upgrade_with_eligibility_is_same_offer_only_for_exact_notice(self):
+        url = "https://kawaiilab.asobisystem.com/news/detail/98314"
+        expected = {
+            "group": "KAWAII LAB.合同", "eventDate": "2099-01-10", "startTime": "14:00",
+            "ticketType": "アップグレード抽選", "applyStart": "2098-12-05T18:00",
+            "applyEnd": "2098-12-11T23:59", "url": url,
+        }
+        offer = {**expected, "ticketType": "アップグレード抽選（先行購入者限定）",
+                 "applicationWindowVerified": True}
+        entity = {**expected, "offers": [offer]}
+        state = {"observations": [{"expectedOffers": [expected]}]}
+        self.assertEqual([], audit(state, {"publicEvents": [entity]})["missingOffers"])
+        for overrides in (
+            {"url": "https://kawaiilab.asobisystem.com/news/detail/other"},
+            {"applyEnd": "2098-12-12T23:59"},
+            {"applicationWindowVerified": False},
+            {"ticketType": "別のアップグレード抽選"},
+        ):
+            changed = {**entity, "offers": [{**offer, **overrides}]}
+            self.assertEqual([expected], audit(state, {"publicEvents": [changed]})["missingOffers"])
+
     def test_verified_sweet_winter_fc_deadline_replaces_event_date_misparse(self):
         announcement = "https://sweetsteady.asobisystem.com/news/detail/87795"
         feature = "https://sweetsteady.asobisystem.com/feature/sweetsteady_japanhalltour2026"
