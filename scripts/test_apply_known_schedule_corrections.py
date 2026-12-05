@@ -25,6 +25,7 @@ from apply_known_schedule_corrections import (
     MORE_STAR_8TH_NEWS,
     MORE_STAR_DREAMY_ONLINE_SCHEDULE,
     MORE_STAR_DREAMY_ONLINE_TITLE,
+    MORE_STAR_DREAMY_RESCHEDULE_NOTICE,
     MORE_STAR_PACIFICO_HMV,
     MORE_STAR_PACIFICO_NEWS,
     MORE_STAR_PACIFICO_SCHEDULE,
@@ -1545,7 +1546,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(corrected, again)
         self.assertEqual(0, second_report["moreStarEighthFcOfferAdded"])
 
-    def test_candy_online_reschedule_is_schedule_only_on_full_calendar(self):
+    def test_online_reschedules_are_schedule_only_on_full_calendar(self):
         groups = ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "MORE STAR"]
         calendar = [
             {
@@ -1572,9 +1573,22 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertIn("村川緋杏・桐原美月", rescheduled["title"])
         self.assertEqual(1, report["candyOnlineRescheduleUpserted"])
 
+        makeup = [row for row in corrected if row.get("url") == MORE_STAR_DREAMY_RESCHEDULE_NOTICE]
+        self.assertEqual(1, len(makeup))
+        row = makeup[0]
+        self.assertEqual(("MORE STAR", "2026-12-07", "14:00", "オンライン"),
+                         (row["group"], row["eventDate"], row["startTime"], row["venue"]))
+        self.assertIn("森田あみ", row["title"])
+        self.assertEqual(("none", "schedule-only"),
+                         (row["applicationStatus"], row["applicationDisplayMode"]))
+        self.assertNotIn("applyStart", row)
+        self.assertNotIn("applyEnd", row)
+        self.assertEqual(1, report["moreStarDreamyRescheduleUpserted"])
+
         again, second_report = apply_known_corrections(corrected)
         self.assertEqual(corrected, again)
         self.assertEqual(0, second_report["candyOnlineRescheduleUpserted"])
+        self.assertEqual(0, second_report["moreStarDreamyRescheduleUpserted"])
 
     def test_disaster_relief_concert_gets_verified_joint_facts_and_reception(self):
         row = {

@@ -52,6 +52,8 @@ CANDY_ONLINE_RESCHEDULE_NEWS = "https://candytune.asobisystem.com/news/detail/98
 MORE_STAR_DREAMY_ONLINE_DAY = "2026-11-16"
 MORE_STAR_DREAMY_ONLINE_SCHEDULE = "https://morestar.asobisystem.com/live_information/detail/47369"
 MORE_STAR_DREAMY_ONLINE_TITLE = "☀️Dreamy衣装💫 オンライン特典会"
+MORE_STAR_DREAMY_RESCHEDULE_DAY = "2026-12-07"
+MORE_STAR_DREAMY_RESCHEDULE_NOTICE = "https://x.com/MORE_STAR_/status/2129201379101250019"
 FRUITS_ROLLING_TICKET_SUMMARY = "https://fruitszipper.asobisystem.com/news/detail/43696"
 FRUITS_STADIUM_SCHEDULE_URLS = {
     "https://fruitszipper.asobisystem.com/live_information/detail/47569",
@@ -2734,6 +2736,7 @@ def apply_known_corrections(
         "moreStarSeventhFcOfferAdded": 0,
         "moreStarEighthFcOfferAdded": 0,
         "candyOnlineRescheduleUpserted": 0,
+        "moreStarDreamyRescheduleUpserted": 0,
         "disasterReliefConcertFixed": 0,
         "disasterReliefConcertRowsCollapsed": 0,
         "disasterReliefConcertWrongDayRowsRemoved": 0,
@@ -3073,6 +3076,46 @@ def apply_known_corrections(
             "eventScope": "kawaii-lab",
         })
         report["candyOnlineRescheduleUpserted"] += 1
+
+    # The seller's November pages still describe the original rounds. The
+    # official artist's December 5 notice confirms Morita's makeup stream only.
+    if has_full_calendar and not any(
+        event.get("group") == "MORE STAR"
+        and _day(event) == MORE_STAR_DREAMY_RESCHEDULE_DAY
+        and (
+            MORE_STAR_DREAMY_RESCHEDULE_NOTICE in _urls(event)
+            or (
+                "森田あみ" in str(event.get("eventTitle") or event.get("title") or "")
+                and "振替" in str(event.get("eventTitle") or event.get("title") or "")
+            )
+        )
+        for event in out
+    ):
+        title = "MORE STAR Dreamy衣装 オンライン特典会 振替配信（森田あみ）"
+        out.append({
+            "id": "known-more-star-dreamy-reschedule-20261207",
+            "group": "MORE STAR",
+            "title": title,
+            "eventTitle": title,
+            "eventDate": MORE_STAR_DREAMY_RESCHEDULE_DAY,
+            "eventEndDate": MORE_STAR_DREAMY_RESCHEDULE_DAY,
+            "eventDates": [MORE_STAR_DREAMY_RESCHEDULE_DAY],
+            "eventCount": 1,
+            "venue": "オンライン",
+            "startTime": "14:00",
+            "eventCategory": "online-benefit",
+            "ticketType": "振替配信（新規受付なし）",
+            "applicationStatus": "none",
+            "applicationDisplayMode": "schedule-only",
+            "url": MORE_STAR_DREAMY_RESCHEDULE_NOTICE,
+            "urls": [MORE_STAR_DREAMY_RESCHEDULE_NOTICE, MORE_STAR_DREAMY_ONLINE_SCHEDULE],
+            "primarySource": "official",
+            "sourceType": "official",
+            "sourceChannel": "known-official-correction",
+            "sourcePublishedAt": "2026-12-05",
+            "eventScope": "kawaii-lab",
+        })
+        report["moreStarDreamyRescheduleUpserted"] += 1
 
     has_sweet_idol_halloween_sale = any(
         event.get("id") == "known-sweet-idol-halloween-20261030-general"
