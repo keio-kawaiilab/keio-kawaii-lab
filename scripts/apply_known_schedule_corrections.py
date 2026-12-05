@@ -52,6 +52,7 @@ CANDY_ONLINE_RESCHEDULE_NEWS = "https://candytune.asobisystem.com/news/detail/98
 MORE_STAR_DREAMY_ONLINE_DAY = "2026-11-16"
 MORE_STAR_DREAMY_ONLINE_SCHEDULE = "https://morestar.asobisystem.com/live_information/detail/47369"
 MORE_STAR_DREAMY_ONLINE_TITLE = "☀️Dreamy衣装💫 オンライン特典会"
+MORE_STAR_DREAMY_RESCHEDULE_ID = "known-more-star-dreamy-reschedule-20261207"
 MORE_STAR_DREAMY_RESCHEDULE_DAY = "2026-12-07"
 MORE_STAR_DREAMY_RESCHEDULE_NOTICE = "https://x.com/MORE_STAR_/status/2129201379101250019"
 FRUITS_ROLLING_TICKET_SUMMARY = "https://fruitszipper.asobisystem.com/news/detail/43696"
@@ -2786,6 +2787,14 @@ def apply_known_corrections(
         current = repair_cutie_upgrade_reception(event)
         if current != event:
             report["cutieUpgradeReceptionFixed"] += 1
+        # Do not offer the November show page as the source for the December
+        # makeup stream. The UI otherwise prefers it over the actual announcement.
+        if current.get("id") == MORE_STAR_DREAMY_RESCHEDULE_ID:
+            current = {
+                **current,
+                "url": MORE_STAR_DREAMY_RESCHEDULE_NOTICE,
+                "urls": [MORE_STAR_DREAMY_RESCHEDULE_NOTICE],
+            }
         before_dreamy_title = current
         current = _repair_more_star_dreamy_online_title(current)
         if current != before_dreamy_title:
@@ -3093,7 +3102,7 @@ def apply_known_corrections(
     ):
         title = "MORE STAR Dreamy衣装 オンライン特典会 振替配信（森田あみ）"
         out.append({
-            "id": "known-more-star-dreamy-reschedule-20261207",
+            "id": MORE_STAR_DREAMY_RESCHEDULE_ID,
             "group": "MORE STAR",
             "title": title,
             "eventTitle": title,
@@ -3108,7 +3117,7 @@ def apply_known_corrections(
             "applicationStatus": "none",
             "applicationDisplayMode": "schedule-only",
             "url": MORE_STAR_DREAMY_RESCHEDULE_NOTICE,
-            "urls": [MORE_STAR_DREAMY_RESCHEDULE_NOTICE, MORE_STAR_DREAMY_ONLINE_SCHEDULE],
+            "urls": [MORE_STAR_DREAMY_RESCHEDULE_NOTICE],
             "primarySource": "official",
             "sourceType": "official",
             "sourceChannel": "known-official-correction",

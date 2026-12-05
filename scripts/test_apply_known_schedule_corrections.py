@@ -1583,7 +1583,11 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                          (row["applicationStatus"], row["applicationDisplayMode"]))
         self.assertNotIn("applyStart", row)
         self.assertNotIn("applyEnd", row)
+        self.assertEqual([MORE_STAR_DREAMY_RESCHEDULE_NOTICE], row["urls"])
         self.assertEqual(1, report["moreStarDreamyRescheduleUpserted"])
+        old_row = {**row, "urls": [MORE_STAR_DREAMY_RESCHEDULE_NOTICE, MORE_STAR_DREAMY_ONLINE_SCHEDULE]}
+        repaired, _ = apply_known_corrections([old_row])
+        self.assertEqual([row], repaired)
 
         again, second_report = apply_known_corrections(corrected)
         self.assertEqual(corrected, again)
