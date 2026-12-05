@@ -605,6 +605,23 @@ def event_payload_changed(previous: dict, current: dict) -> bool:
     return stable_event_payload(previous.get("events")) != stable_event_payload(current.get("events"))
 
 
+# These five goods were surfaced by the former adjacent-ID probe, then
+# returned the store's product-not-found page on both public hosts on Dec 5.
+# Never restore those old snapshots. A new row verified by the live collector
+# (limited to published listings and announced URLs) can still be released.
+WITHDRAWN_SUKISUKI_GOODS = frozenset(
+    f"650000000{suffix}" for suffix in ("5940", "5942", "5944", "5947", "5949")
+)
+
+
+def withdrawn_sukisuki_snapshot(event: dict) -> bool:
+    if event.get("sourceType") != "sukisuki" or event.get("eventCategory") != "online-benefit":
+        return False
+    match = re.fullmatch(r"https://(?:api\.)?sukisuki-shop\.com/goods/(\d+)(?:[?#].*)?",
+                         str(event.get("url") or ""))
+    return bool(match and match.group(1) in WITHDRAWN_SUKISUKI_GOODS)
+
+
 def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]:
     # Preserve the actual prior public representation for the final change check.
     # Special events are expanded below for collector compatibility, then folded
@@ -631,6 +648,7 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
     source_events = [
         event for event in all_source_events
         if not known_invalid_lawson_admission_band(event)
+        and not (event.get("sourceStale") and withdrawn_sukisuki_snapshot(event))
     ]
     source_public_events = [
         dict(event) for event in candidate.get("publicEvents", [])
@@ -666,6 +684,7 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
     retained = []
     excluded_previous = []
     invalid_previous = []
+    withdrawn_sukisuki_previous = []
     superseded_legacy_release_series = []
     today = now.astimezone(JST).date()
     for old in previous.get("events", []):
@@ -673,6 +692,9 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
             continue
         if known_invalid_lawson_admission_band(old):
             invalid_previous.append(str(old.get("id") or ""))
+            continue
+        if withdrawn_sukisuki_snapshot(old):
+            withdrawn_sukisuki_previous.append(str(old.get("id") or ""))
             continue
         if excluded_source_urls.intersection(urls(old)):
             excluded_previous.append(str(old.get("id") or ""))
@@ -721,6 +743,7 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
         out["publicEvents"] = [
             event for event in source_public_events
             if not known_invalid_lawson_admission_band(event)
+            and not (event.get("sourceStale") and withdrawn_sukisuki_snapshot(event))
         ]
     out["releasePreparation"] = {
         "preparedAt": now.astimezone(JST).isoformat(timespec="seconds"),
@@ -731,6 +754,7 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
         "duplicateOfficialResaleWindowsRemoved": duplicate_resale_windows_removed,
         "retainedPreviousRows": len(retained),
         "retained": retained,
+        "withdrawnSukisukiPreviousRowIdsExcluded": withdrawn_sukisuki_previous,
         "outOfScopeCandidateRowsExcluded": len(excluded_candidate),
         "outOfScopeCandidateRowIds": excluded_candidate,
         "outOfScopePreviousRowsExcluded": len(excluded_previous),

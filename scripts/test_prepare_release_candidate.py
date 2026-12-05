@@ -7,6 +7,23 @@ import prepare_release_candidate as prep
 class PrepareReleaseCandidateTests(unittest.TestCase):
     NOW = datetime.fromisoformat("2026-08-27T19:00:00+09:00")
 
+    def test_withdrawn_sukisuki_snapshot_is_not_restored_but_reissue_can_publish(self):
+        now = datetime.fromisoformat("2026-12-05T16:55:00+09:00")
+        event = {
+            "id": "withdrawn", "sourceType": "sukisuki", "eventCategory": "online-benefit",
+            "group": "FRUITS ZIPPER", "title": "FRUITS ZIPPER クリスマス オンライン特典会",
+            "url": "https://sukisuki-shop.com/goods/6500000005940", "eventDate": "2026-12-17",
+            "applyStart": "2026-12-05T16:00", "applyEnd": "2026-12-06T23:59",
+            "startTime": "12:00", "venue": "オンライン（SUKISUKI）",
+        }
+        carried = dict(event, sourceStale=True)
+        out, report = prep.prepare({"events": [event]}, {"events": [carried], "publicEvents": [carried]}, now)
+        self.assertEqual([], out["events"])
+        self.assertEqual([], out["publicEvents"])
+        self.assertEqual(["withdrawn"], report["withdrawnSukisukiPreviousRowIdsExcluded"])
+        out, _ = prep.prepare({"events": [event]}, {"events": [event]}, now)
+        self.assertEqual(["withdrawn"], [r["id"] for r in out["events"]])
+
     def test_guard_rejection_survives_later_field_reintroduction(self):
         row = {
             "id": "rejected",
