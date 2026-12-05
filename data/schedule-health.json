@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-05T09:07:29.329022+09:00",
-  "candidateUpdatedAt": "2026-12-05T09:07:29+09:00",
-  "previousEventCount": 202,
+  "generatedAt": "2026-12-05T09:17:40.363454+09:00",
+  "candidateUpdatedAt": "2026-12-05T09:17:40+09:00",
+  "previousEventCount": 200,
   "candidateEventCount": 198,
-  "protectedPreviousCount": 187,
+  "protectedPreviousCount": 186,
   "errorCount": 0,
   "warningCount": 22,
   "errors": [],
@@ -32,7 +32,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし"
   ],
-  "candidateSha256": "3d6dc14898ab50b36c3933eb0efbe9df2a28b5ff1c383e6f174b8e38084932ce",
+  "candidateSha256": "1f2ec26d8fe9b375fd48258394e8b923ed28e669fc233f4ee8eb8a4ac02ed430",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -238,7 +238,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
     "url:https://sweetsteady.asobisystem.com/news/detail/96833"
   ],
-  "reconciledBaseDateMessageCount": 4,
+  "reconciledBaseDateMessageCount": 0,
   "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
@@ -353,7 +353,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 18,
+  "quarantineCount": 17,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -419,11 +419,6 @@
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
       "action": "restored previous row",
       "restoredPreviousRows": 4
-    },
-    {
-      "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
-      "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
-      "restoredPreviousRows": 8
     },
     {
       "error": "protected future/active item disappeared: SWEET STEADY / 2026.10.16 2027年3月4日(木)「SWEET STEADY 3rd ANNIVERSARY LIVE」@日本武道館 開催決定！FC先行スタート！ / FC先行",
