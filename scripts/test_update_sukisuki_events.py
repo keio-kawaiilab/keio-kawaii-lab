@@ -160,10 +160,13 @@ class SukisukiParserTests(unittest.TestCase):
 
     def test_announced_goods_are_exact_deduplicated_and_expire(self):
         announced = "https://sukisuki-shop.com/goods/6500000005935"
+        christmas = "https://sukisuki-shop.com/goods/6500000005944"
         listed = "https://sukisuki-shop.com/goods/6500000005934"
-        self.assertEqual([announced, listed], s.announced_goods_urls([listed], date(2026, 12, 5)))
-        self.assertEqual([announced, listed], s.announced_goods_urls([announced, listed], date(2026, 12, 10)))
-        self.assertEqual([listed], s.announced_goods_urls([listed], date(2026, 12, 11)))
+        self.assertEqual([announced, christmas, listed], s.announced_goods_urls([listed], date(2026, 12, 5)))
+        self.assertEqual([announced, christmas, listed],
+                         s.announced_goods_urls([christmas, announced, listed], date(2026, 12, 10)))
+        self.assertEqual([christmas, listed], s.announced_goods_urls([listed], date(2026, 12, 15)))
+        self.assertEqual([listed], s.announced_goods_urls([listed], date(2026, 12, 16)))
 
     def test_explicit_second_round_lottery_is_not_first_round(self):
         self.assertEqual("オンライン特典会・2次抽選販売",
