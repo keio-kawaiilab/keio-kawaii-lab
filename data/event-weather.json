@@ -1,7 +1,7 @@
 {
   "date": "2026-12-06",
   "horizonDays": 7,
-  "generatedAt": "2026-12-06T02:28+09:00",
+  "generatedAt": "2026-12-06T07:15+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -23,12 +23,12 @@
       "areaCode": "230010",
       "areaName": "西部",
       "precision": "mesh5km",
-      "label": "くもり",
-      "max": 19.0,
-      "min": 12.0,
+      "label": "雨",
+      "max": 18.0,
+      "min": 18.0,
       "pop": "50",
       "popLabel": "12〜18時",
-      "issuedAt": "2026-12-05T17:00:00+09:00",
+      "issuedAt": "2026-12-06T05:00:00+09:00",
       "meshTime": "18:00",
       "meshTempBand": "15〜19℃",
       "coordinates": {
@@ -37,16 +37,10 @@
       },
       "meshTimeline": [
         {
-          "time": "06:00",
-          "label": "雨",
-          "validAt": "2026-12-06T06:00+09:00",
-          "temp": 11
-        },
-        {
           "time": "09:00",
           "label": "雨",
           "validAt": "2026-12-06T09:00+09:00",
-          "temp": 13
+          "temp": 14
         },
         {
           "time": "12:00",
@@ -58,19 +52,19 @@
           "time": "15:00",
           "label": "雨",
           "validAt": "2026-12-06T15:00+09:00",
-          "temp": 19
-        },
-        {
-          "time": "18:00",
-          "label": "くもり",
-          "validAt": "2026-12-06T18:00+09:00",
           "temp": 17
         },
         {
+          "time": "18:00",
+          "label": "雨",
+          "validAt": "2026-12-06T18:00+09:00",
+          "temp": 16
+        },
+        {
           "time": "21:00",
-          "label": "くもり",
+          "label": "雨",
           "validAt": "2026-12-06T21:00+09:00",
-          "temp": 15
+          "temp": 14
         },
         {
           "time": "24:00",
@@ -82,13 +76,18 @@
       "hourlyRain": [
         {
           "time": "16:00",
-          "rain": true,
+          "rain": false,
           "validAt": "2026-12-06T16:00+09:00"
         },
         {
           "time": "17:00",
           "rain": false,
           "validAt": "2026-12-06T17:00+09:00"
+        },
+        {
+          "time": "18:00",
+          "rain": true,
+          "validAt": "2026-12-06T18:00+09:00"
         }
       ]
     },
@@ -102,12 +101,12 @@
       "areaCode": "270000",
       "areaName": "大阪府",
       "precision": "area",
-      "label": "雨 時々 くもり 所により 明け方 から 雷 を伴う",
-      "max": 19.0,
-      "min": 16.0,
+      "label": "雨 時々 くもり 所により 雷 を伴う",
+      "max": 21.0,
+      "min": 21.0,
       "pop": "80",
       "popLabel": "06〜12時",
-      "issuedAt": "2026-12-05T17:00:00+09:00",
+      "issuedAt": "2026-12-06T05:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -123,11 +122,11 @@
       "areaName": "南部",
       "precision": "mesh5km",
       "label": "雨",
-      "max": 20.0,
-      "min": 16.0,
-      "pop": "80",
+      "max": 22.0,
+      "min": 20.0,
+      "pop": "90",
       "popLabel": "06〜12時",
-      "issuedAt": "2026-12-05T17:00:00+09:00",
+      "issuedAt": "2026-12-06T05:00:00+09:00",
       "meshTime": "12:00",
       "meshTempBand": "15〜19℃",
       "coordinates": {
@@ -135,12 +134,6 @@
         "lon": 132.456482
       },
       "meshTimeline": [
-        {
-          "time": "06:00",
-          "label": "雨",
-          "validAt": "2026-12-06T06:00+09:00",
-          "temp": 17
-        },
         {
           "time": "09:00",
           "label": "雨",
@@ -155,7 +148,7 @@
         },
         {
           "time": "15:00",
-          "label": "雨",
+          "label": "くもり",
           "validAt": "2026-12-06T15:00+09:00",
           "temp": 20
         },
@@ -176,23 +169,6 @@
           "label": "雨",
           "validAt": "2026-12-07T00:00+09:00",
           "temp": 17
-        }
-      ],
-      "hourlyRain": [
-        {
-          "time": "10:00",
-          "rain": true,
-          "validAt": "2026-12-06T10:00+09:00"
-        },
-        {
-          "time": "11:00",
-          "rain": true,
-          "validAt": "2026-12-06T11:00+09:00"
-        },
-        {
-          "time": "12:00",
-          "rain": true,
-          "validAt": "2026-12-06T12:00+09:00"
         }
       ]
     },
@@ -222,7 +198,6 @@
       "venueKey": "sgcホール有明",
       "eventIds": [
         "81e4372b1d2bde1c",
-        "a1eec87b4a5c70cb",
         "sweet-shiraishi-cd-lottery-20261208",
         "ad3714e52fd39895"
       ],
@@ -292,7 +267,7 @@
         "f641c49b15d0f20a",
         "216bc4b2e8ed6d86",
         "3f8b13439f88571e",
-        "5460ead0356157bf",
+        "ba92b4466cc2a328",
         "candy-tokyo-cd-lottery-20261209",
         "known-candy-tokyo-goods-reservation-20261209",
         "known-candy-tokyo-presale-20261209"
@@ -382,14 +357,14 @@
     }
   ],
   "stats": {
-    "occurrencesInRange": 52,
+    "occurrencesInRange": 51,
     "uniqueVenueDates": 13,
     "weatherEntries": 11,
     "meshEntries": 2,
     "failures": 2,
     "meshTimelineEntries": 2,
-    "meshExactTempSlots": 14,
-    "hourlyRainEntries": 2
+    "meshExactTempSlots": 12,
+    "hourlyRainEntries": 1
   },
   "failures": [
     {
