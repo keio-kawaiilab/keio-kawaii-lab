@@ -40,6 +40,26 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_fruits_christmas_keeps_one_two_date_reception_and_official_links(self):
+        from apply_known_schedule_corrections import _merge_fruits_christmas_online_schedule_aliases as merge
+        base = dict(group="FRUITS ZIPPER", eventCategory="online-benefit")
+        product = dict(base, id="retailer", url="https://sukisuki-shop.com/goods/6500000005940",
+                       applyEnd="2026-12-06T23:59", eventDate="2026-12-17",
+                       schedule=[dict(date=d, startTime="15:00") for d in ("2026-12-17", "2026-12-18")])
+        aliases = [dict(base, eventDate=day, sourceType="official-schedule",
+                        url=f"https://fruitszipper.asobisystem.com/live_information/detail/{code}")
+                   for day, code in (("2026-12-17", "48370"), ("2026-12-18", "48371"))]
+        other = dict(aliases[0], url="https://fruitszipper.asobisystem.com/live_information/detail/1")
+        rows, count = merge([aliases[0], product, other, aliases[1]])
+        self.assertEqual(2, count)
+        self.assertEqual(2, len(rows))
+        self.assertEqual(other, rows[1])
+        self.assertEqual([product["url"], *(a["url"] for a in aliases)], rows[0]["urls"])
+        self.assertEqual(product["schedule"], rows[0]["schedule"])
+        self.assertEqual(product["applyEnd"], rows[0]["applyEnd"])
+        self.assertEqual((rows, 0), merge(rows))
+        self.assertEqual((aliases, 0), merge(aliases))
+
     def test_external_december_promoter_facts_use_the_exact_dates(self):
         grand = dict(id="grand", group="CANDY TUNE", eventDate="2026-12-29",
                      url="https://candytune.asobisystem.com/live_information/detail/47738", eventScope="external")

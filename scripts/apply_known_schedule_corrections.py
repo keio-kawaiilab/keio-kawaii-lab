@@ -1690,6 +1690,35 @@ def _is_candy_online_20261020(event: dict) -> bool:
     )
 
 
+def _merge_fruits_christmas_online_schedule_aliases(events: list[dict]) -> tuple[list[dict], int]:
+    """The official day pages point to the same two-day SUKISUKI lottery."""
+    product = "https://sukisuki-shop.com/goods/6500000005940"
+    official = {
+        "2026-12-17": "https://fruitszipper.asobisystem.com/live_information/detail/48370",
+        "2026-12-18": "https://fruitszipper.asobisystem.com/live_information/detail/48371",
+    }
+
+    def is_online(row):
+        return row.get("group") == "FRUITS ZIPPER" and row.get("eventCategory") == "online-benefit"
+
+    canonical = [row for row in events if is_online(row) and row.get("url") == product
+                 and set(official).issubset({str(part.get("date")) for part in row.get("schedule") or []
+                                           if isinstance(part, dict) and part.get("startTime") == "15:00"})]
+    if len(canonical) != 1:
+        # Keep the official schedule entries if the shared record is not available.
+        return events, 0
+    aliases = [row for row in events if is_online(row) and row.get("sourceType") == "official-schedule"
+               and _day(row) in official and row.get("url") == official[_day(row)]
+               and not (row.get("applyStart") or row.get("applyEnd") or row.get("offers"))]
+    if not aliases:
+        return events, 0
+    winner = canonical[0]
+    merged = {**winner, "urls": list(dict.fromkeys([product, *(winner.get("urls") or []),
+                                                   *(row["url"] for row in aliases)]))}
+    return [merged if row is winner else row for row in events
+            if not any(row is alias for alias in aliases)], len(aliases)
+
+
 def _has_impossible_birthday_year(event: dict) -> bool:
     title = str(event.get("title") or event.get("eventTitle") or "")
     match = re.search(r"生誕祭\s*(20\d{2})", title)
@@ -4439,6 +4468,9 @@ def apply_known_corrections(
     report["cutieKoreaTicketOffersAttached"] = _attach_cutie_korea_ticket_offers(out)
 
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
+
+    out, fruit_christmas_aliases = _merge_fruits_christmas_online_schedule_aliases(out)
+    report["fruitsChristmasOnlineAliasesConsolidated"] = fruit_christmas_aliases
 
     out, removed, removed_ids = _dedupe_ticket_rows(out)
     report["semanticTicketDuplicatesRemoved"] = removed
