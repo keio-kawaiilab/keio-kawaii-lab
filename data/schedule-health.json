@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-07T02:59:16.944799+09:00",
-  "candidateUpdatedAt": "2026-12-07T02:59:16+09:00",
-  "previousEventCount": 181,
+  "generatedAt": "2026-12-07T03:33:15.266225+09:00",
+  "candidateUpdatedAt": "2026-12-07T03:33:14+09:00",
+  "previousEventCount": 182,
   "candidateEventCount": 180,
-  "protectedPreviousCount": 162,
+  "protectedPreviousCount": 163,
   "errorCount": 0,
   "warningCount": 22,
   "errors": [],
@@ -32,7 +32,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし"
   ],
-  "candidateSha256": "8de351785c23bc5d5619d61b78286e66996eee0547860666819fdbb83f8acb38",
+  "candidateSha256": "993948a38c850fd7572aed5613a40fd9898bd9d0a553581ec3dcff6006d92c40",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -82,7 +82,6 @@
     "url:https://hearts-as-one.jp/",
     "url:https://kawaiilab.asobisystem.com/news/detail/84218",
     "url:https://kawaiilab.asobisystem.com/news/detail/88214",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92964",
     "url:https://kawaiilab.asobisystem.com/news/detail/93888",
     "url:https://kawaiilab.asobisystem.com/news/detail/95985",
@@ -187,7 +186,6 @@
     "url:https://fruitszipper.asobisystem.com/news/detail/95999",
     "url:https://kawaiilab.asobisystem.com/news/detail/84218",
     "url:https://kawaiilab.asobisystem.com/news/detail/88214",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92964",
     "url:https://kawaiilab.asobisystem.com/news/detail/93888",
     "url:https://kawaiilab.asobisystem.com/news/detail/95985",
@@ -235,7 +233,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96001",
     "url:https://sweetsteady.asobisystem.com/news/detail/96557"
   ],
-  "reconciledBaseDateMessageCount": 2,
+  "reconciledBaseDateMessageCount": 0,
   "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
@@ -350,7 +348,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 31,
+  "quarantineCount": 29,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -411,16 +409,6 @@
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
       "action": "restored previous row",
       "restoredPreviousRows": 4
-    },
-    {
-      "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
-      "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
-      "restoredPreviousRows": 8
-    },
-    {
-      "error": "deadline moved earlier for id:52501eef38aefc3e: 2026-12-07T23:59 -> 2026-11-23T10:00 (manual review required)",
-      "action": "restored previous rows for id:52501eef38aefc3e",
-      "restoredPreviousRows": 1
     },
     {
       "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
@@ -537,8 +525,8 @@
         "date": "2026-12-08",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/46635",
         "candidateIds": [
-          "81e4372b1d2bde1c",
           "52501eef38aefc3e",
+          "81e4372b1d2bde1c",
           "ad3714e52fd39895"
         ]
       }
