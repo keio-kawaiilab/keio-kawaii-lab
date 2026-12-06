@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-06T19:36:38.120318+09:00",
-  "candidateUpdatedAt": "2026-12-06T19:36:37+09:00",
-  "previousEventCount": 149,
+  "generatedAt": "2026-12-06T20:39:36.459810+09:00",
+  "candidateUpdatedAt": "2026-12-06T20:39:36+09:00",
+  "previousEventCount": 150,
   "candidateEventCount": 150,
-  "protectedPreviousCount": 135,
+  "protectedPreviousCount": 136,
   "errorCount": 0,
-  "warningCount": 38,
+  "warningCount": 40,
   "errors": [],
   "warnings": [
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -21,6 +21,8 @@
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for pia:event:2628180:008: 2026-12-09",
+    "quarantined one event/source update and kept the previous known-good data: active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
+    "quarantined one event/source update and kept the previous known-good data: deadline moved earlier for id:52501eef38aefc3e: 2026-12-07T23:59 -> 2026-11-23T10:00 (manual review required)",
     "quarantined one event/source update and kept the previous known-good data: active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://kawaiilab.asobisystem.com/news/detail/93888 [SWEET STEADY]: 2026-12-08",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://morestar.asobisystem.com/news/detail/96004 [KAWAII LAB.合同]: 2026-12-12, 2026-12-13",
@@ -48,7 +50,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:39527: FRUITS ZIPPER / FRUITS ZIPPER 早瀬ノエル 生誕祭 2026 / プレリザーブ"
   ],
-  "candidateSha256": "87c879fc446829151de597907a9dc72728e8ba173de13c2359a7f2e0b81ab56d",
+  "candidateSha256": "efef44195392356aeb32d3477fce1f38be26655bb00f32716613b4349b1af1c3",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -353,7 +355,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 16,
+  "quarantineCount": 18,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -413,6 +415,16 @@
     {
       "error": "future performance dates disappeared for pia:event:2628180:008: 2026-12-09",
       "action": "restored previous rows for pia:event:2628180:008",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
+      "restoredPreviousRows": 10
+    },
+    {
+      "error": "deadline moved earlier for id:52501eef38aefc3e: 2026-12-07T23:59 -> 2026-11-23T10:00 (manual review required)",
+      "action": "restored previous rows for id:52501eef38aefc3e",
       "restoredPreviousRows": 1
     },
     {
