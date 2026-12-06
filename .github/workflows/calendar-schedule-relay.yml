@@ -73,4 +73,30 @@ jobs:
           fi
 
           echo "Primary schedule has not fired recently; dispatching fallback calendar refresh."
+          attempted_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          if result="$(gh workflow run update-live-calendar-distributed.yml --repo "$GITHUB_REPOSITORY" --ref main 2>&1)"; then
+            printf '%s\n' "$result"
+            exit 0
+          fi
+          printf '%s\n' "$result" >&2
+          if ! grep -Eq 'HTTP (502|503|504)([^0-9]|$)' <<<"$result"; then
+            exit 1
+          fi
+
+          # A gateway error can arrive after GitHub accepted the dispatch.
+          # Give it time to appear, then confirm neither attempt nor scheduler
+          # has produced another run before allowing a single retry.
+          sleep 20
+          runs="$(gh run list \
+            --repo "$GITHUB_REPOSITORY" \
+            --workflow update-live-calendar-distributed.yml \
+            --limit 20 \
+            --json databaseId,status,event,createdAt)"
+          already_dispatched="$(jq -r --arg since "$attempted_at" \
+            'any(.[]; .status != "completed" or .createdAt >= $since)' <<<"$runs")"
+          if [ "$already_dispatched" = true ]; then
+            echo "A distributed run is active or was created after dispatch; not retrying."
+            exit 0
+          fi
+          echo "Temporary GitHub API error and no new run; retrying the dispatch once."
           gh workflow run update-live-calendar-distributed.yml --repo "$GITHUB_REPOSITORY" --ref main
