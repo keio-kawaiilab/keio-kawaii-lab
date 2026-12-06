@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-07T01:25:48+09:00",
+  "checkedAt": "2026-12-07T01:26:53+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-06T19:13:59+09:00",
     "scannedPages": {
@@ -297,7 +297,6 @@
       ],
       "url": "https://kawaiilab.asobisystem.com/news/detail/93695",
       "urls": [
-        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://candytune.asobisystem.com/news/detail/93706",
         "https://candytune.asobisystem.com/feature/6eb8e3c96d6f97adcc18f9bebd263edc?_normalbrowse_=1",
         "https://sweetsteady.asobisystem.com/news/detail/93708",
@@ -306,6 +305,7 @@
         "https://cutiestreet.asobisystem.com/feature/b0da2ae3d091956d61d96b98551c772a?_normalbrowse_=1",
         "https://morestar.asobisystem.com/news/detail/93710",
         "https://morestar.asobisystem.com/feature/4887f2d087c4dd1ed6a0f466e46d1b56?_normalbrowse_=1",
+        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://kawaiilab.asobisystem.com/feature/952c3d505aa47ae5719a9a05de62fff8?_normalbrowse_=1"
       ],
       "ticketType": "現在受付なし",
@@ -3492,6 +3492,44 @@
       "resultDate": "2026-12-03T18:00",
       "resultDateSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46878",
       "resultDeliveryNotice": "18:00頃から順次"
+    },
+    {
+      "id": "more-star-anniversary-pia-general",
+      "group": "MORE STAR",
+      "title": "MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」",
+      "eventTitle": "MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」",
+      "eventDate": "2026-12-14",
+      "venue": "Zepp Shinjuku(TOKYO)",
+      "openTime": "17:00",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2026-12-14",
+          "venue": "Zepp Shinjuku(TOKYO)",
+          "openTime": "17:00",
+          "startTime": "18:00"
+        }
+      ],
+      "eventScope": "kawaii-lab",
+      "officialScheduleUrl": "https://morestar.asobisystem.com/live_information/detail/47281",
+      "ticketType": "一般発売",
+      "ticketProvider": "pia",
+      "url": "https://t.pia.jp/pia/event/event.do?eventCd=2643345",
+      "urls": [
+        "https://t.pia.jp/pia/event/event.do?eventCd=2643345",
+        "https://morestar.asobisystem.com/live_information/detail/47281",
+        "https://x.com/MORE_STAR_/status/2129576593836388856"
+      ],
+      "sourceType": "pia",
+      "primarySource": "official",
+      "sourceChannel": "known-official-correction",
+      "sourcePublishedAt": "2026-12-06",
+      "applyStart": "2026-12-07T18:00",
+      "applyEnd": null,
+      "applicationStartVerified": true,
+      "applicationWindowVerified": true,
+      "applicationWindowSource": "https://x.com/MORE_STAR_/status/2129576593836388856",
+      "windowCompleteness": "start-only"
     },
     {
       "id": "02937c1a6014ebe9",
@@ -9105,12 +9143,12 @@
     "failures": []
   },
   "publicEventModelReport": {
-    "rawEventCount": 180,
+    "rawEventCount": 181,
     "passthroughEventCount": 38,
     "performanceEntityCount": 48,
-    "sourceOccurrenceCount": 206,
-    "mergedSourceOccurrences": 158,
-    "offerCount": 112,
+    "sourceOccurrenceCount": 207,
+    "mergedSourceOccurrences": 159,
+    "offerCount": 113,
     "outOfScopeSoloEventCount": 0
   },
   "publicEventModelVersion": 1,
@@ -21620,7 +21658,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-07T01:25:48+09:00",
+  "updatedAt": "2026-12-07T01:26:53+09:00",
   "publicEvents": [
     {
       "id": "known-sweetest-story-20261115-part1",
@@ -27475,7 +27513,9 @@
         "https://morestar.asobisystem.com/news/detail/95458",
         "https://morestar.asobisystem.com/live_information/detail/47281",
         "https://kawaiilab.asobisystem.com/news/detail/96770",
-        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46878"
+        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46878",
+        "https://t.pia.jp/pia/event/event.do?eventCd=2643345",
+        "https://x.com/MORE_STAR_/status/2129576593836388856"
       ],
       "sourceType": "official-schedule",
       "primarySource": "official",
@@ -27498,7 +27538,8 @@
         "e93c7c1e5f7ea614",
         "more-star-anniversary-central",
         "more-star-anniversary-group",
-        "more-star-anniversary-pia"
+        "more-star-anniversary-pia",
+        "more-star-anniversary-pia-general"
       ],
       "offers": [
         {
@@ -27566,6 +27607,25 @@
           "sourceType": "pia",
           "sourceChannel": "known-official-correction",
           "primarySource": "pia"
+        },
+        {
+          "sourceRowId": "more-star-anniversary-pia-general",
+          "provider": "pia",
+          "url": "https://t.pia.jp/pia/event/event.do?eventCd=2643345",
+          "urls": [
+            "https://t.pia.jp/pia/event/event.do?eventCd=2643345",
+            "https://morestar.asobisystem.com/live_information/detail/47281",
+            "https://x.com/MORE_STAR_/status/2129576593836388856"
+          ],
+          "ticketType": "一般発売",
+          "ticketProvider": "pia",
+          "applyStart": "2026-12-07T18:00",
+          "applicationWindowVerified": true,
+          "applicationWindowSource": "https://x.com/MORE_STAR_/status/2129576593836388856",
+          "sourceType": "pia",
+          "sourceChannel": "known-official-correction",
+          "primarySource": "official",
+          "sourcePublishedAt": "2026-12-06"
         }
       ],
       "eventEndDate": "2026-12-14",
