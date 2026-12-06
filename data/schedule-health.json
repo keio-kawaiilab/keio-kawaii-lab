@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-06T14:24:28.776877+09:00",
-  "candidateUpdatedAt": "2026-12-06T14:24:28+09:00",
-  "previousEventCount": 179,
+  "generatedAt": "2026-12-06T15:24:03.748569+09:00",
+  "candidateUpdatedAt": "2026-12-06T15:24:03+09:00",
+  "previousEventCount": 183,
   "candidateEventCount": 183,
-  "protectedPreviousCount": 165,
+  "protectedPreviousCount": 169,
   "errorCount": 0,
-  "warningCount": 30,
+  "warningCount": 31,
   "errors": [],
   "warnings": [
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 ～ The Girl I Dreamed Of ～ / 一般発売",
@@ -14,6 +14,7 @@
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for pia:event:2628180:008: 2026-12-09",
+    "quarantined one event/source update and kept the previous known-good data: active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
     "quarantined one event/source update and kept the previous known-good data: protected future/active item disappeared: SWEET STEADY / 2026.10.16 2027年3月4日(木)「SWEET STEADY 3rd ANNIVERSARY LIVE」@日本武道館 開催決定！FC先行スタート！ / FC先行",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://kawaiilab.asobisystem.com/news/detail/95985 [MORE STAR]: 2026-12-12, 2026-12-13",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://morestar.asobisystem.com/news/detail/96004 [MORE STAR]: 2026-12-12",
@@ -40,7 +41,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし"
   ],
-  "candidateSha256": "58cadca97b9a8bf65989665bffc49ecebfa3b54f56fe375e50481f8759f562bc",
+  "candidateSha256": "37893d9dbd278af89d0cc429642742c435d805248075cc22df463df0fd14705f",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -352,7 +353,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 8,
+  "quarantineCount": 9,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 ～ The Girl I Dreamed Of ～ / 一般発売",
@@ -378,6 +379,11 @@
       "error": "future performance dates disappeared for pia:event:2628180:008: 2026-12-09",
       "action": "restored previous rows for pia:event:2628180:008",
       "restoredPreviousRows": 1
+    },
+    {
+      "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
+      "restoredPreviousRows": 10
     },
     {
       "error": "protected future/active item disappeared: SWEET STEADY / 2026.10.16 2027年3月4日(木)「SWEET STEADY 3rd ANNIVERSARY LIVE」@日本武道館 開催決定！FC先行スタート！ / FC先行",
