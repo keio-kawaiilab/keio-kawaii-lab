@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-07T07:27:10.979132+09:00",
-  "candidateUpdatedAt": "2026-12-07T07:27:10+09:00",
-  "previousEventCount": 184,
+  "generatedAt": "2026-12-07T08:38:20.857606+09:00",
+  "candidateUpdatedAt": "2026-12-07T08:38:20+09:00",
+  "previousEventCount": 191,
   "candidateEventCount": 182,
-  "protectedPreviousCount": 165,
+  "protectedPreviousCount": 172,
   "errorCount": 0,
-  "warningCount": 22,
+  "warningCount": 24,
   "errors": [],
   "warnings": [
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: MORE STAR / MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」 / 一般発売",
@@ -30,9 +30,11 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
+    "ended playguide row removed: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 -AUTUMN- CANDY CIRCUS / プレリザーブ",
+    "ended playguide row removed: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 -AUTUMN- CANDY CIRCUS / ぴあ先行"
   ],
-  "candidateSha256": "d0fab1fc14d154444cd2db351320b3bbf1b1732482e655492223fc3b1420fb3c",
+  "candidateSha256": "e2e43f37b6113ef8e846f5a6b54ab6db92939aec9250573ee09dd43fb3664fa9",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -131,6 +133,8 @@
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://t.pia.jp/pia/event/event.do?eventCd=2628180",
+    "url:https://t.pia.jp/pia/event/event.do?eventCd=2638738",
+    "url:https://t.pia.jp/pia/event/event.do?eventCd=2643345",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30327",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=45715",
     "url:https://w.pia.jp/t/charityconcert2027/",
@@ -235,7 +239,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96557"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 0,
+  "downgradedFalsePositiveCount": 2,
   "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
     {
@@ -349,7 +353,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 31,
+  "quarantineCount": 29,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -410,16 +414,6 @@
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
       "action": "restored previous row",
       "restoredPreviousRows": 4
-    },
-    {
-      "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
-      "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
-      "restoredPreviousRows": 8
-    },
-    {
-      "error": "deadline moved earlier for id:52501eef38aefc3e: 2026-12-07T23:59 -> 2026-11-23T10:00 (manual review required)",
-      "action": "restored previous rows for id:52501eef38aefc3e",
-      "restoredPreviousRows": 1
     },
     {
       "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
@@ -549,8 +543,8 @@
         "date": "2026-12-08",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/46635",
         "candidateIds": [
-          "81e4372b1d2bde1c",
           "52501eef38aefc3e",
+          "81e4372b1d2bde1c",
           "ad3714e52fd39895"
         ]
       }
