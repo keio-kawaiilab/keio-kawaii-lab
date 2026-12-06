@@ -40,6 +40,34 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_more_star_anniversary_social_general_sale_yields_to_exact_seller_round(self):
+        from apply_known_schedule_corrections import _more_star_anniversary_general_sale as enrich
+
+        anchor = "https://morestar.asobisystem.com/live_information/detail/47281"
+        base = {"id": "schedule", "group": "MORE STAR", "eventDate": "2026-12-14",
+                "title": "MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」", "url": anchor}
+        other = dict(base, id="other", eventDate="2026-12-15")
+        presale = dict(base, id="pia-presale", ticketType="プレイガイド最速先行", ticketProvider="pia",
+                       url="https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46878",
+                       applyStart="2026-11-28T18:00", applyEnd="2026-12-01T23:59")
+        self.assertEqual(([other], 0), enrich([other]))
+        source_rows = [base, other, presale]
+        rows, changes = enrich(source_rows)
+        self.assertEqual(1, changes)
+        self.assertEqual(source_rows, rows[:-1])
+        offer = rows[-1]
+        self.assertEqual("一般発売", offer["ticketType"])
+        self.assertEqual("2026-12-07T18:00", offer["applyStart"])
+        self.assertIsNone(offer["applyEnd"])
+        self.assertEqual("https://x.com/MORE_STAR_/status/2129576593836388856",
+                         offer["applicationWindowSource"])
+        self.assertTrue(offer["url"].endswith("eventCd=2643345"))
+        self.assertEqual((rows, 0), enrich(rows))
+        seller = dict(offer, id="pia-direct-round",
+                      url="https://t.pia.jp/pia/ticketInformation.do?eventCd=2643345&rlsCd=001",
+                      applicationStatus="sold_out", soldOutObserved=True)
+        self.assertEqual((source_rows + [seller], 1), enrich(rows + [seller]))
+
     def test_countdown_japan_keeps_stage_times_distinct_from_festival_and_resale(self):
         from apply_known_schedule_corrections import _attach_countdown_japan_2627_resale as enrich
         from build_schedule_snapshot import build_card

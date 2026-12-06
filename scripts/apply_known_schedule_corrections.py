@@ -2541,6 +2541,57 @@ def _reconcile_candy_fukuyama_birthday_offers(events: list[dict]) -> tuple[list[
     return out, changes
 
 
+def _more_star_anniversary_general_sale(events: list[dict]) -> tuple[list[dict], int]:
+    """Bridge the official X-only start until Pia lists the general sale.
+
+    The social collector handles birthdays; the artist schedule at launch
+    links to Pia without a window, and the Pia overview only had the old
+    presale. Join the explicit announcement to the exact official schedule.
+    """
+    day = "2026-12-14"
+    anchor = "https://morestar.asobisystem.com/live_information/detail/47281"
+    seller = "https://t.pia.jp/pia/event/event.do?eventCd=2643345"
+    notice = "https://x.com/MORE_STAR_/status/2129576593836388856"
+    ident = "more-star-anniversary-pia-general"
+    title = "MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」"
+    venue = "Zepp Shinjuku(TOKYO)"
+    begin = "2026-12-07T18:00"
+    related = [row for row in events if row.get("group") == "MORE STAR" and _day(row) == day]
+    if not any(anchor in _urls(row) for row in related):
+        return events, 0
+    # Hand off to the seller's exact general round when collected; don't
+    # bring back a fallback over a verified closing time or sold-out state.
+    def collected(row: dict) -> bool:
+        url = str(row.get("url") or "")
+        return (
+            row.get("id") != ident and row.get("ticketProvider") == "pia"
+            and str(row.get("ticketType") or "").startswith(("一般発売", "一般販売"))
+            and (url == seller or re.fullmatch(
+                r"https://t[.]pia[.]jp/pia/ticketInformation[.]do[?]eventCd=2643345&rlsCd=\d+", url
+            ) is not None or (anchor in _urls(row) and row.get("applyStart") == begin))
+            and bool(row.get("applyStart") or row.get("soldOutObserved"))
+        )
+    if any(collected(row) for row in related):
+        out = [row for row in events if row.get("id") != ident]
+        return out, int(out != events)
+    fallback = {
+        "id": ident, "group": "MORE STAR", "title": title, "eventTitle": title,
+        "eventDate": day, "venue": venue, "openTime": "17:00", "startTime": "18:00",
+        "schedule": [{"date": day, "venue": venue, "openTime": "17:00", "startTime": "18:00"}],
+        "eventScope": "kawaii-lab", "officialScheduleUrl": anchor,
+        "ticketType": "一般発売", "ticketProvider": "pia", "url": seller,
+        "urls": [seller, anchor, notice], "sourceType": "pia", "primarySource": "official",
+        "sourceChannel": "known-official-correction", "sourcePublishedAt": "2026-12-06",
+        "applyStart": begin, "applyEnd": None, "applicationStartVerified": True,
+        "applicationWindowVerified": True, "applicationWindowSource": notice,
+        "windowCompleteness": "start-only",
+    }
+    old = [row for row in related if row.get("id") == ident]
+    if old == [fallback]:
+        return events, 0
+    return [row for row in events if row not in old] + [fallback], 1
+
+
 def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], int]:
     """Keep verified public Pia lotteries separate from FC/upgrade offers."""
     pia = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd="
@@ -4488,6 +4539,8 @@ def apply_known_corrections(
     report["candyTokyoPiaGeneralClosureReconciled"] = candy_general_closed
     out, solo_lotteries = _reconcile_december_solo_lotteries(out)
     report["decemberSoloLotteriesReconciled"] = solo_lotteries
+    out, more_anniv_general = _more_star_anniversary_general_sale(out)
+    report["moreStarAnniversaryPiaGeneralAdded"] = more_anniv_general
     out, fukuyama_offers = _reconcile_candy_fukuyama_birthday_offers(out)
     report["candyFukuyamaBirthdayOffersReconciled"] = fukuyama_offers
     report["cutieKoreaTicketOffersAttached"] = _attach_cutie_korea_ticket_offers(out)
