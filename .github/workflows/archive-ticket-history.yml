@@ -247,6 +247,9 @@ jobs:
           })
           latest_path.write_text(json.dumps(latest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
+              # Main can contain newly published verified offers that neither
+              # history snapshot has seen. Archive them before auditing coverage.
+              python scripts/archive_ticket_history.py
               python scripts/audit_ticket_sources.py --report data/ticket-source-health.json
               python scripts/audit_ticket_collection_continuity.py \
                 --report data/ticket-collection-health.json \
