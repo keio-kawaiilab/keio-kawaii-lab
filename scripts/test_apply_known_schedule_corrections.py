@@ -111,6 +111,10 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                          [item["ticketType"].split()[0] for item in day_offers])
         self.assertIn("板倉可奈は欠席", result["ticketBenefits"][0])
         self.assertIn("2129327880832491535", " ".join(result["urls"]))
+        self.assertIn("12/6 23:59までにシリアルコード", result["ticketBenefits"][1])
+        self.assertIn("第2・4・5部", result["ticketBenefits"][1])
+        self.assertIn("2129520539555471726", " ".join(result["urls"]))
+        self.assertFalse(any(item.get("applyEnd") == "2026-12-06T23:59" for item in result["offers"]))
         self.assertEqual(["真鍋凪咲", "梅田みゆ・真鍋凪咲", "梅田みゆ・真鍋凪咲"],
                          [item["purchaseMethod"].split("：")[1] for item in day_offers])
         day_offers[0]["purchaseMethod"] = "会場で対象CDを購入。当日販売対象：板倉可奈・真鍋凪咲"

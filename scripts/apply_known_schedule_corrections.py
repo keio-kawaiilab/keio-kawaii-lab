@@ -4392,6 +4392,11 @@ def apply_known_corrections(
     day_sale_source = "https://cutiestreet.asobisystem.com/news/detail/98519"
     absence_source = "https://x.com/CUTIE_STREET_/status/2129327880832491535"
     absence_note = "【12/6 当日変更】板倉可奈は欠席（公式X告知）。板倉の当日販売はありません。"
+    serial_notice_source = "https://x.com/CUTIE_STREET_/status/2129520539555471726"
+    serial_notice = (
+        "【板倉可奈の参加権利をお持ちの方】第2・4・5部のメンバー個別プリントチェキお渡し会は、"
+        "12/6 23:59までにシリアルコードの入力が必要です（公式Xの案内）。"
+    )
     sale_members_note = "当日販売対象：第2部 真鍋凪咲／第4・5部 梅田みゆ・真鍋凪咲"
     # The venue booth is open later, but individual sales close 20 minutes
     # before each part's stated reception cutoff (12:00 / 15:40 / 17:10).
@@ -4412,9 +4417,9 @@ def apply_known_corrections(
                 or not ((osaka_sources | {day_sale_source}) & set(_urls(event)))):
             continue
         event["ticketBenefits"] = list(dict.fromkeys([
-            absence_note, sale_members_note, *(event.get("ticketBenefits") or []),
+            absence_note, serial_notice, sale_members_note, *(event.get("ticketBenefits") or []),
         ]))
-        event["urls"] = list(dict.fromkeys([*_urls(event), absence_source]))
+        event["urls"] = list(dict.fromkeys([*_urls(event), absence_source, serial_notice_source]))
         offers = event.get("offers") or []
         if not any(isinstance(offer, dict) and (
             offer.get("sourceRowId") == lottery_id or offer.get("url") == lottery_source
