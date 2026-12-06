@@ -11,6 +11,14 @@ class PiaParserTests(unittest.TestCase):
         self.assertEqual(p.ticket_type("一般発売／CUTIE STREET"), "一般発売")
         self.assertEqual(p.ticket_type("先行 プレミアム ぴあNICOSカード限定"), "ぴあNICOSカード限定先行")
 
+    def test_exchange_sale_first_day_uses_explicit_opening_not_performance_date(self):
+        self.assertEqual("当日引換券", p.ticket_type("当日引換券発売＜１２／８公演＞ 一般発売"))
+        self.assertEqual("一般発売", p.ticket_type("一般発売 当日引換券受付で引換"))
+        value = ("当日引換券発売 本日発売初日 ～2026/12/7(月) 23:59 発売開始 "
+                 "2026/12/7(月) 0:00～ ※発売開始日時です。 公演 2026/12/8(火) 19:00")
+        self.assertEqual(("2026-12-07T00:00", "2026-12-07T23:59"),
+                         p.detail_sale_window_from_text(value))
+
     def test_linked_sweet_steady_bundle_ignores_streaming_navigation(self):
         title = "SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle"
         bundle = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671721"

@@ -2415,6 +2415,53 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
     return out, count
 
 
+def _add_candy_tokyo_exchange_sales(events: list[dict]) -> tuple[list[dict], int]:
+    """Attach exact Pia same-day exchange rounds without replacing resale."""
+    tour = "https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026"
+    bundle = "https://t.pia.jp/pia/event/event.do?eventCd=2628180"
+    pia = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd="
+    title = "CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS"
+    venue = "東京都 東京ガーデンシアター"
+    out = list(events)
+    changes = 0
+    for day, release, schedule_id, doors, show in (
+        ("2026-12-08", "010", "40742", "17:30", "19:00"),
+        ("2026-12-09", "011", "40743", "17:00", "18:30"),
+    ):
+        anchor = "https://candytune.asobisystem.com/live_information/detail/" + schedule_id
+        direct = pia + release
+        same_day = [r for r in out if r.get("group") == "CANDY TUNE" and _day(r) == day]
+        if not any(anchor in _urls(r) or (
+            tour in _urls(r) and "東京ガーデンシアター" in str(r.get("venue") or "")
+            and "CANDY TUNE JAPAN TOUR 2026" in str(r.get("eventTitle") or r.get("title") or "")
+        ) for r in same_day):
+            continue
+        ident = "candy-tokyo-pia-exchange-" + day.replace("-", "")
+        old = [r for r in same_day if r.get("id") == ident or
+               str(r.get("url") or "").split("&lotRlsCd=")[0] == direct]
+        state = next((r.get("applicationStatus") or "sold_out" for r in old
+                      if r.get("soldOutObserved") or r.get("applicationStatus")
+                      in {"sold_out", "sold-out", "ended", "closed"}), None)
+        deadline = ("2026-12-07" if release == "010" else "2026-12-08") + "T23:59"
+        row = {
+            "id": ident, "group": "CANDY TUNE", "title": title, "eventTitle": title,
+            "eventDate": day, "venue": venue, "openTime": doors, "startTime": show,
+            "schedule": [{"date": day, "venue": venue, "openTime": doors, "startTime": show}],
+            "eventScope": "kawaii-lab", "officialScheduleUrl": anchor,
+            "ticketType": "当日引換券（先着）", "ticketProvider": "pia",
+            "url": direct, "urls": [direct, anchor, bundle],
+            "sourceType": "pia", "primarySource": "pia", "sourceChannel": "known-official-correction",
+            "applyStart": "2026-12-07T00:00", "applyEnd": deadline,
+            "applicationWindowVerified": True, "applicationWindowSource": direct,
+            "deadlineVerified": True, "deadlineSource": direct,
+            **({"applicationStatus": state} if state else {}),
+        }
+        if old != [row]:
+            out = [r for r in out if r not in old] + [row]
+            changes += 1
+    return out, changes
+
+
 def _reconcile_candy_tokyo_ended_general_sales(events: list[dict]) -> tuple[list[dict], int]:
     """Replace promoter start-only summaries with the exact ended Pia offers."""
     pia = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd="
@@ -4557,6 +4604,8 @@ def apply_known_corrections(
 
     out, candy_general_closed = _reconcile_candy_tokyo_ended_general_sales(out)
     report["candyTokyoPiaGeneralClosureReconciled"] = candy_general_closed
+    out, candy_exchange = _add_candy_tokyo_exchange_sales(out)
+    report["candyTokyoPiaExchangeSalesAdded"] = candy_exchange
     out, solo_lotteries = _reconcile_december_solo_lotteries(out)
     report["decemberSoloLotteriesReconciled"] = solo_lotteries
     out, more_anniv_general = _more_star_anniversary_general_sale(out)

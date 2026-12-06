@@ -41,6 +41,7 @@ SEEDED_EVENT_PAGES = {
     "CUTIE STREET": [("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669981", "CUTIE STREET JAPAN ARENA TOUR 2026 -AUTUMN-")],
     "CANDY TUNE": [
         ("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669827", "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -"),
+        ("https://t.pia.jp/pia/event/event.do?eventCd=2628180", "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -"),
     ],
     "FRUITS ZIPPER": [
         (ANNX_YOKOHAMA_PIA, ANNX_YOKOHAMA_TITLE),
@@ -143,7 +144,7 @@ VERIFIED_EVENT_PAGE_OVERRIDES = {
 }
 
 SALE_HINTS = (
-    "一般発売", "一般販売", "プレリザーブ", "プレイガイド", "プリセール",
+    "当日引換券発売", "当日引換券販売", "一般発売", "一般販売", "プレリザーブ", "プレイガイド", "プリセール",
     "先行", "発売前", "販売期間中", "抽選受付中", "ぴあNICOS",
     "まもなく抽選受付", "近日抽選受付", "まもなく受付", "まもなく発売", "本日発売初日",
 )
@@ -216,6 +217,7 @@ def stable_id(*parts: object) -> str:
 def ticket_type(text: str) -> str:
     text = norm(text)
     patterns = (
+        (r"当日引換券(?:発売|販売)", "当日引換券"),
         (r"3次プレリザーブ", "3次プレリザーブ"),
         (r"2次プレリザーブ", "2次プレリザーブ"),
         (r"プレリザーブ2次", "2次プレリザーブ"),
@@ -351,6 +353,20 @@ def sale_window(context: str) -> tuple[str | None, str | None]:
 
 def detail_sale_window_from_text(value: str) -> tuple[str | None, str | None]:
     text = norm(value)
+
+    first_day = text.find("本日発売初日")
+    if first_day >= 0:
+        # The list only shows the deadline; the detail spells out the opening
+        # immediately after it. Never use a later performance/calendar date.
+        sale_head = text[first_day + len("本日発売初日"):first_day + 220]
+        end_part, label, start_part = sale_head.partition("発売開始")
+        ends = list(DATE_RE.finditer(end_part))
+        start_match = DATE_RE.search(start_part) if label else None
+        if (ends and ends[-1].group(4) is not None
+                and start_match and start_match.group(4) is not None):
+            start, end = to_iso(start_match), to_iso(ends[-1])
+            if start <= end:
+                return start, end
 
     # Current Pia detail pages put the deadline before the opening time:
     #   販売期間中 ～2026/11/9(月) 23:59 発売開始 2026/10/3(土) 10:00～

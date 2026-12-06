@@ -154,6 +154,11 @@ def fetch_check(url: str, marker: str | None = None) -> tuple[bool, str, int | N
         try:
             response = requests.get(request_url, timeout=timeout, headers=headers)
             status = response.status_code
+            if status == 429:
+                # Retrying immediately increases load on a throttled provider.
+                return False, "HTTP 429: rate limited", status
+            if status in {404, 410}:
+                return False, f"HTTP {status}: source link no longer available", status
             response.raise_for_status()
             text = response.text
             if len(text) < 300:
@@ -288,8 +293,14 @@ def active_playguide_rows(live: dict, today: date) -> list[dict]:
     return rows
 
 
-def deep_link_failures(history: dict, today: date) -> list[dict]:
-    urls: dict[str, dict] = {}
+def audit_history_links(history: dict, today: date) -> tuple[list[dict], list[dict]]:
+    """Verify each future-event URL once, prioritizing Pia's unexpired offers.
+
+    Pia can rate-limit the audit runner. Use one lane for that host and pause
+    it for this run on the first 429, without marking untested links broken.
+    Other providers still get checked even if the Pia lane is paused.
+    """
+    urls: dict[str, tuple[tuple, dict]] = {}
     for item in history.get("entries") or []:
         if not isinstance(item, dict):
             continue
@@ -297,20 +308,44 @@ def deep_link_failures(history: dict, today: date) -> list[dict]:
         if event_day and event_day < today:
             continue
         url = clean(item.get("sourceUrl"))
-        if url:
-            urls.setdefault(url, {"sourceKey": item.get("sourceKey"), "eventDate": item.get("eventDate")})
-    failures: list[dict] = []
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        future_map = {pool.submit(fetch_check, url, None): (url, meta) for url, meta in urls.items()}
-        for future in as_completed(future_map):
-            url, meta = future_map[future]
+        if not url:
+            continue
+        end = parse_day(item.get("applyEnd"))
+        closed = ((end is not None and end < today)
+                  or clean(item.get("applicationStatus")).lower() in {"ended", "closed", "sold_out", "sold-out"})
+        order = (closed, event_day or date.max, url)
+        if url not in urls or order < urls[url][0]:
+            urls[url] = (order, {"sourceKey": item.get("sourceKey"), "eventDate": item.get("eventDate")})
+
+    def verify(lane: list[str], stop_on_limit: bool) -> tuple[list[dict], list[dict]]:
+        failures, limited = [], []
+        for index, url in enumerate(lane):
             try:
-                ok, message, status = future.result()
+                ok, message, status = fetch_check(url, None)
             except Exception as exc:
                 ok, message, status = False, f"{type(exc).__name__}: {exc}", None
-            if not ok:
-                failures.append({"url": url, "status": status, "error": message, **meta})
-    return sorted(failures, key=lambda x: x["url"])
+            if ok:
+                continue
+            evidence = {"url": url, "status": status, "error": message, **urls[url][1]}
+            if status == 429:
+                limited.append({**evidence, "notChecked": len(lane) - index - 1 if stop_on_limit else 0})
+                if stop_on_limit:
+                    break
+            else:
+                failures.append(evidence)
+        return failures, limited
+
+    pia = sorted((url for url in urls if host(url) == "t.pia.jp"), key=lambda url: urls[url][0])
+    other = sorted(set(urls) - set(pia))
+    failures, limited = [], []
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        tasks = [pool.submit(verify, pia, True)] if pia else []
+        tasks.extend(pool.submit(verify, [url], False) for url in other)
+        for future in as_completed(tasks):
+            found, throttled = future.result()
+            failures.extend(found)
+            limited.extend(throttled)
+    return sorted(failures, key=lambda row: row["url"]), sorted(limited, key=lambda row: row["url"])
 
 
 def build_report(*, deep_links: bool = False) -> dict:
@@ -361,7 +396,8 @@ def build_report(*, deep_links: bool = False) -> dict:
     active_rows = active_playguide_rows(live, today)
     stale_active_pia = [row for row in active_rows if row["provider"] == "pia" and row.get("sourceStale")]
     active_counts = Counter(f"{x['provider']}:{x['group']}" for x in active_rows)
-    link_failures = deep_link_failures(history, today) if deep_links else []
+    link_failures, rate_limits = audit_history_links(history, today) if deep_links else ([], [])
+    deferred_links = sum(row["notChecked"] for row in rate_limits)
 
     errors: list[str] = []
     warnings: list[str] = []
@@ -395,6 +431,12 @@ def build_report(*, deep_links: bool = False) -> dict:
         warnings.append(f"{len(flow['suspiciousMissingFcBeforePlayguide'])} hosted performance(s) have playguide history but no verified FC phase")
     if link_failures:
         warnings.append(f"{len(link_failures)} future-history source link(s) failed deep verification")
+
+    if rate_limits:
+        warnings.append(
+            f"{len(rate_limits)} future-history source check(s) returned HTTP 429; "
+            f"{deferred_links} further link(s) deferred"
+        )
 
     status = "degraded" if errors else "attention" if warnings else "healthy"
     safe_for_flow = (
@@ -430,6 +472,9 @@ def build_report(*, deep_links: bool = False) -> dict:
         "deepLinkAuditRan": deep_links,
         "deepLinkFailures": link_failures[:100],
         "deepLinkFailureCount": len(link_failures),
+        "deepLinkRateLimits": rate_limits[:100],
+        "deepLinkRateLimitCount": len(rate_limits),
+        "deepLinkDeferredCount": deferred_links,
         "errors": errors,
         "warnings": warnings,
     }
@@ -439,7 +484,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Audit ticket source continuity, archive completeness and flow readiness.")
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT_PATH)
     parser.add_argument("--no-fail", action="store_true", help="Write the health state without failing the step.")
-    parser.add_argument("--deep-links", action="store_true", help="Re-open every source URL used by future history entries.")
+    parser.add_argument("--deep-links", action="store_true", help="Re-open future history source URLs, deferring checks when rate limited.")
     parser.add_argument("--verify-report", action="store_true", help="Fail only when the saved report is degraded. Attention still blocks flow publication.")
     args = parser.parse_args()
 

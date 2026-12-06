@@ -40,6 +40,27 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_candy_tokyo_exchange_sales_preserve_resale_and_day_specific_links(self):
+        from apply_known_schedule_corrections import _add_candy_tokyo_exchange_sales
+
+        schedule = "https://candytune.asobisystem.com/live_information/detail/"
+        pia = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd="
+        first = dict(id="first", group="CANDY TUNE", eventDate="2026-12-08", url=schedule + "40742")
+        second = dict(first, id="second", eventDate="2026-12-09", url=schedule + "40743")
+        resale = dict(first, id="resale", ticketType="リセール", applyStart="2026-12-06T10:00")
+        collected = dict(first, id="collector", url=pia + "010", applicationStatus="sold_out")
+        rows, count = _add_candy_tokyo_exchange_sales([first, second, resale, collected])
+        self.assertEqual(2, count)
+        self.assertEqual([first, second, resale], rows[:3])
+        for row, day, suffix, end in zip(rows[3:], ("08", "09"), ("010", "011"), ("07", "08")):
+            self.assertEqual("2026-12-" + day, row["eventDate"])
+            self.assertEqual(pia + suffix, row["url"])
+            self.assertEqual("2026-12-07T00:00", row["applyStart"])
+            self.assertEqual("2026-12-" + end + "T23:59", row["applyEnd"])
+            self.assertEqual("当日引換券（先着）", row["ticketType"])
+        self.assertEqual("sold_out", rows[3]["applicationStatus"])
+        self.assertEqual((rows, 0), _add_candy_tokyo_exchange_sales(rows))
+
     def test_more_star_showroom_body_only_time_does_not_create_ticket(self):
         from apply_known_schedule_corrections import _fill_more_star_showroom_time
 
