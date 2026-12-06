@@ -2600,11 +2600,20 @@ def _fill_more_star_showroom_time(events: list[dict]) -> int:
     for row in events:
         if (row.get("group") != "MORE STAR" or _day(row) != "2026-12-10"
                 or row.get("eventScope") != "external" or anchor not in _urls(row)
-                or row.get("startTime") or row.get("offers") or row.get("applyStart")):
+                or row.get("offers") or row.get("applyStart")):
             continue
-        row.update(startTime="21:00", venue="SHOWROOM（オンライン配信）",
-                   urls=list(dict.fromkeys([*_urls(row), source])))
-        changed += 1
+        # A later schedule refresh may retain the time but reapply the
+        # official schedule's generic prefecture to the online-only venue.
+        updates = {}
+        if not row.get("startTime"):
+            updates["startTime"] = "21:00"
+        if not row.get("venue") or row["venue"] in {"東京都 SHOWROOM配信", "SHOWROOM配信"}:
+            updates["venue"] = "SHOWROOM（オンライン配信）"
+        if source not in _urls(row):
+            updates["urls"] = list(dict.fromkeys([*_urls(row), source]))
+        if updates:
+            row.update(updates)
+            changed += 1
     return changed
 
 

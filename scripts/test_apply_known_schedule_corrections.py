@@ -68,8 +68,9 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         row = dict(group="MORE STAR", eventDate="2026-12-10", eventScope="external",
                    url=anchor, venue="東京都 SHOWROOM配信", applicationStatus="none")
         rows = [row, dict(row, eventDate="2026-12-11"),
-                dict(row, url=anchor.replace("48349", "47350")), dict(row, startTime="21:30")]
-        self.assertEqual(1, _fill_more_star_showroom_time(rows))
+                dict(row, url=anchor.replace("48349", "47350")), dict(row, startTime="21:30"),
+                dict(row, startTime="21:00", offers=[{"ticketType": "一般発売"}])]
+        self.assertEqual(2, _fill_more_star_showroom_time(rows))
         self.assertEqual(("21:00", "SHOWROOM（オンライン配信）"), (row["startTime"], row["venue"]))
         self.assertIn("https://www.showroom-live.com/event/kawaiilab_karaoke", row["urls"])
         self.assertEqual("none", row["applicationStatus"])
@@ -78,6 +79,9 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertNotIn("startTime", rows[1])
         self.assertNotIn("startTime", rows[2])
         self.assertEqual("21:30", rows[3]["startTime"])
+        self.assertEqual("SHOWROOM（オンライン配信）", rows[3]["venue"])
+        self.assertIn("https://www.showroom-live.com/event/kawaiilab_karaoke", rows[3]["urls"])
+        self.assertEqual("東京都 SHOWROOM配信", rows[4]["venue"])
         self.assertEqual(0, _fill_more_star_showroom_time(rows))
 
     def test_more_star_anniversary_social_general_sale_yields_to_exact_seller_round(self):
