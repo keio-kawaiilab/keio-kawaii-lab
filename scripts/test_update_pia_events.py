@@ -119,6 +119,27 @@ class PiaParserTests(unittest.TestCase):
         self.assertEqual("2026-12-01T23:59", override["applyEnd"])
         self.assertEqual("2026-12-03T18:00", override["resultDate"])
 
+    def test_otoi_lotteries_are_seeded_and_reconciled_without_touching_upgrade(self):
+        from apply_known_schedule_corrections import _reconcile_december_solo_lotteries
+        self.assertIn((p.OTOI_BIRTHDAY_PIA, p.OTOI_BIRTHDAY_TITLE),
+                      p.SEEDED_EVENT_PAGES["SWEET STEADY"])
+        anchor = "https://sweetsteady.asobisystem.com/live_information/detail/47117"
+        patch = p.verified_event_page_override(p.OTOI_BIRTHDAY_PIA)
+        second = patch["detailOffers"]["46076"]
+        self.assertEqual(("2026-12-06T12:00", "2026-12-14T23:59", "2026-12-18T20:00"),
+                         tuple(second[k] for k in ("applyStart", "applyEnd", "resultDate")))
+        upgrade = dict(id="upgrade", group="SWEET STEADY", eventDate="2027-01-18",
+                       url="https://sweetsteady.asobisystem.com/news/detail/98308",
+                       urls=[anchor], applyStart="2026-12-03T18:00", ticketType="アップグレード抽選")
+        rows, changes = _reconcile_december_solo_lotteries([upgrade])
+        self.assertEqual(1, changes)
+        self.assertEqual((rows, 0), _reconcile_december_solo_lotteries(rows))
+        self.assertEqual(["アップグレード抽選", "プレリザーブ", "プレリザーブ2次"],
+                         [r["ticketType"] for r in rows])
+        self.assertEqual(upgrade["url"], rows[0]["url"])
+        self.assertEqual(second["applyEnd"], rows[2]["applyEnd"])
+        self.assertNotIn("applicationStatus", rows[2])
+
     def test_okuda_pia_seed_and_distinct_rounds(self):
         self.assertIn((p.OKUDA_BIRTHDAY_PIA, p.OKUDA_BIRTHDAY_TITLE),
                       p.SEEDED_EVENT_PAGES["SWEET STEADY"])

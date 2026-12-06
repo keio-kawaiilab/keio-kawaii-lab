@@ -2295,6 +2295,7 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
     candy = "https://candytune.asobisystem.com/news/detail/98561"
     sweet_aichi = "https://sweetsteady.asobisystem.com/news/detail/98220"
     sweet_rules = "https://sweetsteady.asobisystem.com/news/detail/96141"
+    sweet_aichi_no_day_tickets = "https://x.com/SWEET_STEADY/status/2129406542512562433"
     sweet_shiraishi = "https://sweetsteady.asobisystem.com/news/detail/98658"
     cd_lottery_sources = {candy, sweet_aichi, sweet_shiraishi}
     sakina = "https://kawaiilab.asobisystem.com/news/detail/98311"
@@ -2363,7 +2364,9 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
             "eventScope": scope, "sourceType": "official-ticket" if url in cd_lottery_sources else source_type,
             "primarySource": source_type, "sourceChannel": "known-official-correction",
             "ticketType": kind, "url": url,
-            "urls": [url, sakina_entry] if url == sakina else [url, sweet_rules] if url == sweet_aichi else [url],
+            "urls": [url, sakina_entry] if url == sakina else [url, sweet_rules, sweet_aichi_no_day_tickets] if url == sweet_aichi else [url],
+            **({"ticketBenefits": ["愛知公演は完売・当日券販売なし（公式発表）。会場CD特別抽選は別です。"]}
+               if url == sweet_aichi else {}),
             "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
             "applicationWindowVerified": True, "applicationWindowSource": url,
             **({"applicationStatus": observed} if observed else {}),
@@ -2538,9 +2541,16 @@ def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], 
             ("pia", "プレリザーブ", pia + "42817", "11-22T12:00", "11-30T23:59", "12-04T20:00"),
             ("pia2", "プレリザーブ2次", pia + "46031", "12-05T12:00", "12-09T23:59", "12-12T20:00"),
          )),
+        ("otoi-birthday", "SWEET STEADY", "2027-01-18", "SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027",
+         "SGCホール有明", "17:30", "19:00",
+         "https://sweetsteady.asobisystem.com/live_information/detail/47117", (
+            ("pia", "プレリザーブ", pia + "42825", "11-24T12:00", "12-01T23:59", "12-05T20:00"),
+            ("pia2", "プレリザーブ2次", pia + "46076", "12-06T12:00", "12-14T23:59", "12-18T20:00"),
+         )),
     )
     changes = 0
     for slug, group, day, title, venue, opened, start, anchor, facts in shows:
+        canonical_solo = slug in {"okuda-birthday", "otoi-birthday"}
         dates = {"date": day, "venue": venue, "openTime": opened, "startTime": start}
         evidence = {anchor, *(fact[2] for fact in facts)}
         by_window = {"2026-" + fact[3]: fact for fact in facts}
@@ -2550,7 +2560,7 @@ def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], 
             continue
         old_offers = [row for row in matching if row.get("applyStart") in by_window
                       and (row.get("url") in evidence or str(row.get("id") or "").startswith(slug + "-"))]
-        if slug == "okuda-birthday":
+        if canonical_solo:
             offer_urls = {fact[2] for fact in facts}
             old_offers = [row for row in matching if row in old_offers or row.get("url") in offer_urls]
         verified = []
@@ -2579,10 +2589,10 @@ def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], 
                     normalized.extend(verified)
                     inserted = True
                 continue
-            if row in matching and (slug == "okuda-birthday" or not row.get("applyStart")):
+            if row in matching and (canonical_solo or not row.get("applyStart")):
                 row = {**row, "title": title, "eventTitle": title, "venue": venue, "openTime": opened,
                        "startTime": start, "schedule": [dates],
-                       **({"displayTitle": title} if slug == "okuda-birthday" else {})}
+                       **({"displayTitle": title} if canonical_solo else {})}
             normalized.append(row)
         if not inserted:
             normalized.extend(verified)
