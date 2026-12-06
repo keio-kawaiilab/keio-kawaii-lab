@@ -35,6 +35,7 @@ SEEDED_EVENT_PAGES = {
     "SWEET STEADY": [
         (OKUDA_BIRTHDAY_PIA, OKUDA_BIRTHDAY_TITLE),
         (OTOI_BIRTHDAY_PIA, OTOI_BIRTHDAY_TITLE),
+        ("https://t.pia.jp/pia/event/event.do?eventCd=2638738", "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026"),
         ("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670866", "SWEET STEADY 単独公演 お花見会"),
     ],
     "CUTIE STREET": [("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669981", "CUTIE STREET JAPAN ARENA TOUR 2026 -AUTUMN-")],
