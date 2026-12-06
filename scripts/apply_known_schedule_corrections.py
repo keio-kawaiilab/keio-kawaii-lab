@@ -2311,7 +2311,7 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
         ("sweet-winter-aichi-cd-lottery-20261206", "SWEET STEADY",
          "SWEET STEADY JAPAN TOUR 2026", "2026-12-06",
          "愛知県 Niterra日本特殊陶業市民会館フォレストホール", "16:00", "17:00",
-         sweet_aichi, "CD予約特別抽選会（先行販売 12:00〜15:30予定・S賞は前売券所持者のみ）",
+         sweet_aichi, "CD予約特別抽選会（先行販売 12:00〜15:30予定・S賞は前売券所持者のみ／公演は完売・当日券なし）",
          "2026-12-06T12:00", None),
         ("sweet-shiraishi-cd-lottery-20261208", "SWEET STEADY", "白石まゆみ BIRTHDAY LIVE 2026",
          "2026-12-08", "東京都 SGCホール有明", "17:30", "19:00",
@@ -2365,8 +2365,6 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
             "primarySource": source_type, "sourceChannel": "known-official-correction",
             "ticketType": kind, "url": url,
             "urls": [url, sakina_entry] if url == sakina else [url, sweet_rules, sweet_aichi_no_day_tickets] if url == sweet_aichi else [url],
-            **({"ticketBenefits": ["愛知公演は完売・当日券販売なし（公式発表）。会場CD特別抽選は別です。"]}
-               if url == sweet_aichi else {}),
             "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
             "applicationWindowVerified": True, "applicationWindowSource": url,
             **({"applicationStatus": observed} if observed else {}),

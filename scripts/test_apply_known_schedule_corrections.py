@@ -2539,7 +2539,7 @@ class December4VerifiedOffersTest(unittest.TestCase):
         self.assertIn("S賞は前売券所持者のみ", lottery["ticketType"])
         self.assertIn("https://sweetsteady.asobisystem.com/news/detail/96141", lottery["urls"])
         self.assertIn("https://x.com/SWEET_STEADY/status/2129406542512562433", lottery["urls"])
-        self.assertIn("当日券販売なし", lottery["ticketBenefits"][0])
+        self.assertIn("公演は完売・当日券なし", lottery["ticketType"])
         self.assertEqual((rows, 0), update(rows))
 
     def test_shiraishi_venue_lottery_does_not_change_admission_or_invent_deadline(self):
