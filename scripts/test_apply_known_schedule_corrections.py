@@ -40,6 +40,30 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_countdown_japan_keeps_stage_times_distinct_from_festival_and_resale(self):
+        from apply_known_schedule_corrections import _attach_countdown_japan_2627_resale as enrich
+        from build_schedule_snapshot import build_card
+        base = dict(title="COUNTDOWN JAPAN 26/27", eventScope="external")
+        sat = dict(base, group="KAWAII LAB.合同", participants=["FRUITS ZIPPER", "CANDY TUNE"],
+                   eventDate="2026-12-26", url="https://candytune.asobisystem.com/live_information/detail/46912")
+        sun = dict(base, group="CUTIE STREET", eventDate="2026-12-27",
+                   url="https://cutiestreet.asobisystem.com/live_information/detail/46324")
+        mismatch = dict(sun, eventDate="2026-12-26")
+        self.assertEqual(2, enrich([sat, sun, mismatch]))
+        self.assertEqual(0, enrich([sat, sun, mismatch]))
+        for e in (sat, sun):
+            self.assertEqual(("09:30", "12:00", "20:40"), (e["openTime"], e["startTime"], e["endTime"]))
+            self.assertEqual("2026-12-07T16:00", e["offers"][0]["applyStart"])
+            self.assertEqual(1, len(e["offers"]))
+        self.assertNotIn("イベントホール", sat["venue"])
+        self.assertIn("イベントホール", sun["venue"])
+        self.assertNotIn("artistAppearances", mismatch)
+        card = build_card(sat)
+        self.assertIn("開催日時</b>2026/12/26 ／ 開場 09:30 ／ 開演 12:00 ／ 終演 20:40", card)
+        self.assertIn("FRUITS ZIPPER 13:15（EARTH STAGE）", card)
+        self.assertIn("CANDY TUNE 18:35（GALAXY STAGE）", card)
+        self.assertIn("CUTIE STREET 13:10（GALAXY STAGE）", build_card(sun))
+
     def test_fruits_christmas_keeps_one_two_date_reception_and_official_links(self):
         from apply_known_schedule_corrections import _merge_fruits_christmas_online_schedule_aliases as merge
         base = dict(group="FRUITS ZIPPER", eventCategory="online-benefit")

@@ -255,6 +255,18 @@ def _patch_runtime(page: str) -> str:
         if raw_fetch not in page:
             raise RuntimeError("live data loader changed; publicEvents preference cannot be installed")
         page = page.replace(raw_fetch, public_fetch, 1)
+    appearance_helper = """function artistAppearancesHtml(e){var xs=Array.isArray(e.artistAppearances)?e.artistAppearances.filter(function(x){return x&&x.group&&x.time&&x.stage}):[];if(!xs.length)return'';var u=String(e.festivalTimetableUrl||''),link=u.indexOf('https://')===0?'<a href="'+esc(u)+'" target="_blank" rel="noopener">公式タイムテーブル →</a>':'';var end=e.festivalDateTimesSourceUrl&&e.endTime?'<div>フェス終演 '+esc(e.endTime)+'（予定）</div>':'';return'<div class="special-method">'+end+'<b>出演時刻（予定）</b><ul class="detail-list">'+xs.map(function(x){return'<li>'+esc(x.group)+' '+esc(x.time)+'（'+esc(x.stage)+'）</li>'}).join('')+'</ul>'+link+'</div>'}"""
+    anchor = "function renderCards(vis){"
+    if appearance_helper not in page:
+        if page.count(anchor) != 1:
+            raise RuntimeError("public calendar renderCards anchor changed")
+        page = page.replace(anchor, appearance_helper + anchor, 1)
+    before = "+specialHtml(e)+(offers.length?"
+    after = "+artistAppearancesHtml(e)" + before
+    if after not in page:
+        if page.count(before) != 1:
+            raise RuntimeError("public calendar appearance detail anchor changed")
+        page = page.replace(before, after, 1)
     return page
 
 

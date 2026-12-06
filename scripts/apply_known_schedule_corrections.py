@@ -2693,6 +2693,15 @@ def _attach_countdown_japan_2627_resale(events: list[dict]) -> int:
         },
         "2026-12-27": {"https://cutiestreet.asobisystem.com/live_information/detail/46324"},
     }
+    festival_url = "https://countdownjapan.jp/2627/home/"
+    timetable_url = "https://countdownjapan.jp/2627/timetable/"
+    artist_slots = {
+        "2026-12-26": [
+            {"group": "FRUITS ZIPPER", "time": "13:15", "stage": "EARTH STAGE"},
+            {"group": "CANDY TUNE", "time": "18:35", "stage": "GALAXY STAGE"},
+        ],
+        "2026-12-27": [{"group": "CUTIE STREET", "time": "13:10", "stage": "GALAXY STAGE"}],
+    }
     n = 0
     for event in events:
         day = _day(event)
@@ -2700,6 +2709,17 @@ def _attach_countdown_japan_2627_resale(events: list[dict]) -> int:
             continue
         if "COUNTDOWN JAPAN 26/27" not in str(event.get("eventTitle") or event.get("title") or ""):
             continue
+        # Festival doors/start are not the performers' individual stage times.
+        groups = set(event.get("participants") or []) | {event.get("group")}
+        venue = "千葉県 幕張メッセ国際展示場1〜11ホール"
+        if day == "2026-12-27":
+            venue += "・イベントホール"
+        event.update(
+            openTime="09:30", startTime="12:00", endTime="20:40", venue=venue,
+            festivalDateTimesSourceUrl=festival_url, festivalTimetableUrl=timetable_url,
+            artistAppearances=[slot for slot in artist_slots[day] if slot["group"] in groups],
+        )
+        event["urls"] = list(dict.fromkeys([*_urls(event), festival_url, timetable_url]))
         offers = list(event.get("offers") or [])
         if any(isinstance(o, dict) and "リセール" in str(o.get("ticketType") or "")
                and o.get("applyStart") == "2026-12-07T16:00"

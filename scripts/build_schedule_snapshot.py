@@ -318,6 +318,22 @@ def offer_options_html(rows: list[tuple[dict, str]]) -> str:
     return "".join(parts)
 
 
+def artist_appearances_html(event: dict) -> str:
+    slots = event.get("artistAppearances")
+    if not isinstance(slots, list):
+        return ""
+    items = [
+        f'<li>{esc(slot["group"])} {esc(slot["time"])}（{esc(slot["stage"])}）</li>'
+        for slot in slots if isinstance(slot, dict) and all(slot.get(k) for k in ("group", "time", "stage"))
+    ]
+    if not items:
+        return ""
+    source = str(event.get("festivalTimetableUrl") or "")
+    link = (f'<a href="{esc(source)}" target="_blank" rel="noopener">公式タイムテーブル →</a>'
+            if source.startswith("https://") else "")
+    return '<div class="special-method"><b>出演時刻（予定）</b><ul class="detail-list">' + "".join(items) + '</ul>' + link + '</div>'
+
+
 def build_card(event: dict, now=None) -> str:
     now = now or datetime.now(JST)
     online = is_online(event)
@@ -329,6 +345,13 @@ def build_card(event: dict, now=None) -> str:
     if online and event.get("startTime"):
         date_label = "配信日時"
         date_text = f"{date_text} ／ 開始 {event['startTime']}"
+    if event.get("festivalDateTimesSourceUrl") and event.get("entityType") != "performance":
+        times = " ／ ".join(label + " " + str(event[key]) for key, label in
+                            (("openTime", "開場"), ("startTime", "開演"), ("endTime", "終演"))
+                            if event.get(key))
+        if times:
+            date_label = "開催日時"
+            date_text += " ／ " + times + "（予定）"
     group = str(event.get("group") or "KAWAII LAB.")
     color = GROUP_VAR.get(group, "--lab")
     url = source_url(event)
@@ -357,6 +380,7 @@ def build_card(event: dict, now=None) -> str:
         f'<div><b>申込締切</b>{esc(end_text)}</div>',
         '</div>',
     ]
+    parts.append(artist_appearances_html(event))
     if synthetic:
         parts.append('<div class="deadline-note">開始日時は未取得です。カレンダーの帯は今日から締切まで表示しています。</div>')
     if kind in {"benefit", "release"}:
