@@ -162,15 +162,29 @@ class SukisukiParserTests(unittest.TestCase):
         announced = "https://sukisuki-shop.com/goods/6500000005935"
         christmas = "https://sukisuki-shop.com/goods/6500000005944"
         fruits_christmas = "https://sukisuki-shop.com/goods/6500000005940"
+        cutie_christmas = "https://sukisuki-shop.com/goods/6500000005951"
         listed = "https://sukisuki-shop.com/goods/6500000005934"
-        self.assertEqual([announced, christmas, fruits_christmas, listed],
+        self.assertEqual([announced, christmas, fruits_christmas, cutie_christmas, listed],
                          s.announced_goods_urls([listed], date(2026, 12, 5)))
-        self.assertEqual([announced, christmas, fruits_christmas, listed],
+        self.assertEqual([announced, christmas, fruits_christmas, cutie_christmas, listed],
                          s.announced_goods_urls([christmas, announced, listed], date(2026, 12, 10)))
-        self.assertEqual([christmas, fruits_christmas, listed],
+        self.assertEqual([christmas, fruits_christmas, cutie_christmas, listed],
                          s.announced_goods_urls([listed], date(2026, 12, 15)))
         self.assertEqual([fruits_christmas, listed], s.announced_goods_urls([listed], date(2026, 12, 18)))
         self.assertEqual([listed], s.announced_goods_urls([listed], date(2026, 12, 19)))
+
+    def test_cutiestreet_christmas_keeps_verified_sale_during_stream_time_conflict(self):
+        url = "https://sukisuki-shop.com/goods/6500000005951"
+        html = """<h1>【抽選販売】2026年12月17日 CUTIE STREET クリスマス オンライン特典会</h1>
+        <p>配信予定日 2026年12月17日 11:30</p>
+        <p>抽選申込期間 2026年12月6日 19:00〜2026年12月7日 23:59</p>"""
+        parsed = s.parse_goods(FakeSession({url: html}), url, date(2026, 12, 6))
+        self.assertIsNone(parsed["startTime"])
+        self.assertIn("配信時刻は公式案内を確認", parsed["title"])
+        self.assertEqual("2026-12-07T23:59", parsed["applyEnd"])
+        fixed = s.parse_goods(FakeSession({url: html.replace("11:30", "12:30")}), url, date(2026, 12, 6))
+        self.assertEqual("12:30", fixed["startTime"])
+        self.assertEqual(parsed["id"], fixed["id"])
 
     def test_explicit_second_round_lottery_is_not_first_round(self):
         self.assertEqual("オンライン特典会・2次抽選販売",

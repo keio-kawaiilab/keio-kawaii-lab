@@ -619,6 +619,17 @@ def withdrawn_sukisuki_snapshot(event: dict) -> bool:
         return False
     match = re.fullmatch(r"https://(?:api\.)?sukisuki-shop\.com/goods/(\d+)(?:[?#].*)?",
                          str(event.get("url") or ""))
+    if match and match.group(1) == "6500000005940":
+        # The published reissue is independently confirmed by both official
+        # date pages. Keep it during transient source errors, not the old row.
+        official = "https://fruitszipper.asobisystem.com/live_information/detail/"
+        if (event.get("group") == "FRUITS ZIPPER"
+                and event.get("applyStart") == "2026-12-05T21:00"
+                and event.get("applyEnd") == "2026-12-06T23:59"
+                and {official + "48370", official + "48371"} <= set(event.get("urls") or [])
+                and {(part.get("date"), part.get("startTime")) for part in event.get("schedule") or []
+                     if isinstance(part, dict)} == {("2026-12-17", "15:00"), ("2026-12-18", "15:00")}):
+            return False
     return bool(match and match.group(1) in WITHDRAWN_SUKISUKI_GOODS)
 
 

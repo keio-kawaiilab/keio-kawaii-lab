@@ -1710,11 +1710,11 @@ def _merge_fruits_christmas_online_schedule_aliases(events: list[dict]) -> tuple
     aliases = [row for row in events if is_online(row) and row.get("sourceType") == "official-schedule"
                and _day(row) in official and row.get("url") == official[_day(row)]
                and not (row.get("applyStart") or row.get("applyEnd") or row.get("offers"))]
-    if not aliases:
-        return events, 0
     winner = canonical[0]
+    # Retailer refreshes replace the row and can drop provenance after the
+    # schedule aliases were already folded away in an earlier pipeline stage.
     merged = {**winner, "urls": list(dict.fromkeys([product, *(winner.get("urls") or []),
-                                                   *(row["url"] for row in aliases)]))}
+                                                   *official.values()]))}
     return [merged if row is winner else row for row in events
             if not any(row is alias for alias in aliases)], len(aliases)
 

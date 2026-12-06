@@ -28,6 +28,8 @@ OFFICIALLY_ANNOUNCED_GOODS = {
     "https://sukisuki-shop.com/goods/6500000005944": "2026-12-15",
     # https://x.com/sukisuki_info/status/2129184009703874748
     "https://sukisuki-shop.com/goods/6500000005940": "2026-12-18",
+    # https://x.com/CUTIE_STREET_/status/2129516208835658079
+    "https://sukisuki-shop.com/goods/6500000005951": "2026-12-17",
 }
 GROUPS = (
     "FRUITS ZIPPER",
@@ -376,6 +378,16 @@ def parse_goods(session: requests.Session, url: str, today) -> dict | None:
     payment_end = first_date_after(text, ("入金期限", "支払期限", "お支払い期限"), year)
     ticket_type = sale_type(title, text)
     cleaned_title = clean_event_title(title)
+    urls = [url]
+    if (url == "https://sukisuki-shop.com/goods/6500000005951"
+            and group == "CUTIE STREET" and event_date == "2026-12-17"
+            and "クリスマス" in cleaned_title):
+        urls.append("https://x.com/CUTIE_STREET_/status/2129516208835658079")
+        # The group and seller's announcements say 12:30, but the shop
+        # initially showed 11:30. Publish the verified sale without guessing.
+        if stream_time == "11:30":
+            cleaned_title += "（配信時刻は公式案内を確認）"
+            stream_time, schedule = None, []
     event_id = stable_id("sukisuki", group, url, event_date, apply_start, apply_end, ticket_type)
     serial_window = False
     if not (apply_start or apply_end):
@@ -403,7 +415,7 @@ def parse_goods(session: requests.Session, url: str, today) -> dict | None:
         "startTime": stream_time,
         "venue": "オンライン（SUKISUKI）",
         "url": url,
-        "urls": [url],
+        "urls": urls,
         "sourceType": "sukisuki",
         "eventCategory": "online-benefit",
         "sourcePublishedAt": None,

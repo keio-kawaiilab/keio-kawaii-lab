@@ -7,6 +7,17 @@ import prepare_release_candidate as prep
 class PrepareReleaseCandidateTests(unittest.TestCase):
     NOW = datetime.fromisoformat("2026-08-27T19:00:00+09:00")
 
+    def test_dual_official_sources_keep_the_reissued_christmas_lottery(self):
+        from prepare_release_candidate import withdrawn_sukisuki_snapshot
+        official = "https://fruitszipper.asobisystem.com/live_information/detail/"
+        event = dict(group="FRUITS ZIPPER", sourceType="sukisuki", eventCategory="online-benefit",
+                     url="https://sukisuki-shop.com/goods/6500000005940", urls=[official+"48370", official+"48371"],
+                     applyStart="2026-12-05T21:00", applyEnd="2026-12-06T23:59",
+                     schedule=[dict(date=d, startTime="15:00") for d in ("2026-12-17", "2026-12-18")])
+        self.assertFalse(withdrawn_sukisuki_snapshot(event))
+        self.assertTrue(withdrawn_sukisuki_snapshot(dict(event, urls=[official+"48370"])))
+        self.assertTrue(withdrawn_sukisuki_snapshot(dict(event, applyStart="2026-12-05T12:00")))
+
     def test_withdrawn_sukisuki_snapshot_is_not_restored_but_reissue_can_publish(self):
         now = datetime.fromisoformat("2026-12-05T16:55:00+09:00")
         event = {

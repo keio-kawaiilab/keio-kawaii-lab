@@ -59,6 +59,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(product["applyEnd"], rows[0]["applyEnd"])
         self.assertEqual((rows, 0), merge(rows))
         self.assertEqual((aliases, 0), merge(aliases))
+        self.assertEqual(([rows[0]], 0), merge([product]))
 
     def test_external_december_promoter_facts_use_the_exact_dates(self):
         grand = dict(id="grand", group="CANDY TUNE", eventDate="2026-12-29",
