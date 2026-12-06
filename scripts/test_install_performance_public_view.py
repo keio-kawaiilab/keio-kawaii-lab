@@ -48,6 +48,36 @@ class CurrentTicketOfferGuardTests(unittest.TestCase):
         event = {"eventDate": "2026-10-08"}
         self.assertFalse(public_view._requires_current_ticket_offer(event, date(2026, 10, 9)))
 
+    def test_tour_checks_ignore_ended_fixtures_but_keep_active_assertions(self):
+        def fixture(day, venue, open_time, start_time, *, sale=False):
+            row = dict(entityType="performance", group="CANDY TUNE", title="JAPAN TOUR 2026",
+                       eventDate=day, venue=venue, openTime=open_time, startTime=start_time)
+            row["offers"] = [{"ticketType": "一般発売"}] if sale else []
+            shown = public_view.build_schedule_snapshot.fmt(day)
+            card = (f'<article class="card" data-group="CANDY TUNE">JAPAN TOUR 2026 {venue}'
+                    f'<b>開催日時</b>{shown} ／ 開場 {open_time} ／ 開演 {start_time}'
+                    + ("一般発売" if sale else "") + "</article>")
+            return row, card
+
+        hakodate, hakodate_card = fixture("2026-10-04", "函館市民会館", "16:30", "17:30")
+        sendai, sendai_card = fixture("2026-10-08", "仙台サンプラザホール", "17:30", "18:30", sale=True)
+        verify = public_view._verify_tour_times
+        verify({"publicEvents": [hakodate, sendai]}, hakodate_card + sendai_card, today=date(2026, 10, 4))
+        verify({"publicEvents": [sendai]}, sendai_card, today=date(2026, 10, 8))
+        verify({"publicEvents": []}, "", today=date(2026, 10, 9))
+        verify({"publicEvents": []}, "", today=date(2026, 12, 6))
+
+        with self.assertRaisesRegex(RuntimeError, "for 2026-10-04"):
+            verify({"publicEvents": [sendai]}, sendai_card, today=date(2026, 10, 4))
+        with self.assertRaisesRegex(RuntimeError, "for 2026-10-08"):
+            verify({"publicEvents": [dict(sendai, startTime="17:30")]}, sendai_card, today=date(2026, 10, 8))
+        with self.assertRaisesRegex(RuntimeError, "per-day OPEN/START"):
+            verify({"publicEvents": [sendai]}, sendai_card.replace("18:30", "17:30"), today=date(2026, 10, 8))
+        with self.assertRaisesRegex(RuntimeError, "current general sale"):
+            verify({"publicEvents": [dict(sendai, offers=[])]}, sendai_card, today=date(2026, 10, 8))
+        with self.assertRaisesRegex(RuntimeError, "current general sale"):
+            verify({"publicEvents": [sendai]}, sendai_card.replace("一般発売", ""), today=date(2026, 10, 8))
+
     def test_warning_scope_is_stable_for_replacement(self):
         self.assertEqual(
             "CANDY TUNE tour render verification",

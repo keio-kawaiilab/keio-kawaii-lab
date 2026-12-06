@@ -305,73 +305,47 @@ def _requires_current_ticket_offer(event: dict[str, Any], today=None) -> bool:
     return bool(event_day and event_day >= current_day)
 
 
-def _verify_tour_times(payload: dict[str, Any], page: str) -> None:
-    # Two dates deliberately use different times. Keeping both in the check
-    # prevents a tour-level fallback from silently stamping one time on all days.
-    hakodate = _tour_performance(
-        payload,
-        day="2026-10-04",
-        venue_fragment="函館市民会館",
-        open_time="16:30",
-        start_time="17:30",
+def _verify_tour_times(payload: dict[str, Any], page: str, *, today=None) -> None:
+    # These fixtures deliberately use two different times so a tour-wide
+    # fallback cannot silently stamp the same OPEN/START on every show.
+    # A live card is not expected to continue to exist after its event day.
+    current_day = today or datetime.now(JST).date()
+    fixtures = (
+        ("2026-10-04", "函館市民会館", "16:30", "17:30", False),
+        ("2026-10-08", "仙台サンプラザホール", "17:30", "18:30", True),
     )
-    sendai = _tour_performance(
-        payload,
-        day="2026-10-08",
-        venue_fragment="仙台サンプラザホール",
-        open_time="17:30",
-        start_time="18:30",
-    )
+    active = [fixture for fixture in fixtures if _requires_current_ticket_offer(
+        {"eventDate": fixture[0]}, current_day
+    )]
+    if not active:
+        return
 
-    offers = sendai.get("offers") or []
-    ticket_types = {_text(offer.get("ticketType")) for offer in offers if isinstance(offer, dict)}
-    # Ended FC phases belong to the append-only ticket-flow history and may be
-    # absent from the current application UI.  The public card must, however,
-    # retain the currently actionable general sale.
-    if _requires_current_ticket_offer(sendai) and not any("一般発売" in value for value in ticket_types):
-        raise RuntimeError(f"Sendai performance lost its current general sale: {sorted(ticket_types)}")
-
-    # Parse each <article> independently. The previous regex could cross card
-    # boundaries while looking for a later date string and falsely count one
-    # performance as multiple static cards.
-    article_cards = re.findall(r'<article\b[^>]*>.*?</article>', page, flags=re.S)
+    # Match each article independently: a date or offer on a neighboring card
+    # must not satisfy this event's assertion.
     candy_cards = [
-        card for card in article_cards
+        card for card in re.findall(r'<article\b[^>]*>.*?</article>', page, flags=re.S)
         if 'data-group="CANDY TUNE"' in card.split(">", 1)[0]
         and 'class="card' in card.split(">", 1)[0]
     ]
-
-    checks = tuple(item for item in (
-        (hakodate, "2026/10/4 ／ 開場 16:30 ／ 開演 17:30", "函館市民会館"),
-        (sendai, "2026/10/8 ／ 開場 17:30 ／ 開演 18:30", "仙台サンプラザホール"),
-    ) if _requires_current_ticket_offer(item[0]))
-    for event, expected_datetime, venue_fragment in checks:
-        day_text = build_schedule_snapshot.fmt(event.get("eventDate"))
-        matching = [
-            card for card in candy_cards
-            if day_text in card and venue_fragment in card and "JAPAN TOUR 2026" in card
-        ]
+    for day, venue, open_time, start_time, requires_general in active:
+        event = _tour_performance(
+            payload, day=day, venue_fragment=venue, open_time=open_time, start_time=start_time,
+        )
+        if requires_general:
+            ticket_types = {_text(offer.get("ticketType")) for offer in event.get("offers") or []
+                            if isinstance(offer, dict)}
+            if not any("一般発売" in name for name in ticket_types):
+                raise RuntimeError(f"Sendai performance lost its current general sale: {sorted(ticket_types)}")
+        day_text = build_schedule_snapshot.fmt(day)
+        expected_datetime = f"{day_text} ／ 開場 {open_time} ／ 開演 {start_time}"
+        matching = [card for card in candy_cards if day_text in card and venue in card
+                    and "JAPAN TOUR 2026" in card]
         if len(matching) != 1:
-            raise RuntimeError(
-                f"expected one static CANDY TUNE tour card for {event.get('eventDate')}, found {len(matching)}"
-            )
+            raise RuntimeError(f"expected one static CANDY TUNE tour card for {day}, found {len(matching)}")
         card = matching[0]
         if "<b>開催日時</b>" not in card or expected_datetime not in card:
-            raise RuntimeError(
-                f"static tour card lost per-day OPEN/START for {event.get('eventDate')}"
-            )
-
-    if _requires_current_ticket_offer(sendai):
-        sendai_day = build_schedule_snapshot.fmt(sendai.get("eventDate"))
-        matching_sendai = [
-            card for card in candy_cards
-            if sendai_day in card and "仙台サンプラザホール" in card and "JAPAN TOUR 2026" in card
-        ]
-        if len(matching_sendai) != 1:
-            raise RuntimeError(
-                f"expected one static CANDY TUNE tour card for {sendai.get('eventDate')}, found {len(matching_sendai)}"
-            )
-        if "一般発売" not in matching_sendai[0]:
+            raise RuntimeError(f"static tour card lost per-day OPEN/START for {day}")
+        if requires_general and "一般発売" not in card:
             raise RuntimeError("static Sendai performance card does not expose its current general sale")
 
 
