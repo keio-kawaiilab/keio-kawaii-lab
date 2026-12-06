@@ -40,6 +40,25 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_more_star_showroom_body_only_time_does_not_create_ticket(self):
+        from apply_known_schedule_corrections import _fill_more_star_showroom_time
+
+        anchor = "https://morestar.asobisystem.com/live_information/detail/48349"
+        row = dict(group="MORE STAR", eventDate="2026-12-10", eventScope="external",
+                   url=anchor, venue="東京都 SHOWROOM配信", applicationStatus="none")
+        rows = [row, dict(row, eventDate="2026-12-11"),
+                dict(row, url=anchor.replace("48349", "47350")), dict(row, startTime="21:30")]
+        self.assertEqual(1, _fill_more_star_showroom_time(rows))
+        self.assertEqual(("21:00", "SHOWROOM（オンライン配信）"), (row["startTime"], row["venue"]))
+        self.assertIn("https://www.showroom-live.com/event/kawaiilab_karaoke", row["urls"])
+        self.assertEqual("none", row["applicationStatus"])
+        self.assertNotIn("offers", row)
+        self.assertNotIn("applyStart", row)
+        self.assertNotIn("startTime", rows[1])
+        self.assertNotIn("startTime", rows[2])
+        self.assertEqual("21:30", rows[3]["startTime"])
+        self.assertEqual(0, _fill_more_star_showroom_time(rows))
+
     def test_more_star_anniversary_social_general_sale_yields_to_exact_seller_round(self):
         from apply_known_schedule_corrections import _more_star_anniversary_general_sale as enrich
 

@@ -2541,6 +2541,26 @@ def _reconcile_candy_fukuyama_birthday_offers(events: list[dict]) -> tuple[list[
     return out, changes
 
 
+def _fill_more_star_showroom_time(events: list[dict]) -> int:
+    """The official schedule has no time field; 21:00 is in its body.
+
+    Enrich the existing online performance only. The SHOWROOM contest and
+    its artist participation prize are not an audience ticket or a venue.
+    """
+    anchor = "https://morestar.asobisystem.com/live_information/detail/48349"
+    source = "https://www.showroom-live.com/event/kawaiilab_karaoke"
+    changed = 0
+    for row in events:
+        if (row.get("group") != "MORE STAR" or _day(row) != "2026-12-10"
+                or row.get("eventScope") != "external" or anchor not in _urls(row)
+                or row.get("startTime") or row.get("offers") or row.get("applyStart")):
+            continue
+        row.update(startTime="21:00", venue="SHOWROOM（オンライン配信）",
+                   urls=list(dict.fromkeys([*_urls(row), source])))
+        changed += 1
+    return changed
+
+
 def _more_star_anniversary_general_sale(events: list[dict]) -> tuple[list[dict], int]:
     """Bridge the official X-only start until Pia lists the general sale.
 
@@ -4541,6 +4561,7 @@ def apply_known_corrections(
     report["decemberSoloLotteriesReconciled"] = solo_lotteries
     out, more_anniv_general = _more_star_anniversary_general_sale(out)
     report["moreStarAnniversaryPiaGeneralAdded"] = more_anniv_general
+    report["moreStarShowroomTimeFilled"] = _fill_more_star_showroom_time(out)
     out, fukuyama_offers = _reconcile_candy_fukuyama_birthday_offers(out)
     report["candyFukuyamaBirthdayOffersReconciled"] = fukuyama_offers
     report["cutieKoreaTicketOffersAttached"] = _attach_cutie_korea_ticket_offers(out)
