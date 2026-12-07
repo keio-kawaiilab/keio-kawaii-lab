@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T00:08:39+09:00",
+  "checkedAt": "2026-12-08T01:02:10+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-07T09:42:58+09:00",
     "scannedPages": {
@@ -1573,10 +1573,10 @@
       "ticketType": "一般発売",
       "ticketProvider": "promoter",
       "applyStart": "2026-10-24T10:00",
-      "applyEnd": null,
+      "applyEnd": "2026-12-06T23:59",
       "resultDate": null,
       "paymentEnd": null,
-      "applicationStatus": "observed",
+      "applicationStatus": "ended",
       "applicationDisplayMode": "offers",
       "applicationWindowVerified": true,
       "applicationWindowSource": "https://red-hot.ne.jp/play/detail.php?pid=py28329",
@@ -1586,7 +1586,8 @@
       "startTime": "19:00",
       "url": "https://red-hot.ne.jp/play/detail.php?pid=py28329",
       "urls": [
-        "https://red-hot.ne.jp/play/detail.php?pid=py28329"
+        "https://red-hot.ne.jp/play/detail.php?pid=py28329",
+        "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=008"
       ],
       "sourceType": "ticket-history-guard",
       "sourceChannel": "promoter-general-sale",
@@ -1597,7 +1598,9 @@
       "eventScope": "kawaii-lab",
       "historyPreserved": true,
       "soldOutObserved": false,
-      "sourceObservedAt": "2026-12-08T00:08:29+09:00"
+      "sourceObservedAt": "2026-12-08T00:08:29+09:00",
+      "deadlineSource": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=008",
+      "deadlineVerified": true
     },
     {
       "id": "81e4372b1d2bde1c",
@@ -2029,10 +2032,10 @@
       "ticketType": "一般発売",
       "ticketProvider": "promoter",
       "applyStart": "2026-10-24T10:00",
-      "applyEnd": null,
+      "applyEnd": "2026-12-06T23:59",
       "resultDate": null,
       "paymentEnd": null,
-      "applicationStatus": "observed",
+      "applicationStatus": "ended",
       "applicationDisplayMode": "offers",
       "applicationWindowVerified": true,
       "applicationWindowSource": "https://red-hot.ne.jp/play/detail.php?pid=py28330",
@@ -2042,7 +2045,8 @@
       "startTime": "18:30",
       "url": "https://red-hot.ne.jp/play/detail.php?pid=py28330",
       "urls": [
-        "https://red-hot.ne.jp/play/detail.php?pid=py28330"
+        "https://red-hot.ne.jp/play/detail.php?pid=py28330",
+        "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=009"
       ],
       "sourceType": "ticket-history-guard",
       "sourceChannel": "promoter-general-sale",
@@ -2053,7 +2057,9 @@
       "eventScope": "kawaii-lab",
       "historyPreserved": true,
       "soldOutObserved": false,
-      "sourceObservedAt": "2026-12-08T00:08:29+09:00"
+      "sourceObservedAt": "2026-12-08T00:08:29+09:00",
+      "deadlineSource": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=009",
+      "deadlineVerified": true
     },
     {
       "id": "2262486ffd2bf72fb94111",
@@ -9158,10 +9164,10 @@
   },
   "playguideFailures": [],
   "promoterGeneralSaleDiagnostics": {
-    "checkedAt": "2026-12-08T00:08:38+09:00",
+    "checkedAt": "2026-12-08T01:02:09+09:00",
     "knownPerformancesChecked": 48,
     "generalSalesObserved": 6,
-    "generalSalesAdded": 3,
+    "generalSalesAdded": 0,
     "generalSalesEnriched": 0,
     "duplicatePromoterGeneralSalesRemoved": 0,
     "mismatchedPromoterRowsRemoved": 0,
@@ -21561,7 +21567,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-08T00:08:39+09:00",
+  "updatedAt": "2026-12-08T01:02:10+09:00",
   "publicEvents": [
     {
       "id": "special-06f94c5ab6c32d1b",
@@ -24057,7 +24063,8 @@
         "https://candytune.asobisystem.com/news/detail/88212",
         "https://kawaiilab.asobisystem.com/news/detail/88214",
         "https://candytune.asobisystem.com/news/detail/98099",
-        "https://red-hot.ne.jp/play/detail.php?pid=py28329"
+        "https://red-hot.ne.jp/play/detail.php?pid=py28329",
+        "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=008"
       ],
       "sourceType": "derived",
       "sourcePublishedAt": "2026-07-30",
@@ -24209,18 +24216,22 @@
         },
         {
           "sourceRowId": "fbbc076b3e77de51",
-          "provider": "official",
+          "provider": "pia",
           "url": "https://red-hot.ne.jp/play/detail.php?pid=py28329",
           "urls": [
-            "https://red-hot.ne.jp/play/detail.php?pid=py28329"
+            "https://red-hot.ne.jp/play/detail.php?pid=py28329",
+            "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=008"
           ],
           "ticketType": "一般発売",
           "ticketProvider": "promoter",
           "applyStart": "2026-10-24T10:00",
-          "applicationStatus": "observed",
+          "applyEnd": "2026-12-06T23:59",
+          "applicationStatus": "ended",
           "applicationWindowVerified": true,
+          "deadlineVerified": true,
           "applicationDisplayMode": "offers",
           "applicationWindowSource": "https://red-hot.ne.jp/play/detail.php?pid=py28329",
+          "deadlineSource": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=008",
           "sourceType": "ticket-history-guard",
           "sourceChannel": "promoter-general-sale",
           "primarySource": "promoter",
@@ -24264,7 +24275,8 @@
         "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=011",
         "https://t.pia.jp/pia/event/event.do?eventCd=2628180",
         "https://candytune.asobisystem.com/news/detail/98099",
-        "https://red-hot.ne.jp/play/detail.php?pid=py28330"
+        "https://red-hot.ne.jp/play/detail.php?pid=py28330",
+        "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=009"
       ],
       "sourceType": "derived",
       "sourcePublishedAt": "2026-07-30",
@@ -24416,18 +24428,22 @@
         },
         {
           "sourceRowId": "cd384d344f753e98",
-          "provider": "official",
+          "provider": "pia",
           "url": "https://red-hot.ne.jp/play/detail.php?pid=py28330",
           "urls": [
-            "https://red-hot.ne.jp/play/detail.php?pid=py28330"
+            "https://red-hot.ne.jp/play/detail.php?pid=py28330",
+            "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=009"
           ],
           "ticketType": "一般発売",
           "ticketProvider": "promoter",
           "applyStart": "2026-10-24T10:00",
-          "applicationStatus": "observed",
+          "applyEnd": "2026-12-06T23:59",
+          "applicationStatus": "ended",
           "applicationWindowVerified": true,
+          "deadlineVerified": true,
           "applicationDisplayMode": "offers",
           "applicationWindowSource": "https://red-hot.ne.jp/play/detail.php?pid=py28330",
+          "deadlineSource": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=009",
           "sourceType": "ticket-history-guard",
           "sourceChannel": "promoter-general-sale",
           "primarySource": "promoter",
