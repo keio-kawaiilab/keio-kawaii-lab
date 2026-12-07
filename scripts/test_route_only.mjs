@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {makeNetwork,searchRoutes} from '../route-only-engine.mjs';
+const st=(id,n,lon,links=[])=>({'owl:sameAs':id,'dc:title':n,'geo:lat':35,'geo:long':lon,'odpt:connectingStation':links});
+const ln=(id,n,ids)=>({'owl:sameAs':id,'dc:title':n,'odpt:stationOrder':ids.map((s,i)=>({'odpt:index':i,'odpt:station':s}))});
+const s={test:{Station:[st('a','A',139),st('b','B',139.01,['b2']),st('b2','B',139.01),st('c','C',139.02),st('same','A',135)],Railway:[ln('L1','線1',['a','b']),ln('L2','線2',['b2','c']),ln('L3','線3',['same'])]}};
+let g=makeNetwork(s);let route=searchRoutes(g,'a','c');
+assert.equal(route[0].transfers,1);
+assert.equal(route[0].legs.length,2);
+assert.equal(searchRoutes(g,'a','c',{exclude:['L2']}).length,0);
+assert.equal(searchRoutes(g,'same','c').length,0);
+assert.equal(searchRoutes(g,'a','c',{via:g.nodes.get(g.member.get('a')[0]).group}).length>0,true);
+g=makeNetwork(s,[{id:'direct',stops:[['a','L1'],['b','L1'],['b2','L2'],['c','L2']]}]);
+route=searchRoutes(g,'a','c');assert.equal(route[0].transfers,0);assert.equal(route[0].legs[1].through,true);
+console.log('Synthetic tests passed');
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const manifest=read('data/transit/manifest.json');
+const sources=Object.fromEntries(Object.keys(manifest.operators).map(op=>[op,read('data/transit/'+op+'/entities.json')]));
+const patterns=read('data/route-only/patterns.json');
+assert.ok(patterns.audit.throughPatterns>0);
+g=makeNetwork(sources,patterns.patterns);
+const pick=(name,line)=>[...g.groups.values()].find(x=>x.name===name&&[...x.lines].some(l=>l.includes(line)))?.id;
+const cases=[['八潮','MIR','日吉','Tokyu.Toyoko'],['新宿','JR-East','東京','JR-East'],['和光市','TokyoMetro','横浜','Tokyu.Toyoko']];
+for(const [a,al,b,bl] of cases){const from=pick(a,al),to=pick(b,bl);assert.ok(from&&to,'stations missing: '+a+' '+b);const routes=searchRoutes(g,from,to);assert.ok(routes.length,'no route: '+a+' '+b);assert.ok(routes[0].transfers<=3,'too many transfers: '+a+' '+b);console.log(JSON.stringify({from:a,to:b,routes:routes.map(r=>({transfers:r.transfers,legs:r.legs.map(l=>[l.from,l.lineName,l.to,l.through])}))}));}
+console.log(JSON.stringify({groups:g.member.size,lines:g.lines.size,patterns:patterns.audit}));
