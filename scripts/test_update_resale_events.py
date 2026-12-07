@@ -52,6 +52,39 @@ class ResaleParserTests(unittest.TestCase):
         self.assertTrue(all(row["ticketType"] == "公式リセール" for row in rows))
         self.assertTrue(all(row["saleFamily"] == "resale" for row in rows))
 
+    def test_split_range_uses_nearest_explicit_date_not_repeated_tour_heading(self):
+        html = """<section class="section--detail">
+        <p>2026.08.26</p>
+        <p>8月30日より開催する公演のご案内</p>
+        <p>8月29日(土) 会場：戸田市文化会館</p>
+        <p>8月30日(日) 会場：戸田市文化会館</p>
+        <p>日程：8月29日(土) 会場：戸田市文化会館<br>
+        【リセール受付・購入期間】<br>8月27日(木)10:00〜8月28日(金)23:59まで<br>
+        日程：8月30日(日) 会場：戸田市文化会館<br>
+        【リセール受付・購入期間】<br>8月28日(金)10:00〜8月29日(土)23:59</p>
+        </section><footer>12月29日 公演のご案内</footer>"""
+        rows, review = resale.parse_resale_article(
+            html, "https://kawaiilab.asobisystem.com/news/detail/88214",
+            "CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 公演 リセールサービスのお知らせ",
+            self.existing,
+        )
+        self.assertIsNone(review)
+        self.assertEqual(
+            [(row["eventDate"], row["applyStart"], row["applyEnd"]) for row in rows],
+            [("2026-08-29", "2026-08-27T10:00", "2026-08-28T23:59"),
+             ("2026-08-30", "2026-08-28T10:00", "2026-08-29T23:59")],
+        )
+
+    def test_split_window_never_consumes_a_performance_line_or_two_unrelated_dates(self):
+        label = "【リセール受付・購入期間】"
+        for lines in [
+            [label, "日程：8月29日(土)17:30", "8月30日(日)17:30"],
+            [label, "8月29日(土)17:30 開演、8月30日(日)17:30 開演"],
+            [label, "8月29日(土)〜8月30日(日)"],
+            [label, "8月29日(土)17:30", "8月30日(日)17:30"],
+        ]:
+            self.assertEqual(resale.extract_resale_windows(lines, 2026), [])
+
     def test_one_common_window_can_cover_multiple_dates(self):
         event_days = [(10, "2026-05-02"), (11, "2026-05-03")]
         windows = [(20, "2026-04-21T12:00", "2026-04-23T23:59")]

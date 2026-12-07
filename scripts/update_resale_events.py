@@ -90,13 +90,31 @@ def date_matches(text: str, default_year: int) -> list[str]:
     return result
 
 
+def split_window_range_index(lines: list[str], index: int, article_year: int) -> int | None:
+    """Accept a <br>-split window only when the next line is itself a timed range."""
+    line = lines[index].strip("【】[]［］ ：:")
+    if not RESALE_WINDOW_RE.fullmatch(line) or index + 1 >= len(lines):
+        return None
+    segment = lines[index + 1]
+    matches = list(base.DATE_ANY_RE.finditer(segment))
+    if len(matches) != 2 or not all(match.group(4) for match in matches):
+        return None
+    start, end = matches
+    if segment[:start.start()].strip() or not re.fullmatch(r"\s*[〜～~–—－−-]\s*", segment[start.end():end.start()]):
+        return None
+    if not re.fullmatch(r"\s*(?:まで)?\s*", segment[end.end():]):
+        return None
+    return index + 1 if len(date_matches(segment, article_year)) == 2 else None
+
+
 def extract_resale_windows(lines: list[str], article_year: int) -> list[tuple[int, str, str]]:
     found = []
     seen = set()
     for index, line in enumerate(lines):
         if not RESALE_WINDOW_RE.search(line):
             continue
-        segment = line
+        split_index = split_window_range_index(lines, index, article_year)
+        segment = lines[split_index] if split_index is not None else line
         values = date_matches(segment, article_year)
         if len(values) < 2:
             continue
@@ -116,16 +134,16 @@ def extract_event_day_candidates(lines: list[str], article_date: str | None, win
     # Window rows are skipped below, so a performance date must not be discarded
     # just because it happens to equal another resale window's start/end date.
     excluded = {str(article_date or "")[:10]}
-    found = []
-    seen = set()
+    range_indexes = {split_window_range_index(lines, index, article_year) for index, _, _ in windows}
+    found: dict[str, int] = {}
     for index, line in enumerate(lines):
-        if RESALE_WINDOW_RE.search(line) or "受付期間" in line or "申込期間" in line:
+        if index in range_indexes or RESALE_WINDOW_RE.search(line) or "受付期間" in line or "申込期間" in line:
             continue
         values = date_matches(line, article_year)
         if not values:
             continue
         day = values[0][:10]
-        if day in excluded or day in seen:
+        if day in excluded:
             continue
         if article_date and day < article_date[:10]:
             continue
@@ -134,9 +152,11 @@ def extract_event_day_candidates(lines: list[str], article_date: str | None, win
         date_near_start = bool(first and first.start() <= 8)
         if not ("日程" in line or "公演" in line or "会場" in line or date_near_start):
             continue
-        seen.add(day)
-        found.append((index, day))
-    return found
+        # Tour summaries repeat the dates before the ticket section. An
+        # explicit 日程 row next to a deadline takes precedence over the summary.
+        if day not in found or base.EVENT_LABEL_RE.search(line):
+            found[day] = index
+    return sorted((index, day) for day, index in found.items())
 
 
 def map_windows_to_days(event_days: list[tuple[int, str]], windows: list[tuple[int, str, str]]) -> list[tuple[str, str, str]] | None:
@@ -144,6 +164,8 @@ def map_windows_to_days(event_days: list[tuple[int, str]], windows: list[tuple[i
         return None
     if len(windows) == 1:
         _, start, end = windows[0]
+        if any(end[:10] > day for _, day in event_days):
+            return None
         return [(day, start, end) for _, day in event_days]
 
     mapped = []
@@ -153,6 +175,8 @@ def map_windows_to_days(event_days: list[tuple[int, str]], windows: list[tuple[i
         if not preceding:
             return None
         idx, day = max(preceding, key=lambda row: row[0])
+        if end[:10] > day:
+            return None
         used.add(day)
         mapped.append((day, start, end))
     if len(mapped) != len(windows):
@@ -245,7 +269,8 @@ def resale_entry(article_url: str, article_title: str, article_date: str | None,
 
 def parse_resale_article(html: str, article_url: str, article_title: str, existing: list[dict]) -> tuple[list[dict], dict | None]:
     soup = BeautifulSoup(html, "html.parser")
-    text = soup.get_text("\n", strip=True)
+    detail = soup.select_one(".section--detail") or soup
+    text = detail.get_text("\n", strip=True)
     lines = [clean(x) for x in text.splitlines() if clean(x)]
     article_date = base.article_date_from_text(text)
     article_year = int(article_date[:4]) if article_date else datetime.now(JST).year

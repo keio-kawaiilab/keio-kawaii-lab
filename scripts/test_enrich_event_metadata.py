@@ -69,6 +69,24 @@ class EnrichEventMetadataTests(unittest.TestCase):
             e.normalize_tour_link(separate)
             self.assertEqual(feature, separate["url"])
 
+    def test_sweet_winter_resale_links_to_artist_notice_without_touching_tour_hub(self):
+        feature = "https://sweetsteady.asobisystem.com/feature/sweetsteady_japanhalltour2026"
+        event = {
+            "group": "SWEET STEADY", "title": "SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle",
+            "eventDate": "2026-12-18", "ticketType": "公式リセール",
+            "url": e.SWEET_WINTER_RESALE_FC,
+            "applyStart": "2026-12-16T10:00", "applyEnd": "2026-12-17T23:59",
+            "applicationWindowVerified": True, "applicationWindowSource": e.SWEET_WINTER_RESALE_FC,
+        }
+        self.assertTrue(e.normalize_tour_link(event))
+        self.assertEqual(event["url"], e.SWEET_WINTER_RESALE_ARTIST)
+        self.assertEqual(event["officialTourUrl"], feature)
+        self.assertEqual(event["urls"], [e.SWEET_WINTER_RESALE_ARTIST, feature, e.SWEET_WINTER_RESALE_FC])
+        self.assertFalse(e.normalize_tour_link(event))
+        another = {**event, "ticketType": "アップグレード抽選"}
+        e.normalize_tour_link(another)
+        self.assertEqual(another["url"], feature)
+
     def test_all_known_tours_use_their_feature_pages(self):
         cases = [
             (

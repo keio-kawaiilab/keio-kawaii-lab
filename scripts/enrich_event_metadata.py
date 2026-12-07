@@ -47,6 +47,12 @@ KNOWN_TOUR_FEATURES = [
 # notice routes both FC and non-FC users, unlike a single playguide shortcut.
 CANDY_AUTUMN_RESALE_ARTIST = "https://candytune.asobisystem.com/news/detail/88212"
 CANDY_AUTUMN_RESALE_FC = "https://kawaiilab.asobisystem.com/news/detail/88214"
+SWEET_WINTER_RESALE_ARTIST = "https://sweetsteady.asobisystem.com/news/detail/92636"
+SWEET_WINTER_RESALE_FC = "https://kawaiilab.asobisystem.com/news/detail/93156"
+VERIFIED_TOUR_RESALE_NOTICES = {
+    "CANDY TUNE": (CANDY_AUTUMN_RESALE_ARTIST, CANDY_AUTUMN_RESALE_FC),
+    "SWEET STEADY": (SWEET_WINTER_RESALE_ARTIST, SWEET_WINTER_RESALE_FC),
+}
 PLAYGUIDE_SOURCES = {"pia", "lawson", "eplus"}
 PLAYGUIDE_HOST_HINTS = ("t.pia.jp", "l-tike.com", "eplus.jp")
 
@@ -107,14 +113,14 @@ def normalize_tour_link(event: dict) -> bool:
     primary = feature
     # Keep tour identity and event-level links intact, but don't make buyers
     # search the tour hub for an exact, independently verified resale offer.
+    notices = VERIFIED_TOUR_RESALE_NOTICES.get(event.get("group"))
     if (
-        event.get("group") == "CANDY TUNE"
+        notices
         and "リセール" in str(event.get("ticketType") or "")
         and event.get("applicationWindowVerified") is True
-        and event.get("applicationWindowSource") in {CANDY_AUTUMN_RESALE_ARTIST, CANDY_AUTUMN_RESALE_FC}
-        and CANDY_AUTUMN_RESALE_ARTIST in previous
+        and event.get("applicationWindowSource") in notices
     ):
-        primary = CANDY_AUTUMN_RESALE_ARTIST
+        primary = notices[0]
     urls = list(dict.fromkeys([primary, feature, *previous]))
     changed = (
         event.get("url") != primary
