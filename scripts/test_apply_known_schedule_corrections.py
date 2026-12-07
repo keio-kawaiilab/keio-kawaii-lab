@@ -113,6 +113,14 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                       url="https://t.pia.jp/pia/ticketInformation.do?eventCd=2643345&rlsCd=001",
                       applicationStatus="sold_out", soldOutObserved=True)
         self.assertEqual((source_rows + [seller], 1), enrich(rows + [seller]))
+        incomplete = {**seller, "ticketProvider": None, "applyStart": None,
+                      "applicationStatus": "open", "soldOutObserved": False}
+        updated, changes = enrich(rows + [incomplete])
+        self.assertEqual(1, changes)
+        self.assertEqual(4, len(updated))
+        self.assertEqual(("pia", "2026-12-07T18:00", "2026-12-13T23:59", "open"),
+                         tuple(updated[-1][k] for k in ("ticketProvider", "applyStart", "applyEnd", "applicationStatus")))
+        self.assertEqual((updated, 0), enrich(updated))
 
     def test_shiraishi_ppv_does_not_replace_venue_ticket_or_create_another_performance(self):
         from apply_known_schedule_corrections import _attach_shiraishi_birthday_ppv as enrich
@@ -1741,7 +1749,8 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertNotIn("applyStart", rescheduled)
         self.assertNotIn("applyEnd", rescheduled)
         self.assertIn("桐原美月／村川緋杏の再振替は未定", rescheduled["title"])
-        self.assertIn(CANDY_ONLINE_RESCHEDULE_NEWS, rescheduled["urls"])
+        self.assertEqual([CANDY_ONLINE_RESCHEDULE_ABSENCE], rescheduled["urls"])
+        self.assertEqual(CANDY_ONLINE_RESCHEDULE_NEWS, rescheduled["rescheduleOriginalNotice"])
         stale = dict(rescheduled, title="振替（村川緋杏・桐原美月）",
                      eventTitle="振替（村川緋杏・桐原美月）",
                      url=CANDY_ONLINE_RESCHEDULE_NEWS, urls=[CANDY_ONLINE_RESCHEDULE_NEWS])

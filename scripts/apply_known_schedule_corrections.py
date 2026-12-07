@@ -2634,20 +2634,33 @@ def _more_star_anniversary_general_sale(events: list[dict]) -> tuple[list[dict],
     related = [row for row in events if row.get("group") == "MORE STAR" and _day(row) == day]
     if not any(anchor in _urls(row) for row in related):
         return events, 0
-    # Hand off to the seller's exact general round when collected; don't
-    # bring back a fallback over a verified closing time or sold-out state.
-    def collected(row: dict) -> bool:
-        url = str(row.get("url") or "")
-        return (
-            row.get("id") != ident and row.get("ticketProvider") == "pia"
-            and str(row.get("ticketType") or "").startswith(("一般発売", "一般販売"))
-            and url == seller
-            and (bool(row.get("applyStart") and row.get("applyEnd"))
-                 or row.get("soldOutObserved")
-                 or row.get("applicationStatus") in {"sold_out", "sold-out", "closed", "ended"})
-        )
-    if any(collected(row) for row in related):
-        out = [row for row in events if row.get("id") != ident]
+    # Pia's exact row can arrive with a verified end but no parsed start
+    # or ticketProvider. Fill those from the same seller instead of adding
+    # a second general-sale offer.
+    exact_rows = [
+        row for row in related if row.get("id") != ident
+        and (row.get("ticketProvider") == "pia" or row.get("sourceType") == "pia")
+        and str(row.get("ticketType") or "").startswith(("一般発売", "一般販売"))
+        and row.get("url") == seller
+    ]
+    if exact_rows:
+        out = []
+        for row in events:
+            if row.get("id") == ident:
+                continue
+            if row in exact_rows:
+                row = {
+                    **row,
+                    "ticketProvider": "pia",
+                    "applyStart": row.get("applyStart") or begin,
+                    "applyEnd": row.get("applyEnd") or "2026-12-13T23:59",
+                    "applicationStartVerified": True,
+                    "applicationWindowVerified": True,
+                    "applicationWindowSource": seller,
+                    "deadlineVerified": True,
+                    "deadlineSource": seller,
+                }
+            out.append(row)
         return out, int(out != events)
     fallback = {
         "id": ident, "group": "MORE STAR", "title": title, "eventTitle": title,
@@ -3021,7 +3034,8 @@ def apply_known_corrections(
                 "title": CANDY_ONLINE_RESCHEDULE_TITLE,
                 "eventTitle": CANDY_ONLINE_RESCHEDULE_TITLE,
                 "url": CANDY_ONLINE_RESCHEDULE_ABSENCE,
-                "urls": [CANDY_ONLINE_RESCHEDULE_ABSENCE, CANDY_ONLINE_RESCHEDULE_NEWS],
+                "urls": [CANDY_ONLINE_RESCHEDULE_ABSENCE],
+                "rescheduleOriginalNotice": CANDY_ONLINE_RESCHEDULE_NEWS,
             }
             if "displayTitle" in current:
                 current["displayTitle"] = CANDY_ONLINE_RESCHEDULE_TITLE
@@ -3314,7 +3328,8 @@ def apply_known_corrections(
             "applicationStatus": "none",
             "applicationDisplayMode": "schedule-only",
             "url": CANDY_ONLINE_RESCHEDULE_ABSENCE,
-            "urls": [CANDY_ONLINE_RESCHEDULE_ABSENCE, CANDY_ONLINE_RESCHEDULE_NEWS],
+            "urls": [CANDY_ONLINE_RESCHEDULE_ABSENCE],
+            "rescheduleOriginalNotice": CANDY_ONLINE_RESCHEDULE_NEWS,
             "primarySource": "official",
             "sourceType": "official",
             "sourceChannel": "known-official-correction",
