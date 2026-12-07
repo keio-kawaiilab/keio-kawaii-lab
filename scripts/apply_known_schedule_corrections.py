@@ -2811,6 +2811,42 @@ def _attach_cutie_korea_ticket_offers(events: list[dict]) -> int:
     return changes
 
 
+def _attach_shiraishi_birthday_ppv(events: list[dict]) -> int:
+    """Keep the official stream purchase separate from venue admission."""
+    artist_schedule = "https://sweetsteady.asobisystem.com/live_information/detail/46635"
+    announcement = "https://x.com/SWEET_STEADY/status/2129848388086628641"
+    seller = "https://www.mellow-fan.com/ppv/shiraishimayumi2026"
+    anchors = [
+        row for row in events
+        if row.get("group") == "SWEET STEADY"
+        and _day(row) == "2026-12-08"
+        and artist_schedule in _urls(row)
+        and "白石まゆみ BIRTHDAY LIVE 2026" in str(row.get("eventTitle") or row.get("title") or "")
+    ]
+    if not anchors:
+        return 0
+    if any(
+        seller in _urls(offer)
+        for row in anchors
+        for offer in [row, *(row.get("offers") or [])]
+        if isinstance(offer, dict)
+    ):
+        return 0
+    anchor = anchors[0]
+    anchor["offers"] = [*(anchor.get("offers") or []), {
+        "sourceRowId": "sweet-shiraishi-birthday-20261208-ppv",
+        "provider": "official", "ticketProvider": "official",
+        "ticketType": "PPV視聴券（アーカイブ視聴は12/27 23:59まで）",
+        "url": seller, "urls": [seller, announcement],
+        "applyStart": "2026-12-07T17:00", "applyEnd": "2026-12-27T20:00",
+        "applicationWindowVerified": True, "applicationWindowSource": seller,
+        "deadlineVerified": True, "deadlineSource": seller,
+        "sourceType": "official", "primarySource": "official",
+        "sourceChannel": "known-official-correction", "sourcePublishedAt": "2026-12-07",
+    }]
+    return 1
+
+
 def _attach_countdown_japan_2627_resale(events: list[dict]) -> int:
     """Apply the promoter's festival-wide resale only to verified artist dates."""
     source = "https://countdownjapan.jp/2627/news/5987/"
@@ -4635,6 +4671,7 @@ def apply_known_corrections(
     report["cutieKoreaTicketOffersAttached"] = _attach_cutie_korea_ticket_offers(out)
 
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
+    report["shiraishiBirthdayPpvAdded"] = _attach_shiraishi_birthday_ppv(out)
 
     out, fruit_christmas_aliases = _merge_fruits_christmas_online_schedule_aliases(out)
     report["fruitsChristmasOnlineAliasesConsolidated"] = fruit_christmas_aliases

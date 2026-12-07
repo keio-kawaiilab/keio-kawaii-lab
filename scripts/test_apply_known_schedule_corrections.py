@@ -113,6 +113,33 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                       applicationStatus="sold_out", soldOutObserved=True)
         self.assertEqual((source_rows + [seller], 1), enrich(rows + [seller]))
 
+    def test_shiraishi_ppv_does_not_replace_venue_ticket_or_create_another_performance(self):
+        from apply_known_schedule_corrections import _attach_shiraishi_birthday_ppv as enrich
+        from performance_entities import build_public_events
+        base = dict(group="SWEET STEADY", title="SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026",
+                    eventDate="2026-12-08", startTime="19:00", venue="SGCホール有明",
+                    eventScope="kawaii-lab")
+        official = dict(base, id="official", url="https://sweetsteady.asobisystem.com/live_information/detail/46635",
+                        sourceType="official", primarySource="official")
+        venue_sale = dict(base, id="pia", url="https://t.pia.jp/pia/ticketInformation.do?eventCd=2638738&rlsCd=002",
+                          ticketType="一般発売", sourceType="pia",
+                          applyStart="2026-11-23T10:00", applyEnd="2026-12-07T23:59")
+        different_date = dict(official, id="other", eventDate="2026-12-09")
+        self.assertEqual(1, enrich([different_date, venue_sale, official]))
+        self.assertNotIn("offers", different_date)
+        self.assertEqual(0, enrich([official, venue_sale]))
+        rendered, _ = build_public_events([official, venue_sale])
+        self.assertEqual(1, len(rendered))
+        event = rendered[0]
+        self.assertEqual(("2026-12-08", "19:00"), (event["eventDate"], event["startTime"]))
+        self.assertEqual(2, len(event["offers"]))
+        ppv = next(o for o in event["offers"] if o["ticketType"].startswith("PPV"))
+        self.assertEqual(("2026-12-07T17:00", "2026-12-27T20:00"),
+                         (ppv["applyStart"], ppv["applyEnd"]))
+        self.assertIn("12/27 23:59", ppv["ticketType"])
+        self.assertIn("mellow-fan.com/ppv/shiraishimayumi2026", ppv["url"])
+        self.assertTrue(any(o["url"] == venue_sale["url"] for o in event["offers"]))
+
     def test_countdown_japan_keeps_stage_times_distinct_from_festival_and_resale(self):
         from apply_known_schedule_corrections import _attach_countdown_japan_2627_resale as enrich
         from build_schedule_snapshot import build_card
