@@ -1,4 +1,53 @@
 // Route-only topology; no scheduled times or fares.
+export const reviewedCorridors = [
+  {
+    "id": "wako-motomachi-local",
+    "sections": [
+      [
+        "odpt.Railway:TokyoMetro.Fukutoshin",
+        "和光市",
+        "渋谷"
+      ],
+      [
+        "odpt.Railway:Tokyu.Toyoko",
+        "渋谷",
+        "横浜"
+      ],
+      [
+        "manual.Railway:YokohamaMinatomirai.Minatomirai",
+        "横浜",
+        "元町・中華街"
+      ]
+    ],
+    "sources": [
+      "https://www.city.wako.lg.jp/shisei/city/1001519/1001778/index.html",
+      "https://www.mm21railway.co.jp/station/motomachi/motomachi_wy.html?mode=pc",
+      "https://www.tokyu.co.jp/railway/ty/"
+    ],
+    "note": "各駅停車の直通運行系統。運行日・時間帯は保証しない。"
+  },
+  {
+    "id": "chuo-rinkan-oshiage-local",
+    "sections": [
+      [
+        "odpt.Railway:Tokyu.DenEnToshi",
+        "中央林間",
+        "渋谷"
+      ],
+      [
+        "odpt.Railway:TokyoMetro.Hanzomon",
+        "渋谷",
+        "押上"
+      ]
+    ],
+    "sources": [
+      "https://www.tokyu.co.jp/railway/train-history/dt/",
+      "https://www.tokyu.co.jp/railway/dt/",
+      "https://rosen-zu.net/tokyu/tokyu_denentoshi-top/tokyu_denentoshi-rosenzu/"
+    ],
+    "note": "各駅停車の直通運行系統。運行日・時間帯は保証しない。"
+  }
+];
 export function makeNetwork(sources, patterns=[]){
   const stations=new Map(),lines=new Map(), nodes=new Map(), adj=new Map(), member=new Map(), groups=new Map();
   const array=v=>Array.isArray(v)?v:v?[v]:[];
@@ -10,6 +59,22 @@ export function makeNetwork(sources, patterns=[]){
     for(const r of source.Railway||[]){const id=r['owl:sameAs'];if(!id)continue;const rows=(r['odpt:stationOrder']||[]).slice().sort((a,b)=>a['odpt:index']-b['odpt:index']);for(const s of rows){const sid=s['odpt:station'];if(sid&&!stations.has(sid))stations.set(sid,{id:sid,name:name(s,'odpt:stationTitle'),links:[],lineLinks:[]})}
       lines.set(id,{id,name:name(r,'odpt:railwayTitle')||id,op,color:r['odpt:color'],order:rows.map(s=>s['odpt:station']).filter(s=>stations.has(s))});}
   }
+  const stationNameKey=s=>String(s||'').replace(/[〈（(].*$/,'').trim();
+  const explicitPatterns=[];
+  for(const corridor of reviewedCorridors){
+    const full=[];let valid=true;
+    for(const [line,from,to] of corridor.sections){
+      const order=lines.get(line)?.order||[];
+      const a=order.findIndex(s=>stationNameKey(stations.get(s)?.name)===from);
+      const b=order.findIndex(s=>stationNameKey(stations.get(s)?.name)===to);
+      if(a<0||b<0||a===b){valid=false;break}
+      const section=(a<b?order.slice(a,b+1):order.slice(b,a+1).reverse()).map(s=>[s,line]);
+      if(full.length&&stationNameKey(stations.get(full.at(-1)[0])?.name)!==stationNameKey(stations.get(section[0][0])?.name)){valid=false;break}
+      full.push(...section);
+    }
+    if(valid){explicitPatterns.push({id:corridor.id+":forward",stops:full},{id:corridor.id+":reverse",stops:full.slice().reverse()})}
+  }
+  patterns=[...patterns,...explicitPatterns];
   const parent=new Map([...stations.keys()].map(s=>[s,s]));
   function find(x){while(parent.get(x)!==x){parent.set(x,parent.get(parent.get(x)));x=parent.get(x)}return x}
   function join(a,b){if(parent.has(a)&&parent.has(b)&&find(a)!==find(b))parent.set(find(b),find(a))}
@@ -21,7 +86,7 @@ export function makeNetwork(sources, patterns=[]){
   // Explicit station-complex transfer references, not nationwide same-name guessing.
   const complexes=[['北千住',['MIR.TsukubaExpress','TokyoMetro.Hibiya','TokyoMetro.Chiyoda','Tobu.Isesaki','JR-East.JobanRapid','JR-East.JobanLocal']],['秋葉原',['MIR.TsukubaExpress','TokyoMetro.Hibiya','JR-East.Yamanote','JR-East.KeihinTohokuNegishi','JR-East.ChuoSobuLocal']],['南千住',['MIR.TsukubaExpress','TokyoMetro.Hibiya','JR-East.JobanRapid']],['中目黒',['TokyoMetro.Hibiya','Tokyu.Toyoko']],['日吉',['Tokyu.Toyoko','Tokyu.Meguro','Tokyu.TokyuShinYokohama','YokohamaMunicipal.Green']],['横浜',['Tokyu.Toyoko','YokohamaMinatomirai.Minatomirai','JR-East.Tokaido','JR-East.Yokosuka','JR-East.KeihinTohokuNegishi','Keikyu.Main','Sotetsu.Main','YokohamaMunicipal.Blue']]];
   for(const [n,ids] of complexes){const members=[...lines.values()].filter(l=>ids.some(id=>l.id.endsWith(':'+id))).flatMap(l=>l.order.filter(s=>stations.get(s).name===n));for(const a of members)for(const b of members){join(a,b)}}
-  for(const p of patterns){for(let i=1;i<(p.stops||[]).length;i++){const [a,la]=p.stops[i-1],[b,lb]=p.stops[i];if(la!==lb&&stations.has(a)&&stations.has(b)&&stations.get(a).name===stations.get(b).name)join(a,b)}}
+  for(const p of patterns){for(let i=1;i<(p.stops||[]).length;i++){const [a,la]=p.stops[i-1],[b,lb]=p.stops[i];if(la!==lb&&stations.has(a)&&stations.has(b)&&stationNameKey(stations.get(a).name)===stationNameKey(stations.get(b).name))join(a,b)}}
   for(const s of stations.values()){const g=find(s.id);if(!groups.has(g))groups.set(g,{id:g,name:s.name,stations:[],lines:new Set()});groups.get(g).stations.push(s.id);}
   const edge=(a,b,e)=>{if(a===b)return;adj.get(a).push({to:b,...e})};
   const addNode=(id,station,line,service)=>{if(nodes.has(id))return;nodes.set(id,{id,station,line,service,group:find(station)});adj.set(id,[]);const g=find(station);if(!member.has(g))member.set(g,[]);member.get(g).push(id);groups.get(g).lines.add(line)};
@@ -37,7 +102,7 @@ export function makeNetwork(sources, patterns=[]){
   // One transfer via a station hub; origin/destination connect directly to platforms.
   for(const [g,ms] of member){const hub='hub:'+g;nodes.set(hub,{id:hub,group:g,hub:true});adj.set(hub,[]);for(const n of ms){edge(n,hub,{kind:'alight',km:0});edge(hub,n,{kind:'board',km:0})}}
   for(const [a,b] of transfers){const ga=find(a),gb=find(b);if(ga===gb||!member.has(ga)||!member.has(gb))continue;const km=dist(stations.get(a),stations.get(b));edge('hub:'+ga,'hub:'+gb,{kind:'walk',km});edge('hub:'+gb,'hub:'+ga,{kind:'walk',km})}
-  return {stations,lines,nodes,adj,member,groups};
+  return {stations,lines,nodes,adj,member,groups,reviewedPatternCount:explicitPatterns.length};
 }
 export function searchRoutes(net,from,to,options={}){
  const {nodes,adj,member,groups,stations,lines}=net;if(from===to||!member.has(from)||!member.has(to))return [];
