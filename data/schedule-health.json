@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-08T04:14:57.630968+09:00",
-  "candidateUpdatedAt": "2026-12-08T04:14:57+09:00",
+  "generatedAt": "2026-12-08T06:27:52.520132+09:00",
+  "candidateUpdatedAt": "2026-12-08T06:27:52+09:00",
   "previousEventCount": 182,
-  "candidateEventCount": 181,
+  "candidateEventCount": 182,
   "protectedPreviousCount": 161,
   "errorCount": 0,
   "warningCount": 22,
@@ -32,7 +32,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし"
   ],
-  "candidateSha256": "3f5c36e0f09c3f38c0bb4fe455a96559522f5f7cd369ca4afd83f0d328676355",
+  "candidateSha256": "281380da7be6f0bbe5da4d87594d9ea391ed2ee57748355da3e6ffe21d9431ff",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -128,6 +128,8 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/93737",
     "url:https://sweetsteady.asobisystem.com/news/detail/96001",
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
+    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
+    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://t.pia.jp/pia/event/event.do?eventCd=2628180",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30327",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=45715",
@@ -232,7 +234,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96001",
     "url:https://sweetsteady.asobisystem.com/news/detail/96557"
   ],
-  "reconciledBaseDateMessageCount": 1,
+  "reconciledBaseDateMessageCount": 2,
   "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
@@ -499,12 +501,19 @@
   "officialIndexReconciledAfterQuarantine": {
     "projectedJointParticipantCount": 0,
     "reassignedCount": 0,
-    "hydratedCount": 0,
+    "hydratedCount": 1,
     "restoredFromSourceSnapshotCount": 0,
     "ambiguousCount": 2,
     "unresolvedCount": 2,
     "reassigned": [],
-    "hydrated": [],
+    "hydrated": [
+      {
+        "group": "CANDY TUNE",
+        "date": "2026-12-09",
+        "url": "https://candytune.asobisystem.com/live_information/detail/40743",
+        "eventId": "candy-tokyo-cd-lottery-20261209"
+      }
+    ],
     "restoredFromSourceSnapshot": [],
     "ambiguous": [
       {
