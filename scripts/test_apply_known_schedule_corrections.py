@@ -10,6 +10,7 @@ from apply_known_schedule_corrections import (
     CANDY_TOKYO_GOODS_NEWS,
     CANDY_KYUSHU_LAWSON_SALES,
     CANDY_ONLINE_RESCHEDULE_NEWS,
+    CANDY_ONLINE_RESCHEDULE_ABSENCE,
     CUTIE_PACIFICO_SCHEDULE,
     CUTIE_FUKUOKA_DAYS,
     CUTIE_FUKUOKA_PIA,
@@ -103,10 +104,10 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         offer = rows[-1]
         self.assertEqual("一般発売", offer["ticketType"])
         self.assertEqual("2026-12-07T18:00", offer["applyStart"])
-        self.assertIsNone(offer["applyEnd"])
-        self.assertEqual("https://x.com/MORE_STAR_/status/2129576593836388856",
-                         offer["applicationWindowSource"])
-        self.assertTrue(offer["url"].endswith("eventCd=2643345"))
+        self.assertEqual("2026-12-13T23:59", offer["applyEnd"])
+        self.assertEqual(offer["url"], offer["applicationWindowSource"])
+        self.assertEqual(offer["url"], offer["deadlineSource"])
+        self.assertTrue(offer["url"].endswith("eventCd=2643345&rlsCd=001"))
         self.assertEqual((rows, 0), enrich(rows))
         seller = dict(offer, id="pia-direct-round",
                       url="https://t.pia.jp/pia/ticketInformation.do?eventCd=2643345&rlsCd=001",
@@ -1731,7 +1732,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
 
         corrected, report = apply_known_corrections(calendar)
 
-        rescheduled = next(row for row in corrected if row.get("url") == CANDY_ONLINE_RESCHEDULE_NEWS)
+        rescheduled = next(row for row in corrected if row.get("url") == CANDY_ONLINE_RESCHEDULE_ABSENCE)
         self.assertEqual("2026-12-07", rescheduled["eventDate"])
         self.assertEqual("18:00", rescheduled["startTime"])
         self.assertEqual("オンライン", rescheduled["venue"])
@@ -1739,7 +1740,12 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual("schedule-only", rescheduled["applicationDisplayMode"])
         self.assertNotIn("applyStart", rescheduled)
         self.assertNotIn("applyEnd", rescheduled)
-        self.assertIn("村川緋杏・桐原美月", rescheduled["title"])
+        self.assertIn("桐原美月／村川緋杏の再振替は未定", rescheduled["title"])
+        self.assertIn(CANDY_ONLINE_RESCHEDULE_NEWS, rescheduled["urls"])
+        stale = dict(rescheduled, title="振替（村川緋杏・桐原美月）",
+                     eventTitle="振替（村川緋杏・桐原美月）",
+                     url=CANDY_ONLINE_RESCHEDULE_NEWS, urls=[CANDY_ONLINE_RESCHEDULE_NEWS])
+        self.assertEqual([rescheduled], apply_known_corrections([stale])[0])
         self.assertEqual(1, report["candyOnlineRescheduleUpserted"])
 
         makeup = [row for row in corrected if row.get("url") == MORE_STAR_DREAMY_BROADCAST_NOTICE]

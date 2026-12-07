@@ -49,6 +49,9 @@ MORE_STAR_8TH_NEWS = "https://morestar.asobisystem.com/news/detail/97020"
 MORE_STAR_8TH_FC = "https://kawaiilab.asobisystem.com/news/detail/98122"
 CANDY_ONLINE_RESCHEDULE_DAY = "2026-12-07"
 CANDY_ONLINE_RESCHEDULE_NEWS = "https://candytune.asobisystem.com/news/detail/98402"
+CANDY_ONLINE_RESCHEDULE_ID = "known-candy-online-reschedule-20261207"
+CANDY_ONLINE_RESCHEDULE_ABSENCE = "https://x.com/CANDY_TUNE_/status/2129757817422881169"
+CANDY_ONLINE_RESCHEDULE_TITLE = "CANDY TUNE オンライン特典会 振替実施（桐原美月／村川緋杏の再振替は未定）"
 MORE_STAR_DREAMY_ONLINE_DAY = "2026-11-16"
 MORE_STAR_DREAMY_ONLINE_SCHEDULE = "https://morestar.asobisystem.com/live_information/detail/47369"
 MORE_STAR_DREAMY_ONLINE_TITLE = "☀️Dreamy衣装💫 オンライン特典会"
@@ -2619,16 +2622,11 @@ def _fill_more_star_showroom_time(events: list[dict]) -> int:
 
 
 def _more_star_anniversary_general_sale(events: list[dict]) -> tuple[list[dict], int]:
-    """Bridge the official X-only start until Pia lists the general sale.
-
-    The social collector handles birthdays; the artist schedule at launch
-    links to Pia without a window, and the Pia overview only had the old
-    presale. Join the explicit announcement to the exact official schedule.
-    """
+    """Preserve the verified general round until the exact seller is collected."""
     day = "2026-12-14"
     anchor = "https://morestar.asobisystem.com/live_information/detail/47281"
-    seller = "https://t.pia.jp/pia/event/event.do?eventCd=2643345"
-    notice = "https://x.com/MORE_STAR_/status/2129576593836388856"
+    seller = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643345&rlsCd=001"
+    notice = "https://x.com/MORE_STAR_/status/2129863507009032575"
     ident = "more-star-anniversary-pia-general"
     title = "MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」"
     venue = "Zepp Shinjuku(TOKYO)"
@@ -2643,10 +2641,10 @@ def _more_star_anniversary_general_sale(events: list[dict]) -> tuple[list[dict],
         return (
             row.get("id") != ident and row.get("ticketProvider") == "pia"
             and str(row.get("ticketType") or "").startswith(("一般発売", "一般販売"))
-            and (url == seller or re.fullmatch(
-                r"https://t[.]pia[.]jp/pia/ticketInformation[.]do[?]eventCd=2643345&rlsCd=\d+", url
-            ) is not None or (anchor in _urls(row) and row.get("applyStart") == begin))
-            and bool(row.get("applyStart") or row.get("soldOutObserved"))
+            and url == seller
+            and (bool(row.get("applyStart") and row.get("applyEnd"))
+                 or row.get("soldOutObserved")
+                 or row.get("applicationStatus") in {"sold_out", "sold-out", "closed", "ended"})
         )
     if any(collected(row) for row in related):
         out = [row for row in events if row.get("id") != ident]
@@ -2658,10 +2656,10 @@ def _more_star_anniversary_general_sale(events: list[dict]) -> tuple[list[dict],
         "eventScope": "kawaii-lab", "officialScheduleUrl": anchor,
         "ticketType": "一般発売", "ticketProvider": "pia", "url": seller,
         "urls": [seller, anchor, notice], "sourceType": "pia", "primarySource": "official",
-        "sourceChannel": "known-official-correction", "sourcePublishedAt": "2026-12-06",
-        "applyStart": begin, "applyEnd": None, "applicationStartVerified": True,
-        "applicationWindowVerified": True, "applicationWindowSource": notice,
-        "windowCompleteness": "start-only",
+        "sourceChannel": "known-official-correction", "sourcePublishedAt": "2026-12-07",
+        "applyStart": begin, "applyEnd": "2026-12-13T23:59", "applicationStartVerified": True,
+        "applicationWindowVerified": True, "applicationWindowSource": seller,
+        "deadlineVerified": True, "deadlineSource": seller,
     }
     old = [row for row in related if row.get("id") == ident]
     if old == [fallback]:
@@ -3017,6 +3015,16 @@ def apply_known_corrections(
         current = repair_cutie_upgrade_reception(event)
         if current != event:
             report["cutieUpgradeReceptionFixed"] += 1
+        if current.get("id") == CANDY_ONLINE_RESCHEDULE_ID:
+            current = {
+                **current,
+                "title": CANDY_ONLINE_RESCHEDULE_TITLE,
+                "eventTitle": CANDY_ONLINE_RESCHEDULE_TITLE,
+                "url": CANDY_ONLINE_RESCHEDULE_ABSENCE,
+                "urls": [CANDY_ONLINE_RESCHEDULE_ABSENCE, CANDY_ONLINE_RESCHEDULE_NEWS],
+            }
+            if "displayTitle" in current:
+                current["displayTitle"] = CANDY_ONLINE_RESCHEDULE_TITLE
         # Do not offer the November show page as the source for the December
         # makeup stream. The artist's launch post links to the exact broadcast.
         if current.get("id") == MORE_STAR_DREAMY_RESCHEDULE_ID:
@@ -3290,12 +3298,11 @@ def apply_known_corrections(
         )
     ]
     if has_full_calendar and not reschedule_matches:
-        title = "CANDY TUNE オンライン特典会 振替実施（村川緋杏・桐原美月）"
         out.append({
-            "id": "known-candy-online-reschedule-20261207",
+            "id": CANDY_ONLINE_RESCHEDULE_ID,
             "group": "CANDY TUNE",
-            "title": title,
-            "eventTitle": title,
+            "title": CANDY_ONLINE_RESCHEDULE_TITLE,
+            "eventTitle": CANDY_ONLINE_RESCHEDULE_TITLE,
             "eventDate": CANDY_ONLINE_RESCHEDULE_DAY,
             "eventEndDate": CANDY_ONLINE_RESCHEDULE_DAY,
             "eventDates": [CANDY_ONLINE_RESCHEDULE_DAY],
@@ -3306,8 +3313,8 @@ def apply_known_corrections(
             "ticketType": "振替実施（既存購入者対象）",
             "applicationStatus": "none",
             "applicationDisplayMode": "schedule-only",
-            "url": CANDY_ONLINE_RESCHEDULE_NEWS,
-            "urls": [CANDY_ONLINE_RESCHEDULE_NEWS],
+            "url": CANDY_ONLINE_RESCHEDULE_ABSENCE,
+            "urls": [CANDY_ONLINE_RESCHEDULE_ABSENCE, CANDY_ONLINE_RESCHEDULE_NEWS],
             "primarySource": "official",
             "sourceType": "official",
             "sourceChannel": "known-official-correction",
