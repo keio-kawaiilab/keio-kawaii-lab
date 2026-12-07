@@ -127,7 +127,18 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         for e in (sat, sun):
             self.assertEqual(("09:30", "12:00", "20:40"), (e["openTime"], e["startTime"], e["endTime"]))
             self.assertEqual("2026-12-07T16:00", e["offers"][0]["applyStart"])
+            self.assertEqual("2026-12-14T16:00", e["offers"][0]["applyEnd"])
             self.assertEqual(1, len(e["offers"]))
+        offer = sat["offers"][0]
+        info = "https://countdownjapan.jp/2627/news/5987/"
+        purchase = "https://countdownjapan.jp/2627/ticket/resale/applyticket/"
+        self.assertEqual((purchase, [purchase, info], info),
+                         (offer["url"], offer["urls"], offer["deadlineSource"]))
+        offer.update(url=info, urls=[info], applicationStatus="closed")
+        self.assertEqual(1, enrich([sat]))
+        self.assertEqual((purchase, [purchase, info], "closed"),
+                         (offer["url"], offer["urls"], offer["applicationStatus"]))
+        self.assertEqual(0, enrich([sat]))
         self.assertNotIn("イベントホール", sat["venue"])
         self.assertIn("イベントホール", sun["venue"])
         self.assertNotIn("artistAppearances", mismatch)

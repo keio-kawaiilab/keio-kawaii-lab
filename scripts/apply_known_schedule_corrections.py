@@ -2814,6 +2814,7 @@ def _attach_cutie_korea_ticket_offers(events: list[dict]) -> int:
 def _attach_countdown_japan_2627_resale(events: list[dict]) -> int:
     """Apply the promoter's festival-wide resale only to verified artist dates."""
     source = "https://countdownjapan.jp/2627/news/5987/"
+    purchase = "https://countdownjapan.jp/2627/ticket/resale/applyticket/"
     dates = {
         "2026-12-26": {
             "https://fruitszipper.asobisystem.com/live_information/detail/46325",
@@ -2849,14 +2850,22 @@ def _attach_countdown_japan_2627_resale(events: list[dict]) -> int:
         )
         event["urls"] = list(dict.fromkeys([*_urls(event), festival_url, timetable_url]))
         offers = list(event.get("offers") or [])
-        if any(isinstance(o, dict) and "リセール" in str(o.get("ticketType") or "")
-               and o.get("applyStart") == "2026-12-07T16:00"
-               and o.get("applyEnd") == "2026-12-14T16:00" for o in offers):
+        row_id = "countdown-japan-2627-official-resale-" + day
+        matches = [o for o in offers if isinstance(o, dict)
+                   and "リセール" in str(o.get("ticketType") or "")
+                   and o.get("applyStart") == "2026-12-07T16:00"
+                   and o.get("applyEnd") == "2026-12-14T16:00"]
+        if matches:
+            for offer in matches:
+                if offer.get("sourceRowId") == row_id and offer.get("url") == source:
+                    offer["urls"] = list(dict.fromkeys([purchase, *_urls(offer)]))
+                    offer["url"] = purchase
+                    n += 1
             continue
         offers.append({
-            "sourceRowId": "countdown-japan-2627-official-resale-" + day,
+            "sourceRowId": row_id,
             "provider": "resale", "ticketProvider": "resale", "saleFamily": "resale",
-            "ticketType": "公式リセール（抽選）", "url": source, "urls": [source],
+            "ticketType": "公式リセール（抽選）", "url": purchase, "urls": [purchase, source],
             "applyStart": "2026-12-07T16:00", "applyEnd": "2026-12-14T16:00",
             "applicationWindowVerified": True, "applicationWindowSource": source,
             "deadlineVerified": True, "deadlineSource": source, "sourceType": "resale-official",
