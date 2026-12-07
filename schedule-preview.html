@@ -194,6 +194,19 @@ body.schedule-preview{--navy:#183b70;--ink:#202b39;--muted:#505c6a;--line:#d7dce
 .schedule-preview .special-method,.schedule-preview .detail-list{font-size:12px}
 }
 
+
+/* Strong event boundaries: visually separate each performance, including adjacent events in the same group. */
+.schedule-preview .cards{gap:24px;background:#e9edf2;padding:0}
+.schedule-preview .card{border:1px solid #aeb9c7;border-top:5px solid var(--gc,var(--navy));border-left:1px solid #aeb9c7;padding:0 18px 22px}
+.schedule-preview .card>.performance-date{display:block;width:auto;background:#eef2f7;color:#183b70;margin:0 -18px;padding:12px 18px 3px}
+.schedule-preview .card>h3{background:#eef2f7;margin:0 -18px 12px;padding:4px 18px 13px;border-bottom:1px solid #c5cfda}
+.schedule-preview .card>.scope-badge{margin:8px 0}
+@media(max-width:620px){
+.schedule-preview .cards{gap:22px}
+.schedule-preview .card{padding:0 10px 18px}
+.schedule-preview .card>.performance-date{margin:0 -10px;padding:11px 10px 3px}
+.schedule-preview .card>h3{margin:0 -10px 12px;padding:4px 10px 12px}
+}
 </style>
 </head>
 <body class="schedule-preview">
