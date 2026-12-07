@@ -457,8 +457,33 @@ def purge_mismatched_promoter_rows(events: list[dict], rows: list[dict]) -> tupl
     return kept, removed
 
 
+def reconcile_verified_promoter_closure(row: dict) -> dict:
+    """Preserve an archived exact seller deadline over a promoter's timeless notice."""
+    if row.get("sourceChannel") != "promoter-general-sale" or general_sale_key(row) not in {
+        ("CANDY TUNE", "2026-12-08", "19:00", "一般発売"),
+        ("CANDY TUNE", "2026-12-09", "18:30", "一般発売"),
+    } or row.get("applyStart") != "2026-10-24T10:00":
+        return row
+    source = urlparse(canonical_url(row.get("url")))
+    day = str(row["eventDate"])[:10]
+    pid, edition = {"2026-12-08": ("py28329", "008"), "2026-12-09": ("py28330", "009")}[day]
+    if (source.hostname not in {"red-hot.ne.jp", "www.red-hot.ne.jp"}
+            or source.path != "/play/detail.php" or source.query != f"pid={pid}"):
+        return row
+    exact = f"https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd={edition}"
+    return {
+        **row,
+        "applicationStatus": "ended",
+        "applyEnd": "2026-12-06T23:59",
+        "deadlineSource": exact,
+        "deadlineVerified": True,
+        "urls": list(dict.fromkeys([*(row.get("urls") or []), exact])),
+    }
+
+
 def merge(payload: dict, rows: list[dict]) -> tuple[int, int]:
-    events = [dict(x) for x in payload.get("events", []) if isinstance(x, dict)]
+    events = [reconcile_verified_promoter_closure(dict(x))
+              for x in payload.get("events", []) if isinstance(x, dict)]
     index: dict[tuple[str, str, str, str], int] = {}
     for i, event in enumerate(events):
         key = general_sale_key(event)
@@ -468,6 +493,7 @@ def merge(payload: dict, rows: list[dict]) -> tuple[int, int]:
     added = 0
     enriched = 0
     for row in rows:
+        row = reconcile_verified_promoter_closure(row)
         key = general_sale_key(row)
         if key is None:
             continue

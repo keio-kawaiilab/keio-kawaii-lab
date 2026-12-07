@@ -5,6 +5,31 @@ import promoter_general_sale_guard as g
 
 
 class PromoterGeneralSaleGuardTests(unittest.TestCase):
+    def test_candy_tokyo_verified_closure_beats_endless_promoter_window(self):
+        def promoter(day, start, pid):
+            return dict(group="CANDY TUNE", eventDate=day, startTime=start,
+                        ticketType="一般発売", sourceChannel="promoter-general-sale",
+                        url=f"https://red-hot.ne.jp/play/detail.php?pid={pid}",
+                        applyStart="2026-10-24T10:00", applicationStatus="observed")
+
+        dec8 = promoter("2026-12-08", "19:00", "py28329")
+        dec9 = promoter("2026-12-09", "18:30", "py28330")
+        wrong_url = promoter("2026-12-08", "19:00", "unrelated")
+        wrong_time = promoter("2026-12-09", "19:00", "py28330")
+        exchange = dict(dec8, ticketType="当日引換券（先着）", applyEnd="2026-12-07T23:59")
+        resale = dict(dec9, ticketType="リセール", applyEnd="2026-12-08T23:59")
+        for untouched in (wrong_url, wrong_time, exchange, resale):
+            self.assertEqual(g.reconcile_verified_promoter_closure(untouched), untouched)
+
+        payload = {"events": [dec8, exchange, resale]}
+        g.merge(payload, [dec8, dec9])
+        for item, edition in ((payload["events"][0], "008"), (payload["events"][3], "009")):
+            self.assertEqual(item["applicationStatus"], "ended")
+            self.assertEqual(item["applyEnd"], "2026-12-06T23:59")
+            self.assertTrue(item["deadlineSource"].endswith("rlsCd=" + edition))
+            self.assertIn(item["deadlineSource"], item["urls"])
+        self.assertEqual(payload["events"][1:3], [exchange, resale])
+
     def test_known_performances_are_built_from_raw_events_without_public_events(self):
         payload = {"events": [{
             "id": "tour-show",
