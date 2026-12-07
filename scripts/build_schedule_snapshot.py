@@ -460,6 +460,27 @@ def ensure_site_navigation(page: str) -> str:
     return page
 
 
+
+def ensure_renewal_design(page: str) -> str:
+    """Keep the production visual layer when refreshing the existing schedule."""
+    design_link = '<link rel="stylesheet" href="./schedule-renewal.css?v=20261207">'
+    heading = '<div class="page-heading"><h1>LIVE &amp; TICKET</h1><p>ライブ・公演・チケット受付情報</p></div>'
+    if design_link not in page:
+        if page.count("</head>") != 1:
+            raise RuntimeError("schedule head is missing or ambiguous")
+        page = page.replace("</head>", design_link + "\n</head>", 1)
+    if '<body class="schedule-renewal">' not in page:
+        if page.count("<body>") != 1:
+            raise RuntimeError("schedule body is missing or ambiguous")
+        page = page.replace("<body>", '<body class="schedule-renewal">', 1)
+    if heading not in page:
+        if page.count("<main>") != 1:
+            raise RuntimeError("schedule main is missing or ambiguous")
+        page = page.replace("<main>", "<main>\n" + heading, 1)
+    page = page.replace('<small>慶應義塾大学登録学生団体｜LIVE & TICKET</small>', '<small>慶應義塾大学登録学生団体</small>', 1)
+    return page
+
+
 def main() -> int:
     payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     page = PAGE_PATH.read_text(encoding="utf-8")
@@ -469,6 +490,7 @@ def main() -> int:
         return 0
 
     page = ensure_site_navigation(page)
+    page = ensure_renewal_design(page)
     if 'href="./train-status.css?v=20260914-event"' not in page:
         page = page.replace("<style>", '<link rel="stylesheet" href="./train-status.css?v=20260914-event">\n<style>', 1)
     page = re.sub(r'<script src="\./train-status\.js(?:\?v=[^"]*)?"></script>\s*', "", page)

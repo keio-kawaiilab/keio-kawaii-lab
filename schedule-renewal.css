@@ -1,0 +1,179 @@
+/* Production visual layer. Event data, logic and integrations are unchanged. */
+body.schedule-renewal{--navy:#183b70;--ink:#202b39;--muted:#505c6a;--line:#d7dce2;--bg:#fff;background:#fff;color:var(--ink);font-size:14px;line-height:1.6}
+.schedule-renewal .head{position:relative;top:auto;background:#fff;backdrop-filter:none;box-shadow:none;border-top:5px solid var(--navy);border-bottom:1px solid var(--line);padding:18px 24px 16px}
+.schedule-renewal .schedule-head-inner{max-width:1120px;gap:18px}
+.schedule-renewal .head b{font-size:22px;letter-spacing:.025em;line-height:1.3}
+.schedule-renewal .head small{font-size:11px;color:#4c5766}
+.schedule-renewal .schedule-head-actions{gap:0}
+.schedule-renewal .schedule-home-link{margin:0;background:none;color:var(--navy);box-shadow:none;border-radius:0;font-size:12px;font-weight:700;padding:8px 14px;text-decoration:none}
+.schedule-renewal .schedule-home-link+.schedule-home-link{border-left:1px solid var(--line)}
+.schedule-renewal .schedule-home-link:hover{text-decoration:underline;filter:none}
+.schedule-renewal main{max-width:1120px;padding:28px 24px 64px}
+.schedule-renewal .page-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--navy);margin:0 0 20px;padding:0 0 12px}
+.schedule-renewal .page-heading h1{margin:0;font-size:30px;line-height:1.25;letter-spacing:.015em;color:var(--navy)}
+.schedule-renewal .page-heading p{margin:0;font-size:13px;color:#4c5766}
+.schedule-renewal .schedule-disclaimer{background:#fff9eb;border:1px solid #e8d5a7;border-left:4px solid #b28b32;border-radius:0;margin:0 0 22px;padding:12px 14px;line-height:1.75;color:#453b28}
+.schedule-renewal .scope-picker{background:transparent;border:0;border-radius:0;margin:0 0 12px;padding:0}
+.schedule-renewal .scope-picker-label{font-size:13px;margin:0 0 7px}
+.schedule-renewal .scope-buttons{display:flex;gap:0;max-width:550px;border:1px solid #bcc7d6}
+.schedule-renewal .scope-btn{flex:1;min-height:42px;border:0;border-radius:0;background:#fff;color:var(--navy);box-shadow:none;font-size:13px}
+.schedule-renewal .scope-btn+.scope-btn{border-left:1px solid #bcc7d6}
+.schedule-renewal .scope-btn.active{background:var(--navy);color:#fff;box-shadow:none}
+.schedule-renewal .scope-note{font-size:12px;margin:7px 0 0}
+.schedule-renewal .filters{gap:0;padding:0;margin:16px 0 20px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.schedule-renewal .filter{border:0;border-radius:0;border-bottom:3px solid transparent;background:#fff;color:#344256;font-size:12px;font-weight:700;min-height:42px;padding:9px 15px;white-space:nowrap}
+.schedule-renewal .filter.active{background:#fff;color:var(--navy);border-bottom-color:var(--navy)}
+.schedule-renewal .filter:hover{background:#f1f4f8}
+.schedule-renewal .toolbar{margin:0 0 10px;grid-template-columns:40px minmax(0,1fr) 40px;gap:8px}
+.schedule-renewal .navbtn{border:1px solid #bfc9d5;border-radius:3px;height:40px;background:#fff;color:var(--navy);line-height:1}
+.schedule-renewal #range{font-size:20px;font-weight:700}
+.schedule-renewal .legend{font-size:12px;color:#424f5f;text-align:left;margin:8px 0;line-height:1.7}
+.schedule-renewal .status{font-size:11px;text-align:right;margin:5px 0 9px}
+.schedule-renewal .calwrap{border:1px solid #bfc8d3;border-radius:0;background:#fff}
+.schedule-renewal .weekdays{background:#eef2f6;border-color:#bfc8d3}
+.schedule-renewal .weekdays div{border-right:1px solid var(--line);color:#344256;font-size:12px}
+.schedule-renewal .weekdays div:last-child{border-right:0;color:#235e9b}
+.schedule-renewal .weekdays div:first-child{color:#a63c49}
+.schedule-renewal .week{border-color:#bfc8d3}
+.schedule-renewal .week:last-child{border-bottom:0}
+.schedule-renewal .day{color:#374151;font-weight:600}
+.schedule-renewal .day:nth-child(1){color:#a63c49;background:#fff9fa}
+.schedule-renewal .day:nth-child(7){color:#235e9b;background:#f7faff}
+.schedule-renewal .day.out{background:#f4f5f6}
+.schedule-renewal .day.today{background:#e6eef9;color:#183b70;font-weight:900}
+.schedule-renewal .mark{border-radius:2px;box-shadow:none}
+.schedule-renewal .mark:hover{filter:brightness(.97)}
+.schedule-renewal .mark.g-FRUITS{color:#10141d!important}
+.schedule-renewal .mark.g-CANDY,.schedule-renewal .mark.g-SWEET,.schedule-renewal .mark.g-CUTIE,.schedule-renewal .mark.g-MORE{color:#18223b!important}
+.schedule-renewal .mark.g-LAB{color:#fff!important}
+.schedule-renewal .mark.milestone.g-LAB{color:#fff!important}
+.schedule-renewal .mark.g-LAB strong,.schedule-renewal .mark.g-LAB span{color:#fff!important}
+.schedule-renewal .details-title{text-align:left;margin:38px 0 0;padding:0 0 10px;border-bottom:2px solid var(--navy);font-size:22px;line-height:1.4}
+.schedule-renewal .summary{background:none;border-radius:0;color:var(--muted);text-align:left;margin:0;padding:9px 0;font-size:12px}
+.schedule-renewal .cards{gap:16px;border-top:0}
+.schedule-renewal .card{border:1px solid #bfc8d3;border-left:5px solid var(--gc,var(--navy));border-radius:0;margin:0;padding:20px 18px 22px;background:#fff;box-shadow:none;scroll-margin-top:16px}
+
+.schedule-renewal .card.is-target{outline:2px solid #b68b2d;outline-offset:-2px}
+.schedule-renewal .performance-date{background:none;border-radius:0;padding:0;margin:0 0 4px;font-size:13px;color:var(--navy)}
+.schedule-renewal .card h3{font-size:18px;margin:3px 0 12px;line-height:1.5;color:#182b49}
+.schedule-renewal .meta{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.schedule-renewal .meta div{border:0;border-right:1px solid var(--line);padding:9px 12px 10px;min-width:0;overflow-wrap:anywhere}
+.schedule-renewal .meta div:nth-child(3n){border-right:0}
+.schedule-renewal .meta b{font-size:11px;color:#4c5766;margin-bottom:2px}
+.schedule-renewal .ticket-options{gap:0;margin-top:12px;border-top:1px solid var(--line)}
+.schedule-renewal .ticket-option{border:0;border-bottom:1px solid var(--line);border-radius:0;background:#fff;padding:11px 0;grid-template-columns:100px minmax(0,1fr) auto;gap:12px}
+.schedule-renewal .provider{border-radius:2px;min-width:0;width:100%;font-size:11px;padding:5px 6px;line-height:1.35;text-align:center}
+.schedule-renewal .ticket-copy b{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.schedule-renewal .ticket-copy small{font-size:12px;line-height:1.55;color:#48566a;overflow-wrap:anywhere}
+.schedule-renewal .sale-state,.schedule-renewal .scope-badge{border-radius:2px;font-size:10px}
+.schedule-renewal .sale-state.scheduled{background:#fff0ce;color:#725115}
+.schedule-renewal .sale-state.ended{background:#eef0f2;color:#495361}
+.schedule-renewal .ticket-link{border-radius:3px;border:1px solid var(--navy);background:#fff;color:var(--navy);min-height:38px;padding:7px 12px;font-size:12px;text-align:center;justify-content:center}
+.schedule-renewal .ticket-link[data-action-mode="apply"]{background:var(--navy);color:#fff}
+.schedule-renewal .src{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.schedule-renewal .no-ticket,.schedule-renewal .deadline-note{border-radius:0}
+.schedule-renewal .special-info{border:0;border-top:1px solid var(--line);border-radius:0;background:#f5f7fa;padding:12px}
+.schedule-renewal .special-grid div,.schedule-renewal .part-row,.schedule-renewal .time-chip{border-radius:2px}
+.schedule-renewal .special-method,.schedule-renewal .detail-list{line-height:1.7;font-size:13px}
+.schedule-renewal .ticket-flow{border-radius:0;border:0;border-bottom:1px solid var(--line);background:#f7f8fa;padding:10px 12px;margin-top:12px}
+.schedule-renewal .ticket-flow summary{cursor:pointer;color:var(--navy);font-size:13px;font-weight:700}
+.schedule-renewal .ticket-flow .flow-inner{padding:8px 0}
+.schedule-renewal .ticket-flow .step{padding:10px 0;border-top:1px solid var(--line)}
+.schedule-renewal .ticket-flow .step-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.schedule-renewal .ticket-flow .period,.schedule-renewal .ticket-flow .flow-source,.schedule-renewal .ticket-flow .flow-note,.schedule-renewal .ticket-flow .unknown{font-size:12px;line-height:1.65}
+.schedule-renewal .ticket-flow .state{color:#4c5766}
+.schedule-renewal .ticket-flow .current .state{color:#23683b}
+.schedule-renewal .personal-schedule-panel{border-radius:0;background:#f6f8fb;box-shadow:none;border:1px solid #cbd5e2;padding:14px}
+.schedule-renewal .personal-storage-note,.schedule-renewal .personal-upcoming-row,.schedule-renewal .personal-empty,.schedule-renewal .personal-card-add,.schedule-renewal .personal-remove{border-radius:3px}
+.schedule-renewal .personal-schedule-kicker,.schedule-renewal .personal-storage-note{display:none!important}
+.schedule-renewal .schedule-weather,.schedule-renewal .schedule-weather-slot,.schedule-renewal .schedule-weather-rain-chip,.schedule-renewal .train-status-alert{border-radius:3px;box-shadow:none}
+.schedule-renewal .calendar-return-btn{border-radius:3px!important}
+.schedule-renewal button:focus-visible,.schedule-renewal a:focus-visible,.schedule-renewal summary:focus-visible{outline:2px solid #b68b2d;outline-offset:2px}
+@media(max-width:620px){
+.schedule-renewal .head{padding:12px 12px 10px!important}
+.schedule-renewal .schedule-head-inner{flex-wrap:wrap;align-items:center!important;gap:8px!important}
+.schedule-renewal .schedule-head-inner>div:first-child{flex:1 1 100%}
+.schedule-renewal .head b{font-size:19px!important;white-space:normal}
+.schedule-renewal .head small{font-size:11px}
+.schedule-renewal .schedule-head-actions{flex:0 1 auto;max-width:none;justify-content:flex-start;gap:0!important}
+.schedule-renewal .schedule-home-link{font-size:11px!important;padding:4px 9px!important}
+.schedule-renewal .schedule-home-link:first-child{padding-left:0!important}
+.schedule-renewal main{padding:18px 10px 48px}
+.schedule-renewal .page-heading{display:block;padding-bottom:9px;margin-bottom:14px}
+.schedule-renewal .page-heading h1{font-size:25px}
+.schedule-renewal .page-heading p{font-size:12px;margin-top:4px}
+.schedule-renewal .schedule-disclaimer{padding:10px 11px;margin-bottom:16px;font-size:12px}
+.schedule-renewal .scope-btn{font-size:12px;padding:6px}
+.schedule-renewal .filter{padding:8px 11px;font-size:11px;min-height:40px}
+.schedule-renewal .filters{margin:12px 0 15px}
+.schedule-renewal #range{font-size:16px}
+.schedule-renewal .legend{font-size:11px}
+.schedule-renewal .weekdays div{font-size:10px;padding:7px 0}
+.schedule-renewal .mark{font-size:8px;padding:2px 3px;border-radius:2px}
+.schedule-renewal .band span{font-size:7px}
+.schedule-renewal .details-title{font-size:18px;margin-top:28px}
+.schedule-renewal .cards{gap:14px}
+.schedule-renewal .card{padding:15px 10px 18px}
+.schedule-renewal .card h3{font-size:16px}
+.schedule-renewal .meta div{display:grid;grid-template-columns:68px minmax(0,1fr);gap:8px;border-right:0;border-bottom:1px solid #e5e8ed;padding:7px 0;font-size:12px}
+.schedule-renewal .meta div:last-child{border-bottom:0}
+.schedule-renewal .meta b{margin:0;align-self:start}
+.schedule-renewal .ticket-option{grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;padding:10px 0}
+.schedule-renewal .provider{grid-column:1/-1;width:auto;justify-self:start;padding:4px 8px}
+.schedule-renewal .ticket-copy{grid-column:1;grid-row:2}
+.schedule-renewal .ticket-link{grid-column:2;grid-row:2;font-size:11px;padding:6px 8px;max-width:120px}
+.schedule-renewal .ticket-copy b{font-size:12px}
+.schedule-renewal .ticket-copy small{font-size:11px}
+.schedule-renewal .special-method,.schedule-renewal .detail-list{font-size:12px}
+}
+
+
+/* Strong event boundaries: visually separate each performance, including adjacent events in the same group. */
+.schedule-renewal .cards{gap:24px;background:#e9edf2;padding:0}
+.schedule-renewal .card{border:1px solid #aeb9c7;border-top:5px solid var(--gc,var(--navy));border-left:1px solid #aeb9c7;padding:0 18px 22px}
+.schedule-renewal .card>.performance-date{display:block;width:auto;background:#eef2f7;color:#183b70;margin:0 -18px;padding:12px 18px 3px}
+.schedule-renewal .card>h3{background:#eef2f7;margin:0 -18px 12px;padding:4px 18px 13px;border-bottom:1px solid #c5cfda}
+.schedule-renewal .card>.scope-badge{margin:8px 0}
+@media(max-width:620px){
+.schedule-renewal .cards{gap:22px}
+.schedule-renewal .card{padding:0 10px 18px}
+.schedule-renewal .card>.performance-date{margin:0 -10px;padding:11px 10px 3px}
+.schedule-renewal .card>h3{margin:0 -10px 12px;padding:4px 10px 12px}
+}
+
+/* One fixed waterfront background, behind the existing page. No extra content or dividers. */
+body.schedule-renewal{--bg:#e3f1fa;background:#e3f1fa;isolation:isolate}
+body.schedule-renewal::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#e3f1fa;background-image:url("./schedule-bridge.svg");background-position:center center;background-repeat:no-repeat;background-size:cover}
+.schedule-renewal #cards{background:transparent}
+.schedule-renewal .filters{background:#fff}
+@media(max-width:620px){
+body.schedule-renewal::before{background-size:cover;background-position:center center}
+}
+
+/* Slightly translucent surfaces; never reduce text, controls or group-color opacity. */
+.schedule-renewal .card{background-color:rgba(255,255,255,.87);background-image:none}
+.schedule-renewal .card.online-card{background-image:repeating-linear-gradient(135deg,transparent 0 12px,rgba(34,51,95,.10) 12px 21px)}
+.schedule-renewal .card.release-card,.schedule-renewal .card.benefit-card{background-image:radial-gradient(circle at 2px 2px,rgba(34,51,95,.13) 0 1.7px,transparent 1.9px);background-size:12px 12px}
+.schedule-renewal .card>.performance-date,.schedule-renewal .card>h3{background-color:rgba(228,235,244,.58)}
+.schedule-renewal .card .ticket-option{background-color:transparent}
+.schedule-renewal .card .schedule-weather,.schedule-renewal .card .ticket-flow,.schedule-renewal .card .special-info{background-color:rgba(231,238,247,.45)}
+.schedule-renewal .personal-schedule-panel{background:rgba(255,255,255,.88)}
+.schedule-renewal .personal-upcoming-row,.schedule-renewal .personal-empty{background-color:rgba(255,255,255,.18)}
+.schedule-renewal .calwrap{background-color:rgba(255,255,255,.92)}
+.schedule-renewal .weekdays{background-color:rgba(238,242,246,.40)}
+.schedule-renewal .day:nth-child(1){background-color:rgba(255,249,250,.35)}
+.schedule-renewal .day:nth-child(7){background-color:rgba(247,250,255,.35)}
+.schedule-renewal .day.out{background-color:rgba(244,245,246,.55)}
+.schedule-renewal .day.today{background-color:rgba(230,238,249,.70)}
+
+/* Readability and touch targets. Preserve existing group colours, patterns and calendar geometry. */
+.schedule-renewal .mark.g-FRUITS{color:#000!important}
+.schedule-renewal .mark.g-FRUITS:hover{filter:none}
+.schedule-renewal .provider.pia,.schedule-renewal .provider.eplus,.schedule-renewal .provider.sukisuki,.schedule-renewal .provider.hmv{color:#000}
+.schedule-renewal .mark.personal-going-highlight{filter:none!important}
+.schedule-renewal .toolbar{grid-template-columns:44px minmax(0,1fr) 44px}
+.schedule-renewal .navbtn{min-height:44px;height:44px}
+.schedule-renewal .scope-btn,.schedule-renewal .filter,.schedule-renewal .ticket-link,.schedule-renewal .personal-card-add{min-height:44px}
+.schedule-renewal .personal-remove{min-width:44px;min-height:44px;width:44px;height:44px}
+.schedule-renewal .calendar-return-btn{min-height:44px!important}
+.schedule-renewal .schedule-home-link{display:inline-flex;align-items:center;min-height:44px}

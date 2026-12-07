@@ -7,6 +7,25 @@ import fix_schedule_shell as shell
 
 
 class ScheduleSnapshotTests(unittest.TestCase):
+
+    def test_production_design_is_idempotent_and_preserves_content(self):
+        original = '<html><head><style>body{color:black}</style></head><body><main><small>慶應義塾大学登録学生団体｜LIVE & TICKET</small><div id="calendar"></div><script id="snapshot-data" type="application/json">{"events":[]}</script><script>var original = true;</script></main></body></html>'
+        updated = b.ensure_renewal_design(original)
+        self.assertEqual(updated, b.ensure_renewal_design(updated))
+        self.assertEqual(updated.count('href="./schedule-renewal.css?v=20261207"'), 1)
+        self.assertEqual(updated.count('class="schedule-renewal"'), 1)
+        self.assertEqual(updated.count('class="page-heading"'), 1)
+        self.assertIn('<div id="calendar"></div><script id="snapshot-data" type="application/json">{"events":[]}</script><script>var original = true;</script>', updated)
+        root = Path(__file__).resolve().parents[1]
+        production = (root / "schedule.html").read_text(encoding="utf-8")
+        self.assertEqual(production, b.ensure_renewal_design(production))
+        design = (root / "schedule-renewal.css").read_text(encoding="utf-8")
+        self.assertIn('url("./schedule-bridge.svg")', design)
+        self.assertTrue((root / "schedule-bridge.svg").is_file())
+        self.assertIn(".card.online-card{background-image:repeating-linear-gradient", design)
+        self.assertIn(".card.benefit-card{background-image:radial-gradient", design)
+
+
     def test_online_card_displays_verified_start_time(self):
         event = {
             "id": "online-reschedule",
