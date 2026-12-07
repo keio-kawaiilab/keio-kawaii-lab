@@ -109,6 +109,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          cat > /tmp/rebuild-resale-release.sh <<'BASH'
+          set -euo pipefail
           cp data/live-events.json /tmp/live-events-before-resale.json
           python scripts/update_resale_events.py
           python scripts/enrich_event_metadata.py
@@ -124,10 +126,13 @@ jobs:
           python scripts/fix_schedule_shell.py
           python scripts/strip_schedule_explanations.py
           node --check /tmp/schedule-inline.js
+          BASH
+          bash /tmp/rebuild-resale-release.sh
 
       - name: Commit resale data and UI cache update
         shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add \
@@ -145,12 +150,16 @@ jobs:
           fi
           git commit -m "chore: publish official resale tickets"
           for attempt in 1 2 3; do
-            if git push; then exit 0; fi
+            if git push origin HEAD:main; then exit 0; fi
+            if [[ "$attempt" == 3 ]]; then break; fi
+            # Generated calendar files overlap other publishers. Rebuild from
+            # the newest main instead of replaying stale JSON or HTML diffs.
             git fetch origin main
-            if ! git rebase origin/main; then
-              git rebase --abort || true
-              exit 1
-            fi
+            git reset --hard FETCH_HEAD
+            bash /tmp/rebuild-resale-release.sh
+            git add data/live-events.json data/ticket-history.json data/schedule-health.json schedule.html
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "chore: publish official resale tickets from latest main"
           done
           exit 1
 
