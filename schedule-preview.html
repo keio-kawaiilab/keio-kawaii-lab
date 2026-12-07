@@ -113,11 +113,12 @@ body.schedule-preview{--navy:#183b70;--ink:#202b39;--muted:#505c6a;--line:#d7dce
 .schedule-preview .mark.g-FRUITS{color:#10141d!important}
 .schedule-preview .mark.g-CANDY,.schedule-preview .mark.g-SWEET,.schedule-preview .mark.g-CUTIE,.schedule-preview .mark.g-MORE{color:#18223b!important}
 .schedule-preview .mark.g-LAB{color:#fff!important}
-.schedule-preview .mark.milestone{color:var(--ink)!important}
+.schedule-preview .mark.milestone.g-LAB{color:#fff!important}
+.schedule-preview .mark.g-LAB strong,.schedule-preview .mark.g-LAB span{color:#fff!important}
 .schedule-preview .details-title{text-align:left;margin:38px 0 0;padding:0 0 10px;border-bottom:2px solid var(--navy);font-size:22px;line-height:1.4}
 .schedule-preview .summary{background:none;border-radius:0;color:var(--muted);text-align:left;margin:0;padding:9px 0;font-size:12px}
-.schedule-preview .cards{gap:0;border-top:1px solid var(--line)}
-.schedule-preview .card{border:0;border-bottom:1px solid var(--line);border-left:4px solid var(--gc,var(--navy));border-radius:0;margin:0;padding:20px 18px 22px;background:#fff;box-shadow:none;scroll-margin-top:16px}
+.schedule-preview .cards{gap:16px;border-top:0}
+.schedule-preview .card{border:1px solid #bfc8d3;border-left:5px solid var(--gc,var(--navy));border-radius:0;margin:0;padding:20px 18px 22px;background:#fff;box-shadow:none;scroll-margin-top:16px}
 .schedule-preview .card.online-card,.schedule-preview .card.release-card,.schedule-preview .card.benefit-card{background:#fff;background-image:none}
 .schedule-preview .card.is-target{outline:2px solid #b68b2d;outline-offset:-2px}
 .schedule-preview .performance-date{background:none;border-radius:0;padding:0;margin:0 0 4px;font-size:13px;color:var(--navy)}
@@ -151,7 +152,7 @@ body.schedule-preview{--navy:#183b70;--ink:#202b39;--muted:#505c6a;--line:#d7dce
 .schedule-preview .ticket-flow .current .state{color:#23683b}
 .schedule-preview .personal-schedule-panel{border-radius:0;background:#f6f8fb;box-shadow:none;border:1px solid #cbd5e2;padding:14px}
 .schedule-preview .personal-storage-note,.schedule-preview .personal-upcoming-row,.schedule-preview .personal-empty,.schedule-preview .personal-card-add,.schedule-preview .personal-remove{border-radius:3px}
-.schedule-preview .personal-schedule-kicker{display:none}
+.schedule-preview .personal-schedule-kicker,.schedule-preview .personal-storage-note{display:none!important}
 .schedule-preview .schedule-weather,.schedule-preview .schedule-weather-slot,.schedule-preview .schedule-weather-rain-chip,.schedule-preview .train-status-alert{border-radius:3px;box-shadow:none}
 .schedule-preview .calendar-return-btn{border-radius:3px!important}
 .schedule-preview button:focus-visible,.schedule-preview a:focus-visible,.schedule-preview summary:focus-visible{outline:2px solid #b68b2d;outline-offset:2px}
@@ -178,6 +179,7 @@ body.schedule-preview{--navy:#183b70;--ink:#202b39;--muted:#505c6a;--line:#d7dce
 .schedule-preview .mark{font-size:8px;padding:2px 3px;border-radius:2px}
 .schedule-preview .band span{font-size:7px}
 .schedule-preview .details-title{font-size:18px;margin-top:28px}
+.schedule-preview .cards{gap:14px}
 .schedule-preview .card{padding:15px 10px 18px}
 .schedule-preview .card h3{font-size:16px}
 .schedule-preview .meta div{display:grid;grid-template-columns:68px minmax(0,1fr);gap:8px;border-right:0;border-bottom:1px solid #e5e8ed;padding:7px 0;font-size:12px}
