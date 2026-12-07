@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-07T18:17:37.190080+09:00",
-  "candidateUpdatedAt": "2026-12-07T18:17:36+09:00",
+  "generatedAt": "2026-12-07T18:32:24.880975+09:00",
+  "candidateUpdatedAt": "2026-12-07T18:32:24+09:00",
   "previousEventCount": 181,
-  "candidateEventCount": 179,
+  "candidateEventCount": 177,
   "protectedPreviousCount": 162,
   "errorCount": 0,
   "warningCount": 21,
@@ -31,7 +31,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし"
   ],
-  "candidateSha256": "5ae5bb17a7928b8521f1a93adbd2a53aa09ac787bccc85347da5f43d1146cbdc",
+  "candidateSha256": "268cf83aac2cac35e07ec3b563129bfe28a933e96c738c4b73723265925588fe",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -81,7 +81,6 @@
     "url:https://hearts-as-one.jp/",
     "url:https://kawaiilab.asobisystem.com/news/detail/84218",
     "url:https://kawaiilab.asobisystem.com/news/detail/88214",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92282",
     "url:https://kawaiilab.asobisystem.com/news/detail/92964",
     "url:https://kawaiilab.asobisystem.com/news/detail/93888",
@@ -131,7 +130,6 @@
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://t.pia.jp/pia/event/event.do?eventCd=2628180",
-    "url:https://t.pia.jp/pia/ticketInformation.do?eventCd=2643345&rlsCd=001",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30327",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=45715",
     "url:https://w.pia.jp/t/charityconcert2027/",
@@ -188,7 +186,6 @@
     "url:https://fruitszipper.asobisystem.com/news/detail/95999",
     "url:https://kawaiilab.asobisystem.com/news/detail/84218",
     "url:https://kawaiilab.asobisystem.com/news/detail/88214",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92282",
     "url:https://kawaiilab.asobisystem.com/news/detail/92964",
     "url:https://kawaiilab.asobisystem.com/news/detail/93888",
@@ -236,7 +233,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96001",
     "url:https://sweetsteady.asobisystem.com/news/detail/96557"
   ],
-  "reconciledBaseDateMessageCount": 2,
+  "reconciledBaseDateMessageCount": 0,
   "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 21,
   "legacyProtectedErrors": [
@@ -438,25 +435,12 @@
   "officialIndexReconciledAfterQuarantine": {
     "projectedJointParticipantCount": 0,
     "reassignedCount": 0,
-    "hydratedCount": 2,
+    "hydratedCount": 0,
     "restoredFromSourceSnapshotCount": 0,
-    "ambiguousCount": 2,
+    "ambiguousCount": 4,
     "unresolvedCount": 2,
     "reassigned": [],
-    "hydrated": [
-      {
-        "group": "CANDY TUNE",
-        "date": "2026-12-08",
-        "url": "https://candytune.asobisystem.com/live_information/detail/40742",
-        "eventId": "candy-tokyo-cd-lottery-20261208"
-      },
-      {
-        "group": "CANDY TUNE",
-        "date": "2026-12-09",
-        "url": "https://candytune.asobisystem.com/live_information/detail/40743",
-        "eventId": "candy-tokyo-cd-lottery-20261209"
-      }
-    ],
+    "hydrated": [],
     "restoredFromSourceSnapshot": [],
     "ambiguous": [
       {
@@ -469,6 +453,28 @@
           "noel-group",
           "noel-pia",
           "noel-upgrade"
+        ]
+      },
+      {
+        "group": "CANDY TUNE",
+        "date": "2026-12-08",
+        "url": "https://candytune.asobisystem.com/live_information/detail/40742",
+        "candidateIds": [
+          "candy-tokyo-pia-exchange-20261208",
+          "f641c49b15d0f20a",
+          "3126375ff1fbe776",
+          "cd5483c6c103b41a"
+        ]
+      },
+      {
+        "group": "CANDY TUNE",
+        "date": "2026-12-09",
+        "url": "https://candytune.asobisystem.com/live_information/detail/40743",
+        "candidateIds": [
+          "candy-tokyo-pia-exchange-20261209",
+          "f641c49b15d0f20a",
+          "3126375ff1fbe776",
+          "3f4ad4c1b602984b"
         ]
       },
       {
