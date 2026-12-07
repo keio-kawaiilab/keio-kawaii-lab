@@ -158,8 +158,11 @@ export function observedRoutes(net, snapshot, from, to, options={}){
    if(!r.legs.every(l=>l&&valid(l.from)&&valid(l.to)&&valid(l.line_display)))continue;
    if(key(r.legs[0].from)!==a||key(r.legs.at(-1).to)!==b)continue;
    const legs=r.legs.map(l=>({from:l.from,to:l.to,line_display:l.line_display}));
-   found.set(JSON.stringify(legs),{legs,checkedOn:typeof job.checked_on==='string'?job.checked_on:null});
+   const fare=r.fare&&Number.isSafeInteger(r.fare.yen)&&r.fare.yen>0&&r.fare.yen<=1000000&&['ic_priority','ticket_priority','unspecified'].includes(r.fare.kind)?{yen:r.fare.yen,kind:r.fare.kind}:null;
+   const k=JSON.stringify([legs,fare?.kind||'unknown']);
+   const candidate={legs,fare,fareCheckedOn:typeof r.fare_checked_on==='string'?r.fare_checked_on:null,checkedOn:typeof job.checked_on==='string'?job.checked_on:null};
+   if(!found.has(k)||(candidate.fareCheckedOn||'')>(found.get(k).fareCheckedOn||''))found.set(k,candidate);
   }
  }
- return [...found.values()].slice(0,10);
+ return [...found.values()].sort((a,b)=>(a.fare?.yen??Infinity)-(b.fare?.yen??Infinity)).slice(0,10);
 }
