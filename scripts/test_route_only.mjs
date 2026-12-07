@@ -30,7 +30,7 @@ for(const [a,al,b,bl] of [['横浜','Tokyu.Toyoko','和光市','TokyoMetro.Fukut
 }
 
 const snapshot={version:1,source:'yahoo-transit-third-party',jobs:{j:{pair:['A','C'],observations:{r:{legs:[{from:'A',to:'B',line_display:'線1'},{from:'B',to:'C',line_display:'線2'}]},dup:{legs:[{from:'A',to:'B',line_display:'線1'},{from:'B',to:'C',line_display:'線2'}]},bad:{legs:[{from:'A',to:'C',line_display:'10:00 線1'}]}}}}};
-let small=makeNetwork(s);
+let small=makeNetwork({test:{Station:[...s.test.Station,st('other','Other',135.01)],Railway:s.test.Railway.map(l=>l['owl:sameAs']==='L3'?ln('L3','線3',['same','other']):l)}});
 assert.equal(observedRoutes(small,snapshot,'a','c').length,0,'ambiguous station names must not match');
 const uniqueSource={test:{Station:s.test.Station.filter(x=>x['owl:sameAs']!=='same'),Railway:s.test.Railway.filter(x=>x['owl:sameAs']!=='L3')}};
 small=makeNetwork(uniqueSource);
@@ -48,3 +48,12 @@ if(fs.existsSync('data/route-only-review/observations.json')){
  if(known){assert.ok(observedRoutes(g,actual,from,to).length>0,'real Yashio-Hiyoshi observations must be selectable');}
  console.log('Stored observation integration checked');
 }
+
+const priced=structuredClone(snapshot);
+priced.jobs.j.observations.r.fare={yen:720,kind:'ic_priority'};
+priced.jobs.j.observations.dup.fare={yen:720,kind:'ic_priority'};
+priced.jobs.j.observations.r.fare_checked_on='2026-12-08';
+priced.jobs.j.observations.expensive={legs:[{from:'A',to:'C',line_display:'線3'}],fare:{yen:900,kind:'ic_priority'}};
+const pricedResults=observedRoutes(small,priced,'a','c');
+assert.deepEqual(pricedResults.map(r=>r.fare?.yen),[720,900]);
+assert.equal(pricedResults[0].fareCheckedOn,'2026-12-08');
