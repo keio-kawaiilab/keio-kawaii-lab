@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {makeNetwork,searchRoutes} from '../route-only-engine.mjs';
+import {makeNetwork,searchRoutes,observedRoutes} from '../route-only-engine.mjs';
 const st=(id,n,lon,links=[])=>({'owl:sameAs':id,'dc:title':n,'geo:lat':35,'geo:long':lon,'odpt:connectingStation':links});
 const ln=(id,n,ids)=>({'owl:sameAs':id,'dc:title':n,'odpt:stationOrder':ids.map((s,i)=>({'odpt:index':i,'odpt:station':s}))});
 const s={test:{Station:[st('a','A',139),st('b','B',139.01,['b2']),st('b2','B',139.01),st('c','C',139.02),st('same','A',135)],Railway:[ln('L1','線1',['a','b']),ln('L2','線2',['b2','c']),ln('L3','線3',['same'])]}};
@@ -28,3 +28,15 @@ for(const [a,al,b,bl] of [['横浜','Tokyu.Toyoko','和光市','TokyoMetro.Fukut
  const findStation=(name,line)=>[...g.groups.values()].find(x=>x.name.replace(/[〈（(].*$/,'')===name&&[...x.lines].some(l=>l.includes(line)))?.id;
  const from=findStation(a,al),to=findStation(b,bl);assert.ok(from&&to);const routes=searchRoutes(g,from,to);assert.ok(routes.some(r=>r.transfers===0),a+' to '+b+' must include direct option');
 }
+
+const snapshot={version:1,source:'yahoo-transit-third-party',jobs:{j:{pair:['A','C'],observations:{r:{legs:[{from:'A',to:'B',line_display:'線1'},{from:'B',to:'C',line_display:'線2'}]},dup:{legs:[{from:'A',to:'B',line_display:'線1'},{from:'B',to:'C',line_display:'線2'}]},bad:{legs:[{from:'A',to:'C',line_display:'10:00 線1'}]}}}}};
+let small=makeNetwork(s);
+assert.equal(observedRoutes(small,snapshot,'a','c').length,0,'ambiguous station names must not match');
+const uniqueSource={test:{Station:s.test.Station.filter(x=>x['owl:sameAs']!=='same'),Railway:s.test.Railway.filter(x=>x['owl:sameAs']!=='L3')}};
+small=makeNetwork(uniqueSource);
+assert.equal(observedRoutes(small,snapshot,'a','c').length,1,'duplicate and invalid results removed');
+assert.equal(observedRoutes(small,snapshot,'a','c',{via:'b'}).length,0);
+assert.equal(observedRoutes(small,snapshot,'a','c',{exclude:['L1']}).length,0);
+assert.equal(observedRoutes(small,snapshot,'c','a').length,0);
+assert.equal(observedRoutes(small,{...snapshot,source:'unknown'},'a','c').length,0);
+console.log('Collected-route display tests passed');
