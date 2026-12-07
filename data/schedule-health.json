@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-08T02:17:25.945695+09:00",
-  "candidateUpdatedAt": "2026-12-08T02:17:25+09:00",
+  "generatedAt": "2026-12-08T03:15:10.610673+09:00",
+  "candidateUpdatedAt": "2026-12-08T03:15:10+09:00",
   "previousEventCount": 183,
-  "candidateEventCount": 182,
+  "candidateEventCount": 181,
   "protectedPreviousCount": 162,
   "errorCount": 0,
   "warningCount": 22,
@@ -32,7 +32,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし"
   ],
-  "candidateSha256": "0341cce7daf7455e7e974534e99ea93c1904080e499af1f664e8d7b7a936d96a",
+  "candidateSha256": "9994fb06ad273df1903a7615076462dc17bd6c8ad016a711d1d1987bf7ded3f5",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -349,7 +349,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 31,
+  "quarantineCount": 29,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -413,16 +413,6 @@
     },
     {
       "error": "active deadline disappeared for url:https://candytune.asobisystem.com/news/detail/88212: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
-      "action": "restored previous rows for url:https://candytune.asobisystem.com/news/detail/88212",
-      "restoredPreviousRows": 2
-    },
-    {
-      "error": "deadline moved earlier for id:9a9c4a6d3261647d: 2026-12-13T23:59 -> 2026-12-07T18:00 (manual review required)",
-      "action": "restored previous rows for id:9a9c4a6d3261647d",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/news/detail/88212 [CANDY TUNE]: 2026-12-09",
       "action": "restored previous rows for url:https://candytune.asobisystem.com/news/detail/88212",
       "restoredPreviousRows": 2
     },
@@ -511,19 +501,12 @@
   "officialIndexReconciledAfterQuarantine": {
     "projectedJointParticipantCount": 0,
     "reassignedCount": 0,
-    "hydratedCount": 1,
+    "hydratedCount": 0,
     "restoredFromSourceSnapshotCount": 0,
     "ambiguousCount": 2,
     "unresolvedCount": 2,
     "reassigned": [],
-    "hydrated": [
-      {
-        "group": "CANDY TUNE",
-        "date": "2026-12-09",
-        "url": "https://candytune.asobisystem.com/live_information/detail/40743",
-        "eventId": "candy-tokyo-cd-lottery-20261209"
-      }
-    ],
+    "hydrated": [],
     "restoredFromSourceSnapshot": [],
     "ambiguous": [
       {
