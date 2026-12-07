@@ -40,3 +40,11 @@ assert.equal(observedRoutes(small,snapshot,'a','c',{exclude:['L1']}).length,0);
 assert.equal(observedRoutes(small,snapshot,'c','a').length,0);
 assert.equal(observedRoutes(small,{...snapshot,source:'unknown'},'a','c').length,0);
 console.log('Collected-route display tests passed');
+
+if(fs.existsSync('data/route-only-review/observations.json')){
+ const actual=read('data/route-only-review/observations.json');
+ const from=pick('八潮','MIR'),to=pick('日吉','Tokyu.Toyoko');
+ const known=Object.values(actual.jobs||{}).find(j=>j.pair?.join('|')==='八潮|日吉');
+ if(known){assert.ok(observedRoutes(g,actual,from,to).length>0,'real Yashio-Hiyoshi observations must be selectable');}
+ console.log('Stored observation integration checked');
+}
