@@ -28,6 +28,21 @@ class ContinuousDiscoveryTests(unittest.TestCase):
         self.assertIsNone(review)
         self.assertEqual("index-only", status)
 
+    def test_more_star_summary_cannot_lend_christmas_reception_to_other_shows(self):
+        candidate = discovery.parser.Candidate(
+            "MORE STAR", "★MORE STAR チケット先行情報★",
+            discovery.MORE_STAR_ROLLING_TICKET_SUMMARY,
+        )
+        response = unittest.mock.Mock()
+        response.text = """<div class='section--detail'><h1>★MORE STAR チケット先行情報★</h1>
+        <p>Christmas SESSION 2026　2026年12月12日〜12月13日</p>
+        <p>受付期間：2026年7月26日12:00～2026年8月2日23:59</p>
+        <p><a href='https://morestar.asobisystem.com/news/detail/85449'>詳細はこちら</a></p>
+        <hr><p>MORE STAR 1st ANNIVERSARY LIVE 2026年12月14日</p>
+        <hr><p>KAWAII LAB. 5th ANNIVERSARY TOUR 2027年1月30日</p></div>"""
+        with patch.object(discovery.requests.Session, "get", return_value=response):
+            self.assertEqual(([], None, "index-only"), discovery.read_candidate(candidate, {"events": []}, {}))
+
     def test_article_retries_a_gateway_error_only_once(self):
         candidate = discovery.parser.Candidate(
             "SWEET STEADY", "会員証のお知らせ",

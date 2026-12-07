@@ -36,6 +36,27 @@ class ArchiveTicketHistoryTests(unittest.TestCase):
         result = mod.archive_payload(live, {"entries": []}, self.registry, "2026-10-23T18:00:00+09:00")
         self.assertEqual([], result["entries"])
 
+    def test_summary_observation_is_hidden_only_when_christmas_window_has_wrong_date(self):
+        false = {
+            "id": "false-summary", "group": "MORE STAR", "eventDate": "2026-12-14",
+            "eventTitle": "MORE STAR チケット先行情報", "startTime": "18:00",
+            "ticketType": "MORE STAR FC先行", "sourceKey": "group-official",
+            "sourceUrl": "https://morestar.asobisystem.com/news/detail/67975",
+            "applyStart": "2026-07-26T12:00", "applyEnd": "2026-08-02T23:59",
+            "publishable": True, "flowEligible": True, "observedWindows": [],
+        }
+        valid = dict(false, id="correct-date", eventDate="2026-12-12")
+        separate = dict(false, id="separate-source", sourceUrl="https://morestar.asobisystem.com/news/detail/85449")
+        result = mod.archive_payload({}, {"entries": [false, valid, separate]}, self.registry,
+                                     "2026-12-07T20:00:00+09:00")
+        self.assertEqual(3, len(result["entries"]))
+        notes = {row["id"]: row for row in result["entries"]}
+        self.assertFalse(notes["false-summary"]["publishable"])
+        self.assertFalse(notes["false-summary"]["flowEligible"])
+        self.assertIn("misattached", notes["false-summary"]["classificationCorrection"]["reason"])
+        self.assertTrue(notes["correct-date"]["flowEligible"])
+        self.assertTrue(notes["separate-source"]["publishable"])
+
     def test_furusawa_upgrade_misclassification_is_retained_but_disabled(self):
         row = {
             "id": "false-annual-observation",

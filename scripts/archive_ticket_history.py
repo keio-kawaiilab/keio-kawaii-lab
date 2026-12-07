@@ -268,6 +268,23 @@ def merge_entry(existing: dict, incoming: dict, now: str) -> dict:
 
 
 def retract_known_upgrade_misclassification(entry: dict) -> dict:
+    more_star_summary = "https://morestar.asobisystem.com/news/detail/67975"
+    if (
+        canonical_source_url(clean(entry.get("sourceUrl"))) == more_star_summary
+        and clean(entry.get("group")) == "MORE STAR"
+        and clean(entry.get("applyStart")) == "2026-07-26T12:00"
+        and clean(entry.get("applyEnd")) == "2026-08-02T23:59"
+        and clean(entry.get("eventDate")) not in {"2026-12-12", "2026-12-13"}
+    ):
+        # This archived observation came from applying the Christmas SESSION
+        # window to every date in an index. Keep it for audit but hide it from
+        # public ticket-flow history without touching either Christmas date.
+        return dict(entry, publishable=False, flowEligible=False,
+                    classificationCorrection={
+                        "reason": "Christmas SESSION window was misattached to another event from a ticket index",
+                        "sourceUrl": more_star_summary,
+                        "windowSourceUrl": "https://morestar.asobisystem.com/news/detail/85449",
+                    })
     link_probe = dict(entry, url=entry.get("sourceUrl"), provider="eplus" if entry.get("sourceKey") == "eplus" else "")
     corrected_link = repair_candy_oita_eplus_link(link_probe, entry.get("group"), entry.get("eventDate"), entry.get("startTime"))
     if corrected_link.get("url") != link_probe.get("url"):
