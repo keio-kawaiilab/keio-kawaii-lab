@@ -51,6 +51,8 @@ CANDY_ONLINE_RESCHEDULE_DAY = "2026-12-07"
 CANDY_ONLINE_RESCHEDULE_NEWS = "https://candytune.asobisystem.com/news/detail/98402"
 CANDY_ONLINE_RESCHEDULE_ID = "known-candy-online-reschedule-20261207"
 CANDY_ONLINE_RESCHEDULE_ABSENCE = "https://x.com/CANDY_TUNE_/status/2129757817422881169"
+CANDY_ONLINE_RESCHEDULE_BROADCAST = "https://www.youtube.com/live/lWon8UrPJOE"
+CANDY_ONLINE_RESCHEDULE_BROADCAST_NOTICE = "https://x.com/CANDY_TUNE_/status/2129868144886067544"
 CANDY_ONLINE_RESCHEDULE_TITLE = "CANDY TUNE オンライン特典会 振替実施（桐原美月／村川緋杏の再振替は未定）"
 MORE_STAR_DREAMY_ONLINE_DAY = "2026-11-16"
 MORE_STAR_DREAMY_ONLINE_SCHEDULE = "https://morestar.asobisystem.com/live_information/detail/47369"
@@ -3036,8 +3038,9 @@ def apply_known_corrections(
                 **current,
                 "title": CANDY_ONLINE_RESCHEDULE_TITLE,
                 "eventTitle": CANDY_ONLINE_RESCHEDULE_TITLE,
-                "url": CANDY_ONLINE_RESCHEDULE_ABSENCE,
-                "urls": [CANDY_ONLINE_RESCHEDULE_ABSENCE],
+                "url": CANDY_ONLINE_RESCHEDULE_BROADCAST,
+                "urls": [CANDY_ONLINE_RESCHEDULE_BROADCAST, CANDY_ONLINE_RESCHEDULE_BROADCAST_NOTICE,
+                         CANDY_ONLINE_RESCHEDULE_ABSENCE],
                 "rescheduleOriginalNotice": CANDY_ONLINE_RESCHEDULE_NEWS,
             }
             if "displayTitle" in current:
@@ -3330,8 +3333,9 @@ def apply_known_corrections(
             "ticketType": "振替実施（既存購入者対象）",
             "applicationStatus": "none",
             "applicationDisplayMode": "schedule-only",
-            "url": CANDY_ONLINE_RESCHEDULE_ABSENCE,
-            "urls": [CANDY_ONLINE_RESCHEDULE_ABSENCE],
+            "url": CANDY_ONLINE_RESCHEDULE_BROADCAST,
+            "urls": [CANDY_ONLINE_RESCHEDULE_BROADCAST, CANDY_ONLINE_RESCHEDULE_BROADCAST_NOTICE,
+                         CANDY_ONLINE_RESCHEDULE_ABSENCE],
             "rescheduleOriginalNotice": CANDY_ONLINE_RESCHEDULE_NEWS,
             "primarySource": "official",
             "sourceType": "official",

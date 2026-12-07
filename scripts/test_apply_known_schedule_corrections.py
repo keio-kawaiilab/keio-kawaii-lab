@@ -11,6 +11,8 @@ from apply_known_schedule_corrections import (
     CANDY_KYUSHU_LAWSON_SALES,
     CANDY_ONLINE_RESCHEDULE_NEWS,
     CANDY_ONLINE_RESCHEDULE_ABSENCE,
+    CANDY_ONLINE_RESCHEDULE_BROADCAST,
+    CANDY_ONLINE_RESCHEDULE_BROADCAST_NOTICE,
     CUTIE_PACIFICO_SCHEDULE,
     CUTIE_FUKUOKA_DAYS,
     CUTIE_FUKUOKA_PIA,
@@ -1741,7 +1743,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
 
         corrected, report = apply_known_corrections(calendar)
 
-        rescheduled = next(row for row in corrected if row.get("url") == CANDY_ONLINE_RESCHEDULE_ABSENCE)
+        rescheduled = next(row for row in corrected if row.get("url") == CANDY_ONLINE_RESCHEDULE_BROADCAST)
         self.assertEqual("2026-12-07", rescheduled["eventDate"])
         self.assertEqual("18:00", rescheduled["startTime"])
         self.assertEqual("オンライン", rescheduled["venue"])
@@ -1750,7 +1752,8 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertNotIn("applyStart", rescheduled)
         self.assertNotIn("applyEnd", rescheduled)
         self.assertIn("桐原美月／村川緋杏の再振替は未定", rescheduled["title"])
-        self.assertEqual([CANDY_ONLINE_RESCHEDULE_ABSENCE], rescheduled["urls"])
+        self.assertEqual([CANDY_ONLINE_RESCHEDULE_BROADCAST, CANDY_ONLINE_RESCHEDULE_BROADCAST_NOTICE,
+                          CANDY_ONLINE_RESCHEDULE_ABSENCE], rescheduled["urls"])
         self.assertEqual(CANDY_ONLINE_RESCHEDULE_NEWS, rescheduled["rescheduleOriginalNotice"])
         stale = dict(rescheduled, title="振替（村川緋杏・桐原美月）",
                      eventTitle="振替（村川緋杏・桐原美月）",
