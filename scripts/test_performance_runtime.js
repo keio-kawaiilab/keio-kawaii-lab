@@ -6,9 +6,9 @@ const page = fs.readFileSync(process.argv[2] || 'schedule.html', 'utf8');
 const payload = JSON.parse(fs.readFileSync(process.argv[3] || 'data/live-events.json', 'utf8'));
 const snapshot = JSON.parse(page.match(/<script id="snapshot-data"[^>]*>([\s\S]*?)<\/script>/)[1]);
 const inline = [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('function prepare(raw)'));
-const exported = inline.replace(/\}\)\(\);\s*$/, `globalThis.api={prepare,providerId,effectiveBand,performanceModels,renderCards,
+const exported = inline.replace(/\}\)\(\);\s*$/, `globalThis.api={prepare,providerId,effectiveBand,groupedApplicationBands,performanceModels,renderCards,
   show:function(raw,day,group){events=prepare(raw);start=p(day);selected=group;render();return performanceModels(events.filter(e=>match(e,selected)&&scopeMatch(e)))},
-  clock:function(day){now=moment(day+'T12:00',false);today=p(day);initial=today;start=today}};})();`);
+  clock:function(day,time='12:00'){now=moment(day+'T'+time,false);today=p(day);initial=today;start=today}};})();`);
 function element() {
   return {children:[],appendChild(x){this.children.push(x)},setAttribute(){},
     classList:{add(){},remove(){},toggle(){}},style:{},innerHTML:'',textContent:''};
@@ -119,6 +119,27 @@ async function main(){
   assert(h.get('cards').innerHTML.includes('受付予定'),'future reception label missing');
   h.api.clock('2099-09-19');assert.strictEqual(h.api.performanceModels(h.api.prepare(input)).length,3,'show vanished on performance day');
   h.api.clock('2099-09-20');assert.strictEqual(h.api.performanceModels(h.api.prepare(input)).length,1,'past performances not removed');
+  const archiveUrl='https://example.com/verified-ppv';
+  const archiveOffer={ticketType:'PPV視聴券',url:archiveUrl,provider:'official',applicationWindowVerified:true,
+    applyStart:'2099-09-19T10:00',applyEnd:'2099-09-24T20:00',archiveViewEnd:'2099-09-24T23:59'};
+  const archiveEvent={...show('2099-09-19'),offers:[archiveOffer,...show('2099-09-19').offers]};
+  h.api.clock('2099-09-24','19:59');
+  let archiveModels=h.api.show([archiveEvent],'2099-09-24','CANDY TUNE');
+  assert.strictEqual(archiveModels.length,1,'archive purchase lost its performance card');
+  assert.strictEqual(archiveModels[0].date,'2099-09-19','archive purchase shifted the performance date');
+  assert.strictEqual(archiveModels[0].offers.length,1,'archive purchase revived venue ticket history');
+  assert(h.get('cards').innerHTML.includes(archiveUrl),'archive card lost purchase link');
+  const archiveBands=h.api.groupedApplicationBands(h.api.prepare([archiveEvent]));
+  assert.strictEqual(archiveBands.length,1,'selling archive lost its application band');
+  assert.strictEqual(archiveBands[0].performanceKey,archiveModels[0].key,'archive band does not find its card');
+  h.api.clock('2099-09-24','20:01');
+  assert.strictEqual(h.api.show([archiveEvent],'2099-09-24','CANDY TUNE').length,0,'viewing window extended the purchase window');
+  assert.strictEqual(h.api.groupedApplicationBands(h.api.prepare([archiveEvent])).length,0,'expired archive left an application band');
+  h.api.clock('2099-09-24','19:59');
+  for(const override of [{archiveViewEnd:undefined},{applicationWindowVerified:false},{applicationStatus:'sold_out'}]){
+    const unverified={...archiveEvent,offers:[{...archiveOffer,...override}]};
+    assert.strictEqual(h.api.show([unverified],'2099-09-24','CANDY TUNE').length,0,'historical show was retained without a verified selling archive');
+  }
   console.log('Performance runtime passed: '+expected.length+' upcoming CANDY TUNE dates after prepare/render, snapshot/latest/offline, FC/history/resale and date boundaries');
 }
 main().catch(error=>{console.error(error);process.exitCode=1});

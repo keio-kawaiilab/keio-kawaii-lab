@@ -145,6 +145,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         ppv = next(o for o in event["offers"] if o["ticketType"].startswith("PPV"))
         self.assertEqual(("2026-12-07T17:00", "2026-12-27T20:00"),
                          (ppv["applyStart"], ppv["applyEnd"]))
+        self.assertEqual("2026-12-27T23:59", ppv["archiveViewEnd"])
         self.assertIn("12/27 23:59", ppv["ticketType"])
         self.assertIn("mellow-fan.com/ppv/shiraishimayumi2026", ppv["url"])
         self.assertTrue(any(o["url"] == venue_sale["url"] for o in event["offers"]))

@@ -2836,13 +2836,15 @@ def _attach_shiraishi_birthday_ppv(events: list[dict]) -> int:
     ]
     if not anchors:
         return 0
-    if any(
-        seller in _urls(offer)
-        for row in anchors
-        for offer in [row, *(row.get("offers") or [])]
-        if isinstance(offer, dict)
-    ):
-        return 0
+    archive_view_end = "2026-12-27T23:59"
+    for row in anchors:
+        for offer in [row, *(row.get("offers") or [])]:
+            if not isinstance(offer, dict) or seller not in _urls(offer):
+                continue
+            if offer.get("archiveViewEnd") == archive_view_end:
+                return 0
+            offer["archiveViewEnd"] = archive_view_end
+            return 1
     anchor = anchors[0]
     anchor["offers"] = [*(anchor.get("offers") or []), {
         "sourceRowId": "sweet-shiraishi-birthday-20261208-ppv",
@@ -2850,6 +2852,7 @@ def _attach_shiraishi_birthday_ppv(events: list[dict]) -> int:
         "ticketType": "PPV視聴券（アーカイブ視聴は12/27 23:59まで）",
         "url": seller, "urls": [seller, announcement],
         "applyStart": "2026-12-07T17:00", "applyEnd": "2026-12-27T20:00",
+        "archiveViewEnd": archive_view_end,
         "applicationWindowVerified": True, "applicationWindowSource": seller,
         "deadlineVerified": True, "deadlineSource": seller,
         "sourceType": "official", "primarySource": "official",

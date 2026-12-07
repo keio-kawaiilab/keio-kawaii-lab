@@ -318,6 +318,27 @@ def install_jst_ticket_moments(page: str) -> str:
     return page.replace(MOMENT_LOCAL_JS, MOMENT_JST_JS, 1)
 
 
+def install_archive_purchase_visibility(page: str) -> str:
+    """Let a verified paid archive retain its original performance as a link target."""
+    patch = guard_performance_runtime.replace_once
+    helper = (
+        "function hasArchivePurchase(e){if(!e.archiveViewEnd||!e.applyEnd"
+        "||e.applicationWindowVerified!==true||!providerUrl(e))return false;"
+        "var end=moment(e.applyEnd,true),view=moment(e.archiveViewEnd,true);"
+        "return !!(end&&view&&end<=view&&now<=end&&effectiveBand(e))}"
+    )
+    page = patch(page, "function currentEnough(e){", helper + "function currentEnough(e){")
+    page = patch(
+        page, "if(e.canonicalRuntimeRole)return !(last&&last<today);",
+        "if(e.canonicalRuntimeRole)return !(last&&last<today)||hasArchivePurchase(e);",
+    )
+    page = patch(
+        page, "var od=p(o.date);if(od&&od<today)return;",
+        "var od=p(o.date);if(od&&od<today&&!hasArchivePurchase(e))return;",
+    )
+    return page
+
+
 def main() -> int:
     # This is the final release boundary. Collectors/audits may temporarily work
     # with one row per source, but no source row may change physical performance
@@ -340,6 +361,7 @@ def main() -> int:
     page = install_truthful_status(page)
     page = install_jst_ticket_moments(page)
     page = guard_performance_runtime.transform(page)
+    page = install_archive_purchase_visibility(page)
 
     required = (
         "function performanceTitleKey(e)",
