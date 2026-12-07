@@ -1,0 +1,49 @@
+name: Validate route-only network
+on:
+  pull_request:
+    paths:
+      - route-only.html
+      - route-only-engine.mjs
+      - scripts/build_route_only_patterns.py
+      - scripts/test_route_only.mjs
+      - .github/workflows/route-only.yml
+  push:
+    branches: [route-only-network-v1, main]
+    paths:
+      - route-only.html
+      - route-only-engine.mjs
+      - scripts/build_route_only_patterns.py
+      - scripts/test_route_only.mjs
+      - .github/workflows/route-only.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '30 20 * * 1'
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python scripts/build_route_only_patterns.py
+      - run: node --check route-only-engine.mjs && node scripts/test_route_only.mjs
+      - name: Publish validated pattern snapshot on main only
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          git add data/route-only/patterns.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh verified route-only service patterns'
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated-route-patterns
+          path: data/route-only/patterns.json
