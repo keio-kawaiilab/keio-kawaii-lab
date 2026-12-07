@@ -140,3 +140,26 @@ export function searchRoutes(net,from,to,options={}){
  const minTransfers=Math.min(...candidates.map(r=>r.transfers));const kmValues=candidates.map(r=>r.km).filter(x=>x!==null);const minKm=kmValues.length?Math.min(...kmValues):null;
  return candidates.filter(r=>r.transfers<=minTransfers+2&&(r.km===null||minKm===null||r.km<=minKm*1.6+3)).sort((a,b)=>(a.km??a.legs.reduce((s,l)=>s+l.stops,0))+5*a.transfers-((b.km??b.legs.reduce((s,l)=>s+l.stops,0))+5*b.transfers)).slice(0,5).map(({steps,signature,...r})=>r);
 }
+
+/** Exact OD observations, separate from topology, never infer through-service.
+ * Do not show these candidates for via/exclusion searches or ambiguous station names. */
+export function observedRoutes(net, snapshot, from, to, options={}){
+ if(snapshot?.version!==1||snapshot.source!=='yahoo-transit-third-party'||options.via||(options.exclude||[]).length)return [];
+ const key=s=>typeof s==='string'?s.normalize('NFKC').replace(/[〈(<].*$/,'').replace(/\s+/g,''):'';
+ const groups=[...net.groups.values()].filter(g=>net.member.has(g.id));
+ const unique=id=>{const g=net.groups.get(id);if(!g)return '';const name=key(g.name);return name&&groups.filter(x=>key(x.name)===name).length===1?name:''};
+ const a=unique(from),b=unique(to);if(!a||!b||a===b)return [];
+ const valid=s=>typeof s==='string'&&s.length>0&&s.length<=240&&!/\d{1,2}:\d{2}|\d{1,2}時\d{1,2}分/.test(s);
+ const found=new Map();
+ for(const job of Object.values(snapshot.jobs||{})){
+  if(!Array.isArray(job.pair)||key(job.pair[0])!==a||key(job.pair[1])!==b)continue;
+  for(const r of Object.values(job.observations||{})){
+   if(!Array.isArray(r.legs)||!r.legs.length||r.legs.length>30)continue;
+   if(!r.legs.every(l=>l&&valid(l.from)&&valid(l.to)&&valid(l.line_display)))continue;
+   if(key(r.legs[0].from)!==a||key(r.legs.at(-1).to)!==b)continue;
+   const legs=r.legs.map(l=>({from:l.from,to:l.to,line_display:l.line_display}));
+   found.set(JSON.stringify(legs),{legs,checkedOn:typeof job.checked_on==='string'?job.checked_on:null});
+  }
+ }
+ return [...found.values()].slice(0,10);
+}
