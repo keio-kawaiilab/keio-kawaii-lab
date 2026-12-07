@@ -18,6 +18,9 @@ HIDDEN_POLICY = "<!-- schedule-source-policy: FC先行・アップグレード�
 # The detail renderer must still hide individual performances whose date is already past.
 PAST_OCCURRENCE_RENDERER = "occ(e).forEach(function(o){var k=performanceKey(e,o)"
 CURRENT_OCCURRENCE_RENDERER = "occ(e).forEach(function(o){var od=p(o.date);if(od&&od<today)return;var k=performanceKey(e,o)"
+ARCHIVE_OCCURRENCE_RENDERER = CURRENT_OCCURRENCE_RENDERER.replace(
+    "if(od&&od<today)return;", "if(od&&od<today&&!hasArchivePurchase(e))return;",
+)
 
 # Ordinary physical performances use group + day + verified start time.
 # Release events / large benefit events are one event entity per group + day:
@@ -64,7 +67,7 @@ APPLICATION_BAND_MARKERS = (
 
 
 def ensure_past_performances_hidden(page: str) -> str:
-    if CURRENT_OCCURRENCE_RENDERER in page:
+    if CURRENT_OCCURRENCE_RENDERER in page or ARCHIVE_OCCURRENCE_RENDERER in page:
         return page
     if PAST_OCCURRENCE_RENDERER not in page:
         raise RuntimeError("schedule detail renderer changed; past-performance guard could not be installed")
@@ -173,7 +176,7 @@ def main() -> int:
         if text in page:
             raise RuntimeError(f"user-facing implementation note still present: {text}")
 
-    if CURRENT_OCCURRENCE_RENDERER not in page:
+    if CURRENT_OCCURRENCE_RENDERER not in page and ARCHIVE_OCCURRENCE_RENDERER not in page:
         raise RuntimeError("past-performance guard is missing from schedule detail renderer")
     if not has_visible_title_performance_identity(page) or not has_application_band_identity(page):
         raise RuntimeError("physical performance dedupe is missing from schedule renderer")

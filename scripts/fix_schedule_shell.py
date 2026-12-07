@@ -8,6 +8,11 @@ from pathlib import Path
 import build_schedule_snapshot
 import guard_performance_runtime
 from normalize_special_event_entities import normalize_payload, validate
+from strip_schedule_explanations_core import (
+    ARCHIVE_OCCURRENCE_RENDERER,
+    CURRENT_OCCURRENCE_RENDERER,
+    ensure_past_performances_hidden,
+)
 from special_event_occurrence_details import (
     apply_known_occurrence_corrections,
     expand_occurrence_views,
@@ -333,8 +338,7 @@ def install_archive_purchase_visibility(page: str) -> str:
         "if(e.canonicalRuntimeRole)return !(last&&last<today)||hasArchivePurchase(e);",
     )
     page = patch(
-        page, "var od=p(o.date);if(od&&od<today)return;",
-        "var od=p(o.date);if(od&&od<today&&!hasArchivePurchase(e))return;",
+        ensure_past_performances_hidden(page), CURRENT_OCCURRENCE_RENDERER, ARCHIVE_OCCURRENCE_RENDERER,
     )
     return page
 
