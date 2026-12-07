@@ -119,7 +119,7 @@ body.schedule-preview{--navy:#183b70;--ink:#202b39;--muted:#505c6a;--line:#d7dce
 .schedule-preview .summary{background:none;border-radius:0;color:var(--muted);text-align:left;margin:0;padding:9px 0;font-size:12px}
 .schedule-preview .cards{gap:16px;border-top:0}
 .schedule-preview .card{border:1px solid #bfc8d3;border-left:5px solid var(--gc,var(--navy));border-radius:0;margin:0;padding:20px 18px 22px;background:#fff;box-shadow:none;scroll-margin-top:16px}
-.schedule-preview .card.online-card,.schedule-preview .card.release-card,.schedule-preview .card.benefit-card{background:#fff;background-image:none}
+
 .schedule-preview .card.is-target{outline:2px solid #b68b2d;outline-offset:-2px}
 .schedule-preview .performance-date{background:none;border-radius:0;padding:0;margin:0 0 4px;font-size:13px;color:var(--navy)}
 .schedule-preview .card h3{font-size:18px;margin:3px 0 12px;line-height:1.5;color:#182b49}
@@ -218,7 +218,9 @@ body.schedule-preview::before{background-size:cover;background-position:center c
 }
 
 /* Slightly translucent surfaces; never reduce text, controls or group-color opacity. */
-.schedule-preview .card,.schedule-preview .card.online-card,.schedule-preview .card.release-card,.schedule-preview .card.benefit-card{background-color:rgba(255,255,255,.87);background-image:none}
+.schedule-preview .card{background-color:rgba(255,255,255,.87);background-image:none}
+.schedule-preview .card.online-card{background-image:repeating-linear-gradient(135deg,transparent 0 12px,rgba(34,51,95,.10) 12px 21px)}
+.schedule-preview .card.release-card,.schedule-preview .card.benefit-card{background-image:radial-gradient(circle at 2px 2px,rgba(34,51,95,.13) 0 1.7px,transparent 1.9px);background-size:12px 12px}
 .schedule-preview .card>.performance-date,.schedule-preview .card>h3{background-color:rgba(228,235,244,.58)}
 .schedule-preview .card .ticket-option{background-color:transparent}
 .schedule-preview .card .schedule-weather,.schedule-preview .card .ticket-flow,.schedule-preview .card .special-info{background-color:rgba(231,238,247,.45)}
