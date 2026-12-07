@@ -25,6 +25,8 @@ on:
       - "scripts/sanitize_live_events.py"
       - "scripts/test_sanitize_live_events.py"
       - "scripts/resolve_source_priority.py"
+      - "scripts/enrich_event_metadata.py"
+      - "scripts/test_enrich_event_metadata.py"
       - "scripts/reapply_calendar_observations.py"
       - "scripts/audit_discovery_publication.py"
       - "scripts/audit_public_schedule_coverage.py"
@@ -479,7 +481,7 @@ jobs:
         run: |
           set -euo pipefail
           cd scripts
-          python -m unittest -v test_merge_distributed_schedule_snapshots.py test_sanitize_live_events.py test_reconcile_official_schedule_index.py test_audit_schedule_release_grouped.py test_prepare_release_candidate.py test_apply_known_schedule_corrections.py test_performance_entities.py test_special_event_entities.py test_schedule_scope.py test_audit_official_schedule_coverage.py test_audit_public_schedule_coverage.py test_promoter_general_sale_guard.py test_audit_ticket_sources.py test_build_schedule_snapshot.py test_install_performance_public_view.py
+          python -m unittest -v test_merge_distributed_schedule_snapshots.py test_sanitize_live_events.py test_reconcile_official_schedule_index.py test_audit_schedule_release_grouped.py test_prepare_release_candidate.py test_apply_known_schedule_corrections.py test_performance_entities.py test_enrich_event_metadata.py test_special_event_entities.py test_schedule_scope.py test_audit_official_schedule_coverage.py test_audit_public_schedule_coverage.py test_promoter_general_sale_guard.py test_audit_ticket_sources.py test_build_schedule_snapshot.py test_install_performance_public_view.py
           cd ..
           cp /tmp/calendar-core/official-schedule-index.json data/official-schedule-index.json
           if [ -f /tmp/calendar-core/ticket-history.json ]; then

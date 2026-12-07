@@ -43,6 +43,10 @@ KNOWN_TOUR_FEATURES = [
         "url": "https://cutiestreet.asobisystem.com/feature/autumntour",
     },
 ]
+# These mirrored notices describe the same resale. The artist's public
+# notice routes both FC and non-FC users, unlike a single playguide shortcut.
+CANDY_AUTUMN_RESALE_ARTIST = "https://candytune.asobisystem.com/news/detail/88212"
+CANDY_AUTUMN_RESALE_FC = "https://kawaiilab.asobisystem.com/news/detail/88214"
 PLAYGUIDE_SOURCES = {"pia", "lawson", "eplus"}
 PLAYGUIDE_HOST_HINTS = ("t.pia.jp", "l-tike.com", "eplus.jp")
 
@@ -100,13 +104,24 @@ def normalize_tour_link(event: dict) -> bool:
         return False
 
     previous = ordered_source_urls(event)
-    urls = [feature, *[value for value in previous if value != feature]]
+    primary = feature
+    # Keep tour identity and event-level links intact, but don't make buyers
+    # search the tour hub for an exact, independently verified resale offer.
+    if (
+        event.get("group") == "CANDY TUNE"
+        and "リセール" in str(event.get("ticketType") or "")
+        and event.get("applicationWindowVerified") is True
+        and event.get("applicationWindowSource") in {CANDY_AUTUMN_RESALE_ARTIST, CANDY_AUTUMN_RESALE_FC}
+        and CANDY_AUTUMN_RESALE_ARTIST in previous
+    ):
+        primary = CANDY_AUTUMN_RESALE_ARTIST
+    urls = list(dict.fromkeys([primary, feature, *previous]))
     changed = (
-        event.get("url") != feature
+        event.get("url") != primary
         or event.get("officialTourUrl") != feature
         or list(event.get("urls") or []) != urls
     )
-    event["url"] = feature
+    event["url"] = primary
     event["officialTourUrl"] = feature
     event["urls"] = urls
     return changed

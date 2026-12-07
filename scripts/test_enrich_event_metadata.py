@@ -46,6 +46,29 @@ class EnrichEventMetadataTests(unittest.TestCase):
         self.assertEqual(event["urls"][0], expected)
         self.assertIn("https://candytune.asobisystem.com/news/detail/82537", event["urls"])
 
+    def test_verified_candy_resale_keeps_exact_instructions_and_tour_identity(self):
+        feature = "https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026"
+        resale = e.CANDY_AUTUMN_RESALE_ARTIST
+        fc = e.CANDY_AUTUMN_RESALE_FC
+        event = {
+            "group": "CANDY TUNE", "title": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -",
+            "eventDate": "2026-12-09", "ticketType": "リセール",
+            "url": feature, "urls": [feature, fc, resale],
+            "applyEnd": "2026-12-08T23:59",
+            "applicationWindowVerified": True, "applicationWindowSource": fc,
+        }
+        self.assertTrue(e.normalize_tour_link(event))
+        self.assertEqual(resale, event["url"])
+        self.assertEqual([resale, feature, fc], event["urls"])
+        self.assertEqual(feature, event["officialTourUrl"])
+        self.assertEqual("2026-12-08T23:59", event["applyEnd"])
+        self.assertFalse(e.normalize_tour_link(event))
+        for override in ({"ticketType": "一般発売"}, {"applicationWindowVerified": False},
+                         {"applicationWindowSource": "https://example.invalid/unknown"}):
+            separate = {**event, **override}
+            e.normalize_tour_link(separate)
+            self.assertEqual(feature, separate["url"])
+
     def test_all_known_tours_use_their_feature_pages(self):
         cases = [
             (
