@@ -13,7 +13,7 @@ from fix_missing_application_start_ui import _patch_static_ticket_option
 class GeneralSalesTest(unittest.TestCase):
     def setUp(self):
         self.observations = json.loads(REGISTRY.read_text())['observations']
-        self.raw = [dict(id=r['id']+'-show',group=r['group'],eventDate=r['eventDate'],startTime=r['startTime'],title=r['titleContains'],eventScope='kawaii-lab',ticketType='現在受付なし',venue='東京都 Zepp Shinjuku(TOKYO)' if r['group']=='SWEET STEADY' else '東京都 有明アリーナ') for r in self.observations]
+        self.raw = [dict(id=r['id']+'-show',group=r['group'],eventDate=r['eventDate'],startTime=r['startTime'],title=r['titleContains'],eventScope='kawaii-lab',ticketType='現在受付なし',venue='東京都 Zepp Shinjuku(TOKYO)' if r['group']=='SWEET STEADY' else '東京都 有明アリーナ') for r in self.observations if r.get('eventScope') != 'external']
 
     def test_verified_offers_preserve_performance_count_and_survive_rebuild(self):
         public, _ = build_public_events(self.raw)
@@ -24,11 +24,37 @@ class GeneralSalesTest(unittest.TestCase):
         apply_verified_general_sales(public, self.observations)
         self.assertEqual(once, public)
         for row in self.observations:
+            if row.get('eventScope') == 'external':
+                continue
             matches = [e for e in public if e.get('group') == row['group'] and e.get('eventDate') == row['eventDate'] and e.get('startTime') == row['startTime']]
             self.assertEqual(len(matches), 1)
             offer = next(o for o in matches[0]['offers'] if o.get('sourceRowId') == row['id'])
             self.assertEqual(offer['applyStart'], row['offer']['applyStart'])
             self.assertEqual(offer['applyEnd'], row['offer']['applyEnd'])
+
+    def test_tgc_general_sales_attach_only_to_exact_existing_external_show(self):
+        rows = [r for r in self.observations if r.get('eventScope') == 'external']
+        source = 'https://fruitszipper.asobisystem.com/live_information/detail/47463'
+        performance = dict(group='KAWAII LAB.合同', eventDate='2027-01-09',
+                           startTime='14:00', title='SDGs推進 TGC しずおか 2027',
+                           eventScope='external', url=source, ticketType='現在受付なし')
+        wrong_source = dict(performance, url='https://example.com/unrelated')
+        kawacolle = dict(performance, title='KAWAII LAB. COLLECTION SHIZUOKA 2027',
+                         eventDate='2027-01-10', eventScope='kawaii-lab')
+        events = [performance, wrong_source, kawacolle]
+        apply_verified_general_sales(events, rows)
+        self.assertEqual(performance['entityType'], 'performance')
+        self.assertEqual(performance['eventScope'], 'external')
+        self.assertEqual([o['provider'] for o in performance['offers']],
+                         ['ticket-board', 'd-ticket', 'tgc-card'])
+        for offer in performance['offers']:
+            self.assertEqual(offer['applyStart'], '2026-10-24T10:00')
+            self.assertIsNone(offer['applyEnd'])
+        self.assertNotIn('offers', wrong_source)
+        self.assertNotIn('offers', kawacolle)
+        once = deepcopy(events)
+        apply_verified_general_sales(events, rows)
+        self.assertEqual(events, once)
 
     def test_newer_pia_observation_is_not_overwritten(self):
         public, _ = build_public_events(self.raw)

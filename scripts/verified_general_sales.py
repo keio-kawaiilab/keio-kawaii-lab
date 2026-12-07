@@ -21,10 +21,21 @@ def ticket_key(url):
     return str(url or '')
 
 
+def matches_scope(event, row):
+    if row.get('eventScope') == 'external':
+        # Never convert a similarly named external listing into a ticketed
+        # performance unless it carries the exact group-official schedule URL.
+        source = row.get('officialScheduleUrl')
+        return bool(source and event.get('eventScope') == 'external'
+                    and source in [event.get('url'), event.get('officialScheduleUrl'),
+                                   *(event.get('urls') or [])])
+    return event.get('entityType') == 'performance'
+
+
 def apply_verified_general_sales(events, observations=None):
     observations = observations if observations is not None else json.loads(REGISTRY.read_text())['observations']
     for row in observations:
-        matches = [e for e in events if e.get('entityType') == 'performance'
+        matches = [e for e in events if matches_scope(e, row)
                    and e.get('group') == row['group'] and e.get('eventDate') == row['eventDate']
                    and e.get('startTime') == row['startTime']
                    and row['titleContains'] in str(e.get('eventTitle') or e.get('title') or '')]
@@ -33,6 +44,8 @@ def apply_verified_general_sales(events, observations=None):
         if len(matches) != 1:
             raise ValueError('Ambiguous reviewed general sale: ' + row['id'])
         event = matches[0]
+        if row.get('eventScope') == 'external':
+            event['entityType'] = 'performance'
         offers = event.setdefault('offers', [])
         review = deepcopy(row['offer'])
         review['sourceRowId'] = row['id']

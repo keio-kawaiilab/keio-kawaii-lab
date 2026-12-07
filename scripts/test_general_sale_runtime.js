@@ -7,6 +7,7 @@ const payload = JSON.parse(fs.readFileSync(process.argv[3] || 'data/live-events.
 const snapshot = JSON.parse(page.match(/<script id="snapshot-data"[^>]*>([\s\S]*?)<\/script>/)[1]);
 const inline = [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('function prepare(raw)'));
 const exported = inline.replace(/\}\)\(\);\s*$/, `globalThis.api={prepare,providerId,effectiveBand,performanceModels,renderCards,
+  scope:function(scope){selectedScope=scope},
   show:function(raw,day,group){events=prepare(raw);start=p(day);selected=group;render();return performanceModels(events.filter(e=>match(e,selected)&&scopeMatch(e)))},
   clock:function(value){var s=String(value||'');now=moment(s.indexOf('T')>=0?s:s+'T12:00',false);today=p(s.slice(0,10));initial=today;start=today}};})();`);
 function element() {
@@ -34,7 +35,13 @@ async function main(){
    for(const row of targets){
     const observedMoment=String(row.offer.sourceObservedAt||row.offer.applyStart||'2026-09-14T12:00');
     h.api.clock(observedMoment);
-    const models=h.api.show(raw,'2026-09-14',row.group);
+    if(row.eventScope==='external'){
+      h.api.scope('kawaii-lab');
+      const hosted=h.api.show(raw,row.eventDate,row.group);
+      assert(!hosted.some(m=>m.date===row.eventDate&&m.offers.some(o=>o.url===row.offer.url)), 'external sale leaked into hosted scope '+row.id);
+    }
+    h.api.scope(row.eventScope==='external'?'all':'kawaii-lab');
+    const models=h.api.show(raw,row.eventDate,row.group);
     const matches=models.filter(m=>m.group===row.group&&m.date===row.eventDate&&m.startTime===row.startTime);
     assert.equal(matches.length,1,'exactly one performance '+row.id);
     const sale=matches[0].offers.find(o=>o.url===row.offer.url&&o.applyStart===row.offer.applyStart);
