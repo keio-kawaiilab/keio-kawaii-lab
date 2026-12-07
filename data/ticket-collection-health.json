@@ -1,17 +1,17 @@
 {
   "version": 2,
-  "checkedAt": "2026-12-07T18:32:29+09:00",
-  "status": "attention",
+  "checkedAt": "2026-12-07T19:30:51+09:00",
+  "status": "degraded",
   "safeForTicketFlowPublication": false,
-  "historyEntries": 4710,
+  "historyEntries": 4711,
   "historyNeverShrank": true,
   "officialNewsPagesPerSource": 15,
   "officialCandidateCounts": {
     "MORE STAR": 123,
     "SWEET STEADY": 152,
-    "CANDY TUNE": 153,
     "KAWAII LAB. FC": 151,
     "CUTIE STREET": 154,
+    "CANDY TUNE": 153,
     "FRUITS ZIPPER": 156
   },
   "officialCollectorPendingReviewCount": 25,
@@ -43,14 +43,16 @@
     "https://sweetsteady.asobisystem.com/news/detail/96077"
   ],
   "officialCollectorFailures": [],
-  "playguideFailures": [],
+  "playguideFailures": [
+    "eplus/CUTIE STREET: HTTPError: 503 Server Error: Service Unavailable for url: https://eplus.jp/sf/detail/4401630001"
+  ],
   "sourceChecks": {
     "eplus:CANDY TUNE": {
       "url": "https://eplus.jp/sf/word/0000157138",
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "eplus:CUTIE STREET": {
@@ -58,7 +60,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "eplus:FRUITS ZIPPER": {
@@ -66,7 +68,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "eplus:MORE STAR": {
@@ -74,7 +76,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "eplus:SWEET STEADY": {
@@ -82,7 +84,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "group-official:CANDY TUNE:news": {
@@ -90,7 +92,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "group-official:CANDY TUNE:schedule": {
@@ -98,7 +100,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "group-official:CUTIE STREET:news": {
@@ -106,7 +108,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "group-official:CUTIE STREET:schedule": {
@@ -114,7 +116,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "group-official:FRUITS ZIPPER:news": {
@@ -122,7 +124,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "group-official:FRUITS ZIPPER:schedule": {
@@ -130,7 +132,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "group-official:MORE STAR:news": {
@@ -138,7 +140,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "group-official:MORE STAR:schedule": {
@@ -146,7 +148,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "group-official:SWEET STEADY:news": {
@@ -154,7 +156,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "group-official:SWEET STEADY:schedule": {
@@ -162,7 +164,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "kawaii-lab-fc:news": {
@@ -170,7 +172,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "lawson:CANDY TUNE": {
@@ -178,7 +180,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "lawson:CUTIE STREET": {
@@ -186,7 +188,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "lawson:FRUITS ZIPPER": {
@@ -194,7 +196,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "lawson:MORE STAR": {
@@ -202,7 +204,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "lawson:SWEET STEADY": {
@@ -210,7 +212,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2026-12-07T18:32:29+09:00",
+      "lastSuccessAt": "2026-12-07T19:30:51+09:00",
       "consecutiveFailures": 0
     },
     "pia:CANDY TUNE": {
@@ -219,7 +221,7 @@
       "httpStatus": null,
       "message": "HTTPError: 403 Client Error: Forbidden for url: https://t.pia.jp/pia/artist/artists.do?artistsCd=N1260021",
       "lastSuccessAt": "2026-12-07T18:17:44+09:00",
-      "consecutiveFailures": 1
+      "consecutiveFailures": 2
     },
     "pia:CUTIE STREET": {
       "url": "https://t.pia.jp/pia/artist/artists.do?artistsCd=O7260002",
@@ -227,7 +229,7 @@
       "httpStatus": null,
       "message": "HTTPError: 403 Client Error: Forbidden for url: https://t.pia.jp/pia/artist/artists.do?artistsCd=O7260002",
       "lastSuccessAt": "2026-12-07T18:17:44+09:00",
-      "consecutiveFailures": 1
+      "consecutiveFailures": 2
     },
     "pia:FRUITS ZIPPER": {
       "url": "https://t.pia.jp/pia/artist/artists.do?artistsCd=M4140001",
@@ -235,7 +237,7 @@
       "httpStatus": null,
       "message": "HTTPError: 403 Client Error: Forbidden for url: https://t.pia.jp/pia/artist/artists.do?artistsCd=M4140001",
       "lastSuccessAt": "2026-12-07T18:17:44+09:00",
-      "consecutiveFailures": 1
+      "consecutiveFailures": 2
     },
     "pia:MORE STAR": {
       "url": "https://t.pia.jp/pia/artist/artists.do?artistsCd=PC180040",
@@ -243,7 +245,7 @@
       "httpStatus": null,
       "message": "HTTPError: 403 Client Error: Forbidden for url: https://t.pia.jp/pia/artist/artists.do?artistsCd=PC180040",
       "lastSuccessAt": "2026-12-07T18:17:44+09:00",
-      "consecutiveFailures": 1
+      "consecutiveFailures": 2
     },
     "pia:SWEET STEADY": {
       "url": "https://t.pia.jp/pia/artist/artists.do?artistsCd=O1150071",
@@ -251,11 +253,11 @@
       "httpStatus": null,
       "message": "HTTPError: 403 Client Error: Forbidden for url: https://t.pia.jp/pia/artist/artists.do?artistsCd=O1150071",
       "lastSuccessAt": "2026-12-07T18:17:44+09:00",
-      "consecutiveFailures": 1
+      "consecutiveFailures": 2
     }
   },
   "sourceFailureCount": 5,
-  "hardSourceFailureCount": 0,
+  "hardSourceFailureCount": 5,
   "suddenCandidateDrops": [],
   "currentActivePlayguideRows": 17,
   "activePlayguideRowsBySource": {
@@ -276,33 +278,6 @@
       "ticketType": "一般発売",
       "applyEnd": "2026-12-07T23:59",
       "url": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2638738&rlsCd=002",
-      "sourceStale": true
-    },
-    {
-      "provider": "pia",
-      "group": "MORE STAR",
-      "eventDate": "2026-12-14",
-      "ticketType": "一般発売",
-      "applyEnd": "2026-12-13T23:59",
-      "url": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643345&rlsCd=001",
-      "sourceStale": true
-    },
-    {
-      "provider": "pia",
-      "group": "FRUITS ZIPPER",
-      "eventDate": "2027-01-23",
-      "ticketType": "最終先行",
-      "applyEnd": "2026-12-22T01:00",
-      "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46654",
-      "sourceStale": true
-    },
-    {
-      "provider": "pia",
-      "group": "FRUITS ZIPPER",
-      "eventDate": "2027-01-30",
-      "ticketType": "プレリザーブ",
-      "applyEnd": "2026-12-17T23:59",
-      "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=44981",
       "sourceStale": true
     }
   ],
@@ -340,10 +315,12 @@
   "deepLinkRateLimits": [],
   "deepLinkRateLimitCount": 0,
   "deepLinkDeferredCount": 0,
-  "errors": [],
+  "errors": [
+    "5 source endpoint(s) failed at least twice consecutively",
+    "playguide collector reported 1 failure(s)"
+  ],
   "warnings": [
-    "5 source endpoint(s) failed this audit for the first time",
     "25 official ticket article(s) still require safe performance mapping",
-    "4 active Pia row(s) were retained after a scrape miss"
+    "1 active Pia row(s) were retained after a scrape miss"
   ]
 }
