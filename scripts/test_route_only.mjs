@@ -21,5 +21,10 @@ assert.ok(patterns.audit.throughPatterns>0);
 g=makeNetwork(sources,patterns.patterns);
 const pick=(name,line)=>[...g.groups.values()].find(x=>x.name===name&&[...x.lines].some(l=>l.includes(line)))?.id;
 const cases=[['八潮','MIR','日吉','Tokyu.Toyoko'],['新宿','JR-East','東京','JR-East'],['和光市','TokyoMetro','横浜','Tokyu.Toyoko']];
-for(const [a,al,b,bl] of cases){const from=pick(a,al),to=pick(b,bl);assert.ok(from&&to,'stations missing: '+a+' '+b);const routes=searchRoutes(g,from,to);assert.ok(routes.length,'no route: '+a+' '+b);assert.ok(routes[0].transfers<=3,'too many transfers: '+a+' '+b);console.log(JSON.stringify({from:a,to:b,routes:routes.map(r=>({transfers:r.transfers,legs:r.legs.map(l=>[l.from,l.lineName,l.to,l.through])}))}));}
+for(const [a,al,b,bl] of cases){const from=pick(a,al),to=pick(b,bl);assert.ok(from&&to,'stations missing: '+a+' '+b);const routes=searchRoutes(g,from,to);assert.ok(routes.length,'no route: '+a+' '+b);assert.ok(routes[0].transfers<=3,'too many transfers: '+a+' '+b);if(a==='和光市')assert.ok(routes.some(r=>r.transfers===0),'missing direct service Wako to Yokohama');console.log(JSON.stringify({from:a,to:b,routes:routes.map(r=>({transfers:r.transfers,legs:r.legs.map(l=>[l.from,l.lineName,l.to,l.through])}))}));}
 console.log(JSON.stringify({groups:g.member.size,lines:g.lines.size,patterns:patterns.audit}));
+
+for(const [a,al,b,bl] of [['横浜','Tokyu.Toyoko','和光市','TokyoMetro.Fukutoshin'],['中央林間','Tokyu.DenEnToshi','押上','TokyoMetro.Hanzomon']]){
+ const findStation=(name,line)=>[...g.groups.values()].find(x=>x.name.replace(/[〈（(].*$/,'')===name&&[...x.lines].some(l=>l.includes(line)))?.id;
+ const from=findStation(a,al),to=findStation(b,bl);assert.ok(from&&to);const routes=searchRoutes(g,from,to);assert.ok(routes.some(r=>r.transfers===0),a+' to '+b+' must include direct option');
+}
