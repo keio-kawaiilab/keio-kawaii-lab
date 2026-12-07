@@ -1,0 +1,73 @@
+// Route-only topology; no scheduled times or fares.
+export function makeNetwork(sources, patterns=[]){
+  const stations=new Map(),lines=new Map(), nodes=new Map(), adj=new Map(), member=new Map(), groups=new Map();
+  const array=v=>Array.isArray(v)?v:v?[v]:[];
+  const name=(o,k)=>o[k]?.ja||o['dc:title']||'';
+  const pair=(a,b)=>JSON.stringify([a,b]);
+  const dist=(a,b)=>{if(!a||!b||!Number.isFinite(a.lat)||!Number.isFinite(b.lat)||!Number.isFinite(a.lon)||!Number.isFinite(b.lon))return null;const q=Math.PI/180,dlat=(b.lat-a.lat)*q,dlon=(b.lon-a.lon)*q;return 6371*2*Math.asin(Math.min(1,Math.sqrt(Math.sin(dlat/2)**2+Math.cos(a.lat*q)*Math.cos(b.lat*q)*Math.sin(dlon/2)**2)))};
+  for(const [op,source] of Object.entries(sources)){
+    for(const s of source.Station||[]){const id=s['owl:sameAs'];if(id)stations.set(id,{id,name:name(s,'odpt:stationTitle'),lat:s['geo:lat'],lon:s['geo:long'],links:array(s['odpt:connectingStation']),lineLinks:array(s['odpt:connectingRailway'])});}
+    for(const r of source.Railway||[]){const id=r['owl:sameAs'];if(!id)continue;const rows=(r['odpt:stationOrder']||[]).slice().sort((a,b)=>a['odpt:index']-b['odpt:index']);for(const s of rows){const sid=s['odpt:station'];if(sid&&!stations.has(sid))stations.set(sid,{id:sid,name:name(s,'odpt:stationTitle'),links:[],lineLinks:[]})}
+      lines.set(id,{id,name:name(r,'odpt:railwayTitle')||id,op,color:r['odpt:color'],order:rows.map(s=>s['odpt:station']).filter(s=>stations.has(s))});}
+  }
+  const parent=new Map([...stations.keys()].map(s=>[s,s]));
+  function find(x){while(parent.get(x)!==x){parent.set(x,parent.get(parent.get(x)));x=parent.get(x)}return x}
+  function join(a,b){if(parent.has(a)&&parent.has(b)&&find(a)!==find(b))parent.set(find(b),find(a))}
+  const transfers=[];
+  for(const s of stations.values()){
+    for(const b of s.links){if(!stations.has(b)||b===s.id)continue;transfers.push([s.id,b]);if(s.name===stations.get(b).name)join(s.id,b)}
+    for(const l of s.lineLinks){const line=lines.get(l);if(!line)continue;const candidates=line.order.filter(b=>stations.get(b)?.name===s.name&&b!==s.id&&dist(s,stations.get(b))!==null&&dist(s,stations.get(b))<=0.55);if(candidates.length===1){transfers.push([s.id,candidates[0]]);join(s.id,candidates[0])}}
+  }
+  // Explicit station-complex transfer references, not nationwide same-name guessing.
+  const complexes=[['北千住',['MIR.TsukubaExpress','TokyoMetro.Hibiya','TokyoMetro.Chiyoda','Tobu.Isesaki','JR-East.JobanRapid','JR-East.JobanLocal']],['秋葉原',['MIR.TsukubaExpress','TokyoMetro.Hibiya','JR-East.Yamanote','JR-East.KeihinTohokuNegishi','JR-East.ChuoSobuLocal']],['南千住',['MIR.TsukubaExpress','TokyoMetro.Hibiya','JR-East.JobanRapid']],['中目黒',['TokyoMetro.Hibiya','Tokyu.Toyoko']],['日吉',['Tokyu.Toyoko','Tokyu.Meguro','Tokyu.TokyuShinYokohama','YokohamaMunicipal.Green']],['横浜',['Tokyu.Toyoko','YokohamaMinatomirai.Minatomirai','JR-East.Tokaido','JR-East.Yokosuka','JR-East.KeihinTohokuNegishi','Keikyu.Main','Sotetsu.Main','YokohamaMunicipal.Blue']]];
+  for(const [n,ids] of complexes){const members=[...lines.values()].filter(l=>ids.some(id=>l.id.endsWith(':'+id))).flatMap(l=>l.order.filter(s=>stations.get(s).name===n));for(const a of members)for(const b of members){join(a,b)}}
+  for(const s of stations.values()){const g=find(s.id);if(!groups.has(g))groups.set(g,{id:g,name:s.name,stations:[],lines:new Set()});groups.get(g).stations.push(s.id);}
+  const edge=(a,b,e)=>{if(a===b)return;adj.get(a).push({to:b,...e})};
+  const addNode=(id,station,line,service)=>{if(nodes.has(id))return;nodes.set(id,{id,station,line,service,group:find(station)});adj.set(id,[]);const g=find(station);if(!member.has(g))member.set(g,[]);member.get(g).push(id);groups.get(g).lines.add(line)};
+  function addPattern(id,stops,verified){
+    const ids=[];for(let i=0;i<stops.length;i++){const [s,l]=stops[i];if(!stations.has(s)||!lines.has(l))return;ids.push(pair(id,i))}
+    for(let i=0;i<stops.length;i++){const [s,l]=stops[i];addNode(ids[i],s,l,id)}
+    for(let i=1;i<stops.length;i++){const [a,la]=stops[i-1],[b,lb]=stops[i];const km=dist(stations.get(a),stations.get(b));edge(ids[i-1],ids[i],{kind:la===lb?'ride':'through',km:km===null?null:Math.max(km,0.02),verified});}
+  }
+  // Fallback line connectivity does not claim an actual through service or specific train.
+  for(const l of lines.values()){const stops=l.order.map(s=>[s,l.id]);if(stops.length<2)continue;addPattern('line:'+l.id+':forward',stops,false);addPattern('line:'+l.id+':reverse',stops.slice().reverse(),false)}
+  for(const p of patterns){if(p.id&&Array.isArray(p.stops)&&p.stops.length>1)addPattern('verified:'+p.id,p.stops,true)}
+  // One transfer via a station hub; origin/destination connect directly to platforms.
+  for(const [g,ms] of member){const hub='hub:'+g;nodes.set(hub,{id:hub,group:g,hub:true});adj.set(hub,[]);for(const n of ms){edge(n,hub,{kind:'alight',km:0});edge(hub,n,{kind:'board',km:0})}}
+  for(const [a,b] of transfers){const ga=find(a),gb=find(b);if(ga===gb||!member.has(ga)||!member.has(gb))continue;const km=dist(stations.get(a),stations.get(b));edge('hub:'+ga,'hub:'+gb,{kind:'walk',km});edge('hub:'+gb,'hub:'+ga,{kind:'walk',km})}
+  return {stations,lines,nodes,adj,member,groups};
+}
+export function searchRoutes(net,from,to,options={}){
+ const {nodes,adj,member,groups,stations,lines}=net;if(from===to||!member.has(from)||!member.has(to))return [];
+ const modes=['balanced','transfers','distance'],exclude=new Set(options.exclude||[]);
+ function shortest(mode,banned=new Set(),via=null){
+   const weights=e=>e.kind==='board'?(mode==='transfers'?100000:mode==='distance'?0.01:5):e.kind==='alight'?0.00001:(e.km??1)+(e.kind==='walk'?0.25:0.0001);
+   const heap=[],d=new Map(),prev=new Map();
+   function push(x){let i=heap.length;heap.push(x);while(i){let p=(i-1)>>1;if(heap[p][0]<=x[0])break;heap[i]=heap[p];i=p;heap[i]=x}}
+   function pop(){let r=heap[0],x=heap.pop();if(heap.length){let i=0;heap[0]=x;while(true){let j=i*2+1;if(j>=heap.length)break;if(j+1<heap.length&&heap[j+1][0]<heap[j][0])j++;if(heap[i][0]<=heap[j][0])break;[heap[i],heap[j]]=[heap[j],heap[i]];i=j}}return r}
+   const goals=new Set(member.get(to));let dest=null;
+   for(const n of member.get(from)){if(exclude.has(nodes.get(n).line))continue;const state=JSON.stringify([n,!via||from===via]);d.set(state,0);push([0,state])}
+   while(heap.length){const [cost,state]=pop();if(cost!==d.get(state))continue;const [u,passed]=JSON.parse(state);if(goals.has(u)&&passed){dest=state;break}
+      for(const e of adj.get(u)||[]){const v=nodes.get(e.to);if(exclude.has(v.line)||banned.has(JSON.stringify([u,e.to])))continue;const ns=JSON.stringify([e.to,passed||v.group===via]);const nc=cost+weights(e);if(nc<(d.get(ns)??Infinity)){d.set(ns,nc);prev.set(ns,{state,from:u,edge:e});push([nc,ns])}}
+   }
+   if(!dest)return null;const steps=[];for(let p=dest;prev.has(p);){const q=prev.get(p);steps.push(q);p=q.state}steps.reverse();
+   const legs=[];let km=0,unknown=false,transfers=0,walks=[],last=null,visited=new Set([from]);let rideCount=0;
+   for(const s of steps){const a=nodes.get(s.from),b=nodes.get(s.edge.to),e=s.edge;
+     if(e.kind==='board'){transfers++;last=null;continue}if(e.kind==='alight'){last=null;continue}
+     if(e.kind==='walk'){walks.push({from:groups.get(a.group).name,to:groups.get(b.group).name});last=null;continue}
+     if(a.group!==b.group){if(visited.has(b.group))return null;visited.add(b.group)}
+     rideCount++;if(e.km===null)unknown=true;else km+=e.km;
+     const line=lines.get(b.line),origin=stations.get(a.station)?.name,destination=stations.get(b.station)?.name;
+     if(last&&last.line===b.line&&last.service===b.service){last.to=destination;last.toId=b.station;last.stops++}
+     else{last={line:b.line,lineName:line.name,operator:line.op,color:line.color,service:b.service,from:origin,to:destination,fromId:a.station,toId:b.station,stops:1,through:e.kind==='through',verified:e.verified};legs.push(last)}
+   }
+   if(!rideCount)return null;
+   const signature=JSON.stringify([legs.map(l=>[l.line,l.fromId,l.toId,l.through]),walks]);
+   return {mode,legs,transfers,walks,km:unknown?null:km,signature,steps};
+ }
+ const out=new Map(),base=[];
+ for(const m of modes){const r=shortest(m,new Set(),options.via);if(r){base.push(r);if(!out.has(r.signature))out.set(r.signature,r)}}
+ // Alternative searches omit a single edge from a baseline path; not exhaustive k-shortest.
+ for(const r of base.slice(0,1)){const candidates=r.steps.filter(s=>s.edge.kind==='board'||s.edge.kind==='ride'||s.edge.kind==='through');const stride=Math.max(1,Math.ceil(candidates.length/18));for(let i=0;i<candidates.length&&out.size<8;i+=stride){const s=candidates[i];const alt=shortest('balanced',new Set([JSON.stringify([s.from,s.edge.to])]),options.via);if(alt&&!out.has(alt.signature))out.set(alt.signature,alt)}}
+ return [...out.values()].slice(0,5).map(({steps,signature,...r})=>r);
+}
