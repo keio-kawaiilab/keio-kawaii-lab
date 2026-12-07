@@ -19,7 +19,7 @@ on:
   schedule:
     - cron: '30 20 * * 1'
 permissions:
-  contents: read
+  contents: write
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -34,6 +34,15 @@ jobs:
           node-version: '22'
       - run: python scripts/build_route_only_patterns.py
       - run: node --check route-only-engine.mjs && node scripts/test_route_only.mjs
+      - name: Publish validated pattern snapshot on main only
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          git add data/route-only/patterns.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh verified route-only service patterns'
+          git push origin HEAD:main
       - uses: actions/upload-artifact@v4
         with:
           name: validated-route-patterns
