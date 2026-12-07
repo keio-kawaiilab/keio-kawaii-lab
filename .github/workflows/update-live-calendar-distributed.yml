@@ -591,6 +591,8 @@ jobs:
               git reset --hard origin/main
               cp data/live-events.json /tmp/calendar-latest-main.json
               python scripts/reapply_calendar_observations.py --base /tmp/calendar-base --collected /tmp/calendar-collected
+              # Replay offer-link normalization as on the first merge.
+              python scripts/enrich_event_metadata.py
               # Reapply reviewed corrections after resetting to a newer main.
               # Otherwise a concurrent publication can restore collected rows
               # without their verified offer detail, and the audit records a
