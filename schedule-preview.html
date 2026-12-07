@@ -208,19 +208,19 @@ body.schedule-preview{--navy:#183b70;--ink:#202b39;--muted:#505c6a;--line:#d7dce
 .schedule-preview .card>h3{margin:0 -10px 12px;padding:4px 10px 12px}
 }
 
-/* Yokohama waterfront: decorative line art only in a reserved heading column. */
-body.schedule-preview{--bg:#eef5fa;background:#eef5fa}
+/* Yokohama waterfront: a visible, separate illustration area, never behind text. */
+body.schedule-preview{--bg:#e1edf7;background:#e1edf7}
 .schedule-preview .head{background:#fff;border-bottom-color:#c8d9e7}
-.schedule-preview .page-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);grid-template-rows:auto auto;column-gap:18px;row-gap:4px;align-items:center}
+.schedule-preview .page-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,250px);grid-template-rows:auto auto;column-gap:18px;row-gap:4px;align-items:center}
 .schedule-preview .page-heading h1{grid-column:1;grid-row:1;align-self:end}
 .schedule-preview .page-heading p{grid-column:1;grid-row:2;align-self:start}
-.schedule-preview .yokohama-skyline{grid-column:2;grid-row:1/3;width:100%;height:auto;display:block;color:#829eb8;pointer-events:none;align-self:end}
+.schedule-preview .yokohama-skyline{grid-column:2;grid-row:1/3;width:100%;height:auto;display:block;color:#47769b;pointer-events:none;align-self:end;stroke-width:1.8}
 .schedule-preview .cards{background:#e1edf5}
 .schedule-preview .filters{background:#fff}
 @media(max-width:620px){
-.schedule-preview .page-heading{grid-template-columns:minmax(0,1fr) minmax(0,31%);column-gap:8px;row-gap:4px}
-.schedule-preview .page-heading p{margin-top:0}
-.schedule-preview .yokohama-skyline{max-width:150px;justify-self:end}
+.schedule-preview .page-heading{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:0;row-gap:4px;padding-bottom:5px}
+.schedule-preview .page-heading p{grid-column:1;grid-row:2;margin-top:0}
+.schedule-preview .yokohama-skyline{grid-column:1;grid-row:3;width:min(100%,250px);height:auto;justify-self:end;margin-top:3px}
 }
 @media(max-width:360px){
 .schedule-preview .page-heading h1{font-size:22px}
