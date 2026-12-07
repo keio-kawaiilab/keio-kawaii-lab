@@ -41,6 +41,30 @@ class ScheduleSnapshotTests(unittest.TestCase):
         card = b.build_card(event, datetime(2026, 12, 2, 18, 0, tzinfo=b.JST))
         self.assertIn("<b>配信日時</b>2026/12/7 ／ 開始 18:00", card)
 
+    def test_snapshot_keeps_only_paid_archive_purchase_after_performance(self):
+        archive = {
+            "ticketType": "PPV視聴券", "url": "https://example.com/ppv",
+            "applyStart": "2026-12-07T17:00", "applyEnd": "2026-12-27T20:00",
+            "archiveViewEnd": "2026-12-27T23:59", "applicationWindowVerified": True,
+        }
+        venue = {"ticketType": "会場チケット", "url": "https://example.com/venue"}
+        event = {"eventDate": "2026-12-08", "entityType": "performance",
+                 "group": "SWEET STEADY", "title": "生誕祭", "offers": [venue, archive]}
+        during = datetime(2026, 12, 27, 19, 59, tzinfo=b.JST)
+        after = datetime(2026, 12, 27, 20, 1, tzinfo=b.JST)
+        self.assertTrue(b.visible_event(event, during.date(), during))
+        self.assertEqual([(archive, "受付中")], b.current_offer_rows(event, during))
+        card = b.build_card(event, during)
+        self.assertIn("2026/12/8", card)
+        self.assertIn(archive["url"], card)
+        self.assertNotIn(venue["url"], card)
+        self.assertFalse(b.visible_event(event, after.date(), after))
+        self.assertEqual([], b.current_offer_rows(event, after))
+        for changed in ({"applicationWindowVerified": False},
+                        {"applicationStatus": "sold_out"}, {"archiveViewEnd": None}):
+            unverified = dict(event, offers=[venue, {**archive, **changed}])
+            self.assertFalse(b.visible_event(unverified, during.date(), during))
+
     def test_special_with_archived_windows_keeps_published_participation_details(self):
         event = {
             "group": "CUTIE STREET", "title": "大特典会", "eventDate": "2026-12-06",

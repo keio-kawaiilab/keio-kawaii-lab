@@ -237,19 +237,35 @@ def source_url(event: dict) -> str:
     return values[0] if values else ""
 
 
+def last_event_day(event: dict):
+    dates = [day for value in event_dates(event) if (day := parse_day(value))]
+    return max(dates, default=parse_day(event.get("eventEndDate") or event.get("eventDate")))
+
+
+def has_archive_purchase(offer: dict, now) -> bool:
+    if offer.get("applicationWindowVerified") is not True or not urls(offer):
+        return False
+    if str(offer.get("applicationStatus") or "").lower() in {"sold_out", "ended", "closed"}:
+        return False
+    start = parse_moment(offer.get("applyStart"))
+    end = parse_moment(offer.get("applyEnd"), end_of_day=True)
+    view_end = parse_moment(offer.get("archiveViewEnd"), end_of_day=True)
+    return bool(start and end and view_end and start <= end and now <= end <= view_end)
+
+
 def visible_event(event: dict, today, now=None) -> bool:
     # The Pia+FC suppression is a raw-row guard. A canonical performance can
     # aggregate official/FC and playguide provenance into one physical show;
     # hiding that entity would remove the performance itself from the calendar.
     if event.get("entityType") != "performance" and is_pia(event) and official_only(event):
         return False
-    dates = [parse_day(value) for value in event_dates(event)]
-    dates = [value for value in dates if value]
-    last = max(dates) if dates else parse_day(event.get("eventEndDate") or event.get("eventDate"))
+    last = last_event_day(event)
     deadline = parse_day(event.get("applyEnd"))
     deadline_moment = parse_moment(event.get("applyEnd"), end_of_day=True)
     if last and last < today and (not deadline or deadline < today):
-        return False
+        checked = now or datetime.combine(today, datetime.min.time(), tzinfo=JST)
+        return any(isinstance(offer, dict) and has_archive_purchase(offer, checked)
+                   for offer in event.get("offers") or [])
     if is_pia(event) and event.get("ticketType") != "現在受付なし" and (
         (deadline and deadline < today) or (now and deadline_moment and deadline_moment < now)
     ):
@@ -260,9 +276,13 @@ def visible_event(event: dict, today, now=None) -> bool:
 def current_offer_rows(event: dict, now=None) -> list[tuple[dict, str]]:
     now = now or datetime.now(JST)
     result: list[tuple[dict, str]] = []
-    for raw in event.get("offers") or []:
-        if not isinstance(raw, dict):
-            continue
+    last = last_event_day(event)
+    offers = [offer for offer in event.get("offers") or [] if isinstance(offer, dict)]
+    if last and last < now.date() and any(offer.get("archiveViewEnd") for offer in offers):
+        # The past performance is retained as the purchase destination, not as
+        # an advertisement for venue admission or other historical offers.
+        offers = [offer for offer in offers if has_archive_purchase(offer, now)]
+    for raw in offers:
         offer = dict(raw)
         if str(offer.get("applicationStatus") or "").lower() in {"sold_out", "ended", "closed"}:
             continue
