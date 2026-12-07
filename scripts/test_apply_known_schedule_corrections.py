@@ -26,6 +26,7 @@ from apply_known_schedule_corrections import (
     MORE_STAR_DREAMY_ONLINE_SCHEDULE,
     MORE_STAR_DREAMY_ONLINE_TITLE,
     MORE_STAR_DREAMY_RESCHEDULE_NOTICE,
+    MORE_STAR_DREAMY_BROADCAST_NOTICE,
     MORE_STAR_PACIFICO_HMV,
     MORE_STAR_PACIFICO_NEWS,
     MORE_STAR_PACIFICO_SCHEDULE,
@@ -1703,7 +1704,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertIn("村川緋杏・桐原美月", rescheduled["title"])
         self.assertEqual(1, report["candyOnlineRescheduleUpserted"])
 
-        makeup = [row for row in corrected if row.get("url") == MORE_STAR_DREAMY_RESCHEDULE_NOTICE]
+        makeup = [row for row in corrected if row.get("url") == MORE_STAR_DREAMY_BROADCAST_NOTICE]
         self.assertEqual(1, len(makeup))
         row = makeup[0]
         self.assertEqual(("MORE STAR", "2026-12-07", "14:00", "オンライン"),
@@ -1713,9 +1714,13 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                          (row["applicationStatus"], row["applicationDisplayMode"]))
         self.assertNotIn("applyStart", row)
         self.assertNotIn("applyEnd", row)
-        self.assertEqual([MORE_STAR_DREAMY_RESCHEDULE_NOTICE], row["urls"])
+        self.assertEqual([MORE_STAR_DREAMY_BROADCAST_NOTICE], row["urls"])
         self.assertEqual(1, report["moreStarDreamyRescheduleUpserted"])
-        old_row = {**row, "urls": [MORE_STAR_DREAMY_RESCHEDULE_NOTICE, MORE_STAR_DREAMY_ONLINE_SCHEDULE]}
+        old_row = {
+            **row,
+            "url": MORE_STAR_DREAMY_RESCHEDULE_NOTICE,
+            "urls": [MORE_STAR_DREAMY_RESCHEDULE_NOTICE, MORE_STAR_DREAMY_ONLINE_SCHEDULE],
+        }
         repaired, _ = apply_known_corrections([old_row])
         self.assertEqual([row], repaired)
 

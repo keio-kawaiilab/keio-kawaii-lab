@@ -55,6 +55,7 @@ MORE_STAR_DREAMY_ONLINE_TITLE = "☀️Dreamy衣装💫 オンライン特典会
 MORE_STAR_DREAMY_RESCHEDULE_ID = "known-more-star-dreamy-reschedule-20261207"
 MORE_STAR_DREAMY_RESCHEDULE_DAY = "2026-12-07"
 MORE_STAR_DREAMY_RESCHEDULE_NOTICE = "https://x.com/MORE_STAR_/status/2129201379101250019"
+MORE_STAR_DREAMY_BROADCAST_NOTICE = "https://x.com/MORE_STAR_/status/2129805827297132786"
 FRUITS_ROLLING_TICKET_SUMMARY = "https://fruitszipper.asobisystem.com/news/detail/43696"
 FRUITS_STADIUM_SCHEDULE_URLS = {
     "https://fruitszipper.asobisystem.com/live_information/detail/47569",
@@ -2972,12 +2973,12 @@ def apply_known_corrections(
         if current != event:
             report["cutieUpgradeReceptionFixed"] += 1
         # Do not offer the November show page as the source for the December
-        # makeup stream. The UI otherwise prefers it over the actual announcement.
+        # makeup stream. The artist's launch post links to the exact broadcast.
         if current.get("id") == MORE_STAR_DREAMY_RESCHEDULE_ID:
             current = {
                 **current,
-                "url": MORE_STAR_DREAMY_RESCHEDULE_NOTICE,
-                "urls": [MORE_STAR_DREAMY_RESCHEDULE_NOTICE],
+                "url": MORE_STAR_DREAMY_BROADCAST_NOTICE,
+                "urls": [MORE_STAR_DREAMY_BROADCAST_NOTICE],
             }
         before_dreamy_title = current
         current = _repair_more_star_dreamy_online_title(current)
@@ -3276,7 +3277,7 @@ def apply_known_corrections(
         event.get("group") == "MORE STAR"
         and _day(event) == MORE_STAR_DREAMY_RESCHEDULE_DAY
         and (
-            MORE_STAR_DREAMY_RESCHEDULE_NOTICE in _urls(event)
+            bool({MORE_STAR_DREAMY_RESCHEDULE_NOTICE, MORE_STAR_DREAMY_BROADCAST_NOTICE} & set(_urls(event)))
             or (
                 "森田あみ" in str(event.get("eventTitle") or event.get("title") or "")
                 and "振替" in str(event.get("eventTitle") or event.get("title") or "")
@@ -3300,8 +3301,8 @@ def apply_known_corrections(
             "ticketType": "振替配信（新規受付なし）",
             "applicationStatus": "none",
             "applicationDisplayMode": "schedule-only",
-            "url": MORE_STAR_DREAMY_RESCHEDULE_NOTICE,
-            "urls": [MORE_STAR_DREAMY_RESCHEDULE_NOTICE],
+            "url": MORE_STAR_DREAMY_BROADCAST_NOTICE,
+            "urls": [MORE_STAR_DREAMY_BROADCAST_NOTICE],
             "primarySource": "official",
             "sourceType": "official",
             "sourceChannel": "known-official-correction",
