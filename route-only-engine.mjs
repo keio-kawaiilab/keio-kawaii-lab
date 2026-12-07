@@ -21,6 +21,7 @@ export function makeNetwork(sources, patterns=[]){
   // Explicit station-complex transfer references, not nationwide same-name guessing.
   const complexes=[['北千住',['MIR.TsukubaExpress','TokyoMetro.Hibiya','TokyoMetro.Chiyoda','Tobu.Isesaki','JR-East.JobanRapid','JR-East.JobanLocal']],['秋葉原',['MIR.TsukubaExpress','TokyoMetro.Hibiya','JR-East.Yamanote','JR-East.KeihinTohokuNegishi','JR-East.ChuoSobuLocal']],['南千住',['MIR.TsukubaExpress','TokyoMetro.Hibiya','JR-East.JobanRapid']],['中目黒',['TokyoMetro.Hibiya','Tokyu.Toyoko']],['日吉',['Tokyu.Toyoko','Tokyu.Meguro','Tokyu.TokyuShinYokohama','YokohamaMunicipal.Green']],['横浜',['Tokyu.Toyoko','YokohamaMinatomirai.Minatomirai','JR-East.Tokaido','JR-East.Yokosuka','JR-East.KeihinTohokuNegishi','Keikyu.Main','Sotetsu.Main','YokohamaMunicipal.Blue']]];
   for(const [n,ids] of complexes){const members=[...lines.values()].filter(l=>ids.some(id=>l.id.endsWith(':'+id))).flatMap(l=>l.order.filter(s=>stations.get(s).name===n));for(const a of members)for(const b of members){join(a,b)}}
+  for(const p of patterns){for(let i=1;i<(p.stops||[]).length;i++){const [a,la]=p.stops[i-1],[b,lb]=p.stops[i];if(la!==lb&&stations.has(a)&&stations.has(b)&&stations.get(a).name===stations.get(b).name)join(a,b)}}
   for(const s of stations.values()){const g=find(s.id);if(!groups.has(g))groups.set(g,{id:g,name:s.name,stations:[],lines:new Set()});groups.get(g).stations.push(s.id);}
   const edge=(a,b,e)=>{if(a===b)return;adj.get(a).push({to:b,...e})};
   const addNode=(id,station,line,service)=>{if(nodes.has(id))return;nodes.set(id,{id,station,line,service,group:find(station)});adj.set(id,[]);const g=find(station);if(!member.has(g))member.set(g,[]);member.get(g).push(id);groups.get(g).lines.add(line)};
@@ -29,8 +30,9 @@ export function makeNetwork(sources, patterns=[]){
     for(let i=0;i<stops.length;i++){const [s,l]=stops[i];addNode(ids[i],s,l,id)}
     for(let i=1;i<stops.length;i++){const [a,la]=stops[i-1],[b,lb]=stops[i];const km=dist(stations.get(a),stations.get(b));edge(ids[i-1],ids[i],{kind:la===lb?'ride':'through',km:km===null?null:Math.max(km,0.02),verified});}
   }
+  const covered=new Map();for(const p of patterns){for(const [s,l] of p.stops||[]){if(!covered.has(l))covered.set(l,new Set());covered.get(l).add(s)}}
   // Fallback line connectivity does not claim an actual through service or specific train.
-  for(const l of lines.values()){const stops=l.order.map(s=>[s,l.id]);if(stops.length<2)continue;addPattern('line:'+l.id+':forward',stops,false);addPattern('line:'+l.id+':reverse',stops.slice().reverse(),false)}
+  for(const l of lines.values()){const stops=l.order.map(s=>[s,l.id]);if(stops.length<2||stops.every(([s,id])=>covered.get(id)?.has(s)))continue;addPattern('line:'+l.id+':forward',stops,false);addPattern('line:'+l.id+':reverse',stops.slice().reverse(),false)}
   for(const p of patterns){if(p.id&&Array.isArray(p.stops)&&p.stops.length>1)addPattern('verified:'+p.id,p.stops,true)}
   // One transfer via a station hub; origin/destination connect directly to platforms.
   for(const [g,ms] of member){const hub='hub:'+g;nodes.set(hub,{id:hub,group:g,hub:true});adj.set(hub,[]);for(const n of ms){edge(n,hub,{kind:'alight',km:0});edge(hub,n,{kind:'board',km:0})}}
@@ -41,7 +43,7 @@ export function searchRoutes(net,from,to,options={}){
  const {nodes,adj,member,groups,stations,lines}=net;if(from===to||!member.has(from)||!member.has(to))return [];
  const modes=['balanced','transfers','distance'],exclude=new Set(options.exclude||[]);
  function shortest(mode,banned=new Set(),via=null){
-   const weights=e=>e.kind==='board'?(mode==='transfers'?100000:mode==='distance'?0.01:5):e.kind==='alight'?0.00001:(e.km??1)+(e.kind==='walk'?0.25:0.0001);
+   const weights=e=>e.kind==='board'?(mode==='transfers'?100000:mode==='distance'?1.5:5):e.kind==='alight'?0.00001:(e.km??1)+(e.kind==='walk'?0.25:0.0001);
    const heap=[],d=new Map(),prev=new Map();
    function push(x){let i=heap.length;heap.push(x);while(i){let p=(i-1)>>1;if(heap[p][0]<=x[0])break;heap[i]=heap[p];i=p;heap[i]=x}}
    function pop(){let r=heap[0],x=heap.pop();if(heap.length){let i=0;heap[0]=x;while(true){let j=i*2+1;if(j>=heap.length)break;if(j+1<heap.length&&heap[j+1][0]<heap[j][0])j++;if(heap[i][0]<=heap[j][0])break;[heap[i],heap[j]]=[heap[j],heap[i]];i=j}}return r}
@@ -54,7 +56,7 @@ export function searchRoutes(net,from,to,options={}){
    const legs=[];let km=0,unknown=false,transfers=0,walks=[],last=null,visited=new Set([from]);let rideCount=0;
    for(const s of steps){const a=nodes.get(s.from),b=nodes.get(s.edge.to),e=s.edge;
      if(e.kind==='board'){transfers++;last=null;continue}if(e.kind==='alight'){last=null;continue}
-     if(e.kind==='walk'){walks.push({from:groups.get(a.group).name,to:groups.get(b.group).name});last=null;continue}
+     if(e.kind==='walk'){if(visited.has(b.group))return null;visited.add(b.group);walks.push({from:groups.get(a.group).name,to:groups.get(b.group).name});last=null;continue}
      if(a.group!==b.group){if(visited.has(b.group))return null;visited.add(b.group)}
      rideCount++;if(e.km===null)unknown=true;else km+=e.km;
      const line=lines.get(b.line),origin=stations.get(a.station)?.name,destination=stations.get(b.station)?.name;
@@ -69,5 +71,7 @@ export function searchRoutes(net,from,to,options={}){
  for(const m of modes){const r=shortest(m,new Set(),options.via);if(r){base.push(r);if(!out.has(r.signature))out.set(r.signature,r)}}
  // Alternative searches omit a single edge from a baseline path; not exhaustive k-shortest.
  for(const r of base.slice(0,1)){const candidates=r.steps.filter(s=>s.edge.kind==='board'||s.edge.kind==='ride'||s.edge.kind==='through');const stride=Math.max(1,Math.ceil(candidates.length/18));for(let i=0;i<candidates.length&&out.size<8;i+=stride){const s=candidates[i];const alt=shortest('balanced',new Set([JSON.stringify([s.from,s.edge.to])]),options.via);if(alt&&!out.has(alt.signature))out.set(alt.signature,alt)}}
- return [...out.values()].slice(0,5).map(({steps,signature,...r})=>r);
+ const candidates=[...out.values()];if(!candidates.length)return [];
+ const minTransfers=Math.min(...candidates.map(r=>r.transfers));const kmValues=candidates.map(r=>r.km).filter(x=>x!==null);const minKm=kmValues.length?Math.min(...kmValues):null;
+ return candidates.filter(r=>r.transfers<=minTransfers+2&&(r.km===null||minKm===null||r.km<=minKm*1.6+3)).sort((a,b)=>(a.km??a.legs.reduce((s,l)=>s+l.stops,0))+5*a.transfers-((b.km??b.legs.reduce((s,l)=>s+l.stops,0))+5*b.transfers)).slice(0,5).map(({steps,signature,...r})=>r);
 }
