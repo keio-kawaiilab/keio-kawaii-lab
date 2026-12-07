@@ -1,0 +1,55 @@
+name: Transit time collector pilot
+on:
+  push:
+    branches: [transit-time-collector-pilot]
+    paths:
+      - scripts/collect_yahoo_transit_times.py
+      - .github/workflows/transit-time-collector.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '10 18 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: transit-time-collector-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TZ: Asia/Tokyo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Synthetic tests
+        run: python scripts/collect_yahoo_transit_times.py --test
+      - name: Install source adapter
+        run: python -m pip install norikae==1.0.0
+      - name: Choose upcoming service dates
+        id: dates
+        run: |
+          python - <<'PY'
+          import datetime as d, os
+          today=d.datetime.now(d.timezone(d.timedelta(hours=9))).date()
+          # Use upcoming Wednesday and Saturday, at least one day ahead.
+          week=today+d.timedelta(days=(2-today.weekday())%7 or 7)
+          sat=today+d.timedelta(days=(5-today.weekday())%7 or 7)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print(f'weekday={week}',file=f)
+              print(f'holiday={sat}',file=f)
+          PY
+      - name: Plan and collect one observation
+        run: |
+          python scripts/collect_yahoo_transit_times.py --operator tokyu --operator seibu --operator odakyu \
+            --weekday "${{ steps.dates.outputs.weekday }}" --holiday "${{ steps.dates.outputs.holiday }}" --live --limit 1
+      - name: Preserve pilot results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: transit-time-pilot
+          path: collector-output/
+          retention-days: 7
+          if-no-files-found: warn
