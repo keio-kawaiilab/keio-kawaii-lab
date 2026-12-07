@@ -36,6 +36,21 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
                                     separators=(",", ":")).encode()).hexdigest()
 
+def parse_fare(raw):
+    # Accept a single explicit yen total, never sum segments or guess the fare type.
+    if not isinstance(raw, str):
+        return None
+    raw = unicodedata.normalize("NFKC", raw).strip()
+    m = re.fullmatch(r"(?:(IC(?:優先|運賃)?|きっぷ(?:優先|運賃)?|切符(?:優先|運賃)?|現金(?:優先|運賃)?|運賃|合計)\s*[:：]?\s*)?([0-9][0-9,]*)\s*円", raw)
+    if not m:
+        return None
+    amount = int(m.group(2).replace(",", ""))
+    if not 0 < amount <= 1000000:
+        return None
+    label = m.group(1) or ""
+    kind = "ic_priority" if label.startswith("IC") else "ticket_priority" if label.startswith(("きっぷ","切符","現金")) else "unspecified"
+    return {"yen": amount, "kind": kind}
+
 def extract(pair, result):
     """Only retain route structure. Do not infer through-service or number of transfers."""
     details = getattr(result, "details", None)
@@ -53,7 +68,10 @@ def extract(pair, result):
             continue
         if station_key(legs[0]["from"]) != station_key(pair[0]) or station_key(legs[-1]["to"]) != station_key(pair[1]):
             continue
-        route = {"legs": legs}
+        fare = parse_fare(getattr(detail, "fare", None))
+        if fare is None:
+            continue
+        route = {"legs": legs, "fare": fare}
         routes[digest(route)] = route
     if not routes:
         raise ValueError("No matching endpoint route; no observation recorded")
@@ -62,11 +80,22 @@ def extract(pair, result):
 def collect(pairs, state, search):
     # One source request per execution. Stable rotation across runs.
     jobs = state.setdefault("jobs", {})
-    pair = min(pairs, key=lambda p: (jobs.get(digest(p), {}).get("checked_on", ""), pairs.index(p)))
+    def priority(p):
+        job = jobs.get(digest(p), {})
+        rows = job.get("observations", {}).values()
+        has_fare = any(isinstance(r.get("fare"), dict) for r in rows)
+        return (has_fare, job.get("checked_on", ""), pairs.index(p))
+    pair = min(pairs, key=priority)
     key = digest(pair)
     routes = extract(pair, search(*pair))
     old = jobs.get(key, {"pair": pair, "observations": {}})
-    old["observations"].update(routes)
+    # Replace old fare for the same exact route and fare kind; preserve other routes.
+    for rid, row in routes.items():
+        row["fare_checked_on"] = dt.datetime.now(JST).date().isoformat()
+        for k, prev in list(old["observations"].items()):
+            if prev.get("legs") == row["legs"] and (not prev.get("fare") or prev["fare"].get("kind") == row["fare"]["kind"]):
+                del old["observations"][k]
+        old["observations"][rid] = row
     old["checked_on"] = dt.datetime.now(JST).isoformat(timespec="seconds")
     jobs[key] = old
     return {"pair": pair, "observed": len(routes), "unique_total": len(old["observations"]), "pairs_checked": len(jobs)}
@@ -76,7 +105,12 @@ def self_test():
              line_and_direction="つくばエクスプレス", departure_times="10:00")
     leg2 = NS(departure_station="北千住", arrival_station="日吉",
               line_and_direction="test", arrival_times="11:00")
-    result = NS(details=[NS(legs=[leg, leg2]), NS(legs=[leg, leg2])])
+    result = NS(details=[NS(legs=[leg, leg2], fare="IC優先： 1,234 円"), NS(legs=[leg, leg2], fare="IC優先： 1,234 円")])
+    assert parse_fare("IC優先： 1,234 円") == {"yen":1234,"kind":"ic_priority"}
+    assert parse_fare("440 円") == {"yen":440,"kind":"unspecified"}
+    assert parse_fare("きっぷ優先： 450 円") == {"yen":450,"kind":"ticket_priority"}
+    assert parse_fare("440 円 + 200 円") is None
+    assert parse_fare(None) is None
     state = {"version": 1, "source": "yahoo-transit-third-party", "jobs": {}}
     stats = collect([["八潮","日吉"]], state, lambda *_: result)
     assert stats["observed"] == 1 and stats["unique_total"] == 1
@@ -84,7 +118,7 @@ def self_test():
     assert len(next(iter(state["jobs"].values()))["observations"]) == 1
     serialized = json.dumps(state, ensure_ascii=False)
     assert "10:00" not in serialized and "11:00" not in serialized
-    for bad in (NS(details=[]), NS(details=[NS(legs=[leg2])])):
+    for bad in (NS(details=[]), NS(details=[NS(legs=[leg2],fare="100 円")]), NS(details=[NS(legs=[leg,leg2],fare="不明")])):
         try:
             extract(["八潮","日吉"], bad)
         except ValueError:
