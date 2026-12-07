@@ -5,6 +5,11 @@ on:
     paths:
       - scripts/collect_yahoo_transit_times.py
       - .github/workflows/transit-time-collector.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/collect_yahoo_transit_times.py
+      - .github/workflows/transit-time-collector.yml
   workflow_dispatch:
   schedule:
     - cron: '10 18 * * *'
@@ -41,7 +46,15 @@ jobs:
               print(f'weekday={week}',file=f)
               print(f'holiday={sat}',file=f)
           PY
+      - name: Restore previous pilot observations
+        uses: actions/cache@v4
+        with:
+          path: collector-output/observations.sqlite
+          key: transit-observations-v1-${{ steps.dates.outputs.weekday }}-${{ steps.dates.outputs.holiday }}-${{ github.run_id }}
+          restore-keys: |
+            transit-observations-v1-${{ steps.dates.outputs.weekday }}-${{ steps.dates.outputs.holiday }}-
       - name: Plan and collect one observation
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'transit-time-collector-pilot'
         run: |
           python scripts/collect_yahoo_transit_times.py --operator tokyu --operator seibu --operator odakyu \
             --weekday "${{ steps.dates.outputs.weekday }}" --holiday "${{ steps.dates.outputs.holiday }}" --live --limit 1
