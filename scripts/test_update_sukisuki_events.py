@@ -163,15 +163,35 @@ class SukisukiParserTests(unittest.TestCase):
         christmas = "https://sukisuki-shop.com/goods/6500000005944"
         fruits_christmas = "https://sukisuki-shop.com/goods/6500000005940"
         cutie_christmas = "https://sukisuki-shop.com/goods/6500000005951"
+        furusawa_birthday = "https://sukisuki-shop.com/goods/6500000005987"
         listed = "https://sukisuki-shop.com/goods/6500000005934"
-        self.assertEqual([announced, christmas, fruits_christmas, cutie_christmas, listed],
+        self.assertEqual([announced, christmas, fruits_christmas, cutie_christmas, furusawa_birthday, listed],
                          s.announced_goods_urls([listed], date(2026, 12, 5)))
-        self.assertEqual([announced, christmas, fruits_christmas, cutie_christmas, listed],
+        self.assertEqual([announced, christmas, fruits_christmas, cutie_christmas, furusawa_birthday, listed],
                          s.announced_goods_urls([christmas, announced, listed], date(2026, 12, 10)))
-        self.assertEqual([christmas, fruits_christmas, cutie_christmas, listed],
+        self.assertEqual([christmas, fruits_christmas, cutie_christmas, furusawa_birthday, listed],
                          s.announced_goods_urls([listed], date(2026, 12, 15)))
         self.assertEqual([fruits_christmas, listed], s.announced_goods_urls([listed], date(2026, 12, 18)))
         self.assertEqual([listed], s.announced_goods_urls([listed], date(2026, 12, 19)))
+
+    def test_unindexed_furusawa_birthday_has_distinct_application_and_payment_dates(self):
+        url = "https://sukisuki-shop.com/goods/6500000005987"
+        day = date(2026, 12, 8)
+        self.assertIn(url, s.announced_goods_urls([], day))
+        self.assertNotIn(url, s.announced_goods_urls([], date(2026, 12, 16)))
+        html = """<h1>〖抽選販売〗2026年12月15日 古澤里紗 生誕 オンライン特典会</h1>
+        <p>CUTIE STREET</p>
+        <p>抽選申込期間 2026年12月8日 16:00〜2026年12月9日 23:59</p>
+        <p>当落発表日 2026年12月10日 中</p>
+        <p>入金期限 当落発表〜 2026年12月12日 23:59</p>
+        <p>配信予定日 2026年12月15日 15:00</p>"""
+        event = s.parse_goods(FakeSession({url: html}), url, day)
+        self.assertEqual("CUTIE STREET", event["group"])
+        self.assertEqual("2026-12-15", event["eventDate"])
+        self.assertEqual("15:00", event["startTime"])
+        self.assertEqual("2026-12-08T16:00", event["applyStart"])
+        self.assertEqual("2026-12-09T23:59", event["applyEnd"])
+        self.assertEqual("2026-12-12T23:59", event["paymentEnd"])
 
     def test_cutiestreet_christmas_keeps_verified_sale_during_stream_time_conflict(self):
         url = "https://sukisuki-shop.com/goods/6500000005951"
