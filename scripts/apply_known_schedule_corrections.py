@@ -2898,41 +2898,58 @@ def _attach_cutie_korea_ticket_offers(events: list[dict]) -> int:
 
 
 def _attach_shiraishi_birthday_ppv(events: list[dict]) -> int:
-    """Keep the official stream purchase separate from venue admission."""
+    """Use a separate verified offer row that survives venue-row replacement."""
+    day = "2026-12-08"
     artist_schedule = "https://sweetsteady.asobisystem.com/live_information/detail/46635"
     announcement = "https://x.com/SWEET_STEADY/status/2129848388086628641"
     seller = "https://www.mellow-fan.com/ppv/shiraishimayumi2026"
-    anchors = [
-        row for row in events
-        if row.get("group") == "SWEET STEADY"
-        and _day(row) == "2026-12-08"
-        and artist_schedule in _urls(row)
+    ident = "sweet-shiraishi-birthday-20261208-ppv"
+    title = "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 〜 The Girl I Dreamed Of 〜"
+    venue = "東京都 SGC HALL ARIAKE"
+    birthday_rows = [
+        row for row in events if row.get("group") == "SWEET STEADY" and _day(row) == day
         and "白石まゆみ BIRTHDAY LIVE 2026" in str(row.get("eventTitle") or row.get("title") or "")
     ]
-    if not anchors:
+    if not any(
+        artist_schedule in _urls(row) or row.get("officialScheduleUrl") == artist_schedule
+        or row.get("id") == ident for row in birthday_rows
+    ):
         return 0
     archive_view_end = "2026-12-27T23:59"
-    for row in anchors:
-        for offer in [row, *(row.get("offers") or [])]:
-            if not isinstance(offer, dict) or seller not in _urls(offer):
-                continue
-            if offer.get("archiveViewEnd") == archive_view_end:
-                return 0
-            offer["archiveViewEnd"] = archive_view_end
-            return 1
-    anchor = anchors[0]
-    anchor["offers"] = [*(anchor.get("offers") or []), {
-        "sourceRowId": "sweet-shiraishi-birthday-20261208-ppv",
-        "provider": "official", "ticketProvider": "official",
-        "ticketType": "PPV視聴券（アーカイブ視聴は12/27 23:59まで）",
+    standalone = {
+        "id": ident, "group": "SWEET STEADY", "title": title, "eventTitle": title,
+        "eventDate": day, "venue": venue, "openTime": "17:30", "startTime": "19:00",
+        "schedule": [{"date": day, "venue": venue, "openTime": "17:30", "startTime": "19:00"}],
+        "eventScope": "kawaii-lab", "officialScheduleUrl": artist_schedule,
+        "ticketProvider": "official", "ticketType": "PPV視聴券（アーカイブ視聴は12/27 23:59まで）",
         "url": seller, "urls": [seller, announcement],
         "applyStart": "2026-12-07T17:00", "applyEnd": "2026-12-27T20:00",
         "archiveViewEnd": archive_view_end,
         "applicationWindowVerified": True, "applicationWindowSource": seller,
         "deadlineVerified": True, "deadlineSource": seller,
-        "sourceType": "official", "primarySource": "official",
+        "sourceType": "official-ticket", "primarySource": "official",
         "sourceChannel": "known-official-correction", "sourcePublishedAt": "2026-12-07",
-    }]
+    }
+    duplicates = []
+    cleaned = False
+    for row in birthday_rows:
+        if row.get("id") == ident or row.get("url") == seller:
+            duplicates.append(row)
+        for offer in [row, *(row.get("offers") or [])]:
+            if not isinstance(offer, dict) or offer.get("url") != seller:
+                continue
+            if offer.get("applicationStatus") in {"sold_out", "sold-out", "closed", "ended"}:
+                standalone["applicationStatus"] = offer["applicationStatus"]
+        if not row.get("offers"):
+            continue
+        other = [o for o in row["offers"] if not isinstance(o, dict) or o.get("url") != seller]
+        if len(other) != len(row["offers"]):
+            row["offers"] = other
+            cleaned = True
+    if duplicates == [standalone]:
+        return int(cleaned)
+    events[:] = [row for row in events if row not in duplicates]
+    events.append(standalone)
     return 1
 
 

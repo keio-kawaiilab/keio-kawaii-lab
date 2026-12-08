@@ -136,14 +136,23 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                           ticketType="一般発売", sourceType="pia",
                           applyStart="2026-11-23T10:00", applyEnd="2026-12-07T23:59")
         different_date = dict(official, id="other", eventDate="2026-12-09")
-        self.assertEqual(1, enrich([different_date, venue_sale, official]))
+        original = [different_date, venue_sale, official]
+        self.assertEqual(1, enrich(original))
         self.assertNotIn("offers", different_date)
-        self.assertEqual(0, enrich([official, venue_sale]))
-        rendered, _ = build_public_events([official, venue_sale])
+        self.assertEqual(0, enrich(original))
+        # The next refresh can drop the original official row and retain only an
+        # auxiliary offer with the performer schedule in officialScheduleUrl.
+        auxiliary = dict(base, id="cd", url="https://sweetsteady.asobisystem.com/news/detail/98658",
+                         officialScheduleUrl=official["url"], ticketType="CD購入特別抽選会",
+                         sourceType="official-ticket", applicationStatus="observed")
+        refreshed = [auxiliary, venue_sale]
+        self.assertEqual(1, enrich(refreshed))
+        self.assertEqual(0, enrich(refreshed))
+        rendered, _ = build_public_events(refreshed)
         self.assertEqual(1, len(rendered))
         event = rendered[0]
         self.assertEqual(("2026-12-08", "19:00"), (event["eventDate"], event["startTime"]))
-        self.assertEqual(2, len(event["offers"]))
+        self.assertEqual(3, len(event["offers"]))
         ppv = next(o for o in event["offers"] if o["ticketType"].startswith("PPV"))
         self.assertEqual(("2026-12-07T17:00", "2026-12-27T20:00"),
                          (ppv["applyStart"], ppv["applyEnd"]))
