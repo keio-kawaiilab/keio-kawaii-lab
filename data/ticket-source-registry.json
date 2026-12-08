@@ -125,6 +125,16 @@
       ],
       "baseUrl": "https://red-hot.ne.jp"
     },
+    "mellow-fan": {
+      "label": "mellow-fan（公式配信チケット）",
+      "kind": "streaming",
+      "publishPolicy": "direct",
+      "authority": [
+        "ppv-sale-window"
+      ],
+      "baseUrl": "https://www.mellow-fan.com",
+      "note": "出演者の公式告知で対象公演との対応を確認し、販売期間は公演ごとのPPV販売ページを一次情報とする。"
+    },
     "official-x": {
       "label": "各公式X",
       "kind": "social",
@@ -145,6 +155,7 @@
     "t.pia.jp": "pia",
     "eplus.jp": "eplus",
     "l-tike.com": "lawson",
-    "red-hot.ne.jp": "promoter"
+    "red-hot.ne.jp": "promoter",
+    "www.mellow-fan.com": "mellow-fan"
   }
 }
