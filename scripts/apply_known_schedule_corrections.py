@@ -2421,6 +2421,44 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
     return out, count
 
 
+def _reconcile_candy_tokyo_day1_counter_notice(events: list[dict]) -> tuple[list[dict], int]:
+    """Keep the confirmed sale separate, without choosing between conflicting times."""
+    day = "2026-12-08"
+    article = "https://candytune.asobisystem.com/news/detail/98831"
+    x_notice = "https://x.com/CANDY_TUNE_/status/2130127729622208818"
+    schedule = "https://candytune.asobisystem.com/live_information/detail/40742"
+    ident = "candy-tokyo-counter-notice-20261208"
+    venue = "東京都 東京ガーデンシアター"
+    same_day = [r for r in events if r.get("group") == "CANDY TUNE" and _day(r) == day]
+    if not any(schedule in _urls(r) or article == r.get("url") for r in same_day):
+        return events, 0
+    old = [r for r in same_day if r.get("id") == ident or article == r.get("url")
+           or (article in _urls(r) and "当日券" in str(r.get("ticketType") or ""))]
+    if any(r.get("applicationStatus") in {"sold_out", "ended", "closed"} for r in old):
+        return events, 0
+    # Both official sources announce a counter sale. The website says 13:30
+    # and the simultaneous official X notice says 17:30; neither is preferred
+    # without an explicit correction. Do not put an invented time on the band.
+    row = {
+        "id": ident, "group": "CANDY TUNE",
+        "title": "「CANDY TUNE JAPAN TOUR 2026 - AUTUMN -」東京公演",
+        "eventTitle": "「CANDY TUNE JAPAN TOUR 2026 - AUTUMN -」東京公演",
+        "eventDate": day, "venue": venue, "openTime": "17:30", "startTime": "19:00",
+        "schedule": [{"date": day, "venue": venue, "openTime": "17:30", "startTime": "19:00"}],
+        "url": article, "urls": [article, x_notice, schedule], "officialScheduleUrl": schedule,
+        "ticketType": "当日券（会場先着・7,500円／現金のみ）",
+        "ticketProvider": "official", "applicationStatus": "observed",
+        "applicationDisplayMode": "notice-only",
+        "ticketNotice": "販売開始：公式サイトは13:30、公式Xは17:30と案内。最新の公式案内を確認してください。",
+        "ticketNoticeSecondaryUrl": x_notice,
+        "sourceType": "official-ticket", "sourceChannel": "known-official-correction",
+        "primarySource": "official", "sourcePublishedAt": day, "eventScope": "kawaii-lab",
+    }
+    if old == [row]:
+        return events, 0
+    return [r for r in events if r not in old] + [row], 1
+
+
 def _add_candy_tokyo_exchange_sales(events: list[dict]) -> tuple[list[dict], int]:
     """Attach exact Pia same-day exchange rounds without replacing resale."""
     tour = "https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026"
@@ -4690,6 +4728,8 @@ def apply_known_corrections(
     report["candyTokyoPiaGeneralClosureReconciled"] = candy_general_closed
     out, candy_exchange = _add_candy_tokyo_exchange_sales(out)
     report["candyTokyoPiaExchangeSalesAdded"] = candy_exchange
+    out, counter_notice = _reconcile_candy_tokyo_day1_counter_notice(out)
+    report["candyTokyoDay1CounterNoticeReconciled"] = counter_notice
     out, solo_lotteries = _reconcile_december_solo_lotteries(out)
     report["decemberSoloLotteriesReconciled"] = solo_lotteries
     out, more_anniv_general = _more_star_anniversary_general_sale(out)

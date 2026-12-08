@@ -5,6 +5,34 @@ import install_performance_public_view as public_view
 
 
 class CurrentTicketOfferGuardTests(unittest.TestCase):
+    def test_verified_counter_sale_with_conflicting_times_is_detail_only(self):
+        from apply_known_schedule_corrections import _reconcile_candy_tokyo_day1_counter_notice
+        from performance_entities import build_public_events
+
+        schedule = "https://candytune.asobisystem.com/live_information/detail/40742"
+        day = "2026-12-08"
+        raw = {"id": "base", "group": "CANDY TUNE", "eventDate": day,
+               "title": "「CANDY TUNE JAPAN TOUR 2026 - AUTUMN -」東京公演",
+               "venue": "東京都 東京ガーデンシアター", "openTime": "17:30",
+               "startTime": "19:00", "url": schedule, "sourceType": "official-schedule",
+               "ticketType": "現在受付なし", "applicationStatus": "none"}
+        auto = dict(raw, id="auto", url="https://candytune.asobisystem.com/news/detail/98831",
+                    ticketType="当日券", applyStart=day+"T13:30")
+        next_day = dict(raw, id="next-day", eventDate="2026-12-09")
+        corrected, added = _reconcile_candy_tokyo_day1_counter_notice([raw, auto, next_day])
+        self.assertEqual(1, added)
+        self.assertEqual((corrected, 0), _reconcile_candy_tokyo_day1_counter_notice(corrected))
+        public, _ = build_public_events(corrected)
+        day1, = [row for row in public if row["eventDate"] == day]
+        offer, = day1["offers"]
+        self.assertEqual("notice-only", offer["applicationDisplayMode"])
+        self.assertNotIn("applyStart", offer)
+        self.assertNotIn("applyEnd", offer)
+        html = public_view._ticket_options_html(day1)
+        self.assertIn("公式サイトは13:30、公式Xは17:30", html)
+        self.assertIn("公式Xを確認", html)
+        self.assertNotIn("申込先", html)
+
     def test_missing_snapshot_block_is_recreated_once(self):
         page = '<main>\n<div class="cards" id="cards"></div>\n</main>\n<script>runtime</script>'
         repaired = public_view._replace_snapshot(page, {"updatedAt": "now"}, [])

@@ -28,6 +28,8 @@ TICKET_FIELDS = (
     "applicationWindowVerified",
     "deadlineVerified",
     "applicationDisplayMode",
+    "ticketNotice",
+    "ticketNoticeSecondaryUrl",
     "applicationWindowSource",
     "deadlineSource",
     "sourceType",
@@ -49,6 +51,8 @@ TOP_LEVEL_TICKET_FIELDS = {
     "applicationWindowVerified",
     "deadlineVerified",
     "applicationDisplayMode",
+    "ticketNotice",
+    "ticketNoticeSecondaryUrl",
     "applicationWindowSource",
     "deadlineSource",
 }
