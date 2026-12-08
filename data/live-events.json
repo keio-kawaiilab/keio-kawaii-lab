@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T11:54:11+09:00",
+  "checkedAt": "2026-12-08T12:02:58+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-07T09:42:58+09:00",
     "scannedPages": {
@@ -1452,7 +1452,7 @@
       "url": "https://candytune.asobisystem.com/news/detail/98831",
       "urls": [
         "https://candytune.asobisystem.com/news/detail/98831",
-        "https://x.com/CANDY_TUNE_/status/2130127729622208818",
+        "https://x.com/CANDY_TUNE_/status/2130130495094784144",
         "https://candytune.asobisystem.com/live_information/detail/40742"
       ],
       "officialScheduleUrl": "https://candytune.asobisystem.com/live_information/detail/40742",
@@ -1460,8 +1460,13 @@
       "ticketProvider": "official",
       "applicationStatus": "observed",
       "applicationDisplayMode": "notice-only",
-      "ticketNotice": "販売開始：公式サイトは13:30、公式Xは17:30と案内。最新の公式案内を確認してください。",
-      "ticketNoticeSecondaryUrl": "https://x.com/CANDY_TUNE_/status/2130127729622208818",
+      "ticketNotice": "13:30販売開始。正面入口付近の当日券窓口。1人1枚、本人確認書類の原本が必要。",
+      "applyStart": "2026-12-08T13:30",
+      "applicationWindowVerified": true,
+      "applicationStartVerified": true,
+      "applicationWindowSource": "https://candytune.asobisystem.com/news/detail/98831",
+      "windowCompleteness": "start-only",
+      "ticketNoticeSecondaryUrl": "https://x.com/CANDY_TUNE_/status/2130130495094784144",
       "sourceType": "official-ticket",
       "sourceChannel": "known-official-correction",
       "primarySource": "official",
@@ -1810,6 +1815,39 @@
       "applicationStatus": "observed",
       "applicationDisplayMode": "offers",
       "sourcePublishedAt": "2026-12-05"
+    },
+    {
+      "id": "sweet-shiraishi-counter-20261208",
+      "group": "SWEET STEADY",
+      "title": "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 〜 The Girl I Dreamed Of 〜",
+      "eventTitle": "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 〜 The Girl I Dreamed Of 〜",
+      "eventDate": "2026-12-08",
+      "venue": "東京都 SGC HALL ARIAKE",
+      "openTime": "17:30",
+      "startTime": "19:00",
+      "schedule": [
+        {
+          "date": "2026-12-08",
+          "venue": "東京都 SGC HALL ARIAKE",
+          "openTime": "17:30",
+          "startTime": "19:00"
+        }
+      ],
+      "url": "https://x.com/SWEET_STEADY/status/2130130497569501639",
+      "urls": [
+        "https://x.com/SWEET_STEADY/status/2130130497569501639"
+      ],
+      "officialScheduleUrl": "https://sweetsteady.asobisystem.com/live_information/detail/46635",
+      "ticketType": "当日券（一般指定席・会場先着・7,000円／現金のみ）",
+      "ticketProvider": "official",
+      "applicationStatus": "observed",
+      "applicationDisplayMode": "notice-only",
+      "ticketNotice": "17:30整列開始。正面入口付近の当日券窓口。1人1枚、本人確認書類の原本が必要。",
+      "sourceType": "official-ticket",
+      "sourceChannel": "known-official-correction",
+      "primarySource": "official",
+      "sourcePublishedAt": "2026-12-08",
+      "eventScope": "kawaii-lab"
     },
     {
       "id": "ad3714e52fd39895",
@@ -10850,12 +10888,12 @@
     "failures": []
   },
   "publicEventModelReport": {
-    "rawEventCount": 239,
+    "rawEventCount": 240,
     "passthroughEventCount": 42,
     "performanceEntityCount": 48,
-    "sourceOccurrenceCount": 269,
-    "mergedSourceOccurrences": 221,
-    "offerCount": 139,
+    "sourceOccurrenceCount": 270,
+    "mergedSourceOccurrences": 222,
+    "offerCount": 140,
     "outOfScopeSoloEventCount": 0
   },
   "publicEventModelVersion": 1,
@@ -23236,7 +23274,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-08T11:54:11+09:00",
+  "updatedAt": "2026-12-08T12:02:58+09:00",
   "specialEventNormalization": {
     "sourceSpecialRows": 1,
     "canonicalSpecialEvents": 1,
@@ -25750,7 +25788,7 @@
         "https://kawaiilab.asobisystem.com/news/detail/83517",
         "https://candytune.asobisystem.com/news/detail/98561",
         "https://candytune.asobisystem.com/news/detail/98831",
-        "https://x.com/CANDY_TUNE_/status/2130127729622208818",
+        "https://x.com/CANDY_TUNE_/status/2130130495094784144",
         "https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=010",
         "https://t.pia.jp/pia/event/event.do?eventCd=2628180",
         "https://candytune.asobisystem.com/news/detail/88212",
@@ -25807,15 +25845,18 @@
           "url": "https://candytune.asobisystem.com/news/detail/98831",
           "urls": [
             "https://candytune.asobisystem.com/news/detail/98831",
-            "https://x.com/CANDY_TUNE_/status/2130127729622208818",
+            "https://x.com/CANDY_TUNE_/status/2130130495094784144",
             "https://candytune.asobisystem.com/live_information/detail/40742"
           ],
           "ticketType": "当日券（会場先着・7,500円／現金のみ）",
           "ticketProvider": "official",
+          "applyStart": "2026-12-08T13:30",
           "applicationStatus": "observed",
+          "applicationWindowVerified": true,
           "applicationDisplayMode": "notice-only",
-          "ticketNotice": "販売開始：公式サイトは13:30、公式Xは17:30と案内。最新の公式案内を確認してください。",
-          "ticketNoticeSecondaryUrl": "https://x.com/CANDY_TUNE_/status/2130127729622208818",
+          "ticketNotice": "13:30販売開始。正面入口付近の当日券窓口。1人1枚、本人確認書類の原本が必要。",
+          "ticketNoticeSecondaryUrl": "https://x.com/CANDY_TUNE_/status/2130130495094784144",
+          "applicationWindowSource": "https://candytune.asobisystem.com/news/detail/98831",
           "sourceType": "official-ticket",
           "sourceChannel": "known-official-correction",
           "primarySource": "official",
@@ -30364,10 +30405,6 @@
       "title": "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 〜 The Girl I Dreamed Of 〜",
       "eventTitle": "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 〜 The Girl I Dreamed Of 〜",
       "eventDate": "2026-12-08",
-      "eventDates": [
-        "2026-12-08"
-      ],
-      "eventCount": 1,
       "venue": "SGCホール有明",
       "openTime": "17:30",
       "startTime": "19:00",
@@ -30379,10 +30416,6 @@
           "startTime": "19:00"
         }
       ],
-      "eventScope": "kawaii-lab",
-      "sourceType": "official-ticket",
-      "primarySource": "official",
-      "sourceChannel": "known-official-correction",
       "url": "https://kawaiilab.asobisystem.com/news/detail/92282",
       "urls": [
         "https://kawaiilab.asobisystem.com/news/detail/92282",
@@ -30390,12 +30423,17 @@
         "https://sweetsteady.asobisystem.com/live_information/detail/46635",
         "https://sweetsteady.asobisystem.com/news/detail/96833",
         "https://sweetsteady.asobisystem.com/news/detail/98658",
+        "https://x.com/SWEET_STEADY/status/2130130497569501639",
         "https://sweetsteady.asobisystem.com/news/detail/90613",
         "https://red-hot.ne.jp/play/detail.php?pid=py28779",
         "https://t.pia.jp/pia/event/event.do?eventCd=2638738"
       ],
-      "applicationStartVerified": true,
-      "sourcePublishedAt": "2026-12-05",
+      "officialScheduleUrl": "https://sweetsteady.asobisystem.com/live_information/detail/46635",
+      "sourceType": "official-ticket",
+      "sourceChannel": "known-official-correction",
+      "primarySource": "official",
+      "sourcePublishedAt": "2026-12-08",
+      "eventScope": "kawaii-lab",
       "entityType": "performance",
       "performanceEntityVersion": 1,
       "performanceKey": "SWEET STEADY|2026-12-08|time|19:00|sgcホール有明",
@@ -30403,6 +30441,7 @@
         "81e4372b1d2bde1c",
         "a1eec87b4a5c70cb",
         "sweet-shiraishi-cd-lottery-20261208",
+        "sweet-shiraishi-counter-20261208",
         "ad3714e52fd39895",
         "d2d023f00e11d417"
       ],
@@ -30485,6 +30524,23 @@
           "sourcePublishedAt": "2026-12-05"
         },
         {
+          "sourceRowId": "sweet-shiraishi-counter-20261208",
+          "provider": "official",
+          "url": "https://x.com/SWEET_STEADY/status/2130130497569501639",
+          "urls": [
+            "https://x.com/SWEET_STEADY/status/2130130497569501639"
+          ],
+          "ticketType": "当日券（一般指定席・会場先着・7,000円／現金のみ）",
+          "ticketProvider": "official",
+          "applicationStatus": "observed",
+          "applicationDisplayMode": "notice-only",
+          "ticketNotice": "17:30整列開始。正面入口付近の当日券窓口。1人1枚、本人確認書類の原本が必要。",
+          "sourceType": "official-ticket",
+          "sourceChannel": "known-official-correction",
+          "primarySource": "official",
+          "sourcePublishedAt": "2026-12-08"
+        },
+        {
           "sourceRowId": "ad3714e52fd39895",
           "provider": "official",
           "url": "https://sweetsteady.asobisystem.com/news/detail/90613",
@@ -30532,6 +30588,10 @@
         }
       ],
       "eventEndDate": "2026-12-08",
+      "eventDates": [
+        "2026-12-08"
+      ],
+      "eventCount": 1,
       "ticketType": "複数受付",
       "applicationDisplayMode": "offers",
       "applicationStatus": "offers"
