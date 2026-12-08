@@ -16,7 +16,7 @@ START_TEXT_JS = (
 )
 
 # Preserve notice-only offers when the final UI guard rewrites this renderer.
-NOTICE_OFFER_PREFIX_JS = """function offerHtml(o){if((o.event||o).applicationDisplayMode==='notice-only'){var n=o.event||o,x=String(n.ticketNoticeSecondaryUrl||''),extra=x.indexOf('https://')===0?'<a class="ticket-link detail-only" data-action-mode="detail" href="'+esc(x)+'" target="_blank" rel="noopener">公式Xを確認 →</a>':'';return '<div class="ticket-option"><span class="provider '+esc(o.provider)+'">'+esc(o.label)+'</span><span class="ticket-copy"><b>'+esc(o.ticketType)+'</b><small>'+esc(n.ticketNotice||'開始時刻は公式案内を確認')+'</small></span><a class="ticket-link detail-only" data-action-mode="detail" href="'+esc(o.url)+'" target="_blank" rel="noopener">公式サイトを確認 →</a>'+extra+'</div>'}"""
+NOTICE_OFFER_PREFIX_JS = """function offerHtml(o){if((o.event||o).applicationDisplayMode==='notice-only'){var n=o.event||o,x=String(n.ticketNoticeSecondaryUrl||''),extra=x.indexOf('https://')===0?'<a class="ticket-link detail-only" data-action-mode="detail" href="'+esc(x)+'" target="_blank" rel="noopener">公式Xを確認 →</a>':'';return '<div class="ticket-option"><span class="provider '+esc(o.provider)+'">'+esc(o.label)+'</span><span class="ticket-copy"><b>'+esc(o.ticketType)+'</b><small>'+esc(n.ticketNotice||'開始時刻は公式案内を確認')+'</small></span><a class="ticket-link detail-only" data-action-mode="detail" href="'+esc(o.url)+'" target="_blank" rel="noopener">'+(String(o.url||'').indexOf('https://x.com/')===0?'公式Xを確認 →':'公式サイトを確認 →')+'</a>'+extra+'</div>'}"""
 
 OFFER_HTML_JS = NOTICE_OFFER_PREFIX_JS + (
     "var missingStart=!!o.synthetic||!o.applyStart,"
@@ -106,7 +106,7 @@ def _normalize_missing_start_window(window: str) -> str:
         return window
     if end_text:
         return f"申込開始：日時未取得 ／ 締切 {end_text}"
-    return "申込開始：日時未取得 ／ 締切：日時未取得"
+    return "申込開始：日時未取得 ／ 締切 日時未取得"
 
 
 def _set_static_state(block: str, state_key: str, state_label: str) -> str:
@@ -162,6 +162,8 @@ def _set_static_link_mode(block: str, *, detail_only: bool) -> str:
 
 
 def _patch_static_ticket_option(block: str, now: datetime) -> str:
+    if 'data-ticket-notice="true"' in block:
+        return block
     match = re.search(r"<small>(.*?)</small>", block, re.S)
     if not match:
         return block

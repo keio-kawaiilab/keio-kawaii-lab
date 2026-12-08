@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import build_schedule_snapshot
-from fix_missing_application_start_ui import NOTICE_OFFER_PREFIX_JS
+from fix_missing_application_start_ui import OFFER_HTML_JS, _replace_function
 from performance_entities import build_public_events
 from verified_general_sales import apply_verified_general_sales
 from schedule_scope import HOSTED, infer_event_scope
@@ -85,7 +85,7 @@ def _ticket_options_html(event: dict[str, Any]) -> str:
         secondary = _text(offer.get("ticketNoticeSecondaryUrl"))
         if notice:
             window = _text(offer.get("ticketNotice")) or "開始時刻は公式案内を確認"
-        link_label = "公式サイトを確認 →" if notice else "申込先 →"
+        link_label = ("公式Xを確認 →" if url.startswith("https://x.com/") else "公式サイトを確認 →") if notice else "申込先 →"
         link = (
             f'<a class="ticket-link" href="{build_schedule_snapshot.esc(url)}" target="_blank" rel="noopener">{link_label}</a>'
             if url
@@ -93,8 +93,9 @@ def _ticket_options_html(event: dict[str, Any]) -> str:
         )
         if notice and secondary.startswith("https://"):
             link += f'<a class="ticket-link detail-only" href="{build_schedule_snapshot.esc(secondary)}" target="_blank" rel="noopener">公式Xを確認 →</a>'
+        detail_attr = ' data-ticket-notice="true"' if notice else ""
         rows.append(
-            f'<div class="ticket-option" data-sale-status="{build_schedule_snapshot.esc(offer.get("applicationStatus") or "")}">'
+            f'<div class="ticket-option"{detail_attr} data-sale-status="{build_schedule_snapshot.esc(offer.get("applicationStatus") or "")}">'
             f'<span class="provider {build_schedule_snapshot.esc(provider)}">{build_schedule_snapshot.esc(label)}</span>'
             '<span class="ticket-copy">'
             f'<b>{build_schedule_snapshot.esc(ticket_type)}</b>'
@@ -281,12 +282,7 @@ def _patch_runtime(page: str) -> str:
         if page.count(current_offer) != 1:
             raise RuntimeError("public calendar offer anchor changed")
         page = page.replace(current_offer, notice_offer, 1)
-    offer_anchor = "function offerHtml(o){"
-    notice_render = NOTICE_OFFER_PREFIX_JS
-    if notice_render not in page:
-        if page.count(offer_anchor) != 1:
-            raise RuntimeError("public calendar offer rendering anchor changed")
-        page = page.replace(offer_anchor, notice_render, 1)
+    page = _replace_function(page, "offerHtml", "detailList", OFFER_HTML_JS, "")
     return page
 
 

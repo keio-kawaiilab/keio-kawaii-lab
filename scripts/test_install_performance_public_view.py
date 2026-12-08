@@ -5,7 +5,7 @@ import install_performance_public_view as public_view
 
 
 class CurrentTicketOfferGuardTests(unittest.TestCase):
-    def test_verified_counter_sale_with_conflicting_times_is_detail_only(self):
+    def test_confirmed_counter_sale_is_detail_only(self):
         from apply_known_schedule_corrections import _reconcile_candy_tokyo_day1_counter_notice
         from performance_entities import build_public_events
 
@@ -26,12 +26,32 @@ class CurrentTicketOfferGuardTests(unittest.TestCase):
         day1, = [row for row in public if row["eventDate"] == day]
         offer, = day1["offers"]
         self.assertEqual("notice-only", offer["applicationDisplayMode"])
-        self.assertNotIn("applyStart", offer)
+        self.assertEqual(day + "T13:30", offer["applyStart"])
         self.assertNotIn("applyEnd", offer)
         html = public_view._ticket_options_html(day1)
-        self.assertIn("公式サイトは13:30、公式Xは17:30", html)
+        self.assertIn("13:30販売開始", html)
         self.assertIn("公式Xを確認", html)
         self.assertNotIn("申込先", html)
+
+    def test_shiraishi_counter_queue_does_not_create_a_sale_start_or_ppv(self):
+        from apply_known_schedule_corrections import _reconcile_shiraishi_birthday_counter_sale
+        from performance_entities import build_public_events
+
+        day = "2026-12-08"
+        url = "https://sweetsteady.asobisystem.com/live_information/detail/46635"
+        raw = {"id": "base", "group": "SWEET STEADY", "eventDate": day, "url": url,
+               "title": "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 〜 The Girl I Dreamed Of 〜",
+               "venue": "東京都 SGC HALL ARIAKE", "openTime": "17:30", "startTime": "19:00",
+               "ticketType": "現在受付なし", "applicationStatus": "none"}
+        corrected, count = _reconcile_shiraishi_birthday_counter_sale([raw])
+        self.assertEqual(1, count)
+        self.assertEqual((corrected, 0), _reconcile_shiraishi_birthday_counter_sale(corrected))
+        public, _ = build_public_events(corrected)
+        event, = public
+        notice, = event["offers"]
+        self.assertNotIn("applyStart", notice)
+        self.assertIn("17:30整列開始", notice["ticketNotice"])
+        self.assertIn("2130130497569501639", public_view._ticket_options_html(event))
 
     def test_missing_snapshot_block_is_recreated_once(self):
         page = '<main>\n<div class="cards" id="cards"></div>\n</main>\n<script>runtime</script>'

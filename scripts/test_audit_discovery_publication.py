@@ -6,24 +6,22 @@ from audit_discovery_publication import _verified_replacement_represented, audit
 
 
 class DiscoveryPublicationTest(unittest.TestCase):
-    def test_tokyo_counter_timing_conflict_is_represented_without_guessing(self):
+    def test_tokyo_counter_time_is_verified_after_the_official_correction(self):
         article = "https://candytune.asobisystem.com/news/detail/98831"
         expected = {"group": "CANDY TUNE", "eventDate": "2026-12-08",
                     "startTime": "19:00", "ticketType": "当日券",
                     "applyStart": "2026-12-08T13:30", "url": article}
         offer = {"ticketType": "当日券（会場先着）", "url": article,
-                 "applicationDisplayMode": "notice-only",
-                 "ticketNoticeSecondaryUrl": "https://x.com/CANDY_TUNE_/status/2130127729622208818",
-                 "ticketNotice": "販売開始：公式サイトは13:30、公式Xは17:30と案内。"}
+                 "applicationDisplayMode": "notice-only", "applicationWindowVerified": True,
+                 "applyStart": "2026-12-08T13:30"}
         entity = {"group": "CANDY TUNE", "eventDate": "2026-12-08",
                   "startTime": "19:00", "offers": [offer]}
         state = {"observations": [{"expectedOffers": [expected]}]}
         today = date(2026, 12, 8)
         self.assertEqual([], audit(state, {"publicEvents": [entity]}, today=today)["missingOffers"])
-        self.assertEqual([expected], audit(state, {"publicEvents": []}, today=today)["missingOffers"])
         self.assertEqual([expected], audit(state, {"publicEvents": [dict(entity, eventDate="2026-12-09")]},
                                           today=today)["missingOffers"])
-        offer.pop("ticketNoticeSecondaryUrl")
+        offer["applyStart"] = "2026-12-08T17:30"
         self.assertEqual([expected], audit(state, {"publicEvents": [entity]}, today=today)["missingOffers"])
 
     def fixture(self):

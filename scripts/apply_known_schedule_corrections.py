@@ -2422,10 +2422,10 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
 
 
 def _reconcile_candy_tokyo_day1_counter_notice(events: list[dict]) -> tuple[list[dict], int]:
-    """Keep the confirmed sale separate, without choosing between conflicting times."""
+    """Keep the confirmed venue sale separate after the group corrected its start."""
     day = "2026-12-08"
     article = "https://candytune.asobisystem.com/news/detail/98831"
-    x_notice = "https://x.com/CANDY_TUNE_/status/2130127729622208818"
+    x_notice = "https://x.com/CANDY_TUNE_/status/2130130495094784144"
     schedule = "https://candytune.asobisystem.com/live_information/detail/40742"
     ident = "candy-tokyo-counter-notice-20261208"
     venue = "東京都 東京ガーデンシアター"
@@ -2436,9 +2436,7 @@ def _reconcile_candy_tokyo_day1_counter_notice(events: list[dict]) -> tuple[list
            or (article in _urls(r) and "当日券" in str(r.get("ticketType") or ""))]
     if any(r.get("applicationStatus") in {"sold_out", "ended", "closed"} for r in old):
         return events, 0
-    # Both official sources announce a counter sale. The website says 13:30
-    # and the simultaneous official X notice says 17:30; neither is preferred
-    # without an explicit correction. Do not put an invented time on the band.
+    # The later official X post now confirms the official article's 13:30.
     row = {
         "id": ident, "group": "CANDY TUNE",
         "title": "「CANDY TUNE JAPAN TOUR 2026 - AUTUMN -」東京公演",
@@ -2449,8 +2447,45 @@ def _reconcile_candy_tokyo_day1_counter_notice(events: list[dict]) -> tuple[list
         "ticketType": "当日券（会場先着・7,500円／現金のみ）",
         "ticketProvider": "official", "applicationStatus": "observed",
         "applicationDisplayMode": "notice-only",
-        "ticketNotice": "販売開始：公式サイトは13:30、公式Xは17:30と案内。最新の公式案内を確認してください。",
+        "ticketNotice": "13:30販売開始。正面入口付近の当日券窓口。1人1枚、本人確認書類の原本が必要。",
+        "applyStart": day + "T13:30", "applicationWindowVerified": True,
+        "applicationStartVerified": True, "applicationWindowSource": article,
+        "windowCompleteness": "start-only",
         "ticketNoticeSecondaryUrl": x_notice,
+        "sourceType": "official-ticket", "sourceChannel": "known-official-correction",
+        "primarySource": "official", "sourcePublishedAt": day, "eventScope": "kawaii-lab",
+    }
+    if old == [row]:
+        return events, 0
+    return [r for r in events if r not in old] + [row], 1
+
+
+def _reconcile_shiraishi_birthday_counter_sale(events: list[dict]) -> tuple[list[dict], int]:
+    """The 17:30 opening is for lining up, not a confirmed counter-sale start."""
+    day = "2026-12-08"
+    url = "https://x.com/SWEET_STEADY/status/2130130497569501639"
+    schedule = "https://sweetsteady.asobisystem.com/live_information/detail/46635"
+    venue = "東京都 SGC HALL ARIAKE"
+    title = "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 〜 The Girl I Dreamed Of 〜"
+    ident = "sweet-shiraishi-counter-20261208"
+    same_day = [r for r in events if r.get("group") == "SWEET STEADY" and _day(r) == day]
+    if not any(schedule in _urls(r) or (
+        "白石まゆみ BIRTHDAY LIVE 2026" in str(r.get("eventTitle") or r.get("title") or "")
+        and r.get("startTime") == "19:00"
+    ) for r in same_day):
+        return events, 0
+    old = [r for r in same_day if r.get("id") == ident or r.get("url") == url]
+    if any(r.get("applicationStatus") in {"sold_out", "ended", "closed"} for r in old):
+        return events, 0
+    row = {
+        "id": ident, "group": "SWEET STEADY", "title": title, "eventTitle": title,
+        "eventDate": day, "venue": venue, "openTime": "17:30", "startTime": "19:00",
+        "schedule": [{"date": day, "venue": venue, "openTime": "17:30", "startTime": "19:00"}],
+        "url": url, "urls": [url], "officialScheduleUrl": schedule,
+        "ticketType": "当日券（一般指定席・会場先着・7,000円／現金のみ）",
+        "ticketProvider": "official", "applicationStatus": "observed",
+        "applicationDisplayMode": "notice-only",
+        "ticketNotice": "17:30整列開始。正面入口付近の当日券窓口。1人1枚、本人確認書類の原本が必要。",
         "sourceType": "official-ticket", "sourceChannel": "known-official-correction",
         "primarySource": "official", "sourcePublishedAt": day, "eventScope": "kawaii-lab",
     }
@@ -4730,6 +4765,8 @@ def apply_known_corrections(
     report["candyTokyoPiaExchangeSalesAdded"] = candy_exchange
     out, counter_notice = _reconcile_candy_tokyo_day1_counter_notice(out)
     report["candyTokyoDay1CounterNoticeReconciled"] = counter_notice
+    out, shiraishi_counter = _reconcile_shiraishi_birthday_counter_sale(out)
+    report["shiraishiBirthdayCounterSaleReconciled"] = shiraishi_counter
     out, solo_lotteries = _reconcile_december_solo_lotteries(out)
     report["decemberSoloLotteriesReconciled"] = solo_lotteries
     out, more_anniv_general = _more_star_anniversary_general_sale(out)
