@@ -2319,6 +2319,58 @@ def _upsert_candy_tokyo_goods_reservations(events: list[dict]) -> tuple[list[dic
     return out, len(CANDY_TOKYO_GOODS_RESERVATIONS)
 
 
+def _upsert_christmas_session_goods(events: list[dict]) -> tuple[list[dict], int]:
+    """Use the central organizer's four distinct venue merchandise windows.
+
+    Group reposts repeat the same app intake. Do not use the performance
+    admission offer or the pickup hours as an application window.
+    """
+    official = "https://kawaiilab.asobisystem.com/news/detail/98855"
+    title = "Christmas SESSION 2026 @有明アリーナ"
+    venue = "東京都 有明アリーナ"
+    data = (
+        ("2026-12-12", "15:00", "17:00", "20:00", "12:00", "11:00", "13:30"),
+        ("2026-12-13", "14:00", "16:00", "22:00", "20:00", "10:30", "13:00"),
+    )
+    rows = []
+    for day, opened, starts, pickup_start, queue_start, use_start, use_end in data:
+        if not any(
+            row.get("group") == "KAWAII LAB.合同" and day in (_day(row), *(row.get("eventDates") or []))
+            and "Christmas SESSION 2026" in str(row.get("eventTitle") or row.get("title") or "")
+            and "有明アリーナ" in str(row.get("venue") or "")
+            for row in events
+        ):
+            continue
+        for phase, label, begin, end in (
+            ("pickup", "会場物販・事前決済（会場受取）", f"2026-12-08T{pickup_start}", "2026-12-10T23:59"),
+            ("queue", f"会場物販整理券（{use_start}〜{use_end}利用分）", f"2026-12-09T{queue_start}", None),
+        ):
+            row = {
+                "id": f"christmas-session-goods-{day}-{phase}", "group": "KAWAII LAB.合同",
+                "title": title, "eventTitle": title, "eventDate": day, "eventScope": "kawaii-lab",
+                "venue": venue, "openTime": opened, "startTime": starts,
+                "schedule": [{"date": day, "venue": venue, "openTime": opened, "startTime": starts}],
+                "ticketType": label, "ticketProvider": "KAWAII LAB. STORE",
+                "url": official, "urls": [official], "applyStart": begin, "applyEnd": end,
+                "sourceType": "official-ticket", "primarySource": "official",
+                "sourceChannel": "known-official-correction", "sourcePublishedAt": "2026-12-08",
+                "applicationStatus": "observed", "applicationDisplayMode": "offers",
+                "applicationStartVerified": True, "applicationWindowVerified": True,
+                "applicationWindowSource": official,
+            }
+            if end:
+                row.update(deadlineVerified=True, deadlineSource=official)
+            else:
+                row.update(windowCompleteness="start-only-capacity-limited",
+                           useStart=f"{day}T{use_start}", useEnd=f"{day}T{use_end}")
+            rows.append(row)
+    existing = {row.get("id"): row for row in events}
+    updates = {row["id"]: row for row in rows if existing.get(row["id"]) != row}
+    if not updates:
+        return events, 0
+    return [row for row in events if row.get("id") not in updates] + list(updates.values()), len(updates)
+
+
 def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], int]:
     """Exact public notices with separately verified occurrence and terms.
 
@@ -4593,6 +4645,7 @@ def apply_known_corrections(
 
     out, candy_tokyo_goods_upserted = _upsert_candy_tokyo_goods_reservations(out)
     report["candyTokyoGoodsReservationsUpserted"] = candy_tokyo_goods_upserted
+    out, report["christmasSessionGoodsUpserted"] = _upsert_christmas_session_goods(out)
     out, new_verified = _upsert_december4_verified_offers(out)
     report["december4VerifiedOffersUpserted"] = new_verified
 

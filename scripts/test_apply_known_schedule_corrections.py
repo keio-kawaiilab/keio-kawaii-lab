@@ -344,6 +344,34 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(corrected, again)
         self.assertEqual(0, second_report["candyTokyoGeneralSaleScheduleFixed"])
 
+    def test_christmas_goods_keep_performance_and_four_distinct_windows(self):
+        from apply_known_schedule_corrections import _upsert_christmas_session_goods as upsert
+        from performance_entities import build_public_events
+        anchor = dict(id="base", group="KAWAII LAB.合同", eventScope="kawaii-lab",
+                      title="Christmas SESSION 2026 @有明アリーナ", venue="東京都 有明アリーナ")
+        admission = [dict(anchor, id=f"base-{day}", eventDate=day, startTime=start,
+                          url="https://kawaiilab.asobisystem.com/news/detail/95059", ticketType="一般発売",
+                          applyStart="2026-11-01T12:00", applyEnd="2026-12-11T23:59")
+                     for day, start in [("2026-12-12", "17:00"), ("2026-12-13", "16:00")]]
+        corrected, count = upsert(admission)
+        self.assertEqual(4, count)
+        self.assertEqual(admission, corrected[:2])
+        self.assertEqual((corrected, 0), upsert(corrected))
+        self.assertEqual(0, upsert([dict(admission[0], group="MORE STAR")])[1])
+        public, _ = build_public_events(corrected)
+        self.assertEqual(2, len(public))
+        for event in public:
+            day = event["eventDate"]
+            goods = [o for o in event["offers"] if o["ticketType"].startswith("会場物販")]
+            self.assertEqual(2, len(goods))
+            by_type = {o["ticketType"].startswith("会場物販整理券"): o for o in goods}
+            self.assertEqual("2026-12-08T" + ("20:00" if day.endswith("12") else "22:00"),
+                             by_type[False]["applyStart"])
+            self.assertEqual("2026-12-10T23:59", by_type[False]["applyEnd"])
+            self.assertEqual("2026-12-09T" + ("12:00" if day.endswith("12") else "20:00"),
+                             by_type[True]["applyStart"])
+            self.assertFalse(by_type[True].get("applyEnd"))
+
     def test_candy_tokyo_goods_reservations_keep_each_day_and_no_guessed_end(self):
         anchor = {
             "id": "tour", "group": "CANDY TUNE",
