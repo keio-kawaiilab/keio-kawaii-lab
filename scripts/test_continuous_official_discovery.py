@@ -899,6 +899,36 @@ class ContinuousDiscoveryTests(unittest.TestCase):
         text = "2099.09.01\n公演日：2099年10月1日\nリセール：2099年9月28日10:00〜9月30日23:59\n公演日：2099年11月1日\nリセール：2099年10月28日10:00〜10月31日23:59"
         self.assertEqual(discovery.general_sale_rows(candidate, text, {}), [])
 
+    def test_tour_resale_does_not_attach_old_windows_to_only_retained_show(self):
+        # CANDY CIRCUS: each <br>-separated venue line pairs with its own
+        # period (artist notice 88212, mirrored by the central FC).
+        url = "https://candytune.asobisystem.com/news/detail/88212"
+        title = "CANDY TUNE JAPAN TOUR 2099 公演 リセールサービスのお知らせ"
+        candidate = discovery.parser.Candidate("CANDY TUNE", title, url)
+        response = unittest.mock.Mock()
+        response.text = f"""<div class="section--detail"><h1>{title}</h1>
+          <p>2099.08.26</p>
+          <p>8月29日(土) 埼玉・戸田市文化会館<br>
+          【リセール受付・購入期間】8月27日(木)10:00〜8月28日(金)23:59まで<br>
+          12月8日(火) 東京・東京ガーデンシアター<br>
+          【リセール受付・購入期間】12月6日(日)10:00〜12月7日(月)23:59まで<br>
+          12月9日(水) 東京・東京ガーデンシアター<br>
+          【リセール受付・購入期間】12月7日(月)10:00〜12月8日(火)23:59まで</p></div>"""
+        existing = {"events": [{"group": "CANDY TUNE", "eventDate": "2099-12-09",
+                                "venue": "東京ガーデンシアター", "startTime": "18:30", "url": url}]}
+        with patch.object(discovery.requests.Session, "get", return_value=response):
+            rows, review, status = discovery.read_candidate(candidate, existing, {})
+        self.assertEqual("parsed", status)
+        self.assertIsNone(review)
+        self.assertCountEqual(
+            [(r["eventDate"], r["applyStart"], r["applyEnd"]) for r in rows],
+            [
+                ("2099-08-29", "2099-08-27T10:00", "2099-08-28T23:59"),
+                ("2099-12-08", "2099-12-06T10:00", "2099-12-07T23:59"),
+                ("2099-12-09", "2099-12-07T10:00", "2099-12-08T23:59"),
+            ],
+        )
+
     def test_new_sale_with_time_enriches_existing_schedule_without_duplicate_show(self):
         existing = {"events": [{"id": "schedule", "group": "MORE STAR", "eventTitle": "MORE STAR New Live", "title": "MORE STAR New Live", "eventDate": "2099-10-01", "venue": "Test Hall", "ticketType": "現在受付なし", "sourceType": "official-schedule", "url": "https://morestar.asobisystem.com/live_information/detail/1"}]}
         row = {"id": "new-sale", "group": "MORE STAR", "title": "MORE STAR New Live 一般発売", "eventDate": "2099-10-01", "startTime": "18:00", "venue": "Test Hall", "ticketType": "一般発売", "applyStart": "2099-09-01T10:00", "url": "https://morestar.asobisystem.com/news/detail/new", "sourceType": "auto"}

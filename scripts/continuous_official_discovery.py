@@ -80,7 +80,7 @@ def revisit_candidates(existing, today):
     return found
 
 
-def general_sale_rows(candidate, text, existing):
+def general_sale_rows(candidate, text, existing, *, paired_resales=None):
     """Handle explicitly dated general sales without requiring an invented deadline.
 
     Restrict the start-date scan to the sale's own line/block. The ordinary
@@ -95,9 +95,18 @@ def general_sale_rows(candidate, text, existing):
                        for e in existing.get("events", [])
                        if e.get("group") == candidate.group and e.get("eventDate")
                        and candidate.url in retention.event_urls(e)]
+    occurrence_days = {item[0] for item in occurrences}
+    # The general occurrence parser can see only a retained future venue/date
+    # in a tour article whose other dates lack labels. Trust the local resale
+    # pairs for tour structure even when the general parser sees only one date.
+    if paired_resales is None:
+        paired_resales = paired_resale_rows(candidate, text) if "リセール" in text else []
+    paired_days = {row["eventDate"] for row in paired_resales}
     rows = []
     for marker in SALE_RE.finditer(text):
-        if marker.group() in {"リセール", "当日券"} and len({item[0] for item in occurrences}) > 1:
+        kind = marker.group()
+        if (kind == "リセール" and len(occurrence_days | paired_days) > 1
+                or kind == "当日券" and len(occurrence_days) > 1):
             # Tour resale articles list a different reception for each date.
             # Never form the Cartesian product of all dates and all windows.
             continue
@@ -1051,7 +1060,7 @@ def read_candidate(candidate, existing, headers):
             row["id"] += hashlib.sha1(row["startTime"].encode()).hexdigest()[:6]
     # Additional explicit sale sections must be parsed even if an older FC
     # reception in this same article was already parsed successfully.
-    sales = general_sale_rows(candidate, text, existing)
+    sales = general_sale_rows(candidate, text, existing, paired_resales=paired_resales)
     for row in sales:
         if not any(all(old.get(k) == row.get(k) for k in ("eventDate", "startTime", "ticketType", "applyStart")) for old in rows):
             rows.append(row)
