@@ -6,6 +6,8 @@ import json
 import re
 import unicodedata
 from copy import deepcopy
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from typing import Iterable
 
@@ -2949,42 +2951,40 @@ def _attach_cutie_korea_ticket_offers(events: list[dict]) -> int:
     return changes
 
 
-def _attach_shiraishi_birthday_ppv(events: list[dict]) -> int:
-    """Use a separate verified offer row that survives venue-row replacement."""
-    day = "2026-12-08"
-    artist_schedule = "https://sweetsteady.asobisystem.com/live_information/detail/46635"
-    announcement = "https://x.com/SWEET_STEADY/status/2129848388086628641"
-    seller = "https://www.mellow-fan.com/ppv/shiraishimayumi2026"
-    ident = "sweet-shiraishi-birthday-20261208-ppv"
-    title = "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 〜 The Girl I Dreamed Of 〜"
-    venue = "東京都 SGC HALL ARIAKE"
-    birthday_rows = [
-        row for row in events if row.get("group") == "SWEET STEADY" and _day(row) == day
-        and "白石まゆみ BIRTHDAY LIVE 2026" in str(row.get("eventTitle") or row.get("title") or "")
+def _attach_verified_mellow_ppv(
+    events: list[dict], *, ident: str, group: str, day: str, title: str,
+    title_marker: str, venue: str, opened: str, starts: str, artist_schedule: str,
+    announcement: str, seller: str, buy_start: str, buy_end: str, view_end: str,
+    allow_missing_anchor: bool = False,
+) -> int:
+    """Keep one verified PPV row distinct from venue and physical benefits."""
+    rows = [
+        row for row in events if row.get("group") == group and _day(row) == day
+        and (title_marker in str(row.get("eventTitle") or row.get("title") or "")
+             or row.get("id") == ident or row.get("url") == seller)
     ]
-    if not any(
+    if not allow_missing_anchor and not any(
         artist_schedule in _urls(row) or row.get("officialScheduleUrl") == artist_schedule
-        or row.get("id") == ident for row in birthday_rows
+        or row.get("id") == ident for row in rows
     ):
         return 0
-    archive_view_end = "2026-12-27T23:59"
+    viewing_label = f"{int(view_end[5:7])}/{int(view_end[8:10])} {view_end[11:16]}"
     standalone = {
-        "id": ident, "group": "SWEET STEADY", "title": title, "eventTitle": title,
-        "eventDate": day, "venue": venue, "openTime": "17:30", "startTime": "19:00",
-        "schedule": [{"date": day, "venue": venue, "openTime": "17:30", "startTime": "19:00"}],
+        "id": ident, "group": group, "title": title, "eventTitle": title,
+        "eventDate": day, "venue": venue, "openTime": opened, "startTime": starts,
+        "schedule": [{"date": day, "venue": venue, "openTime": opened, "startTime": starts}],
         "eventScope": "kawaii-lab", "officialScheduleUrl": artist_schedule,
-        "ticketProvider": "official", "ticketType": "PPV視聴券（アーカイブ視聴は12/27 23:59まで）",
+        "ticketProvider": "official", "ticketType": f"PPV視聴券（アーカイブ視聴は{viewing_label}まで）",
         "url": seller, "urls": [seller, announcement],
-        "applyStart": "2026-12-07T17:00", "applyEnd": "2026-12-27T20:00",
-        "archiveViewEnd": archive_view_end,
+        "applyStart": buy_start, "applyEnd": buy_end, "archiveViewEnd": view_end,
         "applicationWindowVerified": True, "applicationWindowSource": seller,
         "deadlineVerified": True, "deadlineSource": seller,
         "sourceType": "official-ticket", "primarySource": "official",
-        "sourceChannel": "known-official-correction", "sourcePublishedAt": "2026-12-07",
+        "sourceChannel": "known-official-correction", "sourcePublishedAt": buy_start[:10],
     }
     duplicates = []
     cleaned = False
-    for row in birthday_rows:
+    for row in rows:
         if row.get("id") == ident or row.get("url") == seller:
             duplicates.append(row)
         for offer in [row, *(row.get("offers") or [])]:
@@ -3003,6 +3003,37 @@ def _attach_shiraishi_birthday_ppv(events: list[dict]) -> int:
     events[:] = [row for row in events if row not in duplicates]
     events.append(standalone)
     return 1
+
+
+def _attach_shiraishi_birthday_ppv(events: list[dict]) -> int:
+    return _attach_verified_mellow_ppv(
+        events, ident="sweet-shiraishi-birthday-20261208-ppv", group="SWEET STEADY", day="2026-12-08",
+        title="SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 〜 The Girl I Dreamed Of 〜",
+        title_marker="白石まゆみ BIRTHDAY LIVE 2026", venue="東京都 SGC HALL ARIAKE",
+        opened="17:30", starts="19:00",
+        artist_schedule="https://sweetsteady.asobisystem.com/live_information/detail/46635",
+        announcement="https://x.com/SWEET_STEADY/status/2129848388086628641",
+        seller="https://www.mellow-fan.com/ppv/shiraishimayumi2026",
+        buy_start="2026-12-07T17:00", buy_end="2026-12-27T20:00", view_end="2026-12-27T23:59",
+    )
+
+
+def _attach_murakawa_birthday_ppv(events: list[dict], *, as_of: str | None = None) -> int:
+    # The venue show falls out of the upcoming collector before the archive sale ends.
+    # The exact official occurrence and independent seller page are both verified.
+    checked_at = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
+    if checked_at[:16] > "2026-12-20T20:00":
+        return 0
+    return _attach_verified_mellow_ppv(
+        events, ident="candy-murakawa-birthday-20261203-ppv", group="CANDY TUNE", day="2026-12-03",
+        title="CANDY TUNE 村川緋杏 生誕祭 2026", title_marker="村川緋杏",
+        venue="東京都 SGC HALL ARIAKE", opened="17:30", starts="19:00",
+        artist_schedule="https://candytune.asobisystem.com/live_information/detail/45891",
+        announcement="https://x.com/CANDY_TUNE_/status/2128104736847245539",
+        seller="https://www.mellow-fan.com/ppv/murakawabibian2026",
+        buy_start="2026-12-02T21:30", buy_end="2026-12-20T20:00", view_end="2026-12-20T23:59",
+        allow_missing_anchor=True,
+    )
 
 
 def _attach_countdown_japan_2627_resale(events: list[dict]) -> int:
@@ -4863,6 +4894,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     events, report = apply_known_corrections(
         out.get("events") or [], include_missing_verified=True
     )
+    report["murakawaBirthdayPpvAdded"] = _attach_murakawa_birthday_ppv(events)
     out["events"] = events
     return out, report
 

@@ -124,6 +124,28 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                          tuple(updated[-1][k] for k in ("ticketProvider", "applyStart", "applyEnd", "applicationStatus")))
         self.assertEqual((updated, 0), enrich(updated))
 
+    def test_murakawa_ppv_retains_past_show_while_archive_sales_are_open(self):
+        from apply_known_schedule_corrections import _attach_murakawa_birthday_ppv as enrich
+        from performance_entities import build_public_events
+        from build_schedule_snapshot import visible_event, current_offer_rows, parse_moment
+        rows = []
+        self.assertEqual(1, enrich(rows, as_of="2026-12-08T22:00"))
+        self.assertEqual(0, enrich(rows, as_of="2026-12-08T22:00"))
+        public, _ = build_public_events(rows)
+        event, = public
+        offer, = event["offers"]
+        self.assertEqual("2026-12-03", event["eventDate"])
+        self.assertEqual("2026-12-20T20:00", offer["applyEnd"])
+        self.assertEqual("2026-12-20T23:59", offer["archiveViewEnd"])
+        self.assertEqual("https://www.mellow-fan.com/ppv/murakawabibian2026", offer["url"])
+        before = parse_moment("2026-12-20T19:59")
+        after = parse_moment("2026-12-20T20:01")
+        self.assertTrue(visible_event(event, before.date(), before))
+        self.assertEqual(1, len(current_offer_rows(event, before)))
+        self.assertFalse(visible_event(event, after.date(), after))
+        self.assertEqual([], current_offer_rows(event, after))
+        self.assertEqual(0, enrich([], as_of="2026-12-20T20:01"))
+
     def test_shiraishi_ppv_does_not_replace_venue_ticket_or_create_another_performance(self):
         from apply_known_schedule_corrections import _attach_shiraishi_birthday_ppv as enrich
         from performance_entities import build_public_events
