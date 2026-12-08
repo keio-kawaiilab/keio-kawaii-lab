@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-09T01:19:49.322402+09:00",
-  "candidateUpdatedAt": "2026-12-09T01:19:49+09:00",
-  "previousEventCount": 237,
+  "generatedAt": "2026-12-09T01:53:17.926761+09:00",
+  "candidateUpdatedAt": "2026-12-09T01:53:17+09:00",
+  "previousEventCount": 243,
   "candidateEventCount": 236,
-  "protectedPreviousCount": 209,
+  "protectedPreviousCount": 215,
   "errorCount": 0,
-  "warningCount": 21,
+  "warningCount": 23,
   "errors": [],
   "warnings": [
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -29,9 +29,11 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
+    "Pia shared bundle performance rows were rebucketed; official schedule coverage remains authoritative: future performance dates disappeared for url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028: 2027-01-31, 2027-02-13, 2027-02-14, 2027-02-20, 2027-02-21, 2027-03-20, 2027-03-21, 2027-04-03",
+    "ended playguide row removed: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 -AUTUMN- CANDY CIRCUS / プレイガイド最速先行"
   ],
-  "candidateSha256": "5b98f9d9bf9192ada93ea173aa25ce894d75ee191f8d8ea79a2cdbaf65b425c4",
+  "candidateSha256": "ca544354c61380de2fc1c4e4d75079e7bc326f17bcae10cfd3e9366f77e1c77d",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -127,8 +129,8 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
     "url:https://sweetsteady.asobisystem.com/news/detail/98308",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
-    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://t.pia.jp/pia/event/event.do?eventCd=2628180",
+    "url:https://t.pia.jp/pia/event/event.do?eventCd=2643345",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30327",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=45715",
     "url:https://w.pia.jp/t/charityconcert2027/",
@@ -231,7 +233,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/98308"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 0,
+  "downgradedFalsePositiveCount": 2,
   "legacyProtectedErrorCount": 21,
   "legacyProtectedErrors": [
     {
@@ -340,7 +342,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 11,
+  "quarantineCount": 12,
   "quarantineActions": [
     {
       "error": "duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
@@ -355,6 +357,11 @@
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
       "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "deadline moved earlier for id:9a9c4a6d3261647d: 2026-12-13T23:59 -> 2026-12-07T18:00 (manual review required)",
+      "action": "restored previous rows for id:9a9c4a6d3261647d",
       "restoredPreviousRows": 1
     },
     {
