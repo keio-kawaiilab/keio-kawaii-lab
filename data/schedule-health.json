@@ -1,15 +1,14 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-08T22:53:14.396624+09:00",
-  "candidateUpdatedAt": "2026-12-08T22:53:14+09:00",
-  "previousEventCount": 243,
+  "generatedAt": "2026-12-08T23:10:02.720878+09:00",
+  "candidateUpdatedAt": "2026-12-08T23:10:02+09:00",
+  "previousEventCount": 244,
   "candidateEventCount": 243,
-  "protectedPreviousCount": 222,
+  "protectedPreviousCount": 223,
   "errorCount": 0,
   "warningCount": 22,
   "errors": [],
   "warnings": [
-    "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: duplicate Pia lot pia:event:2628180:008: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 - AUTUMN - / 現在受付なし",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
@@ -30,9 +29,10 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2628180:008: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN -」東京公演 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし"
   ],
-  "candidateSha256": "e51b1ecf8510f0b9b291a22abc825f5e4cb400b41a45f7e468a1e983ef55ee3b",
+  "candidateSha256": "8f10677ff6efab977b19d3947a3bd00559a2e815727858e68a38f8696c2f5728",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -243,7 +243,7 @@
   ],
   "reconciledBaseDateMessageCount": 0,
   "downgradedFalsePositiveCount": 0,
-  "legacyProtectedErrorCount": 21,
+  "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -346,16 +346,16 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     },
     {
+      "error": "duplicate Pia lot pia:event:2628180:008: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN -」東京公演 / 一般発売",
+      "label": "CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN -」東京公演 / 一般発売",
+      "action": "retained unchanged previous row; validator regression downgraded to warning"
+    },
+    {
       "error": "duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
       "label": "KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "residualLocalIsolationCount": 1,
-  "residualLocalIsolations": [
-    "duplicate Pia lot pia:event:2628180:008: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 - AUTUMN - / 現在受付なし"
-  ],
-  "rowFailuresCanBlockRelease": false,
   "quarantineCount": 14,
   "quarantineActions": [
     {
@@ -379,6 +379,11 @@
       "restoredPreviousRows": 2
     },
     {
+      "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
+      "restoredPreviousRows": 11
+    },
+    {
       "error": "deadline moved earlier for id:9a9c4a6d3261647d: 2026-12-13T23:59 -> 2026-12-07T18:00 (manual review required)",
       "action": "restored previous rows for id:9a9c4a6d3261647d",
       "restoredPreviousRows": 1
@@ -387,11 +392,6 @@
       "error": "protected future/active item disappeared: SWEET STEADY / 2026.10.16 2027年3月4日(木)「SWEET STEADY 3rd ANNIVERSARY LIVE」@日本武道館 開催決定！FC先行スタート！ / FC先行",
       "action": "restored disappeared previous row",
       "restoredPreviousRows": 1
-    },
-    {
-      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/news/detail/88212 [CANDY TUNE]: 2026-12-08",
-      "action": "restored previous rows for url:https://candytune.asobisystem.com/news/detail/88212",
-      "restoredPreviousRows": 2
     },
     {
       "error": "future performance dates disappeared for url:https://kawaiilab.asobisystem.com/news/detail/92410 [SWEET STEADY]: 2027-04-03",
@@ -429,15 +429,23 @@
       "restoredPreviousRows": 1
     }
   ],
+  "rowFailuresCanBlockRelease": false,
   "officialIndexReconciledAfterQuarantine": {
     "projectedJointParticipantCount": 0,
     "reassignedCount": 0,
-    "hydratedCount": 0,
+    "hydratedCount": 1,
     "restoredFromSourceSnapshotCount": 0,
     "ambiguousCount": 4,
     "unresolvedCount": 2,
     "reassigned": [],
-    "hydrated": [],
+    "hydrated": [
+      {
+        "group": "CANDY TUNE",
+        "date": "2026-12-09",
+        "url": "https://candytune.asobisystem.com/live_information/detail/40743",
+        "eventId": "candy-tokyo-cd-lottery-20261209"
+      }
+    ],
     "restoredFromSourceSnapshot": [],
     "ambiguous": [
       {
@@ -450,6 +458,15 @@
           "noel-group",
           "noel-pia",
           "noel-upgrade"
+        ]
+      },
+      {
+        "group": "SWEET STEADY",
+        "date": "2026-12-08",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/46635",
+        "candidateIds": [
+          "sweet-shiraishi-birthday-20261208-ppv",
+          "sweet-shiraishi-counter-20261208"
         ]
       },
       {
@@ -470,15 +487,6 @@
           "0537ab26ae27e19c",
           "otoi-birthday-pia",
           "otoi-birthday-pia2"
-        ]
-      },
-      {
-        "group": "SWEET STEADY",
-        "date": "2026-12-08",
-        "url": "https://sweetsteady.asobisystem.com/live_information/detail/46635",
-        "candidateIds": [
-          "sweet-shiraishi-birthday-20261208-ppv",
-          "sweet-shiraishi-counter-20261208"
         ]
       }
     ],
