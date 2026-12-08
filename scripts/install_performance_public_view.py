@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import build_schedule_snapshot
+from fix_missing_application_start_ui import NOTICE_OFFER_PREFIX_JS
 from performance_entities import build_public_events
 from verified_general_sales import apply_verified_general_sales
 from schedule_scope import HOSTED, infer_event_scope
@@ -281,7 +282,7 @@ def _patch_runtime(page: str) -> str:
             raise RuntimeError("public calendar offer anchor changed")
         page = page.replace(current_offer, notice_offer, 1)
     offer_anchor = "function offerHtml(o){"
-    notice_render = """function offerHtml(o){if((o.event||o).applicationDisplayMode==='notice-only'){var n=o.event||o,x=String(n.ticketNoticeSecondaryUrl||''),extra=x.indexOf('https://')===0?'<a class="ticket-link detail-only" data-action-mode="detail" href="'+esc(x)+'" target="_blank" rel="noopener">公式Xを確認 →</a>':'';return '<div class="ticket-option"><span class="provider '+esc(o.provider)+'">'+esc(o.label)+'</span><span class="ticket-copy"><b>'+esc(o.ticketType)+'</b><small>'+esc(n.ticketNotice||'開始時刻は公式案内を確認')+'</small></span><a class="ticket-link detail-only" data-action-mode="detail" href="'+esc(o.url)+'" target="_blank" rel="noopener">公式サイトを確認 →</a>'+extra+'</div>'}"""
+    notice_render = NOTICE_OFFER_PREFIX_JS
     if notice_render not in page:
         if page.count(offer_anchor) != 1:
             raise RuntimeError("public calendar offer rendering anchor changed")

@@ -15,8 +15,11 @@ START_TEXT_JS = (
     "return missingStart?'日時未取得':fmt(e.applyStart)}\n"
 )
 
-OFFER_HTML_JS = (
-    "function offerHtml(o){var missingStart=!!o.synthetic||!o.applyStart,"
+# Preserve notice-only offers when the final UI guard rewrites this renderer.
+NOTICE_OFFER_PREFIX_JS = """function offerHtml(o){if((o.event||o).applicationDisplayMode==='notice-only'){var n=o.event||o,x=String(n.ticketNoticeSecondaryUrl||''),extra=x.indexOf('https://')===0?'<a class="ticket-link detail-only" data-action-mode="detail" href="'+esc(x)+'" target="_blank" rel="noopener">公式Xを確認 →</a>':'';return '<div class="ticket-option"><span class="provider '+esc(o.provider)+'">'+esc(o.label)+'</span><span class="ticket-copy"><b>'+esc(o.ticketType)+'</b><small>'+esc(n.ticketNotice||'開始時刻は公式案内を確認')+'</small></span><a class="ticket-link detail-only" data-action-mode="detail" href="'+esc(o.url)+'" target="_blank" rel="noopener">公式サイトを確認 →</a>'+extra+'</div>'}"""
+
+OFFER_HTML_JS = NOTICE_OFFER_PREFIX_JS + (
+    "var missingStart=!!o.synthetic||!o.applyStart,"
     "period=missingStart?('申込開始：日時未取得'+(o.applyEnd?' ／ 締切 '+fmt(o.applyEnd):'')):(fmt(o.applyStart)+(o.applyEnd?' 〜 '+fmt(o.applyEnd):' 〜 終了日時未発表')),"
     "start=moment(o.applyStart,false),end=moment(o.applyEnd,true),soldOut=(o.event||o).applicationStatus==='sold_out',ended=soldOut||(!!end&&end<now)||/^(ended|closed)$/.test((o.event||o).applicationStatus||''),"
     "scheduled=!missingStart&&!!start&&start>now,open=!missingStart&&!ended&&!scheduled,"
