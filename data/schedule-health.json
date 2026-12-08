@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-08T20:42:43.360577+09:00",
-  "candidateUpdatedAt": "2026-12-08T20:42:43+09:00",
-  "previousEventCount": 241,
+  "generatedAt": "2026-12-08T21:31:31.335090+09:00",
+  "candidateUpdatedAt": "2026-12-08T21:31:31+09:00",
+  "previousEventCount": 242,
   "candidateEventCount": 241,
-  "protectedPreviousCount": 220,
+  "protectedPreviousCount": 221,
   "errorCount": 0,
   "warningCount": 22,
   "errors": [],
@@ -32,7 +32,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし"
   ],
-  "candidateSha256": "00d4590d7f568e9dadeb6e8b730d7afeb327d5a1ed2fcf4e952eb3ea96e10ad9",
+  "candidateSha256": "112bba10671a5a451abd03a3cd9ce1ab611c87093eee1c9b69d724df5daabf71",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -356,7 +356,7 @@
     "duplicate Pia lot pia:event:2628180:008: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 - AUTUMN - / 現在受付なし"
   ],
   "rowFailuresCanBlockRelease": false,
-  "quarantineCount": 12,
+  "quarantineCount": 13,
   "quarantineActions": [
     {
       "error": "duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
@@ -374,14 +374,19 @@
       "restoredPreviousRows": 1
     },
     {
+      "error": "future performance dates disappeared for pia:event:2628180:008: 2026-12-09",
+      "action": "restored previous rows for pia:event:2628180:008",
+      "restoredPreviousRows": 2
+    },
+    {
+      "error": "active deadline disappeared for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026: CANDY TUNE / 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS 」公演 リセールサービスのお知らせ / リセール",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
+      "restoredPreviousRows": 9
+    },
+    {
       "error": "protected future/active item disappeared: SWEET STEADY / 2026.10.16 2027年3月4日(木)「SWEET STEADY 3rd ANNIVERSARY LIVE」@日本武道館 開催決定！FC先行スタート！ / FC先行",
       "action": "restored disappeared previous row",
       "restoredPreviousRows": 1
-    },
-    {
-      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/news/detail/88212 [CANDY TUNE]: 2026-12-08",
-      "action": "restored previous rows for url:https://candytune.asobisystem.com/news/detail/88212",
-      "restoredPreviousRows": 2
     },
     {
       "error": "future performance dates disappeared for url:https://kawaiilab.asobisystem.com/news/detail/92410 [SWEET STEADY]: 2027-04-03",
@@ -422,12 +427,19 @@
   "officialIndexReconciledAfterQuarantine": {
     "projectedJointParticipantCount": 0,
     "reassignedCount": 0,
-    "hydratedCount": 0,
+    "hydratedCount": 1,
     "restoredFromSourceSnapshotCount": 0,
     "ambiguousCount": 4,
     "unresolvedCount": 2,
     "reassigned": [],
-    "hydrated": [],
+    "hydrated": [
+      {
+        "group": "CANDY TUNE",
+        "date": "2026-12-09",
+        "url": "https://candytune.asobisystem.com/live_information/detail/40743",
+        "eventId": "candy-tokyo-cd-lottery-20261209"
+      }
+    ],
     "restoredFromSourceSnapshot": [],
     "ambiguous": [
       {
@@ -440,15 +452,6 @@
           "noel-group",
           "noel-pia",
           "noel-upgrade"
-        ]
-      },
-      {
-        "group": "SWEET STEADY",
-        "date": "2026-12-08",
-        "url": "https://sweetsteady.asobisystem.com/live_information/detail/46635",
-        "candidateIds": [
-          "sweet-shiraishi-birthday-20261208-ppv",
-          "sweet-shiraishi-counter-20261208"
         ]
       },
       {
@@ -469,6 +472,15 @@
           "0537ab26ae27e19c",
           "otoi-birthday-pia",
           "otoi-birthday-pia2"
+        ]
+      },
+      {
+        "group": "SWEET STEADY",
+        "date": "2026-12-08",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/46635",
+        "candidateIds": [
+          "sweet-shiraishi-birthday-20261208-ppv",
+          "sweet-shiraishi-counter-20261208"
         ]
       }
     ],
