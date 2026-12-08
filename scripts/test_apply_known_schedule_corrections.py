@@ -146,6 +146,35 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([], current_offer_rows(event, after))
         self.assertEqual(0, enrich([], as_of="2026-12-20T20:01"))
 
+    def test_more_star_showroom_bundle_is_one_offer_with_separate_archive_cutoff(self):
+        from apply_known_schedule_corrections import _attach_more_star_anniversary_ppv as enrich
+        from performance_entities import build_public_events
+        from build_schedule_snapshot import visible_event, current_offer_rows, parse_moment
+        show = dict(group="MORE STAR", title="MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」",
+                    eventDate="2026-12-14", startTime="18:00", openTime="17:00",
+                    venue="Zepp Shinjuku (TOKYO)", eventScope="kawaii-lab")
+        venue = dict(show, id="pia", sourceType="pia", ticketType="一般発売",
+                     applyStart="2026-12-07T18:00", applyEnd="2026-12-13T23:59",
+                     url="https://t.pia.jp/pia/ticketInformation.do?eventCd=2643345&rlsCd=001")
+        rows = [venue]
+        self.assertEqual(1, enrich(rows, as_of="2026-12-09T05:00"))
+        self.assertEqual(0, enrich(rows, as_of="2026-12-09T05:00"))
+        event, = build_public_events(rows)[0]
+        self.assertEqual(("2026-12-14", "17:00", "18:00"), tuple(event[k] for k in ("eventDate", "openTime", "startTime")))
+        self.assertEqual(2, len(event["offers"]))
+        offer, = [o for o in event["offers"] if o["ticketType"].startswith("SHOWROOM")]
+        self.assertTrue(offer["url"].endswith("/E71612"))
+        self.assertTrue(any(u.endswith("/U30136") for u in offer["urls"]))
+        self.assertIn("12/16 18:00", offer["ticketType"])
+        self.assertEqual("2026-12-08T18:00", offer["applyStart"])
+        self.assertEqual("2027-01-03T19:59", offer["applyEnd"])
+        self.assertEqual("2027-01-03T23:59", offer["archiveViewEnd"])
+        before, after = map(parse_moment, ("2027-01-03T19:58", "2027-01-03T20:00"))
+        self.assertTrue(visible_event(event, before.date(), before))
+        self.assertEqual(1, len(current_offer_rows(event, before)))
+        self.assertEqual([], current_offer_rows(event, after))
+        self.assertEqual(0, enrich([], as_of="2027-01-03T20:00"))
+
     def test_shiraishi_ppv_does_not_replace_venue_ticket_or_create_another_performance(self):
         from apply_known_schedule_corrections import _attach_shiraishi_birthday_ppv as enrich
         from performance_entities import build_public_events

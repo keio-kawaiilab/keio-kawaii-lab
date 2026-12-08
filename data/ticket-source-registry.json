@@ -135,6 +135,16 @@
       "baseUrl": "https://www.mellow-fan.com",
       "note": "出演者の公式告知で対象公演との対応を確認し、販売期間は公演ごとのPPV販売ページを一次情報とする。"
     },
+    "showroom": {
+      "label": "SHOWROOM（公式配信チケット）",
+      "kind": "streaming",
+      "publishPolicy": "direct",
+      "authority": [
+        "ppv-sale-window"
+      ],
+      "baseUrl": "https://www.showroom-live.com",
+      "note": "Premium Liveの個別販売ページで販売・視聴期限と共通券の対象を確認する。"
+    },
     "official-x": {
       "label": "各公式X",
       "kind": "social",
@@ -156,6 +166,7 @@
     "eplus.jp": "eplus",
     "l-tike.com": "lawson",
     "red-hot.ne.jp": "promoter",
-    "www.mellow-fan.com": "mellow-fan"
+    "www.mellow-fan.com": "mellow-fan",
+    "showroom-live.com": "showroom"
   }
 }

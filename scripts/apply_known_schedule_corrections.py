@@ -2951,11 +2951,12 @@ def _attach_cutie_korea_ticket_offers(events: list[dict]) -> int:
     return changes
 
 
-def _attach_verified_mellow_ppv(
+def _attach_verified_ppv(
     events: list[dict], *, ident: str, group: str, day: str, title: str,
     title_marker: str, venue: str, opened: str, starts: str, artist_schedule: str,
     announcement: str, seller: str, buy_start: str, buy_end: str, view_end: str,
-    allow_missing_anchor: bool = False,
+    allow_missing_anchor: bool = False, ticket_label: str | None = None,
+    related_sources: tuple[str, ...] = (),
 ) -> int:
     """Keep one verified PPV row distinct from venue and physical benefits."""
     rows = [
@@ -2974,8 +2975,8 @@ def _attach_verified_mellow_ppv(
         "eventDate": day, "venue": venue, "openTime": opened, "startTime": starts,
         "schedule": [{"date": day, "venue": venue, "openTime": opened, "startTime": starts}],
         "eventScope": "kawaii-lab", "officialScheduleUrl": artist_schedule,
-        "ticketProvider": "official", "ticketType": f"PPV視聴券（アーカイブ視聴は{viewing_label}まで）",
-        "url": seller, "urls": [seller, announcement],
+        "ticketProvider": "official", "ticketType": ticket_label or f"PPV視聴券（アーカイブ視聴は{viewing_label}まで）",
+        "url": seller, "urls": [seller, announcement, *related_sources],
         "applyStart": buy_start, "applyEnd": buy_end, "archiveViewEnd": view_end,
         "applicationWindowVerified": True, "applicationWindowSource": seller,
         "deadlineVerified": True, "deadlineSource": seller,
@@ -3006,7 +3007,7 @@ def _attach_verified_mellow_ppv(
 
 
 def _attach_shiraishi_birthday_ppv(events: list[dict]) -> int:
-    return _attach_verified_mellow_ppv(
+    return _attach_verified_ppv(
         events, ident="sweet-shiraishi-birthday-20261208-ppv", group="SWEET STEADY", day="2026-12-08",
         title="SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 〜 The Girl I Dreamed Of 〜",
         title_marker="白石まゆみ BIRTHDAY LIVE 2026", venue="東京都 SGC HALL ARIAKE",
@@ -3024,7 +3025,7 @@ def _attach_murakawa_birthday_ppv(events: list[dict], *, as_of: str | None = Non
     checked_at = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
     if checked_at[:16] > "2026-12-20T20:00":
         return 0
-    return _attach_verified_mellow_ppv(
+    return _attach_verified_ppv(
         events, ident="candy-murakawa-birthday-20261203-ppv", group="CANDY TUNE", day="2026-12-03",
         title="CANDY TUNE 村川緋杏 生誕祭 2026", title_marker="村川緋杏",
         venue="東京都 SGC HALL ARIAKE", opened="17:30", starts="19:00",
@@ -3032,6 +3033,28 @@ def _attach_murakawa_birthday_ppv(events: list[dict], *, as_of: str | None = Non
         announcement="https://x.com/CANDY_TUNE_/status/2128104736847245539",
         seller="https://www.mellow-fan.com/ppv/murakawabibian2026",
         buy_start="2026-12-02T21:30", buy_end="2026-12-20T20:00", view_end="2026-12-20T23:59",
+        allow_missing_anchor=True,
+    )
+
+
+def _attach_more_star_anniversary_ppv(events: list[dict], *, as_of: str | None = None) -> int:
+    # SHOWROOM links the two programs to a single paid bundle. Use the
+    # main-show checkout on the existing venue card; do not duplicate the sale.
+    checked_at = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
+    if checked_at[:16] > "2027-01-03T19:59":
+        return 0
+    return _attach_verified_ppv(
+        events, ident="more-star-anniversary-20261214-showroom-ppv",
+        group="MORE STAR", day="2026-12-14",
+        title="MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」",
+        title_marker="MORE STAR 1st ANNIVERSARY LIVE", venue="東京都 Zepp Shinjuku (TOKYO)",
+        opened="17:00", starts="18:00",
+        artist_schedule="https://morestar.asobisystem.com/live_information/detail/47281",
+        announcement="https://x.com/MORE_STAR_/status/2130233425068175803",
+        seller="https://www.showroom-live.com/premium_live/morestar_1stanniversary/E71612",
+        related_sources=("https://www.showroom-live.com/premium_live/morestar_1stanniversary/U30136",),
+        ticket_label="SHOWROOM配信券 ¥3,850（本編＋12/16 18:00振り返り、見逃しは1/3 23:59まで）",
+        buy_start="2026-12-08T18:00", buy_end="2027-01-03T19:59", view_end="2027-01-03T23:59",
         allow_missing_anchor=True,
     )
 
@@ -4895,6 +4918,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
         out.get("events") or [], include_missing_verified=True
     )
     report["murakawaBirthdayPpvAdded"] = _attach_murakawa_birthday_ppv(events)
+    report["moreStarAnniversaryPpvAdded"] = _attach_more_star_anniversary_ppv(events)
     out["events"] = events
     return out, report
 
