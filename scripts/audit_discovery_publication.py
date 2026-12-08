@@ -15,6 +15,27 @@ SWEET_WINTER_FEATURE = "https://sweetsteady.asobisystem.com/feature/sweetsteady_
 
 def _verified_replacement_represented(expected, public):
     """Accept a narrowly verified correction to a known source misparse."""
+    tokyo_counter = "https://candytune.asobisystem.com/news/detail/98831"
+    tokyo_counter_x = "https://x.com/CANDY_TUNE_/status/2130127729622208818"
+    if (expected.get("url") == tokyo_counter
+            and expected.get("group") == "CANDY TUNE"
+            and expected.get("eventDate") == "2026-12-08"
+            and expected.get("startTime") == "19:00"
+            and expected.get("ticketType") == "当日券"
+            and expected.get("applyStart") == "2026-12-08T13:30"
+            and not expected.get("applyEnd")):
+        return any(
+            offer.get("url") == tokyo_counter
+            and offer.get("ticketNoticeSecondaryUrl") == tokyo_counter_x
+            and offer.get("applicationDisplayMode") == "notice-only"
+            and "公式サイトは13:30、公式Xは17:30" in str(offer.get("ticketNotice") or "")
+            and not offer.get("applyStart") and not offer.get("applyEnd")
+            for entity in public
+            if entity.get("group") == "CANDY TUNE"
+            and entity.get("eventDate") == "2026-12-08"
+            and entity.get("startTime") == "19:00"
+            for offer in entity.get("offers", [entity])
+        )
     if (expected.get("url") == SWEET_WINTER_ANNOUNCEMENT
             and expected.get("group") == "SWEET STEADY"
             and expected.get("ticketType") == "SWEET STEADY FC先行"
