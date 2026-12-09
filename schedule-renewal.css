@@ -142,8 +142,9 @@ body.schedule-renewal{--navy:#183b70;--ink:#202b39;--muted:#505c6a;--line:#d7dce
 }
 
 /* One fixed waterfront background, behind the existing page. No extra content or dividers. */
-body.schedule-renewal{--bg:#e3f1fa;background:#e3f1fa;isolation:isolate}
-body.schedule-renewal::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#e3f1fa;background-image:url("./schedule-bridge.svg");background-position:center center;background-repeat:no-repeat;background-size:cover}
+html:has(>body.schedule-renewal){background-color:#b6e0fa;background-image:url("./schedule-bridge.svg");background-position:center center;background-repeat:no-repeat;background-size:cover;background-attachment:fixed}
+body.schedule-renewal{--bg:#b6e0fa;background:transparent;isolation:isolate}
+body.schedule-renewal::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#b6e0fa;background-image:url("./schedule-bridge.svg");background-position:center center;background-repeat:no-repeat;background-size:cover}
 .schedule-renewal #cards{background:transparent}
 .schedule-renewal .filters{background:#fff}
 @media(max-width:620px){
