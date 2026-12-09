@@ -1,14 +1,15 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-09T20:52:54.567334+09:00",
-  "candidateUpdatedAt": "2026-12-09T20:52:54+09:00",
-  "previousEventCount": 246,
-  "candidateEventCount": 245,
-  "protectedPreviousCount": 217,
+  "generatedAt": "2026-12-09T21:00:17.846627+09:00",
+  "candidateUpdatedAt": "2026-12-09T21:00:17+09:00",
+  "previousEventCount": 245,
+  "candidateEventCount": 247,
+  "protectedPreviousCount": 216,
   "errorCount": 0,
   "warningCount": 25,
   "errors": [],
   "warnings": [
+    "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
@@ -26,7 +27,6 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
@@ -35,7 +35,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売"
   ],
-  "candidateSha256": "07b8541d941a710256cf6d8d6b41d321f2d9d28e0c78255eb66330d6a4e8f658",
+  "candidateSha256": "55f52d5d10923fe8a73bc57847e8f6dc0700e330843ba7322c2eec0ef6ba66e2",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -140,7 +140,7 @@
     "url:https://w.pia.jp/v/kls-xmas26-2upg5/?_normalbrowse_=1",
     "url:https://w.pia.jp/v/kls-xmas26-2upg6/?_normalbrowse_=1",
     "url:https://x.com/CUTIE_STREET_/status/2130606638809936064",
-    "url:https://x.com/MORE_STAR_/status/2130595812287656218"
+    "url:https://x.com/MORE_STAR_/status/2130618474296922423"
   ],
   "officialXSharedSourceKeysReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
@@ -232,11 +232,11 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/93737",
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
     "url:https://x.com/CUTIE_STREET_/status/2130606638809936064",
-    "url:https://x.com/MORE_STAR_/status/2130595812287656218"
+    "url:https://x.com/MORE_STAR_/status/2130618474296922423"
   ],
   "reconciledBaseDateMessageCount": 0,
   "downgradedFalsePositiveCount": 0,
-  "legacyProtectedErrorCount": 25,
+  "legacyProtectedErrorCount": 24,
   "legacyProtectedErrors": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -324,11 +324,6 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     },
     {
-      "error": "duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
-      "label": "KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
-      "action": "retained unchanged previous row; validator regression downgraded to warning"
-    },
-    {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
       "label": "SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
       "action": "retained unchanged previous row; validator regression downgraded to warning"
@@ -364,7 +359,11 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
+  "residualLocalIsolationCount": 1,
+  "residualLocalIsolations": [
+    "duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）"
+  ],
+  "rowFailuresCanBlockRelease": false,
   "quarantineCount": 0,
-  "quarantineActions": [],
-  "rowFailuresCanBlockRelease": false
+  "quarantineActions": []
 }
