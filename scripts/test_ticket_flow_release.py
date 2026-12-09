@@ -24,7 +24,6 @@ class TicketFlowReleaseTests(unittest.TestCase):
 
     def test_degraded_collection_does_not_hide_verified_rows(self):
         self.assertIn('collectionState()', JS)
-        self.assertIn('一部の情報源を現在確認できていないため、履歴に抜けがある可能性があります。', JS)
         self.assertIn('Promise.all([historyRequest,curatedRequest,healthRequest])', JS)
         self.assertNotIn('if(!freshHealth(health))return null', JS)
 
@@ -54,7 +53,6 @@ class TicketFlowReleaseTests(unittest.TestCase):
 
     def test_missing_history_is_explicit_not_invented(self):
         self.assertIn('販売がなかったことを意味するものではありません。', JS)
-        self.assertIn('未発表・未確認の販売段階は予測していません。', JS)
         self.assertNotIn('FC先行 →', JS)
         self.assertNotIn('一般販売 →', JS)
 

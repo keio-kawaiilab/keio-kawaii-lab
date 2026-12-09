@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'), vm=require('vm'), assert=require('assert');
 let code=fs.readFileSync('ticket-flow.js','utf8');
-code=code.slice(0,code.indexOf('  var permanentRows='))+`globalThis.flowTest={show(history,card){historyAvailable=true;flowRowsByGroupDate=buildIndex(history);return flowHtml(safeRowsForCard(card));},curate:curatedHistoryRows};})();`;
+code=code.slice(0,code.indexOf('  var permanentRows='))+`globalThis.flowTest={show(history,card,health){historyAvailable=!!history;healthAvailable=!!health;collectionHealth=health;flowRowsByGroupDate=buildIndex(history||{entries:[]});return flowHtml(safeRowsForCard(card));},state:collectionState,curate:curatedHistoryRows};})();`;
 const context={URL,document:{getElementById(){return {};}}};
 vm.runInNewContext(code,context);
 const history=JSON.parse(fs.readFileSync('data/ticket-history.json','utf8'));
@@ -12,6 +12,20 @@ assert(html.includes('eventCd=2635331&amp;rlsCd=001'),'verified source missing')
 assert(html.includes('予定枚数終了'),'sold out history shown as available');
 assert(html.includes('9/12 10:00 〜 9/22 23:59'),'verified window missing');
 console.log('Yokohama general-sale history renders independently of hidden application options');
+
+// A transient health warning must not hide verified rows or add a redundant
+// disclaimer to a populated timeline. Empty/unavailable history stays honest.
+const degraded={checkedAt:new Date(Date.now()-1000).toISOString(),safeForTicketFlowPublication:false,status:'attention'};
+const degradedHtml=context.flowTest.show(history,card,degraded);
+assert.strictEqual(context.flowTest.state(),'degraded');
+assert.strictEqual(degradedHtml,html,'degraded health changed verified history');
+assert(!degradedHtml.includes('flow-note'),'populated history shows an unnecessary note');
+for(const [input,label] of [[{entries:[]},'確認済みの販売履歴はありません'],[null,'販売履歴データを読み込めません']]){
+  const empty=context.flowTest.show(input,card,degraded);
+  assert(empty.includes(label),'missing state was not distinguished');
+  assert(!empty.includes('class="step'),'unverified ticket sale was invented');
+}
+
 
 const oneoffs=JSON.parse(fs.readFileSync('data/ticket-history-backfill-oneoffs.json','utf8'));
 const curated=context.flowTest.curate(oneoffs);
