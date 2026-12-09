@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T00:34:11+09:00",
+  "checkedAt": "2026-12-10T00:58:33+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-09T13:01:01+09:00",
     "scannedPages": {
@@ -7846,7 +7846,11 @@
       ],
       "sourceStale": true,
       "sourceStaleSince": "2026-12-09T14:58:19+09:00",
-      "releaseRetentionReason": "missing-from-current-refresh"
+      "releaseRetentionReason": "missing-from-current-refresh",
+      "eventScopeCorrectionId": "external-hbc-winter-2027-lawson-11338",
+      "eventScopeSource": "verified-organizer",
+      "eventScopeSourceUrl": "https://www.hbc.co.jp/event/idolfes/",
+      "organizer": "HBC北海道放送"
     },
     {
       "id": "81bdc847c388b8aa",
@@ -7883,7 +7887,11 @@
       "officialScheduleUrl": "https://morestar.asobisystem.com/live_information/detail/47090",
       "eventTitle": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter!",
       "performanceMatchedToOfficial": true,
-      "eventScope": "external"
+      "eventScope": "external",
+      "eventScopeCorrectionId": "external-hbc-winter-2027-lawson-11338",
+      "eventScopeSource": "verified-organizer",
+      "eventScopeSourceUrl": "https://www.hbc.co.jp/event/idolfes/",
+      "organizer": "HBC北海道放送"
     },
     {
       "id": "5d791e040ef1b693",
@@ -11679,11 +11687,11 @@
     "failures": []
   },
   "publicEventModelReport": {
-    "rawEventCount": 243,
-    "passthroughEventCount": 50,
-    "performanceEntityCount": 43,
+    "rawEventCount": 242,
+    "passthroughEventCount": 49,
+    "performanceEntityCount": 41,
     "sourceOccurrenceCount": 263,
-    "mergedSourceOccurrences": 220,
+    "mergedSourceOccurrences": 222,
     "offerCount": 134,
     "outOfScopeSoloEventCount": 0
   },
@@ -23940,7 +23948,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-10T00:34:11+09:00",
+  "updatedAt": "2026-12-10T00:58:33+09:00",
   "publicEvents": [
     {
       "id": "special-06f94c5ab6c32d1b",
@@ -24560,26 +24568,6 @@
       "eventScope": "kawaii-lab"
     },
     {
-      "id": "ad9f559dde5f0272",
-      "group": "MORE STAR",
-      "title": "🧡新井心菜生誕オン特🎂",
-      "eventTitle": "🧡新井心菜生誕オン特🎂",
-      "ticketType": "現在受付なし",
-      "applicationStatus": "none",
-      "eventDate": "2026-12-18",
-      "venue": "東京都 MORE STAR YouTube",
-      "url": "https://morestar.asobisystem.com/live_information/detail/48519",
-      "urls": [
-        "https://morestar.asobisystem.com/live_information/detail/48519"
-      ],
-      "sourceType": "official-schedule",
-      "primarySource": "official",
-      "eventScope": "external",
-      "sourceCandidates": [
-        "official"
-      ]
-    },
-    {
       "id": "39f49f5258d5ba2f",
       "group": "MORE STAR",
       "title": "新井心菜 生誕 オンライン特典会",
@@ -24590,10 +24578,11 @@
       "paymentEnd": "2026-12-13T23:59",
       "eventDate": "2026-12-18",
       "startTime": "18:00",
-      "venue": "オンライン（SUKISUKI）",
+      "venue": "オンライン（MORE STAR YouTube）",
       "url": "https://sukisuki-shop.com/goods/6500000006010",
       "urls": [
-        "https://sukisuki-shop.com/goods/6500000006010"
+        "https://sukisuki-shop.com/goods/6500000006010",
+        "https://morestar.asobisystem.com/live_information/detail/48519"
       ],
       "sourceType": "sukisuki",
       "eventCategory": "online-benefit",
@@ -24602,7 +24591,22 @@
       "sourceCandidates": [
         "sukisuki"
       ],
-      "eventScope": "kawaii-lab"
+      "eventScope": "kawaii-lab",
+      "startTimeApproximate": true,
+      "schedule": [
+        {
+          "date": "2026-12-18",
+          "venue": "オンライン（MORE STAR YouTube）",
+          "startTime": "18:00"
+        }
+      ],
+      "sourceRowIds": [
+        "39f49f5258d5ba2f",
+        "ad9f559dde5f0272"
+      ],
+      "performanceFactSources": [
+        "https://morestar.asobisystem.com/live_information/detail/48519"
+      ]
     },
     {
       "id": "music-station-super-live-20261225-kawaiilab",
@@ -25470,19 +25474,19 @@
       "performanceEntityVersion": 1
     },
     {
-      "id": "0ad20fb66edd6283",
+      "id": "performance-external-hbc-idolfes-winter-2027-2027-02-11-17-00-zeppsapporo",
       "group": "MORE STAR",
-      "title": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter!",
-      "eventTitle": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter!",
-      "ticketType": "現在受付なし",
-      "applicationStatus": "none",
+      "title": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter in Zepp Sapporo",
+      "eventTitle": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter in Zepp Sapporo",
       "eventDate": "2027-02-11",
       "venue": "北海道 Zepp Sapporo",
       "openTime": "16:15",
       "startTime": "17:00",
-      "url": "https://morestar.asobisystem.com/live_information/detail/47090",
+      "url": "https://www.hbc.co.jp/event/idolfes/",
       "urls": [
-        "https://morestar.asobisystem.com/live_information/detail/47090"
+        "https://www.hbc.co.jp/event/idolfes/",
+        "https://morestar.asobisystem.com/live_information/detail/47090",
+        "https://l-tike.com/order/?gLcode=11338"
       ],
       "sourceType": "official-schedule",
       "primarySource": "official",
@@ -25492,44 +25496,104 @@
       ],
       "sourceStale": true,
       "sourceStaleSince": "2026-12-09T14:58:19+09:00",
-      "releaseRetentionReason": "missing-from-current-refresh"
-    },
-    {
-      "id": "81bdc847c388b8aa",
-      "group": "MORE STAR",
-      "title": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter in Zepp Sapporo",
-      "ticketType": "一般発売",
-      "ticketProvider": "lawson",
-      "applyStart": "2026-12-08T10:00",
-      "applyEnd": "2027-02-10T23:59",
-      "resultDate": null,
-      "paymentEnd": null,
-      "eventDate": "2027-02-11",
-      "venue": "Zepp Sapporo",
-      "openTime": null,
-      "startTime": null,
-      "url": "https://l-tike.com/order/?gLcode=11338&gPfKey=20261026000002321383&gEntryMthd=01&gScheduleNo=1&gCarrierCd=08&gPfName=Pococha presents　HBＣアイドル祭り２０２７ なまら推ささるアイドルWinter in Zepp Sapporo&gBaseVenueCd=12401",
-      "urls": [
-        "https://l-tike.com/order/?gLcode=11338&gPfKey=20261026000002321383&gEntryMthd=01&gScheduleNo=1&gCarrierCd=08&gPfName=Pococha presents　HBＣアイドル祭り２０２７ なまら推ささるアイドルWinter in Zepp Sapporo&gBaseVenueCd=12401",
-        "https://morestar.asobisystem.com/live_information/detail/47090"
+      "releaseRetentionReason": "missing-from-current-refresh",
+      "eventScopeCorrectionId": "external-hbc-winter-2027-lawson-11338",
+      "eventScopeSource": "verified-organizer",
+      "eventScopeSourceUrl": "https://www.hbc.co.jp/event/idolfes/",
+      "organizer": "HBC北海道放送",
+      "externalEventFamily": "hbc-idolfes-winter-2027",
+      "entityType": "performance",
+      "performanceEntityVersion": 1,
+      "eventEndDate": "2027-02-11",
+      "eventDates": [
+        "2027-02-11"
       ],
-      "sourceType": "lawson",
-      "primarySource": "lawson",
-      "sourceCandidates": [
-        "lawson"
+      "eventCount": 1,
+      "schedule": [
+        {
+          "date": "2027-02-11",
+          "venue": "北海道 Zepp Sapporo",
+          "openTime": "16:15",
+          "startTime": "17:00"
+        }
       ],
-      "applicationStatus": "open",
-      "applicationWindowVerified": true,
-      "deadlineVerified": true,
-      "applicationDisplayMode": "band",
-      "applicationWindowSource": "https://l-tike.com/order/?gLcode=11338&gPfKey=20261026000002321383&gEntryMthd=01&gScheduleNo=1&gCarrierCd=08&gPfName=Pococha presents　HBＣアイドル祭り２０２７ なまら推ささるアイドルWinter in Zepp Sapporo&gBaseVenueCd=12401",
-      "deadlineSource": "https://l-tike.com/order/?gLcode=11338&gPfKey=20261026000002321383&gEntryMthd=01&gScheduleNo=1&gCarrierCd=08&gPfName=Pococha presents　HBＣアイドル祭り２０２７ なまら推ささるアイドルWinter in Zepp Sapporo&gBaseVenueCd=12401",
-      "sourceObservedAt": "2026-12-10T00:27:56+09:00",
-      "sourceStale": false,
-      "officialScheduleUrl": "https://morestar.asobisystem.com/live_information/detail/47090",
-      "eventTitle": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter!",
-      "performanceMatchedToOfficial": true,
-      "eventScope": "external"
+      "offers": [
+        {
+          "sourceRowId": "known-hbc-winter-2027-presale-1",
+          "sourceType": "lawson",
+          "primarySource": "lawson",
+          "sourceChannel": "known-official-correction",
+          "provider": "lawson",
+          "ticketProvider": "lawson",
+          "ticketType": "プレリク先行（1次・抽選）",
+          "url": "https://l-tike.com/order/?gLcode=11338",
+          "urls": [
+            "https://l-tike.com/order/?gLcode=11338"
+          ],
+          "applyStart": "2026-11-10T10:00",
+          "applyEnd": "2026-11-19T23:59",
+          "applicationWindowVerified": true,
+          "deadlineVerified": true,
+          "applicationWindowSource": "https://l-tike.com/order/?gLcode=11338",
+          "deadlineSource": "https://l-tike.com/order/?gLcode=11338"
+        },
+        {
+          "sourceRowId": "known-hbc-winter-2027-presale-2",
+          "sourceType": "lawson",
+          "primarySource": "lawson",
+          "sourceChannel": "known-official-correction",
+          "provider": "lawson",
+          "ticketProvider": "lawson",
+          "ticketType": "プレリク先行（2次・抽選）",
+          "url": "https://l-tike.com/order/?gLcode=11338",
+          "urls": [
+            "https://l-tike.com/order/?gLcode=11338"
+          ],
+          "applyStart": "2026-11-21T10:00",
+          "applyEnd": "2026-12-01T23:59",
+          "applicationWindowVerified": true,
+          "deadlineVerified": true,
+          "applicationWindowSource": "https://l-tike.com/order/?gLcode=11338",
+          "deadlineSource": "https://l-tike.com/order/?gLcode=11338"
+        },
+        {
+          "sourceRowId": "81bdc847c388b8aa",
+          "provider": "lawson",
+          "url": "https://l-tike.com/order/?gLcode=11338",
+          "urls": [
+            "https://l-tike.com/order/?gLcode=11338"
+          ],
+          "ticketType": "一般発売",
+          "ticketProvider": "lawson",
+          "applyStart": "2026-12-08T10:00",
+          "applyEnd": "2027-02-10T23:59",
+          "applicationStatus": "open",
+          "applicationWindowVerified": true,
+          "deadlineVerified": true,
+          "applicationDisplayMode": "band",
+          "applicationWindowSource": "https://l-tike.com/order/?gLcode=11338",
+          "deadlineSource": "https://l-tike.com/order/?gLcode=11338",
+          "sourceType": "lawson",
+          "primarySource": "lawson",
+          "sourceObservedAt": "2026-12-10T00:27:56+09:00"
+        }
+      ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
+      "sourceRowIds": [
+        "0ad20fb66edd6283",
+        "81bdc847c388b8aa"
+      ],
+      "mergedPublicEventIds": [
+        "0ad20fb66edd6283",
+        "81bdc847c388b8aa"
+      ],
+      "displayTitle": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter in Zepp Sapporo",
+      "participants": [
+        "MORE STAR"
+      ],
+      "performanceKey": "external|hbc-idolfes-winter-2027|2027-02-11|17:00|zeppsapporo"
     },
     {
       "id": "performance-external-uniharu-live-2027-2027-02-27-11-15",
@@ -26809,15 +26873,16 @@
       "applicationStatus": "offers"
     },
     {
-      "id": "performance-CANDY-TUNE-2027-06-26-fallback-gmo-candytune4thanniversarylive2027gmo-day1",
+      "id": "performance-CANDY-TUNE-2027-06-26-time-17-00-gmo",
       "group": "CANDY TUNE",
-      "title": "「CANDY TUNE 4th ANNIVERSARY LIVE 2027 GMOアリーナさいたま(さいたまスーパーアリーナ)」Day1",
-      "eventTitle": "「CANDY TUNE 4th ANNIVERSARY LIVE 2027 GMOアリーナさいたま(さいたまスーパーアリーナ)」Day1",
+      "title": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
+      "eventTitle": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
       "eventDate": "2027-06-26",
-      "venue": "埼玉県 GMOアリーナさいたま(さいたまスーパーアリーナ)",
+      "venue": "埼玉県 GMOアリーナさいたま（さいたまスーパーアリーナ）",
       "url": "https://candytune.asobisystem.com/live_information/detail/48513",
       "urls": [
-        "https://candytune.asobisystem.com/live_information/detail/48513"
+        "https://candytune.asobisystem.com/live_information/detail/48513",
+        "https://candytune.asobisystem.com/news/detail/98744"
       ],
       "sourceType": "official-schedule",
       "primarySource": "official",
@@ -26826,70 +26891,25 @@
       "sourceCandidates": [
         "official"
       ],
-      "entityType": "performance",
-      "performanceEntityVersion": 1,
-      "performanceKey": "CANDY TUNE|2027-06-26|fallback|gmoアリーナさいたまさいたまスーパーアリーナ|candytune4thanniversarylive2027gmoアリーナさいたまさいたまスーパーアリーナday1",
-      "sourceRowIds": [
-        "95a31121cc2ce355"
-      ],
-      "offers": [],
-      "eventEndDate": "2027-06-26",
-      "eventDates": [
-        "2027-06-26"
-      ],
-      "eventCount": 1,
+      "displayTitle": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
       "schedule": [
         {
           "date": "2027-06-26",
-          "venue": "埼玉県 GMOアリーナさいたま(さいたまスーパーアリーナ)"
-        }
-      ],
-      "ticketType": "現在受付なし",
-      "applicationDisplayMode": "schedule-only",
-      "applicationStatus": "none"
-    },
-    {
-      "id": "performance-CANDY-TUNE-2027-06-26-time-17-00-gmo",
-      "group": "CANDY TUNE",
-      "title": "「CANDY TUNE 4th ANNIVERSARY LIVE 2027」@GMOアリーナさいたま 開催決定!年会費コース会員限定先行受付開始!",
-      "eventTitle": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
-      "eventDate": "2027-06-26",
-      "venue": "GMOアリーナさいたま",
-      "openTime": "15:00",
-      "startTime": "17:00",
-      "url": "https://candytune.asobisystem.com/news/detail/98744",
-      "urls": [
-        "https://candytune.asobisystem.com/news/detail/98744"
-      ],
-      "sourceType": "derived",
-      "primarySource": "official",
-      "sourceChannel": "official-continuous",
-      "sourcePublishedAt": "2026-12-09",
-      "participants": [],
-      "eventScope": "kawaii-lab",
-      "eventEndDate": "2027-06-26",
-      "eventDates": [
-        "2027-06-26"
-      ],
-      "schedule": [
-        {
-          "date": "2027-06-26",
-          "venue": "GMOアリーナさいたま",
+          "venue": "埼玉県 GMOアリーナさいたま（さいたまスーパーアリーナ）",
           "openTime": "15:00",
           "startTime": "17:00"
         }
       ],
-      "eventCount": 1,
-      "venues": [
-        "GMOアリーナさいたま"
-      ],
-      "sourceCandidates": [
-        "official"
+      "openTime": "15:00",
+      "startTime": "17:00",
+      "performanceFactSources": [
+        "https://candytune.asobisystem.com/news/detail/98744"
       ],
       "entityType": "performance",
       "performanceEntityVersion": 1,
-      "performanceKey": "CANDY TUNE|2027-06-26|time|17:00|gmoアリーナさいたま",
+      "performanceKey": "CANDY TUNE|2027-06-26|time|17:00|gmoアリーナさいたまさいたまスーパーアリーナ",
       "sourceRowIds": [
+        "95a31121cc2ce355",
         "9a3a6947e3af00d1"
       ],
       "offers": [
@@ -26913,19 +26933,25 @@
           "sourcePublishedAt": "2026-12-09"
         }
       ],
+      "eventEndDate": "2027-06-26",
+      "eventDates": [
+        "2027-06-26"
+      ],
+      "eventCount": 1,
       "ticketType": "年会費コース会員先行",
       "applicationDisplayMode": "offers",
       "applicationStatus": "offers"
     },
     {
-      "id": "performance-CANDY-TUNE-2027-06-27-fallback-gmo-candytune4thanniversarylive2027gmo-day2",
+      "id": "performance-CANDY-TUNE-2027-06-27-time-16-00-gmo",
       "group": "CANDY TUNE",
-      "title": "「CANDY TUNE 4th ANNIVERSARY LIVE 2027 GMOアリーナさいたま(さいたまスーパーアリーナ)」Day2",
-      "eventTitle": "「CANDY TUNE 4th ANNIVERSARY LIVE 2027 GMOアリーナさいたま(さいたまスーパーアリーナ)」Day2",
+      "title": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
+      "eventTitle": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
       "eventDate": "2027-06-27",
-      "venue": "埼玉県 GMOアリーナさいたま(さいたまスーパーアリーナ)",
-      "url": "https://candytune.asobisystem.com/live_information/detail/48514",
+      "venue": "埼玉県 GMOアリーナさいたま（さいたまスーパーアリーナ）",
+      "url": "https://candytune.asobisystem.com/news/detail/98744",
       "urls": [
+        "https://candytune.asobisystem.com/news/detail/98744",
         "https://candytune.asobisystem.com/live_information/detail/48514"
       ],
       "sourceType": "official-schedule",
@@ -26935,71 +26961,26 @@
       "sourceCandidates": [
         "official"
       ],
-      "entityType": "performance",
-      "performanceEntityVersion": 1,
-      "performanceKey": "CANDY TUNE|2027-06-27|fallback|gmoアリーナさいたまさいたまスーパーアリーナ|candytune4thanniversarylive2027gmoアリーナさいたまさいたまスーパーアリーナday2",
-      "sourceRowIds": [
-        "e6d1ff237405c542"
-      ],
-      "offers": [],
-      "eventEndDate": "2027-06-27",
-      "eventDates": [
-        "2027-06-27"
-      ],
-      "eventCount": 1,
+      "displayTitle": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
       "schedule": [
         {
           "date": "2027-06-27",
-          "venue": "埼玉県 GMOアリーナさいたま(さいたまスーパーアリーナ)"
-        }
-      ],
-      "ticketType": "現在受付なし",
-      "applicationDisplayMode": "schedule-only",
-      "applicationStatus": "none"
-    },
-    {
-      "id": "performance-CANDY-TUNE-2027-06-27-time-16-00-gmo",
-      "group": "CANDY TUNE",
-      "title": "「CANDY TUNE 4th ANNIVERSARY LIVE 2027」@GMOアリーナさいたま 開催決定!年会費コース会員限定先行受付開始!",
-      "eventTitle": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
-      "eventDate": "2027-06-27",
-      "venue": "GMOアリーナさいたま",
-      "openTime": "14:00",
-      "startTime": "16:00",
-      "url": "https://candytune.asobisystem.com/news/detail/98744",
-      "urls": [
-        "https://candytune.asobisystem.com/news/detail/98744"
-      ],
-      "sourceType": "derived",
-      "primarySource": "official",
-      "sourceChannel": "official-continuous",
-      "sourcePublishedAt": "2026-12-09",
-      "participants": [],
-      "eventScope": "kawaii-lab",
-      "eventEndDate": "2027-06-27",
-      "eventDates": [
-        "2027-06-27"
-      ],
-      "schedule": [
-        {
-          "date": "2027-06-27",
-          "venue": "GMOアリーナさいたま",
+          "venue": "埼玉県 GMOアリーナさいたま（さいたまスーパーアリーナ）",
           "openTime": "14:00",
           "startTime": "16:00"
         }
       ],
-      "eventCount": 1,
-      "venues": [
-        "GMOアリーナさいたま"
-      ],
-      "sourceCandidates": [
-        "official"
+      "openTime": "14:00",
+      "startTime": "16:00",
+      "performanceFactSources": [
+        "https://candytune.asobisystem.com/news/detail/98744"
       ],
       "entityType": "performance",
       "performanceEntityVersion": 1,
-      "performanceKey": "CANDY TUNE|2027-06-27|time|16:00|gmoアリーナさいたま",
+      "performanceKey": "CANDY TUNE|2027-06-27|time|16:00|gmoアリーナさいたまさいたまスーパーアリーナ",
       "sourceRowIds": [
-        "9a3a6947e3af00d1"
+        "9a3a6947e3af00d1",
+        "e6d1ff237405c542"
       ],
       "offers": [
         {
@@ -27022,6 +27003,11 @@
           "sourcePublishedAt": "2026-12-09"
         }
       ],
+      "eventEndDate": "2027-06-27",
+      "eventDates": [
+        "2027-06-27"
+      ],
+      "eventCount": 1,
       "ticketType": "年会費コース会員先行",
       "applicationDisplayMode": "offers",
       "applicationStatus": "offers"
