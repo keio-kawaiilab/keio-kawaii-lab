@@ -15,37 +15,18 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="ライブ会場ガイド｜慶應カワラボ同好会">
 <meta property="og:description" content="KAWAII LAB.の掲載公演と連動した、ファン向けライブ会場ガイドです。">
-<meta property="og:url" content="https://keio-kawaiilab.github.io/keio-kawaii-lab/venues.html">
 <meta name="twitter:card" content="summary">
-<link rel="canonical" href="https://keio-kawaiilab.github.io/keio-kawaii-lab/venues.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="./venue.css">
+<meta property="og:url" content="https://keio-kawaiilab.github.io/keio-kawaii-lab/venues.html">
+<link rel="canonical" href="https://keio-kawaiilab.github.io/keio-kawaii-lab/venues.html">
+<link rel="stylesheet" href="./venue-renewal.css?v=20261209">
 </head>
-<body>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="index.html">
-      <span class="brand-name">KAWAII LAB.同好会</span>
-      <span class="brand-sub">慶應義塾大学登録学生団体</span>
-    </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開閉">☰</button>
-    <nav class="global-nav" id="global-nav" aria-label="サイト内メニュー">
-      <ul>
-        <li><a href="index.html">トップ</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="activities.html">活動内容</a></li>
-        <li><a href="join.html">入会案内</a></li>
-        <li><a href="schedule.html">LIVE・チケット</a></li>
-        <li><a href="venues.html" aria-current="page">会場ガイド</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+<body class="venue-renewal">
+<header class="vg-header"><div class="vg-head-inner"><div><b>KAWAII LAB.同好会</b><small>慶應義塾大学登録学生団体</small></div><div class="vg-head-actions"><a class="vg-head-link" href="schedule.html">LIVE・チケット</a><a class="vg-head-link" href="index.html">公式サイト</a></div></div></header>
 
 <main>
   <section class="venue-guide-hero">
@@ -68,6 +49,16 @@
   <section class="section venue-search-section" id="venue-search-panel">
     <div class="container">
       <div class="venue-control-panel">
+        <div class="venue-search-divider"><span>会場名から絞り込む</span></div>
+        <div class="venue-search-row">
+          <label class="venue-search-label">
+            <span class="sr-only">会場名や駅、地域で検索</span>
+            <span class="venue-search-icon" aria-hidden="true">⌕</span>
+            <input class="venue-search" id="venue-search" type="search" placeholder="会場名・駅名で検索" autocomplete="off">
+          </label>
+          <button class="venue-reset" id="venue-reset" type="button" hidden>条件をクリア</button>
+        </div>
+
         <div class="venue-region-block">
           <div class="venue-filter-heading">
             <div><span>AREA</span><h2>地方から探す</h2></div>
@@ -80,16 +71,7 @@
           </div>
         </div>
 
-        <div class="venue-search-divider"><span>会場名から絞り込む</span></div>
-        <div class="venue-search-row">
-          <label class="venue-search-label">
-            <span class="sr-only">会場名や駅、地域で検索</span>
-            <span class="venue-search-icon" aria-hidden="true">⌕</span>
-            <input class="venue-search" id="venue-search" type="search" placeholder="会場名・駅名で検索" autocomplete="off">
-          </label>
-          <button class="venue-reset" id="venue-reset" type="button" hidden>条件をクリア</button>
-        </div>
-
+        
         <div class="venue-type-filters" aria-label="会場タイプで絞り込む">
           <button type="button" class="venue-type-filter is-active" data-venue-type="all" aria-pressed="true">すべて</button>
           <button type="button" class="venue-type-filter" data-venue-type="arena" aria-pressed="false">アリーナ</button>
