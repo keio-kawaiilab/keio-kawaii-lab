@@ -673,6 +673,41 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         )
         self.assertEqual(0, second_report["kawacolleShizuokaRowsCollapsed"])
 
+    def test_super_live_replaces_five_placeholders_with_six_exact_fc_routes(self):
+        from apply_known_schedule_corrections import _reconcile_super_live_audience as enrich
+        from performance_entities import build_public_events
+        from build_schedule_snapshot import current_offer_rows, parse_moment
+        from install_performance_public_view import _ticket_options_html
+        rows = [dict(id=host, group=group, eventTitle=group, title="ミュージックステーション SUPER LIVE 2026",
+                     eventDate="2026-12-25", startTime="16:30", eventScope="external",
+                     venue="幕張メッセ イベントホール", applicationStatus="none",
+                     url=f"https://{host}.asobisystem.com/news/detail/{article}")
+                for group, host, article in [
+                    ("FRUITS ZIPPER", "fruitszipper", "98738"), ("CANDY TUNE", "candytune", "98740"),
+                    ("SWEET STEADY", "sweetsteady", "98741"), ("CUTIE STREET", "cutiestreet", "98742"),
+                    ("MORE STAR", "morestar", "98743")]]
+        other = dict(rows[0], id="separate", eventDate="2026-12-26")
+        corrected, count = enrich([*rows, other])
+        self.assertEqual(1, count)
+        self.assertEqual(other, corrected[0])
+        self.assertEqual((corrected, 0), enrich(corrected))
+        self.assertEqual(([other], 0), enrich([other]))
+        event, = build_public_events(corrected[1:])[0]
+        self.assertEqual(("KAWAII LAB.合同", "external", "15:00", "16:30"),
+                         tuple(event[k] for k in ("group", "eventScope", "openTime", "startTime")))
+        self.assertEqual(5, len(event["participants"]))
+        self.assertEqual({"98556", "98738", "98740", "98741", "98742", "98743"},
+                          {o["url"].rsplit("/", 1)[1] for o in event["offers"]})
+        for o in event["offers"]:
+            self.assertFalse(o.get("applyStart"))
+            self.assertEqual("2026-12-13T23:59", o["applyEnd"])
+            self.assertTrue(o["deadlineVerified"])
+            self.assertIn("有料会員本人・18歳以上", o["ticketType"])
+        before, after = map(parse_moment, ("2026-12-13T23:58", "2026-12-14T00:01"))
+        self.assertEqual(6, len(current_offer_rows(event, before)))
+        self.assertEqual([], current_offer_rows(event, after))
+        self.assertIn("98556", _ticket_options_html(event))
+
     def test_tgc_main_cast_separates_live_and_model_scope_from_next_day(self):
         from apply_known_schedule_corrections import _reconcile_tgc_shizuoka_main_cast as enrich
         anchor = "https://fruitszipper.asobisystem.com/live_information/detail/47463"

@@ -232,6 +232,74 @@ def _reconcile_tgc_shizuoka_main_cast(events: list[dict]) -> int:
     return changed
 
 
+def _reconcile_super_live_audience(events: list[dict]) -> tuple[list[dict], int]:
+    """A single joint live performance with six verified FC audience routes."""
+    day = "2026-12-25"
+    venue = "千葉県 幕張メッセ イベントホール"
+    ident = "music-station-super-live-20261225-kawaiilab"
+    organizer = "https://www.tv-asahi.co.jp/music/superlive2026/"
+    facts = [
+        ("kawaii-lab", "KAWAII LAB.合同", "カワラボFC", "kawaiilab", "98556"),
+        ("fruits-zipper", "FRUITS ZIPPER", "FRUITS ZIPPER FC", "fruitszipper", "98738"),
+        ("candy-tune", "CANDY TUNE", "CANDY TUNE FC", "candytune", "98740"),
+        ("sweet-steady", "SWEET STEADY", "SWEET STEADY FC", "sweetsteady", "98741"),
+        ("cutie-street", "CUTIE STREET", "CUTIE STREET FC", "cutiestreet", "98742"),
+        ("more-star", "MORE STAR", "MORE STAR FC", "morestar", "98743"),
+    ]
+    sources = [f"https://{host}.asobisystem.com/news/detail/{article}"
+               for _, _, _, host, article in facts]
+    source_set = set(sources)
+    matches = [
+        row for row in events
+        if _day(row) == day and (
+            row.get("id") == ident or (
+                (row.get("group") in {v[1] for v in facts})
+                and any("SUPER LIVE 2026" in str(row.get(k) or "") for k in ("title", "eventTitle"))
+                and source_set.intersection(_urls(row))
+            )
+        )
+    ]
+    if not matches:
+        return events, 0
+    offers = []
+    for (slug, group, label, _, _), url in zip(facts, sources):
+        offers.append({
+            "sourceRowId": f"{ident}-{slug}", "sourceGroup": group,
+            "ticketType": f"{label} 番組観覧抽選（有料会員本人・18歳以上）",
+            "provider": "official", "url": url, "urls": [url],
+            # Each notice gives the deadline, but not an exact start date/time.
+            "applyEnd": "2026-12-13T23:59", "deadlineVerified": True,
+            "deadlineSource": url, "applicationWindowVerified": True,
+            "applicationWindowSource": url, "windowCompleteness": "end-only",
+            "sourceType": "official-ticket", "primarySource": "official",
+            "sourceChannel": "known-official-correction", "sourcePublishedAt": "2026-12-08",
+        })
+    existing = {offer["sourceRowId"] for offer in offers}
+    for row in matches:
+        for offer in row.get("offers") or []:
+            if (isinstance(offer, dict) and offer.get("url")
+                    and offer.get("url") not in source_set
+                    and offer not in offers
+                    and offer.get("sourceRowId") not in existing):
+                offers.append(deepcopy(offer))
+    title = "ミュージックステーション SUPER LIVE 2026"
+    row = {
+        "id": ident, "group": "KAWAII LAB.合同", "participants": [v[1] for v in facts[1:]],
+        "title": title, "eventTitle": title, "eventDate": day, "venue": venue,
+        "openTime": "15:00", "startTime": "16:30", "endTime": "23:10",
+        "schedule": [{"date": day, "venue": venue, "openTime": "15:00", "startTime": "16:30"}],
+        "eventScope": "external", "url": sources[0], "urls": [*sources, organizer],
+        "performanceFactSources": [organizer, sources[0]], "organizer": "テレビ朝日",
+        "ticketType": "現在受付なし", "applicationStatus": "none",
+        "applicationDisplayMode": "offers", "offers": offers,
+        "sourceType": "official", "primarySource": "official",
+        "sourceChannel": "known-official-correction", "sourcePublishedAt": "2026-12-08",
+    }
+    if matches == [row]:
+        return events, 0
+    return [e for e in events if e not in matches] + [row], 1
+
+
 def _is_kawacolle_shizuoka(event: dict) -> bool:
     """Identify only the verified 2027-01-10 joint Shizuoka performance."""
     if _day(event) != KAWACOLLE_SHIZUOKA_DAY:
@@ -4668,6 +4736,8 @@ def apply_known_corrections(
     out, shizuoka_removed = _collapse_kawacolle_shizuoka(out)
     report["kawacolleShizuokaRowsCollapsed"] = shizuoka_removed
     report["tgcShizuokaMainCastReconciled"] = _reconcile_tgc_shizuoka_main_cast(out)
+    out, broadcast_changes = _reconcile_super_live_audience(out)
+    report["musicStationSuperLiveAudienceReconciled"] = broadcast_changes
 
     out, candy_lawson_upserted = _add_candy_kyushu_lawson_sales(out)
     report["candyKyushuLawsonSalesUpserted"] = candy_lawson_upserted
