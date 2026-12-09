@@ -300,6 +300,66 @@ def _reconcile_super_live_audience(events: list[dict]) -> tuple[list[dict], int]
     return [e for e in events if e not in matches] + [row], 1
 
 
+def _reconcile_record_awards_audience(events: list[dict]) -> tuple[list[dict], int]:
+    """Publish the broadcaster's physical audience lottery, not the TV listing."""
+    day = "2026-12-30"
+    ident = "japan-record-awards-68-20261230"
+    booking = "https://www.tbs.co.jp/kanran/check/26_68th_recordaward.html"
+    official = "https://www.tbs.co.jp/recordaward/"
+    awards = "https://www.jacompa.or.jp/record/68.php"
+    artists = [
+        "https://fruitszipper.asobisystem.com/news/detail/97197",
+        "https://cutiestreet.asobisystem.com/news/detail/98224",
+        "https://x.com/KAWAII__LAB/status/2128000537245466731",
+    ]
+    groups = ["FRUITS ZIPPER", "SWEET STEADY", "CUTIE STREET"]
+    verified_urls = {booking, official, awards, *artists}
+    matches = [
+        row for row in events if _day(row) == day and (
+            row.get("id") == ident or (
+                row.get("group") in {"KAWAII LAB.合同", *groups}
+                and any("第68回" in str(row.get(k) or "") and "日本レコード大賞" in str(row.get(k) or "")
+                        for k in ("title", "eventTitle"))
+                and verified_urls.intersection(_urls(row))
+            )
+        )
+    ]
+    offer = {
+        "sourceRowId": f"{ident}-tbs", "sourceGroup": "KAWAII LAB.合同",
+        "ticketType": "TBS 番組観覧抽選（小1以上・小中学生は保護者同伴）",
+        "provider": "official", "url": booking, "urls": [booking],
+        # TBS publishes a noon deadline, not an exact opening timestamp.
+        "applyEnd": "2026-12-14T12:00", "deadlineVerified": True, "deadlineSource": booking,
+        "applicationWindowVerified": True, "applicationWindowSource": booking,
+        "windowCompleteness": "end-only", "sourceType": "official-ticket",
+        "primarySource": "official", "sourceChannel": "known-official-correction",
+    }
+    offers = [offer]
+    for row in matches:
+        for existing in row.get("offers") or []:
+            if (isinstance(existing, dict) and existing.get("url")
+                    and existing["url"] != booking
+                    and existing.get("sourceRowId") != offer["sourceRowId"] and existing not in offers):
+                offers.append(deepcopy(existing))
+    venue = "東京都 新国立劇場 中劇場"
+    title = "第68回 輝く！日本レコード大賞"
+    result = {
+        "id": ident, "group": "KAWAII LAB.合同", "participants": groups,
+        "title": title, "eventTitle": title, "eventDate": day, "venue": venue,
+        "openTime": "16:30", "startTime": "17:30", "endTime": "22:00",
+        "schedule": [{"date": day, "venue": venue, "openTime": "16:30", "startTime": "17:30"}],
+        "eventScope": "external", "organizer": "TBS・日本作曲家協会",
+        "url": official, "urls": [official, booking, awards, *artists],
+        "performanceFactSources": [booking, awards],
+        "ticketType": "現在受付なし", "applicationStatus": "none",
+        "applicationDisplayMode": "offers", "offers": offers,
+        "sourceType": "official", "primarySource": "official", "sourceChannel": "known-official-correction",
+    }
+    if matches == [result]:
+        return events, 0
+    return [row for row in events if row not in matches] + [result], 1
+
+
 def _is_kawacolle_shizuoka(event: dict) -> bool:
     """Identify only the verified 2027-01-10 joint Shizuoka performance."""
     if _day(event) != KAWACOLLE_SHIZUOKA_DAY:
@@ -5066,6 +5126,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     events, report = apply_known_corrections(
         out.get("events") or [], include_missing_verified=True
     )
+    events, report["recordAwardsAudienceReconciled"] = _reconcile_record_awards_audience(events)
     report["shiraishiBirthdayPpvAdded"] += _attach_shiraishi_birthday_ppv(events, allow_missing_anchor=True)
     report["sanoBirthdayPpvAdded"] = _attach_sano_birthday_ppv(events)
     report["murakawaBirthdayPpvAdded"] = _attach_murakawa_birthday_ppv(events)

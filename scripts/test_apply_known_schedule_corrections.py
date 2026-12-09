@@ -750,6 +750,34 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([], current_offer_rows(event, after))
         self.assertIn("98556", _ticket_options_html(event))
 
+    def test_record_awards_public_audience_uses_noon_and_one_verified_tbs_route(self):
+        from apply_known_schedule_corrections import _reconcile_record_awards_audience as enrich
+        from performance_entities import build_public_events
+        from build_schedule_snapshot import current_offer_rows, parse_moment
+        from install_performance_public_view import _ticket_options_html
+
+        placeholder = dict(id="fz-awards", group="FRUITS ZIPPER", eventDate="2026-12-30",
+                           title="第68回 輝く！日本レコード大賞",
+                           url="https://fruitszipper.asobisystem.com/news/detail/97197")
+        other = dict(placeholder, id="other-edition", eventDate="2027-12-30")
+        primary, count = enrich([])
+        self.assertEqual(1, count)
+        self.assertEqual((primary, 0), enrich(primary))
+        self.assertEqual(([other, *primary], 1), enrich([placeholder, other]))
+        event, = build_public_events(primary)[0]
+        self.assertEqual(("external", "16:30", "17:30", "22:00"),
+                         tuple(event[k] for k in ("eventScope", "openTime", "startTime", "endTime")))
+        self.assertEqual({"FRUITS ZIPPER", "SWEET STEADY", "CUTIE STREET"}, set(event["participants"]))
+        offer, = event["offers"]
+        self.assertFalse(offer.get("applyStart"))
+        self.assertEqual("2026-12-14T12:00", offer["applyEnd"])
+        self.assertTrue(offer["deadlineVerified"])
+        self.assertEqual("https://www.tbs.co.jp/kanran/check/26_68th_recordaward.html", offer["url"])
+        soon, closed = map(parse_moment, ("2026-12-14T11:59", "2026-12-14T12:01"))
+        self.assertEqual(1, len(current_offer_rows(event, soon)))
+        self.assertEqual([], current_offer_rows(event, closed))
+        self.assertIn("26_68th_recordaward.html", _ticket_options_html(event))
+
     def test_tgc_main_cast_separates_live_and_model_scope_from_next_day(self):
         from apply_known_schedule_corrections import _reconcile_tgc_shizuoka_main_cast as enrich
         anchor = "https://fruitszipper.asobisystem.com/live_information/detail/47463"
