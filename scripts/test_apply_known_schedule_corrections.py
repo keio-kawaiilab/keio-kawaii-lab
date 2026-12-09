@@ -216,17 +216,17 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                           applyStart="2026-11-23T10:00", applyEnd="2026-12-07T23:59")
         different_date = dict(official, id="other", eventDate="2026-12-09")
         original = [different_date, venue_sale, official]
-        self.assertEqual(1, enrich(original))
+        self.assertEqual(1, enrich(original, as_of="2026-12-08T18:00"))
         self.assertNotIn("offers", different_date)
-        self.assertEqual(0, enrich(original))
+        self.assertEqual(0, enrich(original, as_of="2026-12-08T18:00"))
         # The next refresh can drop the original official row and retain only an
         # auxiliary offer with the performer schedule in officialScheduleUrl.
         auxiliary = dict(base, id="cd", url="https://sweetsteady.asobisystem.com/news/detail/98658",
                          officialScheduleUrl=official["url"], ticketType="CD購入特別抽選会",
                          sourceType="official-ticket", applicationStatus="observed")
         refreshed = [auxiliary, venue_sale]
-        self.assertEqual(1, enrich(refreshed))
-        self.assertEqual(0, enrich(refreshed))
+        self.assertEqual(1, enrich(refreshed, as_of="2026-12-09T16:00"))
+        self.assertEqual(0, enrich(refreshed, as_of="2026-12-09T16:00"))
         rendered, _ = build_public_events(refreshed)
         self.assertEqual(1, len(rendered))
         event = rendered[0]
@@ -239,6 +239,26 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertIn("12/27 23:59", ppv["ticketType"])
         self.assertIn("mellow-fan.com/ppv/shiraishimayumi2026", ppv["url"])
         self.assertTrue(any(o["url"] == venue_sale["url"] for o in event["offers"]))
+
+    def test_shiraishi_archive_survives_when_the_past_venue_row_disappears(self):
+        from apply_known_schedule_corrections import _attach_shiraishi_birthday_ppv as enrich
+        from performance_entities import build_public_events
+        from build_schedule_snapshot import visible_event, current_offer_rows, parse_moment
+
+        rows = []
+        self.assertEqual(1, enrich(rows, allow_missing_anchor=True, as_of="2026-12-09T16:00"))
+        self.assertEqual(0, enrich(rows, allow_missing_anchor=True, as_of="2026-12-09T16:00"))
+        rendered, _ = build_public_events(rows)
+        event, = rendered
+        self.assertEqual("2026-12-08", event["eventDate"])
+        before, after = map(parse_moment, ("2026-12-27T19:59", "2026-12-27T20:01"))
+        self.assertTrue(visible_event(event, before.date(), before))
+        (offer, state), = current_offer_rows(event, before)
+        self.assertEqual("https://www.mellow-fan.com/ppv/shiraishimayumi2026", offer["url"])
+        self.assertEqual("2026-12-27T23:59", event["offers"][0]["archiveViewEnd"])
+        self.assertFalse(visible_event(event, after.date(), after))
+        self.assertEqual([], current_offer_rows(event, after))
+        self.assertEqual(0, enrich([], allow_missing_anchor=True, as_of="2026-12-27T20:01"))
 
     def test_countdown_japan_keeps_stage_times_distinct_from_festival_and_resale(self):
         from apply_known_schedule_corrections import _attach_countdown_japan_2627_resale as enrich

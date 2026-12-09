@@ -3106,7 +3106,14 @@ def _attach_verified_ppv(
     return 1
 
 
-def _attach_shiraishi_birthday_ppv(events: list[dict]) -> int:
+def _attach_shiraishi_birthday_ppv(
+    events: list[dict], *, allow_missing_anchor: bool = False, as_of: str | None = None,
+) -> int:
+    # The physical show's collector can drop its anchor after Dec 8, but
+    # the independently verified seller still offers the archive until Dec 27.
+    checked_at = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
+    if allow_missing_anchor and checked_at[:16] > "2026-12-27T20:00":
+        return 0
     return _attach_verified_ppv(
         events, ident="sweet-shiraishi-birthday-20261208-ppv", group="SWEET STEADY", day="2026-12-08",
         title="SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 〜 The Girl I Dreamed Of 〜",
@@ -3116,6 +3123,7 @@ def _attach_shiraishi_birthday_ppv(events: list[dict]) -> int:
         announcement="https://x.com/SWEET_STEADY/status/2129848388086628641",
         seller="https://www.mellow-fan.com/ppv/shiraishimayumi2026",
         buy_start="2026-12-07T17:00", buy_end="2026-12-27T20:00", view_end="2026-12-27T23:59",
+        allow_missing_anchor=allow_missing_anchor,
     )
 
 
@@ -5041,6 +5049,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     events, report = apply_known_corrections(
         out.get("events") or [], include_missing_verified=True
     )
+    report["shiraishiBirthdayPpvAdded"] += _attach_shiraishi_birthday_ppv(events, allow_missing_anchor=True)
     report["murakawaBirthdayPpvAdded"] = _attach_murakawa_birthday_ppv(events)
     report["candyCircusFinalPpvAdded"] = _attach_candy_circus_final_ppv(events)
     report["moreStarAnniversaryPpvAdded"] = _attach_more_star_anniversary_ppv(events)
