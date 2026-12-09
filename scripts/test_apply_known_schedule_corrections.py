@@ -704,7 +704,10 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual("2027-01-09T23:59", general["applyEnd"])
         self.assertTrue(general["deadlineVerified"])
         self.assertIn("000001082.000007466", general["deadlineSource"])
-        self.assertIn("https://ticket.tickebo.jp/sn/kawacolle-shizuoka2027_ip", general["urls"])
+        seller = "https://ticket.tickebo.jp/sn/kawacolle-shizuoka2027_ip"
+        self.assertEqual(seller, general["url"])
+        self.assertEqual(seller, general["urls"][0])
+        self.assertIn("https://tgc.girlswalker.com/kawacolle/", general["urls"])
         self.assertIn("ticket board", general["ticketType"])
         self.assertEqual(2, report["kawacolleShizuokaRowsCollapsed"])
 

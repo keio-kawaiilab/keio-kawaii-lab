@@ -414,13 +414,14 @@ def _kawacolle_shizuoka_offers() -> list[dict]:
             "sourceChannel": "known-official-correction",
             **({"sourcePublishedAt": "2026-11-17"} if source_group != "KAWAII LAB. upgrade" else {}),
         })
-    # W TOKYO’s later organizer release supplies the cutoff; still capacity-limited.
+    # The organizer links this exact ticket board sale; seller event 17186 /
+    # round 21434 independently confirms Jan 10, venue, and both timestamps.
     offers.append({
         "sourceRowId": "known-kawacolle-shizuoka-20270110-ticket-board-general",
         "sourceGroup": "KAWAII LAB.合同",
         "provider": "official", "ticketType": "一般発売（先着・ticket board）",
-        "url": KAWACOLLE_SHIZUOKA_ORGANIZER,
-        "urls": [KAWACOLLE_SHIZUOKA_ORGANIZER, KAWACOLLE_SHIZUOKA_GENERAL_SELLER, KAWACOLLE_SHIZUOKA_GENERAL_NOTICE],
+        "url": KAWACOLLE_SHIZUOKA_GENERAL_SELLER,
+        "urls": [KAWACOLLE_SHIZUOKA_GENERAL_SELLER, KAWACOLLE_SHIZUOKA_ORGANIZER, KAWACOLLE_SHIZUOKA_GENERAL_NOTICE],
         "applyStart": "2026-12-09T18:00", "applyEnd": "2027-01-09T23:59",
         "applicationWindowVerified": True, "deadlineVerified": True,
         "applicationWindowSource": KAWACOLLE_SHIZUOKA_GENERAL_NOTICE,
