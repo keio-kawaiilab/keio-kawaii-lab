@@ -354,6 +354,15 @@ def paired_resale_rows(candidate, text):
 
 def _stable_performance_title(title, group):
     """Remove ticket-announcement boilerplate while preserving the show name."""
+    # Fanplus captions often quote the event, then append @venue and a
+    # ticket announcement. Keep quotes inside real event names; only split
+    # this explicit leading quote + venue + announcement pattern.
+    quoted = re.match(
+        r"^「([^」]+)」\s*[@＠]\s*\S.{0,100}?\s*(?:開催決定|公演決定|開催のお知らせ)",
+        title,
+    )
+    if quoted:
+        return parser.normalize_space(quoted[1])
     text = retention.performance_title(title, group)
     text = re.split(
         r"(?:公演\\s*)?(?:リセールサービスのお知らせ|リセール|一般(?:発売|販売)|"
@@ -801,9 +810,8 @@ def verified_unlabeled_window_rows(candidate, title, text, existing):
     window = unlabeled_ticket_window(text, year) or standalone_ticket_window(text, year)
     if not window:
         return []
-    occurrences = parser.extract_event_occurrences(
-        [line for line in text.splitlines() if parser.normalize_space(line)], title, published,
-    )
+    lines = [parser.normalize_space(line) for line in text.splitlines() if parser.normalize_space(line)]
+    occurrences = parser.extract_event_occurrences(lines, title, published)
     if not occurrences:
         return []
     venues = {
@@ -819,6 +827,16 @@ def verified_unlabeled_window_rows(candidate, title, text, existing):
         if not group:
             return []
     ticket_type = parser.extract_ticket_type(title, text)
+    # The heading and its labelled window, not eligibility mentioned in
+    # boilerplate, identify the actual annual-course round.
+    for index, line in enumerate(lines[:-1]):
+        if not re.fullmatch(r"[<＜〈【\[]?[^\n<>＜＞〈〉【】]{0,100}年会費コース会員(?:限定)?先行受付[>＞〉】\]]?", line):
+            continue
+        period_line = lines[index + 1]
+        if parser.WINDOW_LABEL_RE.match(period_line) and parser.extract_windows(period_line, year) == [window]:
+            if "年会費コース会員" in title and "アップグレード" not in title:
+                ticket_type = "年会費コース会員先行"
+                break
     if ticket_type == "FC先行" and group != "KAWAII LAB.合同":
         ticket_type = f"{group} FC先行"
     if candidate.group == "KAWAII LAB. FC" and "FC" in ticket_type:

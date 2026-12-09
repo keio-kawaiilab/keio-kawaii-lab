@@ -11,6 +11,47 @@ from resolve_source_priority import resolve
 
 
 class ContinuousDiscoveryTests(unittest.TestCase):
+    def test_fanplus_quoted_two_day_annual_fc_reception(self):
+        candidate = discovery.parser.Candidate(
+            "CANDY TUNE", "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
+            "https://candytune.asobisystem.com/news/detail/98744",
+        )
+        response = unittest.mock.Mock()
+        response.text = """<div class="section--detail">
+        <h1>「CANDY TUNE 4th ANNIVERSARY LIVE 2027」＠GMOアリーナさいたま 開催決定！年会費コース会員限定先行受付開始！</h1>
+        <p>2026.12.09</p>
+        <p>本先行終了後、年会費コース・月会費コース会員が対象となる先行を予定。</p>
+        <p>〈Day 1〉<br>日程：2027年6月26日(土)<br>時間：OPEN 15:00 / START 17:00</p>
+        <p>〈Day 2〉<br>日程：2027年6月27日(日)<br>時間：OPEN 14:00 / START 16:00</p>
+        <p>会場：GMOアリーナさいたま</p>
+        <p>ファンクラブ先行でご購入の方は公演日まで会員継続が必須です。</p>
+        <p>＜CANDY TUNE OFFICIAL FANCLUB 年会費コース会員先行受付＞<br>
+        受付期間：2026年12月9日(水)20:00～2026年12月21日(月)23:59<br>
+        <a href="/feature/annual-only">お申込みはこちら</a></p></div>"""
+        with patch.object(discovery, "datetime") as clock, patch.object(
+            discovery.requests.Session, "get", return_value=response,
+        ):
+            clock.now.return_value = datetime(2026, 12, 9, 21)
+            rows, review, status = discovery.read_candidate(candidate, {"events": []}, {})
+        self.assertEqual(("parsed", None), (status, review))
+        self.assertEqual(
+            [("2027-06-26", "15:00", "17:00"), ("2027-06-27", "14:00", "16:00")],
+            [(r["eventDate"], r["openTime"], r["startTime"]) for r in rows],
+        )
+        for row in rows:
+            self.assertEqual("CANDY TUNE 4th ANNIVERSARY LIVE 2027", row["eventTitle"])
+            self.assertEqual("GMOアリーナさいたま", row["venue"])
+            self.assertEqual("年会費コース会員先行", row["ticketType"])
+            self.assertEqual("2026-12-09T20:00", row["applyStart"])
+            self.assertEqual("2026-12-21T23:59", row["applyEnd"])
+            self.assertEqual(candidate.url, row["url"])
+
+    def test_quoted_title_without_venue_announcement_keeps_subtitle(self):
+        self.assertIn(
+            "〜新章〜",
+            discovery._stable_performance_title("「FESTIVAL」〜新章〜 公式FC先行", "CANDY TUNE"),
+        )
+
     def test_rolling_ticket_summary_is_inventory_only(self):
         candidate = discovery.parser.Candidate(
             "FRUITS ZIPPER", "★FRUITS ZIPPER チケット先行情報★",
