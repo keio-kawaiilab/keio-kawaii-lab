@@ -15,6 +15,29 @@ SWEET_WINTER_FEATURE = "https://sweetsteady.asobisystem.com/feature/sweetsteady_
 
 def _verified_replacement_represented(expected, public):
     """Accept a narrowly verified correction to a known source misparse."""
+    # The central FC article labels its sole deadline 応募期間, so the generic
+    # parser emits an unbounded FC presale. The verified replacement is a
+    # different label for the exact article's viewing lottery, not a second sale.
+    audience_source = "https://kawaiilab.asobisystem.com/news/detail/98556"
+    if (expected.get("url") == audience_source
+            and expected.get("group") == "KAWAII LAB.合同"
+            and expected.get("eventDate") == "2026-12-25"
+            and expected.get("startTime") == "16:30"
+            and expected.get("ticketType") == "KAWAII LAB. FC先行"
+            and not expected.get("applyStart") and not expected.get("applyEnd")):
+        return any(
+            entity.get("group") == expected["group"]
+            and entity.get("eventDate") == expected["eventDate"]
+            and entity.get("startTime") == expected["startTime"]
+            and entity.get("eventScope") == "external"
+            and offer.get("ticketType") == "カワラボFC 番組観覧抽選（有料会員本人・18歳以上）"
+            and offer.get("url") == audience_source
+            and offer.get("deadlineSource") == audience_source
+            and offer.get("deadlineVerified") is True
+            and not offer.get("applyStart")
+            and offer.get("applyEnd") == "2026-12-13T23:59"
+            for entity in public for offer in (entity.get("offers") or [])
+        )
     if (expected.get("url") == SWEET_WINTER_ANNOUNCEMENT
             and expected.get("group") == "SWEET STEADY"
             and expected.get("ticketType") == "SWEET STEADY FC先行"

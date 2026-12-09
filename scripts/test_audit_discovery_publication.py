@@ -6,6 +6,26 @@ from audit_discovery_publication import _verified_replacement_represented, audit
 
 
 class DiscoveryPublicationTest(unittest.TestCase):
+    def test_music_station_audience_alias_requires_the_same_verified_article_and_deadline(self):
+        article = "https://kawaiilab.asobisystem.com/news/detail/98556"
+        expected = dict(group="KAWAII LAB.合同", eventDate="2026-12-25", startTime="16:30",
+                        ticketType="KAWAII LAB. FC先行", applyStart=None, applyEnd=None, url=article)
+        offer = dict(ticketType="カワラボFC 番組観覧抽選（有料会員本人・18歳以上）",
+                     url=article, deadlineSource=article, deadlineVerified=True,
+                     applyEnd="2026-12-13T23:59")
+        entity = dict(group=expected["group"], eventDate=expected["eventDate"],
+                      startTime=expected["startTime"], eventScope="external", offers=[offer])
+        state = {"observations": [{"expectedOffers": [expected]}]}
+        today = date(2026, 12, 9)
+        self.assertEqual([], audit(state, {"publicEvents": [entity]}, today=today)["missingOffers"])
+        for changes in ({"applyEnd": "2026-12-13T20:00"}, {"deadlineVerified": False},
+                        {"url": "https://fruitszipper.asobisystem.com/news/detail/98738"},
+                        {"applyStart": "2026-12-09T00:00"}):
+            with self.subTest(changes=changes):
+                wrong = dict(entity, offers=[dict(offer, **changes)])
+                self.assertEqual([expected], audit(state, {"publicEvents": [wrong]}, today=today)["missingOffers"])
+        self.assertEqual([expected], audit(state, {"publicEvents": []}, today=today)["missingOffers"])
+
     def test_tokyo_counter_time_is_verified_after_the_official_correction(self):
         article = "https://candytune.asobisystem.com/news/detail/98831"
         expected = {"group": "CANDY TUNE", "eventDate": "2026-12-08",
