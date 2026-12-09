@@ -2530,6 +2530,100 @@ def _upsert_christmas_session_goods(events: list[dict]) -> tuple[list[dict], int
     return [row for row in events if row.get("id") not in updates] + list(updates.values()), len(updates)
 
 
+def _upsert_december9_pia_admissions(events: list[dict]) -> tuple[list[dict], int]:
+    """Independently verified public Pia rounds; never replace FC/merch offers."""
+    general = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
+    more_presale = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=47219"
+    notices = [
+        ("known-christmas-session-20261212-pia-general", "KAWAII LAB.合同", "Christmas SESSION 2026",
+         "2026-12-12", "東京都 有明アリーナ", "15:00", "17:00", general, "一般発売（先着）",
+         "2026-12-09T20:00", None, None, "https://x.com/MORE_STAR_/status/2130595812287656218"),
+        ("known-christmas-session-20261213-pia-general", "KAWAII LAB.合同", "Christmas SESSION 2026",
+         "2026-12-13", "東京都 有明アリーナ", "14:00", "16:00", general, "一般発売（先着）",
+         "2026-12-09T20:00", None, None, "https://x.com/MORE_STAR_/status/2130595812287656218"),
+        ("known-more-star-8th-20261222-pia-presale", "MORE STAR", "単独ライブ 8th STAR",
+         "2026-12-22", "東京都 ヒューリックホール東京", "17:00", "18:00", more_presale, "プレイガイド最速先行",
+         "2026-12-09T18:00", "2026-12-14T23:59", "2026-12-16T18:00",
+         "https://x.com/MORE_STAR_/status/2130588272141476054"),
+    ]
+    out, count = list(events), 0
+    closed_status = {"sold-out", "sold_out", "ended", "closed"}
+    for ident, group, hint, day, venue, opened, start, url, label, begin, end, result, announcement in notices:
+        def same_round(value):
+            value = str(value or "").replace("&amp;", "&")
+            return (re.search(r"[?&]lotRlsCd=47219(?:[&#]|$)", value) is not None
+                    if url == more_presale else
+                    re.search(r"[?&]eventCd=2631397(?:[&#]|$)", value) is not None
+                    and re.search(r"[?&]rlsCd=0*1(?:[&#]|$)", value) is not None)
+
+        anchors = [
+            row for row in events if row.get("group") == group
+            and (day == _day(row) or day in (row.get("eventDates") or []))
+            and hint in str(row.get("eventTitle") or row.get("title") or "")
+        ]
+        if not anchors:
+            continue
+        old = [row for row in anchors if row.get("id") == ident or (
+            _day(row) == day and same_round(row.get("url"))
+            and row.get("ticketType") not in (None, "現在受付なし")
+            and not row.get("offers") and (row.get("eventEndDate") or day) <= day
+            and len(row.get("eventDates") or []) <= 1
+        )]
+        observed = None
+        for row in anchors:
+            if _day(row) != day:
+                continue
+            for offer in [row, *(row.get("offers") or [])]:
+                if (isinstance(offer, dict) and same_round(offer.get("url"))
+                        and (row.get("eventEndDate") or day) <= day
+                        and len(row.get("eventDates") or []) <= 1
+                        and offer.get("applicationStatus") in closed_status):
+                    observed = offer["applicationStatus"].replace("-", "_")
+        # Match the exact round, not all Pia or all general-sale offers. The
+        # bundle shared by the two Christmas dates is materialized below once
+        # per occurrence, as is any copy nested on a performance parent.
+        stripped = []
+        for row in out:
+            dates = {_day(row), *(str(x)[:10] for x in (row.get("eventDates") or []))}
+            covered = CHRISTMAS_SESSION_DAYS if url == general else {day}
+            if (row.get("group") == group and dates <= covered
+                    and hint in str(row.get("eventTitle") or row.get("title") or "")):
+                original = row.get("offers") or []
+                other = [o for o in original if not isinstance(o, dict) or not same_round(o.get("url"))]
+                if other != original:
+                    row = {**row, "offers": other}
+                if (url == general and len(dates) > 1 and not other
+                        and row.get("ticketType") not in (None, "現在受付なし")
+                        and same_round(row.get("url"))):
+                    continue
+            stripped.append(row)
+        did_strip = stripped != out
+        out = stripped
+        title = ("KAWAII LAB. Christmas SESSION 2026 @有明アリーナ" if url == general
+                 else "MORE STAR 単独ライブ 8th STAR〜きらきらクリスマス会☆〜")
+        canonical = {
+            "id": ident, "group": group, "title": title, "eventTitle": title,
+            "eventDate": day, "eventDates": [day], "eventCount": 1, "venue": venue,
+            "openTime": opened, "startTime": start,
+            "schedule": [{"date": day, "venue": venue, "openTime": opened, "startTime": start}],
+            "eventScope": "kawaii-lab", "sourceType": "pia", "primarySource": "pia",
+            "sourceChannel": "known-official-correction", "ticketProvider": "pia",
+            "ticketType": label, "url": url, "urls": [url, announcement],
+            "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
+            "applicationWindowVerified": True, "applicationWindowSource": url,
+            **({"deadlineVerified": True, "deadlineSource": url} if end else {"windowCompleteness": "start-only"}),
+            **({"resultDate": result, "resultDateSource": url} if result else {}),
+            **({"applicationStatus": observed} if observed else {}),
+        }
+        if old == [canonical]:
+            count += int(did_strip)
+            continue
+        out = [row for row in out if row not in old]
+        out.append(canonical)
+        count += 1
+    return out, count
+
+
 def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], int]:
     """Exact public notices with separately verified occurrence and terms.
 
@@ -5127,6 +5221,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     events, report = apply_known_corrections(
         out.get("events") or [], include_missing_verified=True
     )
+    events, report["december9PiaAdmissionsUpserted"] = _upsert_december9_pia_admissions(events)
     events, report["recordAwardsAudienceReconciled"] = _reconcile_record_awards_audience(events)
     report["shiraishiBirthdayPpvAdded"] += _attach_shiraishi_birthday_ppv(events, allow_missing_anchor=True)
     report["sanoBirthdayPpvAdded"] = _attach_sano_birthday_ppv(events)

@@ -1734,6 +1734,47 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             self.assertEqual(0, report["cutieIgFixed"])
 
 
+    def test_verified_december9_pia_rounds_are_separate_from_fc_and_merch(self):
+        from apply_known_schedule_corrections import _upsert_december9_pia_admissions as upsert
+        from performance_entities import build_public_events
+        from build_schedule_snapshot import parse_moment, current_offer_rows
+
+        general = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
+        more = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=47219"
+        title = "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ"
+        common = dict(group="KAWAII LAB.合同", title=title, eventScope="kawaii-lab", venue="有明アリーナ")
+        days = ["2026-12-12", "2026-12-13"]
+        vals = [
+            dict(common, id="sat", eventDate=days[0], startTime="17:00",
+                 offers=[dict(ticketType="会場物販", url="https://kawaiilab.asobisystem.com/news/detail/98855",
+                              applyStart="2026-12-08T20:00")]),
+            dict(common, id="sun", eventDate=days[1], startTime="16:00",
+                 offers=[dict(ticketType="一般発売", url=general, applicationStatus="sold-out")]),
+            dict(common, id="bundle", eventDate=days[0], eventDates=days, eventEndDate=days[1],
+                 url=general, ticketType="一般発売"),
+            dict(id="more", group="MORE STAR", title="MORE STAR 単独ライブ 8th STAR〜きらきらクリスマス会☆〜",
+                 eventDate="2026-12-22", eventScope="kawaii-lab", venue="ヒューリックホール東京",
+                 url="https://kawaiilab.asobisystem.com/news/detail/98122", ticketType="KAWAII LAB. FC先行",
+                 applyStart="2026-12-02T18:00", applyEnd="2026-12-06T23:59", startTime="18:00"),
+        ]
+        updated, changes = upsert(vals)
+        self.assertEqual(3, changes)
+        self.assertNotIn("bundle", [e["id"] for e in updated])
+        self.assertEqual((updated, 0), upsert(updated))
+        public, _ = build_public_events(updated)
+        self.assertEqual(3, len(public))
+        for day in days:
+            event = next(e for e in public if e["eventDate"] == day)
+            offer, = [o for o in event["offers"] if o["url"] == general]
+            self.assertEqual("2026-12-09T20:00", offer["applyStart"])
+            self.assertFalse(offer.get("applyEnd"))
+            self.assertEqual("sold_out" if day == days[1] else None, offer.get("applicationStatus"))
+        event = next(e for e in public if e["eventDate"] == "2026-12-22")
+        offer, = [o for o in event["offers"] if o["url"] == more]
+        self.assertEqual(("2026-12-14T23:59", "2026-12-16T18:00"), (offer["applyEnd"], offer["resultDate"]))
+        self.assertTrue(any(o["url"].endswith("98122") for o in event["offers"]))
+        self.assertEqual([], current_offer_rows(event, parse_moment("2026-12-15T00:01")))
+
     def test_christmas_session_gets_current_pia_presale_on_both_days(self):
         events = [
             {
