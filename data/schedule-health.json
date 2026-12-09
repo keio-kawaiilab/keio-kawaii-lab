@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-10T06:44:00.541129+09:00",
-  "candidateUpdatedAt": "2026-12-10T06:44:00+09:00",
-  "previousEventCount": 241,
-  "candidateEventCount": 239,
-  "protectedPreviousCount": 210,
+  "generatedAt": "2026-12-10T07:58:40.054791+09:00",
+  "candidateUpdatedAt": "2026-12-10T07:58:39+09:00",
+  "previousEventCount": 239,
+  "candidateEventCount": 241,
+  "protectedPreviousCount": 208,
   "errorCount": 0,
   "warningCount": 27,
   "errors": [],
@@ -37,7 +37,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）"
   ],
-  "candidateSha256": "48579175fb9dddc43c4dbed9a4c776b366ec1ab6c21a8655835cda2fbae078cd",
+  "candidateSha256": "7ceeba8ab8ef3fc0f7ae42a03488b0ad329356fe66de6cb3fece474f377fb446",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44993",
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
@@ -361,7 +361,7 @@
     "deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)"
   ],
   "rowFailuresCanBlockRelease": false,
-  "quarantineCount": 59,
+  "quarantineCount": 60,
   "quarantineActions": [
     {
       "error": "Pia row contains FC/upgrade-only sale: CUTIE STREET / CUTIE STREET 佐野愛花 生誕祭 2026 / アップグレード抽選",
@@ -391,6 +391,11 @@
     {
       "error": "deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
       "action": "restored previous rows for id:known-christmas-session-20261213-pia-general",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "deadline moved earlier for id:9a9c4a6d3261647d: 2026-12-13T23:59 -> 2026-12-07T18:00 (manual review required)",
+      "action": "restored previous rows for id:9a9c4a6d3261647d",
       "restoredPreviousRows": 1
     },
     {
