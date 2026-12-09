@@ -501,6 +501,22 @@ def ensure_renewal_design(page: str) -> str:
     return page
 
 
+def ensure_verified_stream_offer_links(page: str) -> str:
+    """Do not let the official-domain URL preference replace a PPV checkout."""
+    anchor = "function providerUrl(e){"
+    prefix = (
+        "var verifiedStream=e.applicationWindowSource;"
+        "if(e.archiveViewEnd&&e.applicationWindowVerified===true&&e.deadlineVerified===true"
+        "&&urls(e).indexOf(verifiedStream)>=0"
+        r"&&/^https:\/\/(?:(?:www\.)?(?:mellow-fan\.com|openrec\.tv)\/ppv\/[^/?#]+"
+        r"|(?:www\.)?showroom-live\.com\/premium_live\/[^/?#]+\/[^/?#]+)\/?(?:[?#].*)?$/.test(verifiedStream))"
+        "return verifiedStream;"
+    )
+    if page.count(anchor) == 1 and anchor + prefix not in page:
+        return page.replace(anchor, anchor + prefix, 1)
+    return page
+
+
 def main() -> int:
     payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     page = PAGE_PATH.read_text(encoding="utf-8")
@@ -511,6 +527,7 @@ def main() -> int:
 
     page = ensure_site_navigation(page)
     page = ensure_renewal_design(page)
+    page = ensure_verified_stream_offer_links(page)
     if 'href="./train-status.css?v=20260914-event"' not in page:
         page = page.replace("<style>", '<link rel="stylesheet" href="./train-status.css?v=20260914-event">\n<style>', 1)
     page = re.sub(r'<script src="\./train-status\.js(?:\?v=[^"]*)?"></script>\s*', "", page)

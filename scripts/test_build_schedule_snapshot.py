@@ -26,6 +26,15 @@ class ScheduleSnapshotTests(unittest.TestCase):
         self.assertIn(".card.benefit-card{background-image:radial-gradient", design)
 
 
+    def test_verified_stream_offer_link_override_is_idempotent(self):
+        page = "<script>function providerUrl(e){return e.url}</script>"
+        patched = b.ensure_verified_stream_offer_links(page)
+        self.assertIn("function providerUrl(e){var verifiedStream=e.applicationWindowSource;", patched)
+        self.assertIn("e.deadlineVerified===true", patched)
+        self.assertIn("return verifiedStream;return e.url", patched)
+        self.assertEqual(patched, b.ensure_verified_stream_offer_links(patched))
+        self.assertEqual("<script></script>", b.ensure_verified_stream_offer_links("<script></script>"))
+
     def test_online_card_displays_verified_start_time(self):
         event = {
             "id": "online-reschedule",
