@@ -1780,6 +1780,36 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         late = next(e for e in events if e["startTime"] == "14:30")
         self.assertIn("佐野愛花／板倉可奈／増田彩乃", late["title"])
 
+    def test_tgc_spring_runway_keeps_four_future_rounds_and_separate_vendors(self):
+        from apply_known_schedule_corrections import _reconcile_tgc_spring_runway
+        from build_schedule_snapshot import current_offer_rows, parse_moment
+
+        event = dict(id="tgc", group="CANDY TUNE", title="「マイナビ TGC 2027 S/S」",
+                     eventDate="2027-03-06", eventScope="external",
+                     venue="東京都 国立代々木競技場 第一体育館", openTime="12:00", startTime="14:00",
+                     url="https://candytune.asobisystem.com/live_information/detail/47659")
+        before = dict(event, id="unrelated", eventDate="2027-03-07")
+        unrelated = dict(before)
+        self.assertEqual(1, _reconcile_tgc_spring_runway([event, unrelated]))
+        self.assertEqual(before, unrelated)
+        self.assertEqual(0, _reconcile_tgc_spring_runway([event]))
+        self.assertEqual("マイナビ TGC 2027 S/S（立花琴未 ランウェイ出演）", event["displayTitle"])
+        self.assertEqual("external", event["eventScope"])
+        public, _ = build_public_events([event])
+        self.assertEqual(1, len(public))
+        entity = public[0]
+        offers = entity["offers"]
+        self.assertEqual(11, len(offers))
+        active = dict((o["ticketType"], state) for o, state in current_offer_rows(entity, parse_moment("2026-12-09T22:00")))
+        self.assertEqual(5, len(active))
+        self.assertEqual("受付中", active["TGC CARD先行（先着）"])
+        self.assertEqual("受付予定", active["TGC公式LINE先行第一弾（抽選）"])
+        line = [o for o in offers if "LINE先行" in o["ticketType"]]
+        self.assertEqual(["2026-12-19T23:59", "2027-01-11T23:59"], sorted(o["applyEnd"] for o in line))
+        general = [o for o in offers if "一般販売（先着）" in o["ticketType"]]
+        self.assertEqual(2, len({o["url"] for o in general}))
+        self.assertTrue(all(o["applyStart"] == "2027-01-23T10:00" and not o.get("applyEnd") for o in general))
+
     def test_candy_fourth_annual_presale_repairs_late_derived_artifact(self):
         from apply_known_schedule_corrections import repair_candy_fourth_annual_presale as repair
         from audit_discovery_publication import audit

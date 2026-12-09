@@ -232,6 +232,69 @@ def _reconcile_tgc_shizuoka_main_cast(events: list[dict]) -> int:
     return changed
 
 
+def _reconcile_tgc_spring_runway(events: list[dict]) -> int:
+    """Keep the exact March 6 runway occurrence and the organizer's rounds."""
+    anchor = "https://candytune.asobisystem.com/live_information/detail/47659"
+    organizer = "https://tgc.girlswalker.com/27ss/"
+    details = organizer + "ticket/"
+    card = "https://www.aeon.co.jp/campaign/lp/tgc/ticket_presale/"
+    dticket = "https://dticket.docomo.ne.jp/event/venue/270306TGCT01"
+    tickebo = "https://ticket.tickebo.jp/sn/tgc27ss-ip"
+    rounds = [
+        ("premium-special", "TGC Premium会員特別先行（抽選）", details, "2026-09-19T22:00", "2026-09-21T23:59", "2026-09-30T10:00", None),
+        ("venue-special", "会場限定 特別先行（抽選）", details, "2026-09-20T10:00", "2026-09-21T23:59", "2026-09-30T10:00", None),
+        ("card-special", "TGC CARD特別先行（抽選）", details, "2026-09-20T10:00", "2026-09-21T23:59", "2026-09-30T10:00", None),
+        ("general-special", "一般特別先行（抽選）", details, "2026-09-20T10:00", "2026-09-21T23:59", "2026-09-30T10:00", None),
+        ("premium", "TGC Premium会員先行（抽選）", details, "2026-11-19T10:00", "2026-11-22T23:59", "2026-11-28T18:00", None),
+        ("card", "TGC CARD先行（先着）", card, "2026-11-28T10:00", None, None, "TGC CARD会員限定。AEON Payアプリ内の案内から購入。予定枚数に達し次第終了。"),
+        ("d-presale", "d ticket先行（抽選）", dticket, "2026-11-28T10:00", "2026-12-06T23:59", "2026-12-12T18:00", None),
+        ("line1", "TGC公式LINE先行第一弾（抽選）", details, "2026-12-11T10:00", "2026-12-19T23:59", "2026-12-26T18:00", "TGC公式LINEの友だち限定。受付方法は主催者の案内を確認。"),
+        ("line2", "TGC公式LINE先行第二弾（抽選）", details, "2027-01-06T10:00", "2027-01-11T23:59", "2027-01-16T18:00", "TGC公式LINEの友だち限定。受付方法は主催者の案内を確認。"),
+        ("board-general", "ticket board 一般販売（先着）", tickebo, "2027-01-23T10:00", None, None, None),
+        ("d-general", "d ticket 一般販売（先着）", dticket, "2027-01-23T10:00", None, None, None),
+    ]
+    changed = 0
+    for row in events:
+        if not (_day(row) == "2027-03-06" and row.get("group") == "CANDY TUNE"
+                and "TGC 2027 S/S" in str(row.get("eventTitle") or row.get("title") or "")
+                and anchor in _urls(row)):
+            continue
+        before = deepcopy(row)
+        row.update(
+            eventTitle="マイナビ TGC 2027 S/S",
+            displayTitle="マイナビ TGC 2027 S/S（立花琴未 ランウェイ出演）",
+            eventScope="external",
+            urls=list(dict.fromkeys([*_urls(row), organizer, details])),
+            performanceFactSources=list(dict.fromkeys([organizer, anchor, *(row.get("performanceFactSources") or [])])),
+        )
+        existing = list(row.get("offers") or [])
+        signatures = {(o.get("url"), o.get("applyStart"), o.get("applyEnd"), o.get("ticketType"))
+                      for o in existing if isinstance(o, dict)}
+        for slug, label, url, start, end, result, method in rounds:
+            if (url, start, end, label) in signatures:
+                continue
+            offer = dict(
+                sourceRowId="tgc-spring-20270306-" + slug,
+                ticketType=label, url=url, urls=list(dict.fromkeys([url, details])),
+                provider="official", primarySource="official", sourceType="official-ticket",
+                sourceChannel="known-official-correction",
+                applyStart=start, applyEnd=end, applicationWindowVerified=True,
+                applicationWindowSource=details, applicationStartVerified=True,
+            )
+            if end:
+                offer.update(deadlineVerified=True, deadlineSource=details)
+            else:
+                offer["windowCompleteness"] = "start-only"
+            if result:
+                offer.update(resultDate=result, resultDateSource=details)
+            if method:
+                offer["purchaseMethod"] = method
+            existing.append(offer)
+        row.update(offers=existing, applicationDisplayMode="offers", applicationStatus="offers")
+        changed += row != before
+    return changed
+
+
 def _reconcile_super_live_audience(events: list[dict]) -> tuple[list[dict], int]:
     """A single joint live performance with six verified FC audience routes."""
     day = "2026-12-25"
@@ -4947,6 +5010,7 @@ def apply_known_corrections(
     out, shizuoka_removed = _collapse_kawacolle_shizuoka(out)
     report["kawacolleShizuokaRowsCollapsed"] = shizuoka_removed
     report["tgcShizuokaMainCastReconciled"] = _reconcile_tgc_shizuoka_main_cast(out)
+    report["tgcSpringRunwayReconciled"] = _reconcile_tgc_spring_runway(out)
     out, broadcast_changes = _reconcile_super_live_audience(out)
     report["musicStationSuperLiveAudienceReconciled"] = broadcast_changes
 
