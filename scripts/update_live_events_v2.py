@@ -139,8 +139,24 @@ def represented_by_fresh(event: dict, fresh_by_id: dict[str, dict], fresh_urls: 
                 continue
             if not old_urls.intersection(event_urls(fresh)):
                 continue
-            if any(event.get(field) != fresh.get(field) for field in ("group", "eventDate", "applyStart", "ticketType")):
+            if any(event.get(field) != fresh.get(field) for field in ("group", "eventDate", "applyStart")):
                 continue
+            if event.get("ticketType") != fresh.get("ticketType"):
+                # An older parser labelled the *same* verified annual-course
+                # presale generically. Do not keep it as a second reception.
+                # Other FC rounds must not be collapsed, even on one page.
+                annual_label_refinement = (
+                    fresh.get("ticketType") == "年会費コース会員先行"
+                    and event.get("ticketType") in {"FC先行", f"{event.get('group')} FC先行"}
+                    and "年会費コース会員" in str(event.get("title") or "")
+                    and event.get("applyEnd") and event["applyEnd"] == fresh.get("applyEnd")
+                    and event.get("applicationWindowVerified") is True
+                    and fresh.get("applicationWindowVerified") is True
+                    and event.get("applicationWindowSource")
+                    and event["applicationWindowSource"] == fresh.get("applicationWindowSource")
+                )
+                if not annual_label_refinement:
+                    continue
             old_time, fresh_time = event.get("startTime"), fresh.get("startTime")
             if old_time and fresh_time and old_time != fresh_time:
                 continue

@@ -2533,14 +2533,17 @@ def _upsert_christmas_session_goods(events: list[dict]) -> tuple[list[dict], int
 def _upsert_december9_pia_admissions(events: list[dict]) -> tuple[list[dict], int]:
     """Independently verified public Pia rounds; never replace FC/merch offers."""
     general = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
+    # The live sales page (not the prelaunch notice) gives one closing time
+    # above the two performances. Individual dates can sell out earlier.
+    general_end = "2026-12-12T23:59"
     more_presale = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=47219"
     notices = [
         ("known-christmas-session-20261212-pia-general", "KAWAII LAB.合同", "Christmas SESSION 2026",
          "2026-12-12", "東京都 有明アリーナ", "15:00", "17:00", general, "一般発売（先着）",
-         "2026-12-09T20:00", None, None, "https://x.com/MORE_STAR_/status/2130595812287656218"),
+         "2026-12-09T20:00", general_end, None, "https://x.com/MORE_STAR_/status/2130618474296922423"),
         ("known-christmas-session-20261213-pia-general", "KAWAII LAB.合同", "Christmas SESSION 2026",
          "2026-12-13", "東京都 有明アリーナ", "14:00", "16:00", general, "一般発売（先着）",
-         "2026-12-09T20:00", None, None, "https://x.com/MORE_STAR_/status/2130595812287656218"),
+         "2026-12-09T20:00", general_end, None, "https://x.com/MORE_STAR_/status/2130618474296922423"),
         ("known-more-star-8th-20261222-pia-presale", "MORE STAR", "単独ライブ 8th STAR",
          "2026-12-22", "東京都 ヒューリックホール東京", "17:00", "18:00", more_presale, "プレイガイド最速先行",
          "2026-12-09T18:00", "2026-12-14T23:59", "2026-12-16T18:00",

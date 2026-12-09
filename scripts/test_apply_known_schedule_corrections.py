@@ -1812,7 +1812,11 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             event = next(e for e in public if e["eventDate"] == day)
             offer, = [o for o in event["offers"] if o["url"] == general]
             self.assertEqual("2026-12-09T20:00", offer["applyStart"])
-            self.assertFalse(offer.get("applyEnd"))
+            self.assertEqual("2026-12-12T23:59", offer["applyEnd"])
+            self.assertEqual(general, offer["deadlineSource"])
+            self.assertTrue(offer["deadlineVerified"])
+            self.assertFalse(any(o["url"] == general for o, _ in
+                                 current_offer_rows(event, parse_moment("2026-12-13T00:01"))))
             self.assertEqual("sold_out" if day == days[1] else None, offer.get("applicationStatus"))
         event = next(e for e in public if e["eventDate"] == "2026-12-22")
         offer, = [o for o in event["offers"] if o["url"] == more]

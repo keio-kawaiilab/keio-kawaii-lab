@@ -102,5 +102,33 @@ class RetentionPolicyTests(unittest.TestCase):
         self.assertEqual([row["id"] for row in payload["events"]], ["new-id"])
 
 
+
+
+
+class AnnualCourseRoundRetentionTests(unittest.TestCase):
+    def test_refined_label_replaces_only_the_same_verified_window_and_source(self):
+        import update_live_events_v2 as retention
+
+        official = "https://candytune.asobisystem.com/news/detail/98744"
+        old = {
+            "id": "old", "sourceType": "auto", "group": "CANDY TUNE",
+            "eventDate": "2027-06-26", "startTime": "17:00", "ticketType": "CANDY TUNE FC先行",
+            "title": "４周年ライブ開催決定！年会費コース会員限定先行受付開始！",
+            "url": official, "applicationWindowSource": official, "applicationWindowVerified": True,
+            "applyStart": "2026-12-09T20:00", "applyEnd": "2026-12-21T23:59",
+        }
+        new = {**old, "id": "new", "ticketType": "年会費コース会員先行"}
+        def represented(value):
+            return retention.represented_by_fresh(value, {"new": new}, {official})
+        self.assertTrue(represented(old))
+        for different in (
+            {"title": "FC月会費コース先行"}, {"applyEnd": "2026-12-20T23:59"},
+            {"startTime": "18:00"}, {"applicationWindowVerified": False},
+            {"applicationWindowSource": "https://candytune.asobisystem.com/news/detail/99999"},
+        ):
+            with self.subTest(different=different):
+                self.assertFalse(represented({**old, **different}))
+
+
 if __name__ == "__main__":
     unittest.main()
