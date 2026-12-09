@@ -6,7 +6,7 @@ import install_performance_public_view as public_view
 
 class CurrentTicketOfferGuardTests(unittest.TestCase):
     def test_confirmed_counter_sale_is_detail_only(self):
-        from apply_known_schedule_corrections import _reconcile_candy_tokyo_day1_counter_notice
+        from apply_known_schedule_corrections import _reconcile_candy_tokyo_counter_notice
         from performance_entities import build_public_events
 
         schedule = "https://candytune.asobisystem.com/live_information/detail/40742"
@@ -19,9 +19,9 @@ class CurrentTicketOfferGuardTests(unittest.TestCase):
         auto = dict(raw, id="auto", url="https://candytune.asobisystem.com/news/detail/98831",
                     ticketType="当日券", applyStart=day+"T13:30")
         next_day = dict(raw, id="next-day", eventDate="2026-12-09")
-        corrected, added = _reconcile_candy_tokyo_day1_counter_notice([raw, auto, next_day])
+        corrected, added = _reconcile_candy_tokyo_counter_notice([raw, auto, next_day], day="2026-12-08")
         self.assertEqual(1, added)
-        self.assertEqual((corrected, 0), _reconcile_candy_tokyo_day1_counter_notice(corrected))
+        self.assertEqual((corrected, 0), _reconcile_candy_tokyo_counter_notice(corrected, day="2026-12-08"))
         public, _ = build_public_events(corrected)
         day1, = [row for row in public if row["eventDate"] == day]
         offer, = day1["offers"]
