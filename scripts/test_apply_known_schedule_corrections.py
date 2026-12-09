@@ -360,6 +360,35 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertFalse(next(row for row in corrected if row["id"] == "other-day").get("offers"))
         self.assertEqual(corrected, apply_known_corrections(corrected)[0])
 
+    def test_candy_second_day_counter_notice_uses_own_article_and_keeps_web_rounds(self):
+        from apply_known_schedule_corrections import _reconcile_candy_tokyo_counter_notice
+        from performance_entities import build_public_events
+        rows = [
+            dict(id="dec8", group="CANDY TUNE", eventDate="2026-12-08",
+                 url="https://candytune.asobisystem.com/news/detail/98831"),
+            dict(id="exchange", group="CANDY TUNE", eventScope="kawaii-lab", eventDate="2026-12-09",
+                 eventTitle="「CANDY TUNE JAPAN TOUR 2026 - AUTUMN -」東京公演",
+                 startTime="18:30", openTime="17:00", venue="東京都 東京ガーデンシアター",
+                 url="https://t.pia.jp/pia/ticketInformation.do?eventCd=2628180&rlsCd=011",
+                 urls=["https://candytune.asobisystem.com/live_information/detail/40743"],
+                 ticketType="当日引換券", applyEnd="2026-12-08T23:59", ticketProvider="pia"),
+        ]
+        updated, count = _reconcile_candy_tokyo_counter_notice(rows, day="2026-12-09")
+        self.assertEqual(1, count)
+        self.assertEqual(rows, updated[:-1])
+        row = updated[-1]
+        self.assertEqual("2026-12-09T13:00", row["applyStart"])
+        self.assertEqual("18:30", row["startTime"])
+        self.assertEqual("https://candytune.asobisystem.com/news/detail/98960", row["url"])
+        self.assertIn("注釈付き指定席", row["ticketType"])
+        self.assertEqual("notice-only", row["applicationDisplayMode"])
+        self.assertNotIn("applyEnd", row)
+        public, _ = build_public_events(updated)
+        offer, = [o for e in public if e["eventDate"] == "2026-12-09"
+                  for o in e["offers"] if "98960" in str(o.get("url"))]
+        self.assertEqual("notice-only", offer["applicationDisplayMode"])
+        self.assertEqual((updated, 0), _reconcile_candy_tokyo_counter_notice(updated, day="2026-12-09"))
+
     def test_more_star_match_counter_sale_does_not_change_artist_time(self):
         performance = {
             "id": "more-star-fctokyo", "group": "MORE STAR", "eventDate": "2026-12-04",
@@ -630,7 +659,10 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual("https://tgc.girlswalker.com/kawacolle/", upgrade["applicationWindowSource"])
         general = event["offers"][-1]
         self.assertEqual("2026-12-09T18:00", general["applyStart"])
-        self.assertIsNone(general["applyEnd"])
+        self.assertEqual("2027-01-09T23:59", general["applyEnd"])
+        self.assertTrue(general["deadlineVerified"])
+        self.assertIn("000001082.000007466", general["deadlineSource"])
+        self.assertIn("https://ticket.tickebo.jp/sn/kawacolle-shizuoka2027_ip", general["urls"])
         self.assertIn("ticket board", general["ticketType"])
         self.assertEqual(2, report["kawacolleShizuokaRowsCollapsed"])
 

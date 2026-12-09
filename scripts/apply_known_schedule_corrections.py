@@ -104,6 +104,8 @@ KAWACOLLE_SHIZUOKA_DAY = "2027-01-10"
 KAWACOLLE_SHIZUOKA_NEWS = "https://kawaiilab.asobisystem.com/news/detail/95751"
 KAWACOLLE_SHIZUOKA_UPGRADE_NEWS = "https://kawaiilab.asobisystem.com/news/detail/98314"
 KAWACOLLE_SHIZUOKA_ORGANIZER = "https://tgc.girlswalker.com/kawacolle/"
+KAWACOLLE_SHIZUOKA_GENERAL_NOTICE = "https://prtimes.jp/main/html/rd/p/000001082.000007466.html"
+KAWACOLLE_SHIZUOKA_GENERAL_SELLER = "https://ticket.tickebo.jp/sn/kawacolle-shizuoka2027_ip"
 KAWACOLLE_SHIZUOKA_SCHEDULES = {
     "https://kawaiilab.asobisystem.com/live_information/detail/47618",
     "https://cutiestreet.asobisystem.com/live_information/detail/47607",
@@ -258,17 +260,17 @@ def _kawacolle_shizuoka_offers() -> list[dict]:
             "sourceChannel": "known-official-correction",
             **({"sourcePublishedAt": "2026-11-17"} if source_group != "KAWAII LAB. upgrade" else {}),
         })
-    # No fixed deadline has been announced; the organizer says until sold out.
+    # W TOKYO’s later organizer release supplies the cutoff; still capacity-limited.
     offers.append({
         "sourceRowId": "known-kawacolle-shizuoka-20270110-ticket-board-general",
         "sourceGroup": "KAWAII LAB.合同",
         "provider": "official", "ticketType": "一般発売（先着・ticket board）",
         "url": KAWACOLLE_SHIZUOKA_ORGANIZER,
-        "urls": [KAWACOLLE_SHIZUOKA_ORGANIZER, "https://ticket.tickebo.jp/"],
-        "applyStart": "2026-12-09T18:00", "applyEnd": None,
-        "applicationWindowVerified": True,
-        "applicationWindowSource": KAWACOLLE_SHIZUOKA_ORGANIZER,
-        "windowCompleteness": "start-only-capacity-limited",
+        "urls": [KAWACOLLE_SHIZUOKA_ORGANIZER, KAWACOLLE_SHIZUOKA_GENERAL_SELLER, KAWACOLLE_SHIZUOKA_GENERAL_NOTICE],
+        "applyStart": "2026-12-09T18:00", "applyEnd": "2027-01-09T23:59",
+        "applicationWindowVerified": True, "deadlineVerified": True,
+        "applicationWindowSource": KAWACOLLE_SHIZUOKA_GENERAL_NOTICE,
+        "deadlineSource": KAWACOLLE_SHIZUOKA_GENERAL_NOTICE,
         "sourceType": "official-organizer", "primarySource": "official",
         "sourceChannel": "known-official-correction",
     })
@@ -2475,13 +2477,18 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
     return out, count
 
 
-def _reconcile_candy_tokyo_day1_counter_notice(events: list[dict]) -> tuple[list[dict], int]:
-    """Keep the confirmed venue sale separate after the group corrected its start."""
-    day = "2026-12-08"
-    article = "https://candytune.asobisystem.com/news/detail/98831"
-    x_notice = "https://x.com/CANDY_TUNE_/status/2130130495094784144"
-    schedule = "https://candytune.asobisystem.com/live_information/detail/40742"
-    ident = "candy-tokyo-counter-notice-20261208"
+def _reconcile_candy_tokyo_counter_notice(events: list[dict], *, day: str) -> tuple[list[dict], int]:
+    """Attach only the date-matched, in-person announcement, never a web CTA."""
+    facts = {
+        # Day 1 starts 13:30 per the official article and corrected X notice.
+        "2026-12-08": ("98831", "2130130495094784144", "40742", "17:30", "19:00", "13:30", ""),
+        "2026-12-09": ("98960", "2130490322224619878", "40743", "17:00", "18:30", "13:00", "注釈付き指定席・"),
+    }
+    article_id, x_id, schedule_id, opened, show, sale, seat = facts[day]
+    article = f"https://candytune.asobisystem.com/news/detail/{article_id}"
+    x_notice = f"https://x.com/CANDY_TUNE_/status/{x_id}"
+    schedule = f"https://candytune.asobisystem.com/live_information/detail/{schedule_id}"
+    ident = "candy-tokyo-counter-notice-" + day.replace("-", "")
     venue = "東京都 東京ガーデンシアター"
     same_day = [r for r in events if r.get("group") == "CANDY TUNE" and _day(r) == day]
     if not any(schedule in _urls(r) or article == r.get("url") for r in same_day):
@@ -2490,19 +2497,18 @@ def _reconcile_candy_tokyo_day1_counter_notice(events: list[dict]) -> tuple[list
            or (article in _urls(r) and "当日券" in str(r.get("ticketType") or ""))]
     if any(r.get("applicationStatus") in {"sold_out", "ended", "closed"} for r in old):
         return events, 0
-    # The later official X post now confirms the official article's 13:30.
     row = {
         "id": ident, "group": "CANDY TUNE",
         "title": "「CANDY TUNE JAPAN TOUR 2026 - AUTUMN -」東京公演",
         "eventTitle": "「CANDY TUNE JAPAN TOUR 2026 - AUTUMN -」東京公演",
-        "eventDate": day, "venue": venue, "openTime": "17:30", "startTime": "19:00",
-        "schedule": [{"date": day, "venue": venue, "openTime": "17:30", "startTime": "19:00"}],
+        "eventDate": day, "venue": venue, "openTime": opened, "startTime": show,
+        "schedule": [{"date": day, "venue": venue, "openTime": opened, "startTime": show}],
         "url": article, "urls": [article, x_notice, schedule], "officialScheduleUrl": schedule,
-        "ticketType": "当日券（会場先着・7,500円／現金のみ）",
+        "ticketType": f"当日券（{seat}会場先着・7,500円／現金のみ）",
         "ticketProvider": "official", "applicationStatus": "observed",
         "applicationDisplayMode": "notice-only",
-        "ticketNotice": "13:30販売開始。正面入口付近の当日券窓口。1人1枚、本人確認書類の原本が必要。",
-        "applyStart": day + "T13:30", "applicationWindowVerified": True,
+        "ticketNotice": f"{sale}販売開始。正面入口付近の当日券窓口。1人1枚、本人確認書類の原本が必要。",
+        "applyStart": day + "T" + sale, "applicationWindowVerified": True,
         "applicationStartVerified": True, "applicationWindowSource": article,
         "windowCompleteness": "start-only",
         "ticketNoticeSecondaryUrl": x_notice,
@@ -4906,8 +4912,10 @@ def apply_known_corrections(
     report["candyTokyoPiaGeneralClosureReconciled"] = candy_general_closed
     out, candy_exchange = _add_candy_tokyo_exchange_sales(out)
     report["candyTokyoPiaExchangeSalesAdded"] = candy_exchange
-    out, counter_notice = _reconcile_candy_tokyo_day1_counter_notice(out)
+    out, counter_notice = _reconcile_candy_tokyo_counter_notice(out, day="2026-12-08")
     report["candyTokyoDay1CounterNoticeReconciled"] = counter_notice
+    out, counter_notice = _reconcile_candy_tokyo_counter_notice(out, day="2026-12-09")
+    report["candyTokyoDay2CounterNoticeReconciled"] = counter_notice
     out, shiraishi_counter = _reconcile_shiraishi_birthday_counter_sale(out)
     report["shiraishiBirthdayCounterSaleReconciled"] = shiraishi_counter
     out, solo_lotteries = _reconcile_december_solo_lotteries(out)
