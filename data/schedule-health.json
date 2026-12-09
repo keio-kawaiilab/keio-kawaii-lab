@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-10T03:59:06.145264+09:00",
-  "candidateUpdatedAt": "2026-12-10T03:59:05+09:00",
+  "generatedAt": "2026-12-10T04:59:36.363698+09:00",
+  "candidateUpdatedAt": "2026-12-10T04:59:36+09:00",
   "previousEventCount": 241,
   "candidateEventCount": 241,
   "protectedPreviousCount": 210,
@@ -37,7 +37,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）"
   ],
-  "candidateSha256": "255f5e058e26d536bedd50ad82e557f122dae74b141618aa8d961c4fd5327703",
+  "candidateSha256": "3d1511382008ac351a0c6a91ea81bdebee1bf0ec7459e32936861023e9911528",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44993",
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
@@ -361,7 +361,7 @@
     "deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)"
   ],
   "rowFailuresCanBlockRelease": false,
-  "quarantineCount": 60,
+  "quarantineCount": 59,
   "quarantineActions": [
     {
       "error": "Pia row contains FC/upgrade-only sale: CUTIE STREET / CUTIE STREET 佐野愛花 生誕祭 2026 / アップグレード抽選",
@@ -391,11 +391,6 @@
     {
       "error": "deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
       "action": "restored previous rows for id:known-christmas-session-20261213-pia-general",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:9a9c4a6d3261647d: 2026-12-13T23:59 -> 2026-12-07T18:00 (manual review required)",
-      "action": "restored previous rows for id:9a9c4a6d3261647d",
       "restoredPreviousRows": 1
     },
     {
