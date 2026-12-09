@@ -147,6 +147,34 @@ class ContinuousDiscoveryTests(unittest.TestCase):
         self.assertEqual("18:30", rows[0]["startTime"])
         self.assertEqual("当日券", rows[0]["ticketType"])
 
+    def test_explicit_venue_counter_is_notice_only_not_web_purchase(self):
+        candidate = discovery.parser.Candidate(
+            "CANDY TUNE", "12月9日 東京公演 Day2 当日券販売のお知らせ",
+            "https://candytune.asobisystem.com/news/detail/98960",
+        )
+        text = """2026.12.09
+公演日時：
+2026年12月9日(水) 開場：17:00／開演：18:30
+会場：東京ガーデンシアター
+＜受付開始時間＞
+13:00より、先着順で販売いたします。
+＜販売場所＞
+会場の正面入り口付近に当日券販売窓口を設置いたします。
+"""
+        row, = discovery.same_day_counter_sale_rows(candidate, candidate.title, text)
+        self.assertEqual("notice-only", row["applicationDisplayMode"])
+        self.assertIn("13:00会場販売開始", row["ticketNotice"])
+        self.assertIsNone(row["applyEnd"])
+        online = text.replace("会場の正面入り口付近に当日券販売窓口を設置いたします。", "チケットぴあで販売します。")
+        row, = discovery.same_day_counter_sale_rows(candidate, candidate.title, online)
+        self.assertNotIn("applicationDisplayMode", row)
+        line_only = text.replace("先着順で販売", "整列を開始")
+        row, = discovery.same_day_counter_sale_rows(candidate, candidate.title, line_only)
+        self.assertEqual("notice-only", row["applicationDisplayMode"])
+        self.assertIn("13:00整列開始", row["ticketNotice"])
+        self.assertIsNone(row["applyStart"])
+        self.assertFalse(row["applicationStartVerified"])
+
     def test_same_day_counter_sale_rejects_multiple_performances(self):
         candidate = discovery.parser.Candidate("CANDY TUNE", "当日券", "https://example.com")
         text = "2026年10月27日 開演18:30\n2026年10月28日 開演18:30\n受付開始時間\n17:30より"

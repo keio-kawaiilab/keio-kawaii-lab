@@ -211,18 +211,42 @@ def same_day_counter_sale_rows(candidate, title, text):
         return []
     lines = raw_lines
     times = []
+    lineup_times = set()
     for index, line in enumerate(lines):
         if not re.search(r"受付開始(?:時間|時刻)?", line):
             continue
         segment = " ".join(lines[index:index + 3])
         match = re.search(r"(?:受付開始(?:時間|時刻)?[^0-9]{0,20})?(\d{1,2}):(\d{2})(?:より|から|開始)?", segment)
         if match:
-            times.append(f"{int(match.group(1)):02d}:{match.group(2)}")
+            clock = f"{int(match.group(1)):02d}:{match.group(2)}"
+            times.append(clock)
+            if re.search(r"(?:整列|列形成)(?:を)?開始", segment):
+                lineup_times.add(clock)
     times = list(dict.fromkeys(times))
     if len(times) != 1:
         return []
     day, venue, open_time, start_time = unique[0]
     apply_start = f"{day}T{times[0]}"
+    # A real box office is not a purchase URL. Only treat it as notice-only
+    # when the explicit sale-place section actually describes an on-site
+    # ticket counter, not merely the concert venue or ticket exchange desk.
+    counter = next((
+        section for i, line in enumerate(lines)
+        if re.match(r"^[＜〈【<〖]?\s*販売場所", line)
+        and "当日券" in (section := " ".join(lines[i:i+3]))
+        and re.search(r"(?:会場|正面|入口|入り口).{0,40}(?:当日券)?(?:販売)?窓口", section)
+    ), "")
+    lineup_only = bool(counter and times[0] in lineup_times)
+    venue_notice = {
+        "applicationDisplayMode": "notice-only",
+        "ticketNotice": f"{times[0]}{'整列開始' if lineup_only else '会場販売開始'}。"
+                        "販売場所・購入条件は公式案内をご確認ください。",
+    } if counter else {}
+    if lineup_only:
+        venue_notice.update(
+            applyStart=None, applicationStartVerified=False,
+            applicationWindowVerified=False, windowCompleteness="notice-only",
+        )
     return [{
         "id": parser.event_id(candidate.group, candidate.url, day, apply_start, "当日券")
               + hashlib.sha1(str(start_time or "").encode()).hexdigest()[:6],
@@ -237,6 +261,7 @@ def same_day_counter_sale_rows(candidate, title, text):
         "applicationStartVerified": True, "applicationWindowVerified": True,
         "applicationWindowSource": candidate.url, "windowCompleteness": "start-only",
         "sourcePublishedAt": published, "eventScope": official_show_scope(title, candidate.url),
+        **venue_notice,
     }]
 
 

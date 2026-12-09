@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 DATA_PATH = Path("data/live-events.json")
 
@@ -104,13 +105,45 @@ def tour_feature_url(event: dict) -> str | None:
     return None
 
 
+def verified_tour_offer_link(event: dict, sources: list[str]) -> str | None:
+    source = event.get("applicationWindowSource")
+    if not isinstance(source, str) or source not in sources:
+        return None
+    parsed = urlsplit(source)
+    if parsed.scheme != "https":
+        return None
+    host = parsed.hostname or ""
+    # The tour landing page is for venue/show information, not for buying a
+    # specific live stream or reading a venue counter notice.
+    if (
+        event.get("applicationWindowVerified") is True
+        and event.get("deadlineVerified") is True
+        and event.get("archiveViewEnd")
+        and (
+            (host in {"mellow-fan.com", "www.mellow-fan.com", "openrec.tv", "www.openrec.tv"}
+             and re.fullmatch(r"/ppv/[^/]+/?", parsed.path))
+            or (host in {"showroom-live.com", "www.showroom-live.com"}
+                and re.fullmatch(r"/premium_live/[^/]+/[^/]+/?", parsed.path))
+        )
+    ):
+        return source
+    if (
+        event.get("applicationDisplayMode") == "notice-only"
+        and "当日券" in str(event.get("ticketType") or "")
+        and host.endswith(".asobisystem.com")
+        and re.fullmatch(r"/news/detail/[0-9]+/?", parsed.path)
+    ):
+        return source
+    return None
+
+
 def normalize_tour_link(event: dict) -> bool:
     feature = tour_feature_url(event)
     if not feature or is_playguide_event(event):
         return False
 
     previous = ordered_source_urls(event)
-    primary = feature
+    primary = verified_tour_offer_link(event, previous) or feature
     # Keep tour identity and event-level links intact, but don't make buyers
     # search the tour hub for an exact, independently verified resale offer.
     notices = VERIFIED_TOUR_RESALE_NOTICES.get(event.get("group"))

@@ -46,6 +46,41 @@ class EnrichEventMetadataTests(unittest.TestCase):
         self.assertEqual(event["urls"][0], expected)
         self.assertIn("https://candytune.asobisystem.com/news/detail/82537", event["urls"])
 
+    def test_verified_streaming_checkout_is_restored_and_kept_through_resale_refresh(self):
+        feature = "https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026"
+        seller = "https://www.mellow-fan.com/ppv/CANDY_CIRCUS"
+        row = dict(group="CANDY TUNE", title="CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS",
+                   eventDate="2026-12-09", ticketType="PPV視聴券",
+                   url=feature, urls=[feature, seller], applyEnd="2026-12-31T20:00",
+                   archiveViewEnd="2026-12-31T23:59", applicationWindowVerified=True,
+                   deadlineVerified=True, applicationWindowSource=seller)
+        base = dict(row)
+        self.assertTrue(e.normalize_tour_link(row))
+        self.assertEqual(seller, row["url"])
+        self.assertEqual(feature, row["officialTourUrl"])
+        self.assertEqual([seller, feature], row["urls"])
+        self.assertFalse(e.normalize_tour_link(row))
+        for changed in (
+            dict(deadlineVerified=False),
+            dict(urls=[feature]),
+            dict(applicationWindowSource="https://www.mellow-fan.com.example.org/ppv/other",
+                 urls=[feature, "https://www.mellow-fan.com.example.org/ppv/other"]),
+        ):
+            unverified = dict(base, **changed)
+            e.normalize_tour_link(unverified)
+            self.assertEqual(feature, unverified["url"])
+
+    def test_exact_venue_counter_notice_is_not_replaced_by_tour_hub(self):
+        article = "https://candytune.asobisystem.com/news/detail/98960"
+        feature = "https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026"
+        notice = dict(group="CANDY TUNE", title="CANDY TUNE JAPAN TOUR 2026 - AUTUMN -",
+                      ticketType="当日券（会場先着）", applicationDisplayMode="notice-only",
+                      url=feature, urls=[feature, article], applicationWindowSource=article)
+        self.assertTrue(e.normalize_tour_link(notice))
+        self.assertEqual(article, notice["url"])
+        self.assertEqual(feature, notice["officialTourUrl"])
+        self.assertFalse(e.normalize_tour_link(notice))
+
     def test_verified_candy_resale_keeps_exact_instructions_and_tour_identity(self):
         feature = "https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026"
         resale = e.CANDY_AUTUMN_RESALE_ARTIST
