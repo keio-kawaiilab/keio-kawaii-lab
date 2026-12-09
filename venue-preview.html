@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./site-icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<meta name="theme-color" content="#14386f">
+<meta name="application-name" content="慶應カワラボ同好会">
+<meta name="apple-mobile-web-app-title" content="慶應カワラボ">
+<title>会場ガイド｜慶應カワラボ同好会</title>
+<meta name="description" content="KAWAII LAB.のライブ会場について、アクセス、住所、規模、来場時のポイントを紹介します。">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="ライブ会場ガイド｜慶應カワラボ同好会" id="venue-og-title">
+<meta property="og:description" content="アクセス・規模・掲載中の公演をまとめたファン向けライブ会場ガイドです。" id="venue-og-description">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./venue.css"><link rel="stylesheet" href="./train-status.css">
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="./venue-renewal-preview.css?v=1">
+</head>
+<body class="venue-renewal">
+<header class="head"><div class="schedule-head-inner"><div><b>KAWAII LAB.同好会</b><small>慶應義塾大学登録学生団体</small></div><div class="schedule-head-actions"><a class="schedule-home-link" href="venues-preview.html">← 会場一覧</a><a class="schedule-home-link" href="schedule.html">LIVE・チケット</a><a class="schedule-home-link" href="index.html">← 同好会公式サイト</a></div></div></header>
+<main class="venue-detail-main"><section class="section"><div class="container venue-detail-shell" id="venue-detail"><div class="venue-empty">会場情報を読み込んでいます…</div></div></section></main>
+<div class="footer-stripe" aria-hidden="true"></div><footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><span class="brand-name">KAWAII LAB.同好会</span><p>慶應義塾大学登録学生団体<br>当会は特定の企業・事務所とは関係のない非公式ファンサークルです。</p></div><nav class="footer-nav" aria-label="フッターメニュー"><ul><li><a href="index.html">トップ</a></li><li><a href="schedule.html">LIVE・チケット</a></li><li><a href="venues-preview.html">会場ガイド</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav></div><p class="copyright">© <span id="year">2026</span> 慶應義塾大学登録学生団体KAWAII LAB.同好会</p></footer>
+<script src="./script.js"></script><script src="./venue-detail.js?v=20260825-2"></script><script src="./venue-detail-cleanup.js?v=20260825-2"></script><script src="./train-status.js"></script>
+<script>
+/* Keep preview-to-preview navigation, while using the unchanged live data and feature scripts. */
+(function(){
+ const root=document.getElementById("venue-list")||document.getElementById("venue-detail");
+ function adapt(){
+  document.querySelectorAll('a[href="venues.html"],a[href^="venue.html?"]').forEach(function(a){
+   const href=a.getAttribute("href");
+   a.setAttribute("href",href==="venues.html"?"venues-preview.html":href.replace(/^venue\.html\?/,"venue-preview.html?"));
+  });
+  const upcoming=document.getElementById("upcoming-events");
+  const tips=document.querySelector(".venue-tip-list");
+  if(upcoming&&tips){const section=tips.closest("section");if(section&&section.parentNode===upcoming.parentNode&&section.nextElementSibling===upcoming)section.parentNode.insertBefore(upcoming,section);}
+ }
+ adapt();
+ if(root)new MutationObserver(adapt).observe(root,{childList:true,subtree:true});
+})();
+</script>
+</body>
+</html>
