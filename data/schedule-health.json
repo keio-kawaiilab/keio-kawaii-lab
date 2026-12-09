@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-09T22:59:22.054471+09:00",
-  "candidateUpdatedAt": "2026-12-09T22:59:21+09:00",
-  "previousEventCount": 247,
-  "candidateEventCount": 247,
-  "protectedPreviousCount": 218,
+  "generatedAt": "2026-12-09T23:59:38.009884+09:00",
+  "candidateUpdatedAt": "2026-12-09T23:59:37+09:00",
+  "previousEventCount": 255,
+  "candidateEventCount": 249,
+  "protectedPreviousCount": 226,
   "errorCount": 0,
-  "warningCount": 27,
+  "warningCount": 30,
   "errors": [],
   "warnings": [
     "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: deadline moved earlier for id:known-christmas-session-20261212-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
@@ -35,9 +35,12 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
+    "Pia shared bundle performance rows were rebucketed; official schedule coverage remains authoritative: future performance dates disappeared for url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028: 2027-01-31, 2027-02-13, 2027-02-14, 2027-02-20, 2027-02-21, 2027-03-20, 2027-03-21, 2027-04-03",
+    "ended playguide row removed: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 -AUTUMN- CANDY CIRCUS / ぴあプレミアム先行",
+    "ended playguide row removed: CANDY TUNE / CANDY TUNE JAPAN TOUR 2026 -AUTUMN- CANDY CIRCUS / プレリザーブ"
   ],
-  "candidateSha256": "e8d6922acab8bda5c16cb481baa6376288c5ed0a6cef9694739d535a0b59144e",
+  "candidateSha256": "bd08505a0ddf092e72cd9462bfe73efc519af64aa104aea52f56c423d220bbf9",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/candytune_nationwide_tour2026",
     "url:https://candytune.asobisystem.com/live_information/detail/40733",
@@ -131,8 +134,8 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/93737",
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
-    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://t.pia.jp/pia/event/event.do?eventCd=2628180",
+    "url:https://t.pia.jp/pia/event/event.do?eventCd=2643345",
     "url:https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30327",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=45715",
@@ -237,7 +240,7 @@
     "url:https://x.com/MORE_STAR_/status/2130618474296922423"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 0,
+  "downgradedFalsePositiveCount": 3,
   "legacyProtectedErrorCount": 25,
   "legacyProtectedErrors": [
     {
