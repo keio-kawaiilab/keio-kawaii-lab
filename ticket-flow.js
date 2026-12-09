@@ -257,17 +257,7 @@
     if(!rows.length){
       return '<div class="flow-note caution">現在の履歴データに確認済みの販売履歴はありません。販売がなかったことを意味するものではありません。</div>';
     }
-    if(historyReadFailed){
-      return '<div class="flow-note caution">主要な販売履歴を読み込めないため、公式・プレイガイドの根拠URLを持つ保存済み受付から表示しています。履歴には抜けがある可能性があります。</div>';
-    }
-    var state=collectionState();
-    if(state==="healthy"){
-      return '<div class="flow-note">公式・プレイガイドで確認できた受付を、確認できた範囲で古い順に表示します。</div>';
-    }
-    if(state==="stale"){
-      return '<div class="flow-note caution">収集状態の最新確認が古いため、履歴に抜けがある可能性があります。以下は根拠URLを持つ確認済みの受付だけです。</div>';
-    }
-    return '<div class="flow-note caution">一部の情報源を現在確認できていないため、履歴に抜けがある可能性があります。以下は根拠URLを持つ確認済みの受付だけです。</div>';
+    return "";
   }
 
   function flowHtml(rows){
@@ -278,7 +268,7 @@
       return '<div class="step'+(state.current?' current':'')+'"><span class="dot"></span><div class="step-head"><span class="step-title">'+esc(providerLabel(row))+'</span><span class="state">'+esc(state.label)+'</span></div><div class="period">'+esc(periodFor(row,state))+'</div>'+source+'</div>';
     }).join("");
     var timeline=steps?'<div class="timeline">'+steps+'</div>':"";
-    return '<details class="ticket-flow"><summary>🎫 チケット販売の流れを見る</summary><div class="flow-inner">'+coverageHtml(rows)+timeline+'<div class="unknown">未発表・未確認の販売段階は予測していません。新しい受付は確認できたものだけ追加します。</div></div></details>';
+    return '<details class="ticket-flow"><summary>🎫 チケット販売の流れを見る</summary><div class="flow-inner">'+coverageHtml(rows)+timeline+'</div></details>';
   }
 
   function isNormalLiveCard(card){
