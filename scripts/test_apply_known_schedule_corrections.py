@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+from datetime import date
 import unittest
 
 from performance_entities import build_public_events
@@ -1778,6 +1779,39 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             self.assertEqual([], current_offer_rows(event, parse_moment("2026-12-10T12:00")))
         late = next(e for e in events if e["startTime"] == "14:30")
         self.assertIn("佐野愛花／板倉可奈／増田彩乃", late["title"])
+
+    def test_candy_fourth_annual_presale_repairs_late_derived_artifact(self):
+        from apply_known_schedule_corrections import repair_candy_fourth_annual_presale as repair
+        from audit_discovery_publication import audit
+        from performance_entities import build_public_events
+
+        url = "https://candytune.asobisystem.com/news/detail/98744"
+        name = "CANDY TUNE 4th ANNIVERSARY LIVE 2027"
+        first, second = "2027-06-26", "2027-06-27"
+        old = dict(id="late", group="CANDY TUNE", title=f"「{name}」@GMO 開催決定",
+                   eventTitle=f"{name}」@GMO 開催決定", url=url, sourceType="derived",
+                   venue="GMOアリーナさいたま", eventDate=first, eventDates=[first, second],
+                   eventEndDate=second, startTime="17:00",
+                   schedule=[dict(date=first, startTime="17:00"), dict(date=second, startTime="16:00")],
+                   applyStart="2026-12-09T20:00", applyEnd="2026-12-21T23:59",
+                   ticketType="CANDY TUNE FC先行", applicationWindowVerified=True)
+        fixed = repair(old)
+        self.assertEqual(name, fixed["eventTitle"])
+        self.assertEqual("年会費コース会員先行", fixed["ticketType"])
+        self.assertEqual(fixed, repair(fixed))
+        new = dict(fixed, id="new", eventDates=[first], eventEndDate=first, schedule=old["schedule"][:1])
+        public, _ = build_public_events([fixed, new])
+        self.assertEqual([first, second], [r["eventDate"] for r in public])
+        for row in public:
+            self.assertEqual(1, len(row["offers"]))
+            self.assertEqual(name, row["eventTitle"])
+        expected = [dict(old, eventDate=first), dict(old, eventDate=second, startTime="16:00")]
+        state = {"observations": [{"expectedOffers": expected}]}
+        self.assertEqual([], audit(state, {"publicEvents": public}, today=date(2026, 12, 9))["missingOffers"])
+        expected[1]["applyEnd"] = "2026-12-20T23:59"
+        self.assertEqual(1, len(audit(state, {"publicEvents": public}, today=date(2026, 12, 9))["missingOffers"]))
+        separate = dict(old, applyStart="2026-12-22T20:00", applyEnd="2026-12-29T23:59")
+        self.assertEqual(separate, repair(separate))
 
     def test_verified_december9_pia_rounds_are_separate_from_fc_and_merch(self):
         from apply_known_schedule_corrections import _upsert_december9_pia_admissions as upsert

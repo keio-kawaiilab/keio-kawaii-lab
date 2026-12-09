@@ -116,6 +116,18 @@ def _same_ticket_kind(expected, offer, entity):
             and expected_url in source_urls):
         return True
 
+    # An already-collected CANDY 4th anniversary observation can carry the
+    # former generic FC label during rollout. Keep checking both dates and
+    # both endpoints against that exact verified annual-course offer.
+    if (expected_url == "https://candytune.asobisystem.com/news/detail/98744"
+            and expected.get("group") == "CANDY TUNE"
+            and expected.get("eventDate") in {"2027-06-26", "2027-06-27"}
+            and expected.get("ticketType") == "CANDY TUNE FC先行"
+            and offer.get("ticketType") == "年会費コース会員先行"
+            and offer.get("url") == expected_url
+            and offer.get("applicationWindowVerified") is True):
+        return True
+
     # Discovery intentionally records the broad official label ``当日券``.
     # A verified correction may preserve the official article's more precise
     # wording (for example ``当日券（注釈付き指定席・会場販売）``).  Accept that

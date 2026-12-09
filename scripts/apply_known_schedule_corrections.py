@@ -1051,6 +1051,33 @@ def repair_cutie_upgrade_reception(event: dict) -> dict:
     return out
 
 
+def repair_candy_fourth_annual_presale(event: dict) -> dict:
+    """Normalize old collector artifacts before they can overwrite the refined round."""
+    article = "https://candytune.asobisystem.com/news/detail/98744"
+    name = "CANDY TUNE 4th ANNIVERSARY LIVE 2027"
+    if (event.get("group") != "CANDY TUNE"
+            or _day(event) not in {"2027-06-26", "2027-06-27"}
+            or article not in _urls(event)
+            or name not in str(event.get("eventTitle") or event.get("title") or "")):
+        return event
+
+    out = deepcopy(event)
+    verified = False
+    for offer in [out, *(out.get("offers") or [])]:
+        if (isinstance(offer, dict)
+                and offer.get("url") == article
+                and offer.get("applyStart") == "2026-12-09T20:00"
+                and offer.get("applyEnd") == "2026-12-21T23:59"
+                and offer.get("applicationWindowVerified") is True
+                and offer.get("ticketType") in {"FC先行", "CANDY TUNE FC先行", "年会費コース会員先行"}):
+            offer["ticketType"] = "年会費コース会員先行"
+            verified = True
+    if not verified:
+        return event
+    out["eventTitle"] = name
+    return out
+
+
 def repair_title_declared_upgrade_reception(event: dict) -> dict:
     """Prefer an official NEWS title that explicitly declares an upgrade lottery.
 
@@ -3556,6 +3583,7 @@ def apply_known_corrections(
         if current != before_dreamy_title:
             report["moreStarDreamyOnlineTitleFixed"] += 1
         before_title_upgrade = current
+        current = repair_candy_fourth_annual_presale(current)
         current = repair_title_declared_upgrade_reception(current)
         if current != before_title_upgrade:
             report["titleDeclaredUpgradeReceptionFixed"] += 1
