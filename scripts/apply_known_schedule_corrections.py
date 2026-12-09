@@ -5278,11 +5278,53 @@ def _enrich_sakurai_solo_time_and_notice(events: list[dict]) -> int:
         changed += int(row != before)
     return changed
 
+def _reconcile_cutie_december_makeup_streams(events: list[dict]) -> tuple[list[dict], int]:
+    """The Dec 10 notice covers two distinct makeup streams, not a new sale."""
+    date = "2026-12-10"
+    notice = "https://x.com/CUTIE_STREET_/status/2130606638809936064"
+    venue = "オンライン（CUTIE STREET YouTube）"
+    facts = (
+        ("11-20", "13:00", "11/20分・佐野愛花", "47537"),
+        ("12-02", "14:30", "12/2分・佐野愛花／板倉可奈／増田彩乃", "47877"),
+    )
+    result = list(events)
+    changed = 0
+    for original, start, members, article in facts:
+        ident = f"known-cutie-signing-reschedule-2026-{original}"
+        title = f"CUTIE STREET オンラインサイン会 振替配信（{members}）"
+        old = [
+            row for row in result if row.get("group") == "CUTIE STREET" and _day(row) == date
+            and (row.get("id") == ident or (
+                str(row.get("startTime") or "") == start and notice in _urls(row)
+                and "オンラインサイン会" in str(row.get("title") or row.get("eventTitle") or "")
+            ))
+        ]
+        row = {
+            "id": ident, "group": "CUTIE STREET", "title": title, "eventTitle": title,
+            "eventDate": date, "eventEndDate": date, "eventDates": [date], "eventCount": 1,
+            "venue": venue, "startTime": start, "startTimeApproximate": True,
+            "schedule": [{"date": date, "venue": venue, "startTime": start}],
+            "eventCategory": "online-benefit", "eventScope": "kawaii-lab",
+            "ticketType": "現在受付なし", "applicationStatus": "none", "applicationDisplayMode": "schedule-only",
+            "url": notice, "urls": [notice],
+            "rescheduleOriginalNotice": f"https://cutiestreet.asobisystem.com/live_information/detail/{article}",
+            "originalEventDate": f"2026-{original}",
+            "sourceType": "official", "primarySource": "official",
+            "sourceChannel": "known-official-correction", "sourcePublishedAt": "2026-12-09",
+        }
+        if old == [row]:
+            continue
+        result = [item for item in result if item not in old] + [row]
+        changed += 1
+    return result, changed
+
+
 def apply_payload(payload: dict) -> tuple[dict, dict]:
     out = deepcopy(payload)
     events, report = apply_known_corrections(
         out.get("events") or [], include_missing_verified=True
     )
+    events, report["cutieDecemberMakeupStreamsReconciled"] = _reconcile_cutie_december_makeup_streams(events)
     events, report["december9PiaAdmissionsUpserted"] = _upsert_december9_pia_admissions(events)
     report["sakuraiSecondSoloFactsEnriched"] = _enrich_sakurai_solo_time_and_notice(events)
     events, report["recordAwardsAudienceReconciled"] = _reconcile_record_awards_audience(events)

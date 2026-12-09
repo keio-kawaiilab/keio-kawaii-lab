@@ -1754,6 +1754,31 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             self.assertEqual(0, report["cutieIgFixed"])
 
 
+    def test_cutie_makeup_notice_creates_two_showtimes_but_no_new_ticket_round(self):
+        from apply_known_schedule_corrections import _reconcile_cutie_december_makeup_streams as enrich
+        from performance_entities import build_public_events
+        from build_schedule_snapshot import current_offer_rows, parse_moment
+
+        notice = "https://x.com/CUTIE_STREET_/status/2130606638809936064"
+        placeholder = dict(group="CUTIE STREET", eventDate="2026-12-10", startTime="13:00",
+                           title="オンラインサイン会 振替", url=notice)
+        past = dict(placeholder, eventDate="2026-11-20")
+        other = dict(placeholder, url="https://sukisuki-shop.com/goods/6500000005987", startTime="15:00")
+        fixed, count = enrich([placeholder, past, other])
+        self.assertEqual(2, count)
+        self.assertEqual((fixed, 0), enrich(fixed))
+        self.assertIn(past, fixed)
+        self.assertIn(other, fixed)
+        self.assertNotIn(placeholder, fixed)
+        events, _ = build_public_events([x for x in fixed if x.get("url") == notice and x["eventDate"] == "2026-12-10"])
+        self.assertEqual(["13:00", "14:30"], sorted(e["startTime"] for e in events))
+        for event in events:
+            self.assertEqual(notice, event["url"])
+            self.assertFalse(event.get("applyStart") or event.get("applyEnd"))
+            self.assertEqual([], current_offer_rows(event, parse_moment("2026-12-10T12:00")))
+        late = next(e for e in events if e["startTime"] == "14:30")
+        self.assertIn("佐野愛花／板倉可奈／増田彩乃", late["title"])
+
     def test_verified_december9_pia_rounds_are_separate_from_fc_and_merch(self):
         from apply_known_schedule_corrections import _upsert_december9_pia_admissions as upsert
         from performance_entities import build_public_events
