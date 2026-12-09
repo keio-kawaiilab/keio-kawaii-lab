@@ -3037,6 +3037,25 @@ def _attach_murakawa_birthday_ppv(events: list[dict], *, as_of: str | None = Non
     )
 
 
+def _attach_candy_circus_final_ppv(events: list[dict], *, as_of: str | None = None) -> int:
+    # The artist's social copy has a different sale start; the seller's
+    # purchase page and checkout timestamps agree on Dec 8 at 22:00 JST.
+    checked_at = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
+    if checked_at[:16] > "2026-12-31T20:00":
+        return 0
+    return _attach_verified_ppv(
+        events, ident="candy-circus-final-20261209-ppv", group="CANDY TUNE", day="2026-12-09",
+        title="CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS",
+        title_marker="CANDY CIRCUS", venue="東京都 東京ガーデンシアター",
+        opened="17:00", starts="18:30",
+        artist_schedule="https://candytune.asobisystem.com/live_information/detail/40743",
+        announcement="https://x.com/CANDY_TUNE_/status/2130286275873645022",
+        seller="https://www.mellow-fan.com/ppv/CANDY_CIRCUS",
+        buy_start="2026-12-08T22:00", buy_end="2026-12-31T20:00", view_end="2026-12-31T23:59",
+        allow_missing_anchor=True,
+    )
+
+
 def _attach_more_star_anniversary_ppv(events: list[dict], *, as_of: str | None = None) -> int:
     # SHOWROOM links the two programs to a single paid bundle. Use the
     # main-show checkout on the existing venue card; do not duplicate the sale.
@@ -4918,6 +4937,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
         out.get("events") or [], include_missing_verified=True
     )
     report["murakawaBirthdayPpvAdded"] = _attach_murakawa_birthday_ppv(events)
+    report["candyCircusFinalPpvAdded"] = _attach_candy_circus_final_ppv(events)
     report["moreStarAnniversaryPpvAdded"] = _attach_more_star_anniversary_ppv(events)
     out["events"] = events
     return out, report
