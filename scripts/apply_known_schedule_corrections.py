@@ -5216,12 +5216,75 @@ def apply_known_corrections(
     return out, report
 
 
+def _enrich_sakurai_solo_time_and_notice(events: list[dict]) -> int:
+    # The promoter now gives the venue hall and times; the official schedule
+    # separately announces only the FC start, not an application destination.
+    solo_date = "2027-02-04"
+    solo_page = "https://red-hot.ne.jp/play/detail.php?pid=py29027"
+    solo_schedule = "https://fruitszipper.asobisystem.com/live_information/detail/48487"
+    solo_announcement = "https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
+    solo_venue = "東京都 東京国際フォーラム ホールA"
+    solo_id = "known-sakurai-yui-2nd-solo-20270204"
+    solo_notice_id = "known-sakurai-yui-2nd-fc-start-notice"
+    solo_start = "2026-12-10T18:00"
+
+    def solo_row(row):
+        return (_day(row) == solo_date and row.get("group") == "FRUITS ZIPPER"
+                and (row.get("id") == solo_id or {solo_schedule, solo_page}.intersection(_urls(row))
+                     or ("櫻井優衣" in str(row.get("eventTitle") or row.get("title") or "")
+                         and "ソロコンサート" in str(row.get("eventTitle") or row.get("title") or ""))))
+
+    def is_real_solo_fc(offer):
+        return (isinstance(offer, dict) and offer.get("sourceRowId") != solo_notice_id
+                and offer.get("url") and offer.get("applyStart") == solo_start and bool(offer.get("applyEnd"))
+                and re.search(r"FC|ファンクラブ", str(offer.get("ticketType") or ""), re.I))
+
+    solos = [row for row in events if solo_row(row)]
+    has_real_fc = any(is_real_solo_fc(offer) for row in solos for offer in [row, *(row.get("offers") or [])])
+    target = next((row for row in solos if solo_schedule == row.get("url")), None)
+    if target is None:
+        target = next((row for row in solos if not row.get("applyStart")), None)
+    changed = 0
+    for row in solos:
+        before = deepcopy(row)
+        if not row.get("venue") or "東京国際フォーラム" in row["venue"] and "ホール" not in row["venue"]:
+            row["venue"] = solo_venue
+        row["openTime"] = row.get("openTime") or "16:30"
+        row["startTime"] = row.get("startTime") or "18:00"
+        row["schedule"] = [{"date": solo_date, "venue": row["venue"],
+                            "openTime": row["openTime"], "startTime": row["startTime"]}]
+        row["urls"] = list(dict.fromkeys([*_urls(row), solo_schedule, solo_page, solo_announcement]))
+        offers = [offer for offer in (row.get("offers") or [])
+                  if not isinstance(offer, dict) or offer.get("sourceRowId") != solo_notice_id]
+        if row is target and not has_real_fc:
+            offers.append({
+                "sourceRowId": solo_notice_id, "provider": "official", "ticketProvider": "official",
+                "ticketType": "FRUITS ZIPPER FC会員限定 最速先行",
+                "url": solo_schedule, "urls": [solo_schedule, solo_announcement],
+                "applyStart": solo_start, "applicationStartVerified": True,
+                "applicationWindowSource": solo_schedule, "applicationDisplayMode": "notice-only",
+                "ticketNotice": "12/10(木)18:00開始。締切と申込先は公式案内をご確認ください。",
+                "sourceType": "official", "primarySource": "official", "sourceChannel": "known-official-correction",
+                "sourcePublishedAt": "2026-12-09",
+            })
+        if offers or "offers" in row:
+            row["offers"] = offers
+        if offers and not row.get("applyStart"):
+            row["entityType"] = "performance"
+            row["applicationDisplayMode"] = "offers"
+            row["performanceEntityVersion"] = 1
+            if "現在受付なし" == row.get("ticketType"):
+                row["applicationStatus"] = "none"
+        changed += int(row != before)
+    return changed
+
 def apply_payload(payload: dict) -> tuple[dict, dict]:
     out = deepcopy(payload)
     events, report = apply_known_corrections(
         out.get("events") or [], include_missing_verified=True
     )
     events, report["december9PiaAdmissionsUpserted"] = _upsert_december9_pia_admissions(events)
+    report["sakuraiSecondSoloFactsEnriched"] = _enrich_sakurai_solo_time_and_notice(events)
     events, report["recordAwardsAudienceReconciled"] = _reconcile_record_awards_audience(events)
     report["shiraishiBirthdayPpvAdded"] += _attach_shiraishi_birthday_ppv(events, allow_missing_anchor=True)
     report["sanoBirthdayPpvAdded"] = _attach_sano_birthday_ppv(events)
