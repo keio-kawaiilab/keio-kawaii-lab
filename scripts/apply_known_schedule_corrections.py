@@ -3127,6 +3127,23 @@ def _attach_shiraishi_birthday_ppv(
     )
 
 
+def _attach_sano_birthday_ppv(events: list[dict], *, as_of: str | None = None) -> int:
+    # November venue sales have ended; the official pay-per-view is separate.
+    checked_at = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
+    if checked_at[:16] > "2026-12-13T20:00":
+        return 0
+    return _attach_verified_ppv(
+        events, ident="cutie-sano-birthday-20261126-ppv", group="CUTIE STREET", day="2026-11-26",
+        title="CUTIE STREET 佐野愛花 生誕祭 2026", title_marker="佐野愛花",
+        venue="東京都 SGC HALL ARIAKE", opened="17:30", starts="19:00",
+        artist_schedule="https://cutiestreet.asobisystem.com/live_information/detail/46341",
+        announcement="https://cutiestreet.asobisystem.com/news/detail/88521",
+        seller="https://www.mellow-fan.com/ppv/sanoaika2026",
+        buy_start="2026-11-25T16:00", buy_end="2026-12-13T20:00", view_end="2026-12-13T23:59",
+        allow_missing_anchor=True,
+    )
+
+
 def _attach_murakawa_birthday_ppv(events: list[dict], *, as_of: str | None = None) -> int:
     # The venue show falls out of the upcoming collector before the archive sale ends.
     # The exact official occurrence and independent seller page are both verified.
@@ -5050,6 +5067,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
         out.get("events") or [], include_missing_verified=True
     )
     report["shiraishiBirthdayPpvAdded"] += _attach_shiraishi_birthday_ppv(events, allow_missing_anchor=True)
+    report["sanoBirthdayPpvAdded"] = _attach_sano_birthday_ppv(events)
     report["murakawaBirthdayPpvAdded"] = _attach_murakawa_birthday_ppv(events)
     report["candyCircusFinalPpvAdded"] = _attach_candy_circus_final_ppv(events)
     report["moreStarAnniversaryPpvAdded"] = _attach_more_star_anniversary_ppv(events)

@@ -260,6 +260,28 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([], current_offer_rows(event, after))
         self.assertEqual(0, enrich([], allow_missing_anchor=True, as_of="2026-12-27T20:01"))
 
+    def test_sano_archive_is_one_distinct_offer_until_the_seller_deadline(self):
+        from apply_known_schedule_corrections import _attach_sano_birthday_ppv as enrich
+        from performance_entities import build_public_events
+        from build_schedule_snapshot import current_offer_rows, parse_moment
+
+        venue = dict(id="sano-pia", group="CUTIE STREET", title="CUTIE STREET 佐野愛花 生誕祭 2026",
+                     eventScope="kawaii-lab", eventDate="2026-11-26", startTime="19:00",
+                     venue="SGCホール有明", sourceType="pia", ticketType="一般発売",
+                     url="https://t.pia.jp/pia/ticketInformation.do?eventCd=2636580&rlsCd=001",
+                     applyEnd="2026-11-25T23:59")
+        rows = [venue]
+        self.assertEqual(1, enrich(rows, as_of="2026-12-09T16:00"))
+        self.assertEqual(0, enrich(rows, as_of="2026-12-09T16:00"))
+        event, = build_public_events(rows)[0]
+        self.assertEqual("2026-11-26", event["eventDate"])
+        self.assertEqual(2, len(event["offers"]))
+        (ppv, state), = current_offer_rows(event, parse_moment("2026-12-13T19:59"))
+        self.assertEqual("https://www.mellow-fan.com/ppv/sanoaika2026", ppv["url"])
+        self.assertEqual("2026-12-13T23:59", ppv["archiveViewEnd"])
+        self.assertEqual([], current_offer_rows(event, parse_moment("2026-12-13T20:01")))
+        self.assertEqual(0, enrich([], as_of="2026-12-13T20:01"))
+
     def test_countdown_japan_keeps_stage_times_distinct_from_festival_and_resale(self):
         from apply_known_schedule_corrections import _attach_countdown_japan_2627_resale as enrich
         from build_schedule_snapshot import build_card
