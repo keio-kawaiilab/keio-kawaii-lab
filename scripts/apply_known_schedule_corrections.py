@@ -206,6 +206,32 @@ def _day(event: dict) -> str:
     return str(event.get("eventDate") or "")[:10]
 
 
+def _reconcile_tgc_shizuoka_main_cast(events: list[dict]) -> int:
+    """Distinguish the Jan 9 live acts from individual runway appearances."""
+    artist = "https://tgc.girlswalker.com/shizuoka/2027/artist/"
+    models = "https://tgc.girlswalker.com/shizuoka/2027/model/"
+    organizer = "https://tgc.girlswalker.com/shizuoka/2027/"
+    anchor = "https://fruitszipper.asobisystem.com/live_information/detail/47463"
+    canonical = "SDGs推進 TGC しずおか 2027 by TOKYO GIRLS COLLECTION"
+    changed = 0
+    for row in events:
+        if not (_day(row) == "2027-01-09" and row.get("group") == "KAWAII LAB.合同"
+                and "TGC しずおか 2027" in str(row.get("eventTitle") or row.get("title") or "")
+                and {organizer, anchor}.intersection(_urls(row))):
+            continue
+        before = deepcopy(row)
+        row.update(
+            title=canonical, eventTitle=canonical,
+            displayTitle="SDGs推進 TGC しずおか 2027（ライブ：CUTIE STREET・櫻井優衣／モデル出演あり）",
+            participants=["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET"],
+            eventScope="external",
+            urls=list(dict.fromkeys([*_urls(row), organizer, artist, models])),
+            performanceFactSources=list(dict.fromkeys([organizer, artist, models, *(row.get("performanceFactSources") or [])])),
+        )
+        changed += row != before
+    return changed
+
+
 def _is_kawacolle_shizuoka(event: dict) -> bool:
     """Identify only the verified 2027-01-10 joint Shizuoka performance."""
     if _day(event) != KAWACOLLE_SHIZUOKA_DAY:
@@ -4641,6 +4667,7 @@ def apply_known_corrections(
 
     out, shizuoka_removed = _collapse_kawacolle_shizuoka(out)
     report["kawacolleShizuokaRowsCollapsed"] = shizuoka_removed
+    report["tgcShizuokaMainCastReconciled"] = _reconcile_tgc_shizuoka_main_cast(out)
 
     out, candy_lawson_upserted = _add_candy_kyushu_lawson_sales(out)
     report["candyKyushuLawsonSalesUpserted"] = candy_lawson_upserted

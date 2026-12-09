@@ -673,6 +673,30 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         )
         self.assertEqual(0, second_report["kawacolleShizuokaRowsCollapsed"])
 
+    def test_tgc_main_cast_separates_live_and_model_scope_from_next_day(self):
+        from apply_known_schedule_corrections import _reconcile_tgc_shizuoka_main_cast as enrich
+        anchor = "https://fruitszipper.asobisystem.com/live_information/detail/47463"
+        base = dict(group="KAWAII LAB.合同", eventDate="2027-01-09", id="tgc-main",
+                    title="SDGs推進 TGC しずおか 2027 by TOKYO GIRLS COLLECTION(鎮西・櫻井)",
+                    url=anchor, startTime="14:00", openTime="12:30", eventScope="external",
+                    participants=["FRUITS ZIPPER", "CANDY TUNE", "CUTIE STREET"],
+                    offers=[dict(url="https://ticket.tickebo.jp/show/event.html?info=16467")])
+        other = dict(base, eventDate="2027-01-10", title="KAWAII LAB. COLLECTION SHIZUOKA 2027",
+                     url="https://tgc.girlswalker.com/kawacolle/")
+        unverified = dict(base, url="https://example.org/")
+        rows = [dict(base), dict(other), dict(unverified)]
+        self.assertEqual(1, enrich(rows))
+        self.assertEqual(0, enrich(rows))
+        row, unchanged, unconfirmed = rows
+        self.assertEqual(other, unchanged)
+        self.assertEqual(unverified, unconfirmed)
+        self.assertEqual((base["id"], base["offers"], base["openTime"], base["startTime"]),
+                         (row["id"], row["offers"], row["openTime"], row["startTime"]))
+        self.assertIn("SWEET STEADY", row["participants"])
+        self.assertIn("ライブ：CUTIE STREET・櫻井優衣", row["displayTitle"])
+        self.assertIn("モデル出演あり", row["displayTitle"])
+        self.assertIn(anchor, row["urls"])
+
     def test_candy_kyushu_lawson_sales_are_backfilled_per_performance(self):
         performances = [
             {
