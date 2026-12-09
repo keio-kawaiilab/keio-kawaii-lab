@@ -1,0 +1,35 @@
+name: Verify published venue guide
+on:
+  push:
+    branches: [main]
+    paths: ['venues.html', 'venue.html', 'venue-renewal.css', 'venues.js', '.github/workflows/verify-published-venue-guide.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check public HTML and stylesheet, not only build status
+        shell: bash
+        run: |
+          set -eu
+          base=https://keio-kawaiilab.github.io/keio-kawaii-lab
+          for attempt in {1..12}; do
+            echo "Publication check $attempt"
+            if curl -fsSL --max-time 15 -D /tmp/list-headers "$base/venues.html" -o /tmp/list.html &&
+               curl -fsSL --max-time 15 "$base/venue.html?id=nippon-budokan" -o /tmp/detail.html &&
+               curl -fsSL --max-time 15 "$base/venue-renewal.css?v=20261209" -o /tmp/style.css &&
+               grep -q 'class="vg-header"' /tmp/list.html &&
+               grep -q 'venue-renewal.css' /tmp/list.html &&
+               grep -q 'class="vg-header"' /tmp/detail.html &&
+               grep -q 'vg-head-actions' /tmp/style.css; then
+              echo "Both original public URLs serve renewed HTML."
+              exit 0
+            fi
+            cat /tmp/list-headers 2>/dev/null || true
+            sleep 20
+          done
+          echo "::error::Original public venue guide has not served the expected HTML"
+          exit 1

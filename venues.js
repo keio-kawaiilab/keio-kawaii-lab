@@ -4,6 +4,29 @@
   var list=document.getElementById("venue-list");
   if(!list)return;
 
+  // Compatibility for a cached pre-renewal document at the original public URL.
+  // The normal renewed document and the preview pages are left unchanged.
+  if(/\/venues\.html$/.test(location.pathname)&&!document.body.classList.contains("venue-renewal")){
+    var legacyHeader=document.querySelector("header.site-header");
+    var panel=document.querySelector(".venue-control-panel");
+    var regionBlock=panel&&panel.querySelector(".venue-region-block");
+    var typeFilters=panel&&panel.querySelector(".venue-type-filters");
+    if(legacyHeader&&regionBlock&&typeFilters){
+      var renewalStyle=document.createElement("link");
+      renewalStyle.rel="stylesheet";
+      renewalStyle.href="./venue-renewal.css?v=20261209";
+      renewalStyle.addEventListener("load",function(){
+        var header=document.createElement("header");
+        header.className="vg-header";
+        header.innerHTML='<div class="vg-head-inner"><div><b>KAWAII LAB.同好会</b><small>慶應義塾大学登録学生団体</small></div><div class="vg-head-actions"><a class="vg-head-link" href="schedule.html">LIVE・チケット</a><a class="vg-head-link" href="index.html">公式サイト</a></div></div>';
+        legacyHeader.replaceWith(header);
+        panel.insertBefore(regionBlock,typeFilters);
+        document.body.classList.add("venue-renewal");
+      },{once:true});
+      document.head.appendChild(renewalStyle);
+    }
+  }
+
   var search=document.getElementById("venue-search");
   var statusFilter=document.getElementById("venue-status-filter");
   var sortSelect=document.getElementById("venue-sort");
