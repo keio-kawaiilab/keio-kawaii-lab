@@ -13,6 +13,57 @@ from normalize_external_event_public_view import normalize_public_events
 
 
 class PerformanceEntitiesTest(unittest.TestCase):
+    def test_candy_fourth_news_and_official_schedule_are_one_card_per_day(self):
+        news = "https://candytune.asobisystem.com/news/detail/98744"
+        root = "https://candytune.asobisystem.com/live_information/detail/"
+        name = "CANDY TUNE 4th ANNIVERSARY LIVE 2027"
+        sat, sun = "2027-06-26", "2027-06-27"
+        shared = dict(group="CANDY TUNE", eventScope="kawaii-lab")
+        article = dict(shared, id="news", title=name + " 開催決定 年会費コース会員先行",
+                       eventDate=sat, eventDates=[sat, sun], url=news,
+                       venue="GMOアリーナさいたま", primarySource="official",
+                       schedule=[dict(date=sat, startTime="17:00"), dict(date=sun, startTime="16:00")],
+                       ticketType="年会費コース会員先行", applyStart="2026-12-09T20:00",
+                       applyEnd="2026-12-21T23:59", applicationWindowVerified=True)
+        mirrors = [dict(shared, id=n, url=root + n, title=name + " GMOアリーナさいたま Day" + str(i),
+                        sourceType="official-schedule", primarySource="official", eventDate=day,
+                        venue="埼玉県 GMOアリーナさいたま(さいたまスーパーアリーナ)",
+                        ticketType="現在受付なし") for i, (day, n) in enumerate(
+                            [(sat, "48513"), (sun, "48514")], 1)]
+        original = [article, *mirrors]
+        before = deepcopy(original)
+        public, _ = build_public_events(original)
+        self.assertEqual(before, original)
+        self.assertEqual([sat, sun], [r["eventDate"] for r in public])
+        for result, (_, opened, start, url) in zip(public, [
+            (sat, "15:00", "17:00", root + "48513"), (sun, "14:00", "16:00", root + "48514")
+        ]):
+            self.assertEqual((name, opened, start), (result["eventTitle"], result["openTime"], result["startTime"]))
+            self.assertIn(url, result["urls"])
+            offer, = result["offers"]
+            self.assertEqual((news, "2026-12-21T23:59"), (offer["url"], offer["applyEnd"]))
+
+    def test_arai_online_birthday_keeps_vendor_sale_and_official_mirror_provenance(self):
+        sale = "https://sukisuki-shop.com/goods/6500000006010"
+        source = "https://morestar.asobisystem.com/live_information/detail/48519"
+        base = dict(group="MORE STAR", eventDate="2026-12-18", eventScope="kawaii-lab")
+        vendor = dict(base, id="sale", title="新井心菜 生誕 オンライン特典会",
+                      url=sale, eventCategory="online-benefit", sourceType="sukisuki",
+                      venue="オンライン（SUKISUKI）", applyStart="2026-12-09T15:00",
+                      applyEnd="2026-12-10T23:59", ticketType="オンライン特典会・抽選販売")
+        mirror = dict(base, id="official", title="🧡新井心菜生誕オン特🎂", url=source,
+                      sourceType="official-schedule", ticketType="現在受付なし",
+                      venue="東京都 MORE STAR YouTube")
+        kept, = build_public_events([mirror, vendor])[0]
+        self.assertEqual(sale, kept["url"])
+        self.assertEqual([sale, source], kept["urls"])
+        self.assertEqual(["sale", "official"], kept["sourceRowIds"])
+        self.assertEqual("2026-12-10T23:59", kept["applyEnd"])
+        self.assertEqual(("オンライン（MORE STAR YouTube）", "18:00"), (kept["venue"], kept["startTime"]))
+        self.assertEqual(source, build_public_events([mirror])[0][0]["url"])
+        different = dict(mirror, id="different", url=source + "0")
+        self.assertEqual(2, len(build_public_events([vendor, different])[0]))
+
     def test_hiroshima_day_ticket_keeps_sale_hours_unknown_and_counts_once(self):
         a = {"id": "fes-sat", "group": "FRUITS ZIPPER", "title": "HIROSHIMA CONTI-NeW FeS 2026",
              "eventDate": "2026-12-05", "url": "https://hiroshima-continew.com/music/"}
@@ -27,6 +78,25 @@ class PerformanceEntitiesTest(unittest.TestCase):
         self.assertTrue(sale["url"].endswith("/2128685736626921605"))
         again, _ = normalize_public_events(data)
         self.assertEqual(show["offers"], again[0]["offers"])
+
+    def test_hbc_winter_artist_and_lawson_share_one_external_card(self):
+        artist = "https://morestar.asobisystem.com/live_information/detail/47090"
+        lawson = "https://l-tike.com/order/?gLcode=11338"
+        organizer = "https://www.hbc.co.jp/event/idolfes/"
+        title = "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter"
+        base = dict(group="MORE STAR", eventDate="2027-02-11", title=title, venue="Zepp Sapporo")
+        rows = [dict(base, id="artist", url=artist, sourceType="official-schedule", ticketType="現在受付なし"),
+                dict(base, id="sale", url=lawson + "&gPfName=misencoded", sourceType="lawson",
+                     ticketType="一般発売", applyStart="2026-12-08T10:00", applyEnd="2027-02-10T23:59")]
+        show, = normalize_public_events(rows)[0]
+        self.assertEqual(("external", organizer, "16:15", "17:00"),
+                         (show["eventScope"], show["url"], show["openTime"], show["startTime"]))
+        self.assertEqual({organizer, artist, lawson}, set(show["urls"]))
+        self.assertEqual(3, len(show["offers"]))
+        self.assertTrue(all(o["url"] == lawson for o in show["offers"]))
+        self.assertEqual(["2026-11-19T23:59", "2026-12-01T23:59", "2027-02-10T23:59"],
+                         [o["applyEnd"] for o in show["offers"]])
+        self.assertEqual(show["offers"], normalize_public_events([show])[0][0]["offers"])
 
     def test_annx_same_day_external_rounds_join_one_performance(self):
         title = "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ"

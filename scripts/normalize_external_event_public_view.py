@@ -29,6 +29,10 @@ HIROSHIMA_2026_FAMILY = "hiroshima-continew-fes-2026"
 HIROSHIMA_KAWAIILAB_DAY = "2026-12-05"
 ANNX_YOKOHAMA_2027_FAMILY = "fruits-zipper-annx-yokohama-2027"
 ANNX_YOKOHAMA_2027_TITLE = "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ"
+HBC_WINTER_2027_FAMILY = "hbc-idolfes-winter-2027"
+HBC_WINTER_2027_TITLE = "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter in Zepp Sapporo"
+HBC_WINTER_2027_ARTIST = "https://morestar.asobisystem.com/live_information/detail/47090"
+HBC_WINTER_2027_LAWSON = "https://l-tike.com/order/?gLcode=11338"
 UNIHARU_2027_FAMILY = "uniharu-live-2027"
 UNIHARU_2027_DAYS = {"2027-02-27": "CUTIE STREET", "2027-02-28": "CANDY TUNE"}
 
@@ -46,6 +50,11 @@ HIROSHIMA_2026_RE = re.compile(r"HIROSHIMA\s+CONTI[\s‐‑–—-]*NEW\s+FES\s*
 
 UNIHARU_2027_RE = re.compile(r"ユニ春[!！]?\s*ライブ\s*2027")
 FAMILY_PROVENANCE = {
+    HBC_WINTER_2027_FAMILY: {
+        "correctionId": "external-hbc-winter-2027-lawson-11338",
+        "sourceUrl": "https://www.hbc.co.jp/event/idolfes/",
+        "organizer": "HBC北海道放送",
+    },
     ANNX_YOKOHAMA_2027_FAMILY: {
         "correctionId": "external-annx-yokohama-2027-organizer",
         "sourceUrl": "https://event.1242.com/events/fzannx/",
@@ -125,6 +134,11 @@ def _family(event: dict[str, Any]) -> str:
     if (event.get("group") == "FRUITS ZIPPER" and _day(event) == "2027-01-23"
             and re.search(r"オールナイトニッポン[XＸ].{0,28}横浜アリーナ", text, re.I)):
         return ANNX_YOKOHAMA_2027_FAMILY
+    if (event.get("group") == "MORE STAR" and _day(event) == "2027-02-11"
+            and "なまら推ささるアイドルWinter" in text
+            and any(url == HBC_WINTER_2027_ARTIST or url == FAMILY_PROVENANCE[HBC_WINTER_2027_FAMILY]["sourceUrl"]
+                    or url.startswith(HBC_WINTER_2027_LAWSON) for url in _event_urls(event))):
+        return HBC_WINTER_2027_FAMILY
     uniharu_group = UNIHARU_2027_DAYS.get(_day(event)) if UNIHARU_2027_RE.search(text) else None
     if uniharu_group and event.get("group") == uniharu_group:
         return UNIHARU_2027_FAMILY
@@ -205,6 +219,8 @@ def _candidate_titles(rows: list[dict[str, Any]], family: str) -> list[str]:
 
 
 def _canonical_title(rows: list[dict[str, Any]], family: str) -> str:
+    if family == HBC_WINTER_2027_FAMILY:
+        return HBC_WINTER_2027_TITLE
     if family == ANNX_YOKOHAMA_2027_FAMILY:
         return ANNX_YOKOHAMA_2027_TITLE
     if family == UNIHARU_2027_FAMILY:
@@ -337,7 +353,30 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
     opened = _text(base.get("openTime")) or next((_text(row.get("openTime")) for row in rows if _text(row.get("openTime"))), "")
     venue = _text(base.get("venue")) or next((_text(row.get("venue")) for row in rows if _text(row.get("venue"))), "")
 
-    if family == ANNX_YOKOHAMA_2027_FAMILY:
+    if family == HBC_WINTER_2027_FAMILY:
+        opened, start, venue = "16:15", "17:00", "北海道 Zepp Sapporo"
+        participants = ["MORE STAR"]
+        periods = (
+            ("presale-1", "プレリク先行（1次・抽選）", "2026-11-10T10:00", "2026-11-19T23:59"),
+            ("presale-2", "プレリク先行（2次・抽選）", "2026-11-21T10:00", "2026-12-01T23:59"),
+            ("general", "一般発売", "2026-12-08T10:00", "2027-02-10T23:59"),
+        )
+        for stage, label, begin, end in periods:
+            peers = [o for o in offers if _text(o.get("provider")).casefold() == "lawson"
+                     and o.get("applyStart") == begin and o.get("applyEnd") == end]
+            offer = deepcopy(peers[0]) if peers else {
+                "sourceRowId": f"known-hbc-winter-2027-{stage}",
+                "sourceType": "lawson", "primarySource": "lawson",
+                "sourceChannel": "known-official-correction",
+            }
+            offers = [o for o in offers if o not in peers]
+            offer.update(provider="lawson", ticketProvider="lawson", ticketType=label,
+                         url=HBC_WINTER_2027_LAWSON, urls=[HBC_WINTER_2027_LAWSON],
+                         applyStart=begin, applyEnd=end, applicationWindowVerified=True,
+                         deadlineVerified=True, applicationWindowSource=HBC_WINTER_2027_LAWSON,
+                         deadlineSource=HBC_WINTER_2027_LAWSON)
+            offers.append(offer)
+    elif family == ANNX_YOKOHAMA_2027_FAMILY:
         opened, start, venue = "15:00", "16:30", "神奈川県 横浜アリーナ"
         participants = ["FRUITS ZIPPER"]
     elif family == UNIHARU_2027_FAMILY:
@@ -474,6 +513,9 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
     base["applicationStatus"] = "offers" if offers else "none"
     base["sourceRowIds"] = source_ids
     base["mergedPublicEventIds"] = public_ids
+    if family == HBC_WINTER_2027_FAMILY:
+        urls = _merge_unique([provenance["sourceUrl"], HBC_WINTER_2027_ARTIST, HBC_WINTER_2027_LAWSON,
+                              *(url for url in urls if not url.startswith(HBC_WINTER_2027_LAWSON))])
     if urls:
         base["urls"] = urls
         preferred = next((url for url in urls if family in {KAWACOLLE_FAMILY, CHIKAPPA_2026_FAMILY} and "kawaiilab.asobisystem.com" in url), "")

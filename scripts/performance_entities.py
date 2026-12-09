@@ -834,6 +834,67 @@ def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]
     return base
 
 
+def _reconcile_verified_candy_fourth_anniversary(event: dict[str, Any]) -> None:
+    """Link the two official SCHEDULE shells to the dated NEWS performances."""
+    if event.get("group") != "CANDY TUNE":
+        return
+    news = "https://candytune.asobisystem.com/news/detail/98744"
+    schedule_root = "https://candytune.asobisystem.com/live_information/detail/"
+    facts = {
+        "2027-06-26": (schedule_root + "48513", "15:00", "17:00"),
+        "2027-06-27": (schedule_root + "48514", "14:00", "16:00"),
+    }
+    title = "CANDY TUNE 4th ANNIVERSARY LIVE 2027"
+    urls = _event_urls(event)
+    occurrences = _occurrences(event)
+    if (not occurrences or title not in _text(event.get("eventTitle") or event.get("title"))
+            or any(row["date"] not in facts for row in occurrences)):
+        return
+    if news not in urls and not (
+        len(occurrences) == 1 and facts[occurrences[0]["date"]][0] in urls
+    ):
+        return
+    venue = "埼玉県 GMOアリーナさいたま（さいたまスーパーアリーナ）"
+    normalized = [dict(row, venue=venue, openTime=facts[row["date"]][1],
+                       startTime=facts[row["date"]][2]) for row in occurrences]
+    event.update(title=title, eventTitle=title, displayTitle=title, venue=venue,
+                 schedule=normalized, openTime=normalized[0]["openTime"],
+                 startTime=normalized[0]["startTime"], eventScope=HOSTED)
+    event["performanceFactSources"] = _unique_strings(
+        [*(event.get("performanceFactSources") or []), news]
+    )
+
+
+def _merge_verified_arai_birthday_mirror(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Official SCHEDULE 48519 explicitly points to SUKISUKI 6010."""
+    official = "https://morestar.asobisystem.com/live_information/detail/48519"
+    sale = "https://sukisuki-shop.com/goods/6500000006010"
+    def matches(event: dict[str, Any]) -> bool:
+        return (event.get("group") == "MORE STAR"
+                and _day(event.get("eventDate")) == "2026-12-18"
+                and "新井心菜" in _text(event.get("eventTitle") or event.get("title")))
+    vendor = [r for r in events if matches(r) and r.get("url") == sale
+              and r.get("eventCategory") == "online-benefit"]
+    mirrors = [r for r in events if matches(r) and r.get("url") == official
+               and r.get("sourceType") == "official-schedule" and not _is_offer(r)
+               and not any(_is_offer(offer) for offer in (r.get("offers") or [])
+                           if isinstance(offer, dict))]
+    if not vendor or not mirrors:
+        return events
+    for row in vendor:
+        venue = "オンライン（MORE STAR YouTube）"
+        row.update(venue=venue, startTime="18:00", startTimeApproximate=True,
+                   schedule=[{"date": "2026-12-18", "venue": venue, "startTime": "18:00"}])
+        row["urls"] = _unique_strings([*_event_urls(row), official])
+        row["sourceRowIds"] = _unique_strings([*(row.get("sourceRowIds") or []),
+                                                row.get("id"), *(r.get("id") for r in mirrors)])
+        row["performanceFactSources"] = _unique_strings(
+            [*(row.get("performanceFactSources") or []), official]
+        )
+    excluded = {id(r) for r in mirrors}
+    return [r for r in events if id(r) not in excluded]
+
+
 def build_public_events(events: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Build one hosted live-performance entity per physical performance.
 
@@ -843,7 +904,9 @@ def build_public_events(events: list[dict[str, Any]]) -> tuple[list[dict[str, An
     appearances remain on their existing dedicated paths.
     """
     raw = [deepcopy(event) for event in events if isinstance(event, dict)]
+    raw = _merge_verified_arai_birthday_mirror(raw)
     for event in raw:
+        _reconcile_verified_candy_fourth_anniversary(event)
         _reconcile_verified_christmas_session(event)
         _reconcile_verified_fc_free_live(event)
         _reconcile_verified_fifth_anniversary(event)
