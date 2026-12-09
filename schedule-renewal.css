@@ -142,11 +142,8 @@ body.schedule-renewal{--navy:#183b70;--ink:#202b39;--muted:#505c6a;--line:#d7dce
 }
 
 /* One fixed waterfront background, behind the existing page. No extra content or dividers. */
-html:has(>body.schedule-renewal){background:#e3f1fa}
 body.schedule-renewal{--bg:#e3f1fa;background:#e3f1fa;isolation:isolate}
 body.schedule-renewal::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#e3f1fa;background-image:url("./schedule-bridge.svg");background-position:center center;background-repeat:no-repeat;background-size:cover}
-/* Blend into the iOS status-bar colour instead of starting with a hard blue edge. */
-@media(pointer:coarse){body.schedule-renewal::before{background-image:linear-gradient(to bottom,#e3f1fa 0px,rgba(227,241,250,0) 112px),url("./schedule-bridge.svg")}}
 .schedule-renewal #cards{background:transparent}
 .schedule-renewal .filters{background:#fff}
 @media(max-width:620px){
