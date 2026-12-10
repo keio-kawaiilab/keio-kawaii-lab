@@ -78,6 +78,8 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(2, _fill_more_star_showroom_time(rows))
         self.assertEqual(("21:00", "SHOWROOM（オンライン配信）"), (row["startTime"], row["venue"]))
         self.assertIn("https://www.showroom-live.com/event/kawaiilab_karaoke", row["urls"])
+        self.assertEqual("https://www.showroom-live.com/r/kawaiilab_karaoke", row["url"])
+        self.assertEqual(anchor, row["officialScheduleUrl"])
         self.assertEqual("none", row["applicationStatus"])
         self.assertNotIn("offers", row)
         self.assertNotIn("applyStart", row)
@@ -682,21 +684,42 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertNotIn("applyStart", notice)
         self.assertNotIn("applyEnd", notice)
         self.assertIn("前売券", notice["ticketNotice"])
+        self.assertIn("13:30〜16:30", notice["ticketNotice"])
+        self.assertTrue(notice["url"].endswith("/99145"))
         later = dict(notice, id="new-tokyo", url="https://sweetsteady.asobisystem.com/news/detail/example")
         self.assertEqual([tokyo, unrelated, later], enrich([*rows, later])[0])
 
-    def test_candy_agestock2027_uses_external_schedule_before_sale(self):
+    def test_fruits_bingo_shared_listing_uses_two_session_deadlines(self):
+        from apply_known_schedule_corrections import _reconcile_fruits_christmas_bingo_deadlines as fix
+        first, second = "2026-12-17", "2026-12-18"
+        base = dict(id="combined-5941", group="FRUITS ZIPPER", eventCategory="online-benefit",
+                    eventDate=first, eventEndDate=second, eventDates=[first, second],
+                    schedule=[dict(date=d, startTime="15:00") for d in (first,second)],
+                    url="https://sukisuki-shop.com/goods/6500000005941",
+                    applyStart=first+"T16:00", applyEnd=second+"T16:00")
+        old = dict(base, id="old-lottery", url=base["url"].replace("5941","5940"))
+        rows, n = fix([base, old])
+        self.assertEqual(2, n)
+        self.assertEqual(old, rows[0])
+        self.assertEqual([first+"T16:00", second+"T16:00"], [r["applyEnd"] for r in rows[1:]])
+        self.assertTrue(all(r["applyStart"] == "2026-12-10T20:00" and len(r["eventDates"]) == 1 for r in rows[1:]))
+        self.assertEqual((rows,0), fix(rows))
+
+    def test_candy_agestock2027_uses_external_schedule_with_verified_notice(self):
         rows, report = apply_known_corrections([], include_missing_verified=True)
         event = next(r for r in rows if r.get("id") == "known-candy-tune-agestock2027-20270307")
         self.assertEqual(1, report["candyAgestock2027Added"])
         self.assertEqual(("2027-03-07", "東京都 国立代々木競技場 第一体育館", "17:00", "18:00"),
                          (event["eventDate"], event["venue"], event["openTime"], event["startTime"]))
-        self.assertEqual(("CANDY TUNE", "external", "schedule-only", "none"),
+        self.assertEqual(("CANDY TUNE", "external", "offers", "none"),
                          (event["group"], event["eventScope"], event["applicationDisplayMode"],
                           event["applicationStatus"]))
         self.assertNotIn("applyStart", event)
         self.assertNotIn("applyEnd", event)
         self.assertEqual("https://2027.agestock.jp/", event["url"])
+        offer, = event["offers"]
+        self.assertEqual(("2026-12-12T12:00", "2026-12-20T23:59", "notice-only"),
+                         (offer["applyStart"], offer["applyEnd"], offer["applicationDisplayMode"]))
         self.assertEqual(rows, apply_known_corrections(rows, include_missing_verified=True)[0])
         official = {**event, "id": "seller", "title": "ＡＧＥＳＴＯＣＫ ２０２７", "eventTitle": None,
                     "url": "https://t.pia.jp/example", "urls": [], "applyStart": "2026-12-20T18:00"}

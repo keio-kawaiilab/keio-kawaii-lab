@@ -1976,6 +1976,76 @@ def _merge_fruits_christmas_online_schedule_aliases(events: list[dict]) -> tuple
             if not any(row is alias for alias in aliases)], len(aliases)
 
 
+def _reconcile_fruits_christmas_bingo_deadlines(events: list[dict]) -> tuple[list[dict], int]:
+    """SUKISUKI 5941 uses one listing but separate session deadlines."""
+    product = "https://sukisuki-shop.com/goods/6500000005941"
+    schedule_sources = {
+        "2026-12-17": "https://fruitszipper.asobisystem.com/live_information/detail/48370",
+        "2026-12-18": "https://fruitszipper.asobisystem.com/live_information/detail/48371",
+    }
+    found = [r for r in events if r.get("group") == "FRUITS ZIPPER"
+             and r.get("eventCategory") == "online-benefit" and str(r.get("url") or "").split("?")[0] == product
+             and any(day in schedule_sources for day in [_day(r), *(r.get("eventDates") or [])])]
+    if not found:
+        return events, 0
+    canonical = []
+    for day, source in schedule_sources.items():
+        relevant = [r for r in found if _day(r) == day or day in (r.get("eventDates") or []) or any(
+            p.get("date") == day for p in r.get("schedule") or [] if isinstance(p, dict))]
+        if not relevant:
+            continue
+        base = next((r for r in relevant if r.get("id") == "fruits-xmas-bingo-" + day), relevant[0])
+        venue = "オンライン（SUKISUKI）"
+        row = {**base, "id": "fruits-xmas-bingo-" + day, "eventDate": day, "eventEndDate": day,
+               "eventDates": [day], "eventCount": 1, "schedule": [{"date": day, "startTime": "15:00", "venue": venue}],
+               "venue": venue, "startTime": "15:00", "url": product, "urls": [product, source],
+               "ticketType": "オンライン特典会・ビンゴ先着販売",
+               "applyStart": "2026-12-10T20:00", "applyEnd": day + "T16:00",
+               "applicationStartVerified": True, "applicationWindowVerified": True,
+               "applicationWindowSource": product, "deadlineVerified": True, "deadlineSource": product}
+        if row.get("applicationStatus") in {"closed", "ended", "sold_out"} and len(relevant) > 0:
+            # A listing-wide seller status is trustworthy for both sessions
+            # only if the exact listing was withdrawn/sold out, not merely a day expired.
+            if row["applicationStatus"] != "sold_out" and _day(base) != day:
+                row.pop("applicationStatus", None)
+        canonical.append(row)
+    if found == canonical:
+        return events, 0
+    return [r for r in events if r not in found] + canonical, len(canonical)
+
+
+def _attach_agestock_first_round_notice(events: list[dict]) -> int:
+    """Organizer confirms a window; the official ticket destination is not yet open."""
+    artist = "https://candytune.asobisystem.com/live_information/detail/48449"
+    organizer = "https://2027.agestock.jp/"
+    post = "https://x.com/_AGESTOCK/status/2130981031557877937"
+    ident = "known-agestock-first-sale-20261212"
+    begin, end = "2026-12-12T12:00", "2026-12-20T23:59"
+    matches = [r for r in events if r.get("group") == "CANDY TUNE" and _day(r) == "2027-03-07"
+               and (artist in _urls(r) or "AGESTOCK2027" in str(r.get("title") or "").replace(" ", "").upper())]
+    has_real = any(isinstance(o, dict) and o.get("sourceRowId") != ident and o.get("url") and o.get("url") not in {organizer, artist, post}
+                   and o.get("applyStart") == begin and o.get("applyEnd") == end
+                   for r in matches for o in [r, *(r.get("offers") or [])])
+    target = next((r for r in matches if r.get("url") == artist), matches[0] if matches else None)
+    changed = 0
+    for row in matches:
+        offers = [o for o in row.get("offers") or [] if not isinstance(o, dict) or o.get("sourceRowId") != ident]
+        if row is target and not has_real:
+            offers.append({"sourceRowId": ident, "provider": "official", "ticketProvider": "official",
+                           "ticketType": "一次先行販売（先着・3,000円）", "url": organizer, "urls": [organizer, post],
+                           "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
+                           "applicationWindowVerified": True, "applicationWindowSource": post,
+                           "deadlineVerified": True, "deadlineSource": post, "applicationDisplayMode": "notice-only",
+                           "ticketNoticeSecondaryUrl": post, "sourceType": "official", "primarySource": "official",
+                           "ticketNotice": "12/12(土)12:00〜12/20(日)23:59。販売ページは主催者の案内をご確認ください。"})
+        if offers != (row.get("offers") or []):
+            row["offers"] = offers
+            if offers:
+                row.update(entityType="performance", applicationDisplayMode="offers", performanceEntityVersion=1)
+            changed += 1
+    return changed
+
+
 def _has_impossible_birthday_year(event: dict) -> bool:
     title = str(event.get("title") or event.get("eventTitle") or "")
     match = re.search(r"生誕祭\s*(20\d{2})", title)
@@ -2822,18 +2892,19 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
 
 
 def _add_sweet_tokyo_cd_lottery(events: list[dict]) -> tuple[list[dict], int]:
-    """Attach tour-wide CD lottery rules without copying merchandise hours."""
+    """Attach the Tokyo CD lottery and keep it separate from merchandise."""
     day, group = "2026-12-18", "SWEET STEADY"
     schedule = "https://sweetsteady.asobisystem.com/live_information/detail/43909"
-    article = "https://sweetsteady.asobisystem.com/news/detail/96141"
+    article = "https://sweetsteady.asobisystem.com/news/detail/99145"
+    rules = "https://sweetsteady.asobisystem.com/news/detail/96141"
     ident = "sweet-winter-tokyo-cd-lottery-20261218"
     same_day = [r for r in events if _day(r) == day and r.get("group") == group]
-    old = [r for r in same_day if r.get("id") == ident]
+    old = [r for r in same_day if r.get("id") == ident or r.get("url") == article and "CD" in str(r.get("ticketType") or "")]
     if not any(r not in old and schedule in _urls(r) for r in same_day):
         return events, 0
     # A newer Tokyo-specific CD notice should supersede this tour-wide notice.
     if any(str(r.get("url") or "").startswith("https://sweetsteady.asobisystem.com/news/detail/")
-           and r.get("url") != article and r.get("startTime") == "18:30"
+           and r.get("url") not in {article, rules} and r.get("startTime") == "18:30"
            and "ARIAKE" in str(r.get("venue") or "").upper()
            and all(x in str(r.get("ticketType") or "") for x in ("CD", "抽選"))
            for r in same_day):
@@ -2844,13 +2915,13 @@ def _add_sweet_tokyo_cd_lottery(events: list[dict]) -> tuple[list[dict], int]:
         "id": ident, "group": group, "title": title, "eventTitle": title,
         "eventDate": day, "venue": venue, "openTime": "17:00", "startTime": "18:30",
         "schedule": [{"date": day, "venue": venue, "openTime": "17:00", "startTime": "18:30"}],
-        "url": article, "urls": [article, schedule], "officialScheduleUrl": schedule,
+        "url": article, "urls": [article, rules, schedule], "officialScheduleUrl": schedule,
         "ticketType": "会場CD予約特別抽選（お見送り会など）",
         "ticketProvider": "official", "applicationStatus": "observed",
         "applicationDisplayMode": "notice-only",
-        "ticketNotice": "会場CDブースで予約。お見送り会は前売券をお持ちのS賞当選者のみ。S賞の引換は開演まで。",
+        "ticketNotice": "CD先行販売 13:30〜16:30。お見送り会は前売券をお持ちのS賞当選者のみ。引換は開演まで。",
         "sourceType": "official-ticket", "sourceChannel": "known-official-correction",
-        "primarySource": "official", "sourcePublishedAt": "2026-11-12", "eventScope": "kawaii-lab",
+        "primarySource": "official", "sourcePublishedAt": "2026-12-10", "eventScope": "kawaii-lab",
     }
     if old == [row]:
         return events, 0
@@ -3115,10 +3186,12 @@ def _fill_more_star_showroom_time(events: list[dict]) -> int:
     """
     anchor = "https://morestar.asobisystem.com/live_information/detail/48349"
     source = "https://www.showroom-live.com/event/kawaiilab_karaoke"
+    room = "https://www.showroom-live.com/r/kawaiilab_karaoke"
     changed = 0
     for row in events:
         if (row.get("group") != "MORE STAR" or _day(row) != "2026-12-10"
-                or row.get("eventScope") != "external" or anchor not in _urls(row)
+                or row.get("eventScope") != "external"
+                or (anchor not in _urls(row) and row.get("officialScheduleUrl") != anchor)
                 or row.get("offers") or row.get("applyStart")):
             continue
         # A later schedule refresh may retain the time but reapply the
@@ -3128,8 +3201,8 @@ def _fill_more_star_showroom_time(events: list[dict]) -> int:
             updates["startTime"] = "21:00"
         if not row.get("venue") or row["venue"] in {"東京都 SHOWROOM配信", "SHOWROOM配信"}:
             updates["venue"] = "SHOWROOM（オンライン配信）"
-        if source not in _urls(row):
-            updates["urls"] = list(dict.fromkeys([*_urls(row), source]))
+        if row.get("url") != room or source not in _urls(row) or anchor in _urls(row):
+            updates.update(url=room, officialScheduleUrl=anchor, urls=list(dict.fromkeys([room, source, *[u for u in _urls(row) if u != anchor]])))
         if updates:
             row.update(updates)
             changed += 1
@@ -5345,6 +5418,8 @@ def apply_known_corrections(
 
     out, fruit_christmas_aliases = _merge_fruits_christmas_online_schedule_aliases(out)
     report["fruitsChristmasOnlineAliasesConsolidated"] = fruit_christmas_aliases
+    out, report["fruitsChristmasBingoDeadlinesFixed"] = _reconcile_fruits_christmas_bingo_deadlines(out)
+    report["candyAgestockFirstRoundAnnounced"] = _attach_agestock_first_round_notice(out)
 
     out, report["piafesOkinawaDayOneReconciled"] = _upsert_piafes_okinawa_day_one(
         out, include_missing=include_missing_verified
