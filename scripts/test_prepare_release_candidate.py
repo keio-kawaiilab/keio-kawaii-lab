@@ -7,6 +7,30 @@ import prepare_release_candidate as prep
 class PrepareReleaseCandidateTests(unittest.TestCase):
     NOW = datetime.fromisoformat("2026-08-27T19:00:00+09:00")
 
+    def test_online_viewing_link_survives_two_publish_preparations(self):
+        now = datetime.fromisoformat("2026-12-10T15:10:00+09:00")
+        day = "2026-12-10"
+        first = "https://sukisuki-shop.com/goods/6500000005934"
+        second = "https://sukisuki-shop.com/goods/6500000005936"
+        viewer = "https://www.youtube.com/watch?v=5AsLFJdaSeI"
+        prototype = dict(group="SWEET STEADY", title="白石まゆみ 生誕 オンライン特典会",
+                         eventDate=day, startTime="15:00", venue="オンライン（SUKISUKI）",
+                         eventCategory="online-benefit", sourceType="sukisuki",
+                         primarySource="sukisuki", ticketProvider="sukisuki")
+        candidate = {"events": [
+            dict(prototype, id="lottery", url=first, ticketType="オンライン特典会・抽選販売",
+                 applyStart="2026-11-30T15:00", applyEnd="2026-12-01T23:59"),
+            dict(prototype, id="bingo", url=second, ticketType="オンライン特典会・先着販売",
+                 applyStart="2026-12-09T15:00", applyEnd=day + "T15:00"),
+        ]}
+        for _ in range(2):
+            candidate, _ = prep.prepare(candidate, candidate, now)
+            entity, = [e for e in candidate["events"] if e.get("title") == prototype["title"]]
+            self.assertEqual(viewer, entity["url"])
+            self.assertEqual("オンライン（SWEET STEADY YouTube）", entity["venue"])
+            self.assertEqual({first, second}, {o["url"] for o in entity["offers"]})
+            self.assertEqual(day + "T15:00", next(o["applyEnd"] for o in entity["offers"] if o["url"] == second))
+
     def test_dual_official_sources_keep_the_reissued_christmas_lottery(self):
         from prepare_release_candidate import withdrawn_sukisuki_snapshot
         official = "https://fruitszipper.asobisystem.com/live_information/detail/"

@@ -10,7 +10,7 @@ from pathlib import Path
 import dedupe_official_x_series as official_x_dedupe
 import dedupe_verified_free_live as verified_free_live
 import sanitize_live_events as sanitizer
-from apply_known_schedule_corrections import apply_known_corrections
+from apply_known_schedule_corrections import _attach_shiraishi_online_benefit_viewing, apply_known_corrections
 from expand_special_event_entities import expand_payload
 from enforce_physical_event_invariant import enforce_payload
 from normalize_special_event_entities import venue_key
@@ -798,6 +798,11 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
     out["events"], redundant_special_offer_ids = drop_redundant_special_offers(out.get("events", []))
     out["releasePreparation"]["redundantSpecialOffersRemoved"] = len(redundant_special_offer_ids)
     out["releasePreparation"]["redundantSpecialOfferIds"] = redundant_special_offer_ids
+    # Canonicalization picks a retailer URL for the sale-bearing entity.
+    # Restore the independently verified viewer URL on the event only.
+    known_correction_report["shiraishiOnlineBenefitViewingAttached"] = (
+        _attach_shiraishi_online_benefit_viewing(out["events"])
+    )
 
     checked_at = now.astimezone(JST).isoformat(timespec="seconds")
     out["checkedAt"] = checked_at
