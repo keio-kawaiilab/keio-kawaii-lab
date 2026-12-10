@@ -83,6 +83,29 @@ class ScheduleSnapshotTests(unittest.TestCase):
             unverified = dict(event, offers=[venue, {**archive, **changed}])
             self.assertFalse(b.visible_event(unverified, during.date(), during))
 
+    def test_confirmed_public_viewing_does_not_reopen_a_sale(self):
+        from prepare_release_candidate import prepare
+
+        now = datetime.fromisoformat("2026-12-11T01:05:00+09:00")
+        result, _ = prepare({"events": []}, {"events": []}, now)
+        rows = [e for e in result["events"] if e.get("publicViewingArchive")]
+        event, = rows
+        self.assertEqual("2026-12-10", event["eventDate"])
+        self.assertEqual(3, len(event["offers"]))
+        self.assertTrue(all(o["applicationStatus"] == "ended" for o in event["offers"]))
+        self.assertTrue(b.visible_event(event, now.date(), now))
+        self.assertEqual([], b.current_offer_rows(event, now))
+        card = b.build_card(event, now)
+        self.assertIn("アーカイブを視聴", card)
+        self.assertIn("5AsLFJdaSeI", card)
+        self.assertNotIn('data-action-mode="apply"', card)
+        again, _ = prepare(result, result, now)
+        self.assertEqual(1, sum(bool(e.get("publicViewingArchive")) for e in again["events"]))
+        expires = datetime.fromisoformat("2026-12-17T15:01:00+09:00")
+        self.assertFalse(b.visible_event(event, expires.date(), expires))
+        unverified = {**event, "publicViewingArchive": {**event["publicViewingArchive"], "source": ""}}
+        self.assertFalse(b.visible_event(unverified, now.date(), now))
+
     def test_special_with_archived_windows_keeps_published_participation_details(self):
         event = {
             "group": "CUTIE STREET", "title": "大特典会", "eventDate": "2026-12-06",

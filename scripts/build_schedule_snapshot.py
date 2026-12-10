@@ -253,6 +253,17 @@ def has_archive_purchase(offer: dict, now) -> bool:
     return bool(start and end and view_end and start <= end and now <= end <= view_end)
 
 
+def public_viewing_archive_url(event: dict, now) -> str:
+    archive = event.get("publicViewingArchive")
+    if not isinstance(archive, dict) or not archive.get("source") or not archive.get("announcement"):
+        return ""
+    url = str(archive.get("url") or "")
+    start = parse_moment(archive.get("since"))
+    end = parse_moment(archive.get("until"), end_of_day=True)
+    return url if (start and end and start <= now <= end and
+                   re.fullmatch(r"https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}", url)) else ""
+
+
 def visible_event(event: dict, today, now=None) -> bool:
     # The Pia+FC suppression is a raw-row guard. A canonical performance can
     # aggregate official/FC and playguide provenance into one physical show;
@@ -264,8 +275,9 @@ def visible_event(event: dict, today, now=None) -> bool:
     deadline_moment = parse_moment(event.get("applyEnd"), end_of_day=True)
     if last and last < today and (not deadline or deadline < today):
         checked = now or datetime.combine(today, datetime.min.time(), tzinfo=JST)
-        return any(isinstance(offer, dict) and has_archive_purchase(offer, checked)
-                   for offer in event.get("offers") or [])
+        return bool(public_viewing_archive_url(event, checked)) or any(
+            isinstance(offer, dict) and has_archive_purchase(offer, checked)
+            for offer in event.get("offers") or [])
     if is_pia(event) and event.get("ticketType") != "現在受付なし" and (
         (deadline and deadline < today) or (now and deadline_moment and deadline_moment < now)
     ):
@@ -465,7 +477,10 @@ def build_card(event: dict, now=None) -> str:
         parts.extend(detail)
     if offer_rows:
         parts.append(offer_options_html(offer_rows))
-    if url:
+    archive_url = public_viewing_archive_url(event, now or datetime.now(JST))
+    if archive_url:
+        parts.append(f'<a class="src" href="{esc(archive_url)}" target="_blank" rel="noopener">アーカイブを視聴（配信から1週間） →</a>')
+    elif url:
         source_host = (urlsplit(url).hostname or "").lower()
         label = ("チケットぴあを確認 →" if source_host == "pia.jp" or source_host.endswith(".pia.jp")
                  else "SUKISUKIを確認 →" if source_host == "sukisuki-shop.com" or source_host.endswith(".sukisuki-shop.com")

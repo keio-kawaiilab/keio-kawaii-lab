@@ -803,7 +803,7 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
     # Canonicalization picks a retailer URL for the sale-bearing entity.
     # Restore the independently verified viewer URL on the event only.
     known_correction_report["shiraishiOnlineBenefitViewingAttached"] = (
-        _attach_shiraishi_online_benefit_viewing(out["events"])
+        _attach_shiraishi_online_benefit_viewing(out["events"], now)
     )
 
     # All publishers cross this boundary, including article-only refreshes.

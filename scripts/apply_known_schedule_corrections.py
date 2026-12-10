@@ -5637,13 +5637,21 @@ def _reconcile_cutie_december_makeup_streams(events: list[dict]) -> tuple[list[d
     return result, changed
 
 
-def _attach_shiraishi_online_benefit_viewing(events: list[dict]) -> int:
+def _attach_shiraishi_online_benefit_viewing(events: list[dict], now: datetime | None = None) -> int:
     """Keep the official viewing link separate from the three SUKISUKI offers."""
     day = "2026-12-10"
     viewing = "https://www.youtube.com/watch?v=5AsLFJdaSeI"
     goods = {f"https://sukisuki-shop.com/goods/650000000{n}" for n in (5934, 5935, 5936)}
     venue = "オンライン（SWEET STEADY YouTube）"
+    # SUKISUKI states one week from the 15:00 stream, separately from bingo
+    # sales; the artist's archive announcement is the source for the viewer.
+    archive = {
+        "url": viewing, "since": "2026-12-10T15:00", "until": "2026-12-17T15:00",
+        "source": "https://sukisuki-shop.com/goods/6500000005936",
+        "announcement": "https://x.com/SWEET_STEADY/status/2130961032755720692",
+    }
     changed = 0
+    found = False
     for event in events:
         if (event.get("group") != "SWEET STEADY" or _day(event) != day
                 or event.get("eventCategory") != "online-benefit"
@@ -5652,13 +5660,55 @@ def _attach_shiraishi_online_benefit_viewing(events: list[dict]) -> int:
                 or not goods.intersection(_urls(event))):
             continue
         before = deepcopy(event)
-        event.update(url=viewing, urls=list(dict.fromkeys([viewing, *_urls(event)])), venue=venue)
+        found = True
+        event.update(url=viewing, urls=list(dict.fromkeys([viewing, *_urls(event)])), venue=venue,
+                     publicViewingArchive=archive)
         if event.get("venues"):
             event["venues"] = [venue]
         for slot in event.get("schedule") or []:
             if slot.get("date") == day:
                 slot["venue"] = venue
         changed += event != before
+
+    # The shop index stops returning past streams. Restore this exact verified
+    # entity during its viewing window without restoring an active sales band.
+    if not found and now is not None:
+        jst = ZoneInfo("Asia/Tokyo")
+        clock = now.astimezone(jst)
+        end = datetime.fromisoformat(archive["until"]).replace(tzinfo=jst)
+        if day < clock.date().isoformat() and clock <= end:
+            title = "白石まゆみ 生誕 オンライン特典会"
+            history = [
+                (5934, "5289861545252abb", "抽選販売", "2026-11-30T15:00", "2026-12-01T23:59", "2026-12-02", "2026-12-04T23:59"),
+                (5935, "562483c7d9b4d2e2", "2次抽選販売", "2026-12-05T15:00", "2026-12-06T23:59", "2026-12-07", "2026-12-08T23:59"),
+                (5936, "5668bf3c05060279", "先着販売", "2026-12-09T15:00", "2026-12-10T15:00", None, None),
+            ]
+            offers = []
+            for number, row_id, label, start, finish, result, payment in history:
+                url = f"https://sukisuki-shop.com/goods/650000000{number}"
+                offer = dict(sourceRowId=row_id, provider="sukisuki", ticketProvider="sukisuki",
+                             sourceType="sukisuki", primarySource="sukisuki",
+                             ticketType="オンライン特典会・" + label, url=url, urls=[url],
+                             applyStart=start, applyEnd=finish, applicationStatus="ended",
+                             applicationWindowVerified=True, deadlineVerified=True,
+                             applicationWindowSource=url, deadlineSource=url)
+                if result:
+                    offer.update(resultDate=result, paymentEnd=payment)
+                offers.append(offer)
+            events.append(dict(
+                id="special-d9b3afe065e508fb", group="SWEET STEADY", title=title,
+                eventDate=day, eventDates=[day], eventEndDate=day, eventCount=1,
+                startTime="15:00", venue=venue, venues=[venue],
+                schedule=[dict(date=day, startTime="15:00", venue=venue)],
+                entityType="special-event", specialEventEntityVersion=1, eventCategory="online-benefit",
+                eventScope="kawaii-lab", sourceType="sukisuki", primarySource="sukisuki",
+                sourceCandidates=["sukisuki"], ticketType="現在受付なし", applicationStatus="none",
+                applicationDisplayMode="schedule-only", url=viewing,
+                urls=[viewing, *(o["url"] for o in offers)],
+                sourceRowIds=[o["sourceRowId"] for o in offers], offers=offers,
+                publicViewingArchive=archive,
+            ))
+            changed += 1
     return changed
 
 

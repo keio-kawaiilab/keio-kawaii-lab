@@ -332,7 +332,24 @@ def install_archive_purchase_visibility(page: str) -> str:
         "var end=moment(e.applyEnd,true),view=moment(e.archiveViewEnd,true);"
         "return !!(end&&view&&end<=view&&now<=end&&effectiveBand(e))}"
     )
-    page = patch(page, "function currentEnough(e){", helper + "function currentEnough(e){")
+    if "function hasArchivePurchase(e){" not in page:
+        page = patch(page, "function currentEnough(e){", helper + "function currentEnough(e){")
+    public_view = (
+        "function publicViewingArchiveUrl(e){var a=e.publicViewingArchive||{},u=String(a.url||''),"
+        "start=moment(a.since,false),end=moment(a.until,true);return e.canonicalRuntimeRole==='performance'&&"
+        "a.source&&a.announcement&&start&&end&&start<=now&&now<=end&&"
+        r"/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(u)?u:''}"
+    )
+    prefix = "function hasArchivePurchase(e){"
+    page = patch(page, prefix, public_view + prefix + "if(publicViewingArchiveUrl(e))return true;")
+    page = patch(
+        page, "models.map(function(m){var e=m.event,time=",
+        "models.map(function(m){var e=m.event,archiveView=publicViewingArchiveUrl(e),time=",
+    )
+    page = patch(
+        page, """(source?'<a class="src" href="'+esc(source)+'" target="_blank" rel="noopener">公式の詳細・注意事項を確認 →</a>':'')""",
+        """((source||archiveView)?'<a class="src" href="'+esc(archiveView||source)+'" target="_blank" rel="noopener">'+(archiveView?'アーカイブを視聴（配信から1週間） →':'公式の詳細・注意事項を確認 →')+'</a>':'')""",
+    )
     page = patch(
         page, "if(e.canonicalRuntimeRole)return !(last&&last<today);",
         "if(e.canonicalRuntimeRole)return !(last&&last<today)||hasArchivePurchase(e);",
