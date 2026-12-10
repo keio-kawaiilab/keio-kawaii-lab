@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-10T19:17:45.723335+09:00",
-  "candidateUpdatedAt": "2026-12-10T19:17:45+09:00",
-  "previousEventCount": 251,
-  "candidateEventCount": 251,
-  "protectedPreviousCount": 220,
+  "generatedAt": "2026-12-10T19:32:55.990822+09:00",
+  "candidateUpdatedAt": "2026-12-10T19:32:55+09:00",
+  "previousEventCount": 250,
+  "candidateEventCount": 250,
+  "protectedPreviousCount": 219,
   "errorCount": 0,
   "warningCount": 30,
   "errors": [],
@@ -40,7 +40,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）"
   ],
-  "candidateSha256": "e63ecbf3245914687ae5ce8efccb0d73098f77c3d818597a17b43ada7e274894",
+  "candidateSha256": "6db8843265103e92115e0536c8e39ad4517884dbf8ce8d9cb14b33672cd0ae22",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44993",
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
@@ -495,7 +495,7 @@
     "hydratedCount": 0,
     "restoredFromSourceSnapshotCount": 0,
     "ambiguousCount": 3,
-    "unresolvedCount": 2,
+    "unresolvedCount": 3,
     "reassigned": [],
     "hydrated": [],
     "restoredFromSourceSnapshot": [],
@@ -536,6 +536,12 @@
       }
     ],
     "unresolved": [
+      {
+        "group": "FRUITS ZIPPER",
+        "date": "2027-04-17",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48551",
+        "representedBy": "3b3344a15262212f"
+      },
       {
         "group": "CUTIE STREET",
         "date": "2027-05-09",
