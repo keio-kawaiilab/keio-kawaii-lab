@@ -620,7 +620,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         corrected, _ = apply_known_corrections([*rows, official], include_missing_verified=True)
         self.assertEqual(["later-source"], [r["id"] for r in corrected if r.get("eventDate") == solo["eventDate"]])
 
-    def test_sakurai_solo_exact_promoter_facts_and_notice_yield_to_full_fc(self):
+    def test_sakurai_solo_has_one_annual_fc_round_and_preserves_distinct_later_round(self):
         from apply_known_schedule_corrections import _enrich_sakurai_solo_time_and_notice as enrich
         solo = dict(id="schedule", group="FRUITS ZIPPER", title="櫻井優衣 2nd ソロコンサート",
                     eventDate="2027-02-04", venue="東京都 東京国際フォーラム",
@@ -630,15 +630,38 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(("東京都 東京国際フォーラム ホールA", "16:30", "18:00"),
                          (solo["venue"], solo["openTime"], solo["startTime"]))
         offer, = solo["offers"]
-        self.assertEqual(("2026-12-10T18:00", "notice-only"),
-                         (offer["applyStart"], offer["applicationDisplayMode"]))
-        self.assertNotIn("applyEnd", offer)
-        official = dict(solo, id="later", ticketType="FRUITS ZIPPER FC先行", offers=[],
-                        url="https://fruitszipper.asobisystem.com/feature/later",
-                        applyStart="2026-12-10T18:00", applyEnd="2026-12-17T23:59")
-        enrich([solo, official])
+        self.assertEqual(("2026-12-10T18:00", "2026-12-14T23:59", "offers"),
+                         (offer["applyStart"], offer["applyEnd"], offer["applicationDisplayMode"]))
+        self.assertEqual("https://fruitszipper.asobisystem.com/news/detail/98611", offer["deadlineSource"])
+        self.assertIn("同行者も年会費コース", offer["ticketType"])
+        first = dict(solo, id="first", ticketType="FC先行", offers=[],
+                     url=offer["deadlineSource"], applyStart=offer["applyStart"], applyEnd=offer["applyEnd"])
+        later = dict(solo, id="later", ticketType="全コースFC先行", offers=[],
+                    url="https://fruitszipper.asobisystem.com/feature/later",
+                    applyStart="2026-12-17T18:00", applyEnd="2026-12-21T23:59")
+        enrich([solo, first, later])
         self.assertEqual([], solo["offers"])
-        self.assertEqual("2026-12-17T23:59", official["applyEnd"])
+        self.assertEqual("2026-12-14T23:59", first["applyEnd"])
+        self.assertEqual(offer["url"], first["url"])
+        self.assertEqual("2026-12-21T23:59", later["applyEnd"])
+        self.assertEqual(0, enrich([solo, first, later]))
+
+    def test_sweet_tokyo_cd_lottery_is_an_onsite_notice_not_a_merch_sale(self):
+        from apply_known_schedule_corrections import _add_sweet_tokyo_cd_lottery as enrich
+        tokyo = dict(id="tokyo", group="SWEET STEADY", eventDate="2026-12-18",
+                     url="https://sweetsteady.asobisystem.com/live_information/detail/43909")
+        unrelated = dict(tokyo, id="other", eventDate="2026-12-06")
+        self.assertEqual(([unrelated], 0), enrich([unrelated]))
+        rows, changes = enrich([tokyo, unrelated])
+        self.assertEqual(1, changes)
+        self.assertEqual((rows, 0), enrich(rows))
+        notice = rows[-1]
+        self.assertEqual("notice-only", notice["applicationDisplayMode"])
+        self.assertNotIn("applyStart", notice)
+        self.assertNotIn("applyEnd", notice)
+        self.assertIn("前売券", notice["ticketNotice"])
+        later = dict(notice, id="new-tokyo", url="https://sweetsteady.asobisystem.com/news/detail/example")
+        self.assertEqual([tokyo, unrelated, later], enrich([*rows, later])[0])
 
     def test_candy_agestock2027_uses_external_schedule_before_sale(self):
         rows, report = apply_known_corrections([], include_missing_verified=True)

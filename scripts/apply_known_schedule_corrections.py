@@ -2821,6 +2821,42 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
     return out, count
 
 
+def _add_sweet_tokyo_cd_lottery(events: list[dict]) -> tuple[list[dict], int]:
+    """Attach tour-wide CD lottery rules without copying merchandise hours."""
+    day, group = "2026-12-18", "SWEET STEADY"
+    schedule = "https://sweetsteady.asobisystem.com/live_information/detail/43909"
+    article = "https://sweetsteady.asobisystem.com/news/detail/96141"
+    ident = "sweet-winter-tokyo-cd-lottery-20261218"
+    same_day = [r for r in events if _day(r) == day and r.get("group") == group]
+    old = [r for r in same_day if r.get("id") == ident]
+    if not any(r not in old and schedule in _urls(r) for r in same_day):
+        return events, 0
+    # A newer Tokyo-specific CD notice should supersede this tour-wide notice.
+    if any(str(r.get("url") or "").startswith("https://sweetsteady.asobisystem.com/news/detail/")
+           and r.get("url") != article and r.get("startTime") == "18:30"
+           and "ARIAKE" in str(r.get("venue") or "").upper()
+           and all(x in str(r.get("ticketType") or "") for x in ("CD", "抽選"))
+           for r in same_day):
+        return [r for r in events if r not in old], len(old)
+    title = "SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle"
+    venue = "東京都 SGC HALL ARIAKE"
+    row = {
+        "id": ident, "group": group, "title": title, "eventTitle": title,
+        "eventDate": day, "venue": venue, "openTime": "17:00", "startTime": "18:30",
+        "schedule": [{"date": day, "venue": venue, "openTime": "17:00", "startTime": "18:30"}],
+        "url": article, "urls": [article, schedule], "officialScheduleUrl": schedule,
+        "ticketType": "会場CD予約特別抽選（お見送り会など）",
+        "ticketProvider": "official", "applicationStatus": "observed",
+        "applicationDisplayMode": "notice-only",
+        "ticketNotice": "会場CDブースで予約。お見送り会は前売券をお持ちのS賞当選者のみ。S賞の引換は開演まで。",
+        "sourceType": "official-ticket", "sourceChannel": "known-official-correction",
+        "primarySource": "official", "sourcePublishedAt": "2026-11-12", "eventScope": "kawaii-lab",
+    }
+    if old == [row]:
+        return events, 0
+    return [r for r in events if r not in old] + [row], 1
+
+
 def _reconcile_candy_tokyo_counter_notice(events: list[dict], *, day: str) -> tuple[list[dict], int]:
     """Attach only the date-matched, in-person announcement, never a web CTA."""
     facts = {
@@ -5032,6 +5068,7 @@ def apply_known_corrections(
     solo_date = "2027-02-04"
     solo_page = "https://red-hot.ne.jp/play/detail.php?pid=py29027"
     solo_announcement = "https://x.com/FRUITS_ZIPPER/status/2128081808675967404"
+    solo_staff = "https://x.com/sakuraiyuistaff/status/2130588269096182074"
     solo_venue = "東京都 東京国際フォーラム ホールA"
     solo_id = "known-sakurai-yui-2nd-solo-20270204"
     solo_confirmed = any(
@@ -5100,6 +5137,8 @@ def apply_known_corrections(
     report["candyTokyoGoodsReservationsUpserted"] = candy_tokyo_goods_upserted
     out, report["christmasSessionGoodsUpserted"] = _upsert_christmas_session_goods(out)
     out, new_verified = _upsert_december4_verified_offers(out)
+    out, sweet_tokyo_counter = _add_sweet_tokyo_cd_lottery(out)
+    report["sweetTokyoCdLotteryNoticeAdded"] = sweet_tokyo_counter
     report["december4VerifiedOffersUpserted"] = new_verified
 
     # The artist's role is the 18:15 pre-match performance, not the
@@ -5314,33 +5353,46 @@ def apply_known_corrections(
 
 
 def _enrich_sakurai_solo_time_and_notice(events: list[dict]) -> int:
-    # The promoter now gives the venue hall and times; the official schedule
-    # separately announces only the FC start, not an application destination.
+    """Upgrade the pre-announcement notice using the public FC application article."""
     solo_date = "2027-02-04"
     solo_page = "https://red-hot.ne.jp/play/detail.php?pid=py29027"
     solo_schedule = "https://fruitszipper.asobisystem.com/live_information/detail/48487"
+    solo_news = "https://fruitszipper.asobisystem.com/news/detail/98611"
+    solo_application = "https://fruitszipper.asobisystem.com/feature/ea34d6e27308eecd081c73e9e195b698?_normalbrowse_=1"
     solo_announcement = "https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
     solo_venue = "東京都 東京国際フォーラム ホールA"
     solo_id = "known-sakurai-yui-2nd-solo-20270204"
-    solo_notice_id = "known-sakurai-yui-2nd-fc-start-notice"
-    solo_start = "2026-12-10T18:00"
+    old_offer_id = "known-sakurai-yui-2nd-fc-start-notice"
+    begin, end = "2026-12-10T18:00", "2026-12-14T23:59"
 
     def solo_row(row):
         return (_day(row) == solo_date and row.get("group") == "FRUITS ZIPPER"
-                and (row.get("id") == solo_id or {solo_schedule, solo_page}.intersection(_urls(row))
+                and (row.get("id") == solo_id or {solo_schedule, solo_page, solo_news}.intersection(_urls(row))
                      or ("櫻井優衣" in str(row.get("eventTitle") or row.get("title") or "")
                          and "ソロコンサート" in str(row.get("eventTitle") or row.get("title") or ""))))
 
-    def is_real_solo_fc(offer):
-        return (isinstance(offer, dict) and offer.get("sourceRowId") != solo_notice_id
-                and offer.get("url") and offer.get("applyStart") == solo_start and bool(offer.get("applyEnd"))
-                and re.search(r"FC|ファンクラブ", str(offer.get("ticketType") or ""), re.I))
+    def same_round(offer):
+        return (isinstance(offer, dict) and (
+            offer.get("sourceRowId") == old_offer_id
+            or offer.get("applyStart") == begin and (
+                str(offer.get("url") or "").split("?")[0] in {solo_news, solo_application.split("?")[0]}
+                or re.search(r"年会費コース|FC|ファンクラブ", str(offer.get("ticketType") or ""), re.I))))
 
     solos = [row for row in events if solo_row(row)]
-    has_real_fc = any(is_real_solo_fc(offer) for row in solos for offer in [row, *(row.get("offers") or [])])
+    collector_fc = next((row for row in solos if same_round(row)), None)
     target = next((row for row in solos if solo_schedule == row.get("url")), None)
     if target is None:
         target = next((row for row in solos if not row.get("applyStart")), None)
+    facts = {
+        "provider": "official", "ticketProvider": "official",
+        "ticketType": "FRUITS ZIPPER 年会費コース会員先行（同行者も年会費コース）",
+        "url": solo_application, "urls": [solo_application, solo_news, solo_schedule, solo_announcement],
+        "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
+        "applicationWindowVerified": True, "applicationWindowSource": solo_news,
+        "deadlineVerified": True, "deadlineSource": solo_news, "applicationDisplayMode": "offers",
+        "sourceType": "official", "primarySource": "official", "sourceChannel": "known-official-correction",
+        "sourcePublishedAt": "2026-12-10",
+    }
     changed = 0
     for row in solos:
         before = deepcopy(row)
@@ -5350,20 +5402,18 @@ def _enrich_sakurai_solo_time_and_notice(events: list[dict]) -> int:
         row["startTime"] = row.get("startTime") or "18:00"
         row["schedule"] = [{"date": solo_date, "venue": row["venue"],
                             "openTime": row["openTime"], "startTime": row["startTime"]}]
-        row["urls"] = list(dict.fromkeys([*_urls(row), solo_schedule, solo_page, solo_announcement]))
-        offers = [offer for offer in (row.get("offers") or [])
-                  if not isinstance(offer, dict) or offer.get("sourceRowId") != solo_notice_id]
-        if row is target and not has_real_fc:
-            offers.append({
-                "sourceRowId": solo_notice_id, "provider": "official", "ticketProvider": "official",
-                "ticketType": "FRUITS ZIPPER FC会員限定 最速先行",
-                "url": solo_schedule, "urls": [solo_schedule, solo_announcement],
-                "applyStart": solo_start, "applicationStartVerified": True,
-                "applicationWindowSource": solo_schedule, "applicationDisplayMode": "notice-only",
-                "ticketNotice": "12/10(木)18:00開始。締切と申込先は公式案内をご確認ください。",
-                "sourceType": "official", "primarySource": "official", "sourceChannel": "known-official-correction",
-                "sourcePublishedAt": "2026-12-09",
-            })
+        row["urls"] = list(dict.fromkeys([*_urls(row), solo_schedule, solo_page, solo_news, solo_announcement]))
+        offers = [offer for offer in row.get("offers") or [] if not same_round(offer)]
+        if row is collector_fc:
+            row.update({**facts, "urls": list(dict.fromkeys([*facts["urls"], *_urls(row)]))})
+        elif same_round(row):
+            # A second parser row for the same annual lottery is only a schedule shadow.
+            for key in ("applyStart", "applyEnd", "ticketNotice", "ticketNoticeSecondaryUrl"):
+                row.pop(key, None)
+            row.update(url=solo_schedule, sourceType="official-schedule", applicationStatus="none",
+                       applicationDisplayMode="schedule-only", ticketType="現在受付なし")
+        elif row is target and collector_fc is None:
+            offers.append({**facts, "sourceRowId": old_offer_id})
         if offers or "offers" in row:
             row["offers"] = offers
         if offers and not row.get("applyStart"):
