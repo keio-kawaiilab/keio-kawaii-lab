@@ -1,17 +1,15 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-10T19:09:25.485040+09:00",
-  "candidateUpdatedAt": "2026-12-10T19:09:25+09:00",
-  "previousEventCount": 244,
+  "generatedAt": "2026-12-10T19:17:45.723335+09:00",
+  "candidateUpdatedAt": "2026-12-10T19:17:45+09:00",
+  "previousEventCount": 251,
   "candidateEventCount": 251,
-  "protectedPreviousCount": 213,
+  "protectedPreviousCount": 220,
   "errorCount": 0,
-  "warningCount": 32,
+  "warningCount": 30,
   "errors": [],
   "warnings": [
     "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-    "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: deadline moved earlier for id:known-christmas-session-20261212-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-    "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
@@ -24,6 +22,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
@@ -39,10 +38,9 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 / 現在受付なし",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）"
   ],
-  "candidateSha256": "a015fe0e6776369da55a5bd599b1f944a32db4d4005e84d210ade0ad2c31e7e7",
+  "candidateSha256": "e63ecbf3245914687ae5ce8efccb0d73098f77c3d818597a17b43ada7e274894",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44993",
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
@@ -298,6 +296,11 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     },
     {
+      "error": "duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
+      "label": "KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
+      "action": "retained unchanged previous row; validator regression downgraded to warning"
+    },
+    {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
       "label": "SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
       "action": "retained unchanged previous row; validator regression downgraded to warning"
@@ -376,21 +379,14 @@
       "error": "duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
       "label": "KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
       "action": "retained unchanged previous row; validator regression downgraded to warning"
-    },
-    {
-      "error": "duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
-      "label": "KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
-      "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "residualLocalIsolationCount": 3,
+  "residualLocalIsolationCount": 1,
   "residualLocalIsolations": [
-    "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-    "deadline moved earlier for id:known-christmas-session-20261212-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-    "deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)"
+    "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)"
   ],
   "rowFailuresCanBlockRelease": false,
-  "quarantineCount": 32,
+  "quarantineCount": 20,
   "quarantineActions": [
     {
       "error": "Pia row contains FC/upgrade-only sale: CUTIE STREET / CUTIE STREET 佐野愛花 生誕祭 2026 / アップグレード抽選",
@@ -430,16 +426,6 @@
     {
       "error": "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
       "action": "restored previous rows for id:5431c52d5ce324c1",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:known-christmas-session-20261212-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-      "action": "restored previous rows for id:known-christmas-session-20261212-pia-general",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-      "action": "restored previous rows for id:known-christmas-session-20261213-pia-general",
       "restoredPreviousRows": 1
     },
     {
@@ -483,16 +469,6 @@
       "restoredPreviousRows": 1
     },
     {
-      "error": "deadline moved earlier for id:known-christmas-session-20261212-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-      "action": "restored previous rows for id:known-christmas-session-20261212-pia-general",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-      "action": "restored previous rows for id:known-christmas-session-20261213-pia-general",
-      "restoredPreviousRows": 1
-    },
-    {
       "error": "protected future/active item disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
       "action": "restored disappeared previous row",
       "restoredPreviousRows": 2
@@ -505,46 +481,6 @@
     {
       "error": "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
       "action": "restored previous rows for id:5431c52d5ce324c1",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:known-christmas-session-20261212-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-      "action": "restored previous rows for id:known-christmas-session-20261212-pia-general",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-      "action": "restored previous rows for id:known-christmas-session-20261213-pia-general",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-      "action": "restored previous rows for id:5431c52d5ce324c1",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:known-christmas-session-20261212-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-      "action": "restored previous rows for id:known-christmas-session-20261212-pia-general",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-      "action": "restored previous rows for id:known-christmas-session-20261213-pia-general",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-      "action": "last-chance restored previous rows for id:5431c52d5ce324c1",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:known-christmas-session-20261212-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-      "action": "last-chance restored previous rows for id:known-christmas-session-20261212-pia-general",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
-      "action": "last-chance restored previous rows for id:known-christmas-session-20261213-pia-general",
       "restoredPreviousRows": 1
     },
     {
