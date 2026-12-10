@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-11T00:00:38.701777+09:00",
-  "candidateUpdatedAt": "2026-12-11T00:00:38+09:00",
+  "generatedAt": "2026-12-11T00:59:54.757888+09:00",
+  "candidateUpdatedAt": "2026-12-11T00:59:54+09:00",
   "previousEventCount": 251,
-  "candidateEventCount": 251,
+  "candidateEventCount": 245,
   "protectedPreviousCount": 214,
   "errorCount": 0,
   "warningCount": 32,
@@ -42,7 +42,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）"
   ],
-  "candidateSha256": "a257e8461f6b80fbe52c2f5a3970a9b7d5bd2c08505d925329bef50546cd61c3",
+  "candidateSha256": "83f1541c94d87367060b0f53fd7ea72ac2352baad93991e137ea3131e7c86730",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44993",
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
@@ -438,7 +438,7 @@
       "restoredPreviousRows": 1
     },
     {
-      "error": "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-09T20:00 (manual review required)",
+      "error": "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
       "action": "restored previous rows for id:5431c52d5ce324c1",
       "restoredPreviousRows": 1
     },
@@ -618,12 +618,6 @@
       },
       {
         "group": "CUTIE STREET",
-        "date": "2027-04-17",
-        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48559",
-        "representedBy": "4f521219162140cb"
-      },
-      {
-        "group": "CUTIE STREET",
         "date": "2027-05-09",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/48080",
         "representedBy": "0d0464decae0798b"
@@ -633,6 +627,12 @@
         "date": "2027-05-22",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/48081",
         "representedBy": "0d0464decae0798b"
+      },
+      {
+        "group": "CUTIE STREET",
+        "date": "2027-04-17",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48559",
+        "representedBy": "4f521219162140cb"
       }
     ],
     "duplicateOfficialResaleWindowsRemoved": 0
