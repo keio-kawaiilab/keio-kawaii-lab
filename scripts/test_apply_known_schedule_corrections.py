@@ -1780,8 +1780,35 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         early = next(e for e in events if e["startTime"] == "13:00")
         self.assertEqual("https://www.youtube.com/watch?v=mU7SaeNgE04", early["url"])
         late = next(e for e in events if e["startTime"] == "14:30")
-        self.assertEqual(notice, late["url"])
+        self.assertEqual("https://www.youtube.com/watch?v=kSJ8T57HBVE", late["url"])
         self.assertIn("佐野愛花／板倉可奈／増田彩乃", late["title"])
+
+    def test_shiraishi_benefit_viewing_is_not_a_ticket_offer(self):
+        from copy import deepcopy
+        from apply_known_schedule_corrections import _attach_shiraishi_online_benefit_viewing as attach
+        from build_schedule_snapshot import current_offer_rows, parse_moment
+
+        day = "2026-12-10"
+        seller = "https://sukisuki-shop.com/goods/6500000005936"
+        video = "https://www.youtube.com/watch?v=5AsLFJdaSeI"
+        venue = "オンライン（SUKISUKI）"
+        row = dict(group="SWEET STEADY", eventDate=day, entityType="special-event",
+                   eventCategory="online-benefit", title="白石まゆみ 生誕 オンライン特典会",
+                   url=seller, urls=[seller], venue=venue, startTime="15:00", venues=[venue],
+                   schedule=[dict(date=day, venue=venue, startTime="15:00")],
+                   offers=[dict(url=seller, provider="sukisuki", ticketType="先着販売",
+                                applyStart="2026-12-09T15:00", applyEnd=day + "T15:00")])
+        other = dict(deepcopy(row), eventDate="2026-12-08")
+        before = deepcopy(row)
+        self.assertEqual(1, attach([row, other]))
+        self.assertEqual(video, row["url"])
+        self.assertEqual([video, seller], row["urls"])
+        self.assertEqual("オンライン（SWEET STEADY YouTube）", row["schedule"][0]["venue"])
+        self.assertEqual(before["offers"], row["offers"])
+        self.assertEqual(seller, other["url"])
+        self.assertEqual(1, len(current_offer_rows(row, parse_moment(day + "T14:59"))))
+        self.assertEqual([], current_offer_rows(row, parse_moment(day + "T15:01")))
+        self.assertEqual(0, attach([row, other]))
 
     def test_tgc_spring_runway_keeps_four_future_rounds_and_separate_vendors(self):
         from apply_known_schedule_corrections import _reconcile_tgc_spring_runway

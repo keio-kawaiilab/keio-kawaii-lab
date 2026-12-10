@@ -5414,7 +5414,7 @@ def _reconcile_cutie_december_makeup_streams(events: list[dict]) -> tuple[list[d
     venue = "オンライン（CUTIE STREET YouTube）"
     facts = (
         ("11-20", "13:00", "11/20分・佐野愛花", "47537", "https://www.youtube.com/watch?v=mU7SaeNgE04"),
-        ("12-02", "14:30", "12/2分・佐野愛花／板倉可奈／増田彩乃", "47877", None),
+        ("12-02", "14:30", "12/2分・佐野愛花／板倉可奈／増田彩乃", "47877", "https://www.youtube.com/watch?v=kSJ8T57HBVE"),
     )
     result = list(events)
     changed = 0
@@ -5448,6 +5448,31 @@ def _reconcile_cutie_december_makeup_streams(events: list[dict]) -> tuple[list[d
     return result, changed
 
 
+def _attach_shiraishi_online_benefit_viewing(events: list[dict]) -> int:
+    """Keep the official viewing link separate from the three SUKISUKI offers."""
+    day = "2026-12-10"
+    viewing = "https://www.youtube.com/watch?v=5AsLFJdaSeI"
+    goods = {f"https://sukisuki-shop.com/goods/650000000{n}" for n in (5934, 5935, 5936)}
+    venue = "オンライン（SWEET STEADY YouTube）"
+    changed = 0
+    for event in events:
+        if (event.get("group") != "SWEET STEADY" or _day(event) != day
+                or event.get("eventCategory") != "online-benefit"
+                or event.get("entityType") != "special-event"
+                or "白石まゆみ" not in str(event.get("title") or "")
+                or not goods.intersection(_urls(event))):
+            continue
+        before = deepcopy(event)
+        event.update(url=viewing, urls=list(dict.fromkeys([viewing, *_urls(event)])), venue=venue)
+        if event.get("venues"):
+            event["venues"] = [venue]
+        for slot in event.get("schedule") or []:
+            if slot.get("date") == day:
+                slot["venue"] = venue
+        changed += event != before
+    return changed
+
+
 def apply_payload(payload: dict) -> tuple[dict, dict]:
     out = deepcopy(payload)
     events, report = apply_known_corrections(
@@ -5463,6 +5488,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     report["murakawaBirthdayPpvAdded"] = _attach_murakawa_birthday_ppv(events)
     report["candyCircusFinalPpvAdded"] = _attach_candy_circus_final_ppv(events)
     report["moreStarAnniversaryPpvAdded"] = _attach_more_star_anniversary_ppv(events)
+    report["shiraishiOnlineBenefitViewingAttached"] = _attach_shiraishi_online_benefit_viewing(events)
     out["events"] = events
     return out, report
 
