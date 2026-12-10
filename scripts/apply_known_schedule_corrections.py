@@ -237,6 +237,7 @@ def _reconcile_tgc_spring_runway(events: list[dict]) -> int:
     anchor = "https://candytune.asobisystem.com/live_information/detail/47659"
     organizer = "https://tgc.girlswalker.com/27ss/"
     details = organizer + "ticket/"
+    models = organizer + "model/"
     card = "https://www.aeon.co.jp/campaign/lp/tgc/ticket_presale/"
     dticket = "https://dticket.docomo.ne.jp/event/venue/270306TGCT01"
     tickebo = "https://ticket.tickebo.jp/sn/tgc27ss-ip"
@@ -262,10 +263,11 @@ def _reconcile_tgc_spring_runway(events: list[dict]) -> int:
         before = deepcopy(row)
         row.update(
             eventTitle="マイナビ TGC 2027 S/S",
-            displayTitle="マイナビ TGC 2027 S/S（立花琴未 ランウェイ出演）",
+            displayTitle="マイナビ TGC 2027 S/S（モデル出演：立花琴未・櫻井優衣・鎮西寿々歌）",
+            participants=list(dict.fromkeys([*(row.get("participants") or []), "CANDY TUNE", "FRUITS ZIPPER"])),
             eventScope="external",
-            urls=list(dict.fromkeys([*_urls(row), organizer, details])),
-            performanceFactSources=list(dict.fromkeys([organizer, anchor, *(row.get("performanceFactSources") or [])])),
+            urls=list(dict.fromkeys([*_urls(row), organizer, models, details])),
+            performanceFactSources=list(dict.fromkeys([organizer, models, anchor, *(row.get("performanceFactSources") or [])])),
         )
         existing = list(row.get("offers") or [])
         signatures = {(o.get("url"), o.get("applyStart"), o.get("applyEnd"), o.get("ticketType"))
@@ -5379,12 +5381,12 @@ def _reconcile_cutie_december_makeup_streams(events: list[dict]) -> tuple[list[d
     notice = "https://x.com/CUTIE_STREET_/status/2130606638809936064"
     venue = "オンライン（CUTIE STREET YouTube）"
     facts = (
-        ("11-20", "13:00", "11/20分・佐野愛花", "47537"),
-        ("12-02", "14:30", "12/2分・佐野愛花／板倉可奈／増田彩乃", "47877"),
+        ("11-20", "13:00", "11/20分・佐野愛花", "47537", "https://www.youtube.com/watch?v=mU7SaeNgE04"),
+        ("12-02", "14:30", "12/2分・佐野愛花／板倉可奈／増田彩乃", "47877", None),
     )
     result = list(events)
     changed = 0
-    for original, start, members, article in facts:
+    for original, start, members, article, viewing in facts:
         ident = f"known-cutie-signing-reschedule-2026-{original}"
         title = f"CUTIE STREET オンラインサイン会 振替配信（{members}）"
         old = [
@@ -5401,7 +5403,7 @@ def _reconcile_cutie_december_makeup_streams(events: list[dict]) -> tuple[list[d
             "schedule": [{"date": date, "venue": venue, "startTime": start}],
             "eventCategory": "online-benefit", "eventScope": "kawaii-lab",
             "ticketType": "現在受付なし", "applicationStatus": "none", "applicationDisplayMode": "schedule-only",
-            "url": notice, "urls": [notice],
+            "url": viewing or notice, "urls": [viewing, notice] if viewing else [notice],
             "rescheduleOriginalNotice": f"https://cutiestreet.asobisystem.com/live_information/detail/{article}",
             "originalEventDate": f"2026-{original}",
             "sourceType": "official", "primarySource": "official",
