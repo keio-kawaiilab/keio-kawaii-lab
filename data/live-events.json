@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T20:52:00+09:00",
+  "checkedAt": "2026-12-10T21:00:26+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-10T16:59:55+09:00",
     "scannedPages": {
@@ -1866,9 +1866,9 @@
       "applicationStatus": "none",
       "eventDate": "2026-12-10",
       "venue": "SHOWROOM（オンライン配信）",
-      "url": "https://morestar.asobisystem.com/live_information/detail/48349",
+      "url": "https://www.showroom-live.com/r/kawaiilab_karaoke",
       "urls": [
-        "https://morestar.asobisystem.com/live_information/detail/48349",
+        "https://www.showroom-live.com/r/kawaiilab_karaoke",
         "https://www.showroom-live.com/event/kawaiilab_karaoke"
       ],
       "sourceType": "official-schedule",
@@ -1877,7 +1877,8 @@
       "sourceCandidates": [
         "official"
       ],
-      "startTime": "21:00"
+      "startTime": "21:00",
+      "officialScheduleUrl": "https://morestar.asobisystem.com/live_information/detail/48349"
     },
     {
       "id": "known-ssuggoi-lovez-20261210-door",
@@ -3775,53 +3776,6 @@
       ]
     },
     {
-      "id": "3757b3716e8c3d03",
-      "group": "CANDY TUNE",
-      "title": "CANDY TUNE 福山梨乃 生誕祭 2026",
-      "eventTitle": "CANDY TUNE 福山梨乃 生誕祭 2026",
-      "eventDate": "2026-12-16",
-      "eventDates": [
-        "2026-12-16"
-      ],
-      "eventCount": 1,
-      "venue": "東京都 SGCホール有明",
-      "openTime": "17:30",
-      "startTime": "19:00",
-      "schedule": [
-        {
-          "date": "2026-12-16",
-          "venue": "東京都 SGCホール有明",
-          "openTime": "17:30",
-          "startTime": "19:00"
-        }
-      ],
-      "eventScope": "kawaii-lab",
-      "sourceType": "derived",
-      "primarySource": "official",
-      "sourceChannel": "known-official-correction",
-      "ticketType": "現在受付なし",
-      "url": "https://candytune.asobisystem.com/news/detail/92279",
-      "urls": [
-        "https://candytune.asobisystem.com/news/detail/92279",
-        "https://candytune.asobisystem.com/live_information/detail/45890",
-        "https://kawaiilab.asobisystem.com/news/detail/92964",
-        "https://candytune.asobisystem.com/news/detail/95730"
-      ],
-      "applyStart": null,
-      "applyEnd": null,
-      "applicationWindowVerified": true,
-      "deadlineVerified": true,
-      "applicationWindowSource": "https://candytune.asobisystem.com/news/detail/95730",
-      "deadlineSource": "https://candytune.asobisystem.com/news/detail/95730",
-      "applicationStatus": "none",
-      "resultDate": null,
-      "paymentEnd": null,
-      "sourceCandidates": [
-        "official"
-      ],
-      "officialScheduleUrl": "https://candytune.asobisystem.com/live_information/detail/45890"
-    },
-    {
       "id": "candy-fukuyama-20261216-central-fc",
       "group": "CANDY TUNE",
       "title": "CANDY TUNE 福山梨乃 生誕祭 2026",
@@ -4617,8 +4571,9 @@
           "startTime": "18:30"
         }
       ],
-      "url": "https://sweetsteady.asobisystem.com/news/detail/96141",
+      "url": "https://sweetsteady.asobisystem.com/news/detail/99145",
       "urls": [
+        "https://sweetsteady.asobisystem.com/news/detail/99145",
         "https://sweetsteady.asobisystem.com/news/detail/96141",
         "https://sweetsteady.asobisystem.com/live_information/detail/43909"
       ],
@@ -4627,11 +4582,11 @@
       "ticketProvider": "official",
       "applicationStatus": "observed",
       "applicationDisplayMode": "notice-only",
-      "ticketNotice": "会場CDブースで予約。お見送り会は前売券をお持ちのS賞当選者のみ。S賞の引換は開演まで。",
+      "ticketNotice": "CD先行販売 13:30〜16:30。お見送り会は前売券をお持ちのS賞当選者のみ。引換は開演まで。",
       "sourceType": "official-ticket",
       "sourceChannel": "known-official-correction",
       "primarySource": "official",
-      "sourcePublishedAt": "2026-11-12",
+      "sourcePublishedAt": "2026-12-10",
       "eventScope": "kawaii-lab"
     },
     {
@@ -9847,7 +9802,35 @@
       "eventScope": "external",
       "sourceCandidates": [
         "official"
-      ]
+      ],
+      "offers": [
+        {
+          "sourceRowId": "known-agestock-first-sale-20261212",
+          "provider": "official",
+          "ticketProvider": "official",
+          "ticketType": "一次先行販売（先着・3,000円）",
+          "url": "https://2027.agestock.jp/",
+          "urls": [
+            "https://2027.agestock.jp/",
+            "https://x.com/_AGESTOCK/status/2130981031557877937"
+          ],
+          "applyStart": "2026-12-12T12:00",
+          "applyEnd": "2026-12-20T23:59",
+          "applicationStartVerified": true,
+          "applicationWindowVerified": true,
+          "applicationWindowSource": "https://x.com/_AGESTOCK/status/2130981031557877937",
+          "deadlineVerified": true,
+          "deadlineSource": "https://x.com/_AGESTOCK/status/2130981031557877937",
+          "applicationDisplayMode": "notice-only",
+          "ticketNoticeSecondaryUrl": "https://x.com/_AGESTOCK/status/2130981031557877937",
+          "sourceType": "official",
+          "primarySource": "official",
+          "ticketNotice": "12/12(土)12:00〜12/20(日)23:59。販売ページは主催者の案内をご確認ください。"
+        }
+      ],
+      "entityType": "performance",
+      "applicationDisplayMode": "offers",
+      "performanceEntityVersion": 1
     },
     {
       "id": "e91281fff4170bfa",
@@ -11822,7 +11805,7 @@
       "rowsCollapsed": 0,
       "releaseEventEntities": 0,
       "largeBenefitEntities": 1,
-      "onlineBenefitEntities": 12,
+      "onlineBenefitEntities": 13,
       "onlineSaleRowsCollapsed": 5,
       "alreadyCanonicalRows": 1,
       "internalScheduleRowsCollapsed": 0,
@@ -11904,11 +11887,11 @@
     "failures": []
   },
   "publicEventModelReport": {
-    "rawEventCount": 249,
+    "rawEventCount": 248,
     "passthroughEventCount": 53,
     "performanceEntityCount": 41,
-    "sourceOccurrenceCount": 267,
-    "mergedSourceOccurrences": 226,
+    "sourceOccurrenceCount": 266,
+    "mergedSourceOccurrences": 225,
     "offerCount": 138,
     "outOfScopeSoloEventCount": 0
   },
@@ -11930,7 +11913,7 @@
     "failures": []
   },
   "releasePreparation": {
-    "preparedAt": "2026-12-10T20:51:58+09:00",
+    "preparedAt": "2026-12-10T21:00:19+09:00",
     "normalizedSpecialEvents": 1,
     "duplicateIdsRemoved": 0,
     "duplicateOfficialFcOffersRemoved": 0,
@@ -11994,8 +11977,8 @@
       "fruitsJoyFanclubLiveAdded": 0,
       "fruitsJoyFcOfferAdded": 0,
       "kawaiilabFcFreeLiveAdded": 0,
-      "kawaiilabFcFreeLiveOffersUpdated": 1,
-      "christmasPiaPresaleOffersAdded": 8,
+      "kawaiilabFcFreeLiveOffersUpdated": 0,
+      "christmasPiaPresaleOffersAdded": 12,
       "staleChristmasRowsRemoved": 0,
       "fmAichiFixed": 0,
       "sweetFcSecondStartFixed": 0,
@@ -12062,6 +12045,8 @@
       "countdownJapan2627ResaleAdded": 0,
       "shiraishiBirthdayPpvAdded": 0,
       "fruitsChristmasOnlineAliasesConsolidated": 0,
+      "fruitsChristmasBingoDeadlinesFixed": 0,
+      "candyAgestockFirstRoundAnnounced": 0,
       "piafesOkinawaDayOneReconciled": 0,
       "shiraishiOnlineBenefitViewingAttached": 1,
       "sakuraiSecondSoloFactsEnriched": 0
@@ -12076,7 +12061,7 @@
         "rowsCollapsed": 0,
         "releaseEventEntities": 0,
         "largeBenefitEntities": 1,
-        "onlineBenefitEntities": 12,
+        "onlineBenefitEntities": 13,
         "onlineSaleRowsCollapsed": 5,
         "alreadyCanonicalRows": 1,
         "internalScheduleRowsCollapsed": 0,
@@ -12114,8 +12099,8 @@
     "redundantSpecialOffersRemoved": 0,
     "redundantSpecialOfferIds": [],
     "eventPayloadChanged": true,
-    "publicUpdatedAt": "2026-12-10T20:51:58+09:00",
-    "checkedAt": "2026-12-10T20:51:58+09:00"
+    "publicUpdatedAt": "2026-12-10T21:00:19+09:00",
+    "checkedAt": "2026-12-10T21:00:19+09:00"
   },
   "renderWarnings": [],
   "resaleDiagnostics": {
@@ -24235,7 +24220,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-10T20:52:00+09:00",
+  "updatedAt": "2026-12-10T21:00:26+09:00",
   "publicEvents": [
     {
       "id": "special-06f94c5ab6c32d1b",
@@ -24603,18 +24588,19 @@
           "sourcePublishedAt": "2026-12-10"
         }
       ],
+      "ticketType": "当日券（前方9,000円／一般4,500円・別途ドリンク代）",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "3597e17d56d7014c",
         "known-ssuggoi-lovez-20261210-door"
       ],
       "mergedPublicEventIds": [
-        "performance-external-ssuggoi-8th-2026-2026-12-10-12-15-lovez"
+        "3597e17d56d7014c",
+        "known-ssuggoi-lovez-20261210-door"
       ],
       "displayTitle": "ッスッゴイライブ -8th Anniversary SP-",
-      "performanceKey": "external|ssuggoi-8th-2026|2026-12-10|12:15|渋谷lovez",
-      "ticketType": "当日券（前方9,000円／一般4,500円・別途ドリンク代）",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|ssuggoi-8th-2026|2026-12-10|12:15|渋谷lovez"
     },
     {
       "id": "518b7ce2744925ca",
@@ -24625,9 +24611,9 @@
       "applicationStatus": "none",
       "eventDate": "2026-12-10",
       "venue": "SHOWROOM（オンライン配信）",
-      "url": "https://morestar.asobisystem.com/live_information/detail/48349",
+      "url": "https://www.showroom-live.com/r/kawaiilab_karaoke",
       "urls": [
-        "https://morestar.asobisystem.com/live_information/detail/48349",
+        "https://www.showroom-live.com/r/kawaiilab_karaoke",
         "https://www.showroom-live.com/event/kawaiilab_karaoke"
       ],
       "sourceType": "official-schedule",
@@ -24636,7 +24622,8 @@
       "sourceCandidates": [
         "official"
       ],
-      "startTime": "21:00"
+      "startTime": "21:00",
+      "officialScheduleUrl": "https://morestar.asobisystem.com/live_information/detail/48349"
     },
     {
       "id": "special-d9b3afe065e508fb",
@@ -25557,7 +25544,6 @@
       "startTime": "18:00",
       "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
       "urls": [
-        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
         "https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175",
         "https://eplus.jp/sf/detail/4639060001-P0030001P021001",
         "https://hearts-as-one.jp/",
@@ -25568,7 +25554,8 @@
         "https://fruitszipper.asobisystem.com/news/detail/92309",
         "https://fruitszipper.asobisystem.com/live_information/detail/46305",
         "https://candytune.asobisystem.com/live_information/detail/46043",
-        "https://sweetsteady.asobisystem.com/live_information/detail/47118"
+        "https://sweetsteady.asobisystem.com/live_information/detail/47118",
+        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791"
       ],
       "sourceType": "eplus",
       "primarySource": "eplus",
@@ -25705,6 +25692,9 @@
           "primarySource": "pia"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "0345c01bda9df7ef",
         "09417bdbfe1618ab",
@@ -25714,14 +25704,16 @@
         "known-disaster-relief-20270119-pia-general"
       ],
       "mergedPublicEventIds": [
-        "performance-external-disaster-relief-concert-2027-2027-01-19-18-00"
+        "0345c01bda9df7ef",
+        "09417bdbfe1618ab",
+        "8aade57487be9a36",
+        "ae436fcfc24874c2",
+        "d35905d3d5b3f017",
+        "known-disaster-relief-20270119-pia-general"
       ],
       "eventTitle": "災害支援基金コンサート",
       "displayTitle": "災害支援基金コンサート",
-      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館"
     },
     {
       "id": "performance-external-fruits-zipper-annx-yokohama-2027-2027-01-23-16-30",
@@ -25733,13 +25725,13 @@
       "startTime": "16:30",
       "url": "https://event.1242.com/events/fzannx/",
       "urls": [
-        "https://event.1242.com/events/fzannx/",
         "https://w.pia.jp/t/fruitszipper-annx/",
         "https://fruitszipper.asobisystem.com/news/detail/88520",
         "https://fruitszipper.asobisystem.com/live_information/detail/44470",
         "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46654",
         "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
-        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=36115"
+        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=36115",
+        "https://event.1242.com/events/fzannx/"
       ],
       "sourceType": "derived",
       "sourcePublishedAt": "2026-09-01",
@@ -25820,20 +25812,22 @@
           "primarySource": "pia"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "64e109f5224038c6",
         "b3a3d7d35c2e5602",
         "cf4bfd6609a0fbb5"
       ],
       "mergedPublicEventIds": [
-        "performance-external-fruits-zipper-annx-yokohama-2027-2027-01-23-16-30"
+        "64e109f5224038c6",
+        "b3a3d7d35c2e5602",
+        "cf4bfd6609a0fbb5"
       ],
       "eventTitle": "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ",
       "displayTitle": "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ",
-      "performanceKey": "external|fruits-zipper-annx-yokohama-2027|2027-01-23|16:30|横浜アリーナ",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|fruits-zipper-annx-yokohama-2027|2027-01-23|16:30|横浜アリーナ"
     },
     {
       "id": "c7140a8aebe2e266",
@@ -26027,21 +26021,22 @@
           "sourceObservedAt": "2026-12-10T20:47:11+09:00"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "0ad20fb66edd6283",
         "81bdc847c388b8aa"
       ],
       "mergedPublicEventIds": [
-        "performance-external-hbc-idolfes-winter-2027-2027-02-11-17-00-zeppsapporo"
+        "0ad20fb66edd6283",
+        "81bdc847c388b8aa"
       ],
       "displayTitle": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter in Zepp Sapporo",
       "participants": [
         "MORE STAR"
       ],
-      "performanceKey": "external|hbc-idolfes-winter-2027|2027-02-11|17:00|zeppsapporo",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|hbc-idolfes-winter-2027|2027-02-11|17:00|zeppsapporo"
     },
     {
       "id": "performance-external-uniharu-live-2027-2027-02-27-11-15",
@@ -26151,6 +26146,9 @@
           "sourceObservedAt": "2026-12-10T20:47:11+09:00"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "231c5771526f79bf",
         "4ff05ae7bdc0a7f0",
@@ -26158,16 +26156,16 @@
         "98b9c588eb2f64b1"
       ],
       "mergedPublicEventIds": [
-        "performance-external-uniharu-live-2027-2027-02-27-11-15"
+        "231c5771526f79bf",
+        "4ff05ae7bdc0a7f0",
+        "913b977ea8b5ddca",
+        "98b9c588eb2f64b1"
       ],
       "displayTitle": "ユニ春！ライブ 2027 CUTIE STREET",
       "participants": [
         "CUTIE STREET"
       ],
-      "performanceKey": "external|uniharu-live-2027|2027-02-27|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|uniharu-live-2027|2027-02-27|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場"
     },
     {
       "id": "performance-external-uniharu-live-2027-2027-02-28-11-15",
@@ -26277,6 +26275,9 @@
           "sourceObservedAt": "2026-12-10T20:47:11+09:00"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "0769a3469ffc8c25",
         "0a7541f8e16a513a",
@@ -26284,16 +26285,16 @@
         "c2f047191cafb9c0"
       ],
       "mergedPublicEventIds": [
-        "performance-external-uniharu-live-2027-2027-02-28-11-15"
+        "0769a3469ffc8c25",
+        "0a7541f8e16a513a",
+        "a3c7b38bb859d81c",
+        "c2f047191cafb9c0"
       ],
       "displayTitle": "ユニ春！ライブ 2027 CANDY TUNE",
       "participants": [
         "CANDY TUNE"
       ],
-      "performanceKey": "external|uniharu-live-2027|2027-02-28|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|uniharu-live-2027|2027-02-28|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場"
     },
     {
       "id": "0cba97d181a4392a",
@@ -26580,7 +26581,35 @@
       "eventScope": "external",
       "sourceCandidates": [
         "official"
-      ]
+      ],
+      "offers": [
+        {
+          "sourceRowId": "known-agestock-first-sale-20261212",
+          "provider": "official",
+          "ticketProvider": "official",
+          "ticketType": "一次先行販売（先着・3,000円）",
+          "url": "https://2027.agestock.jp/",
+          "urls": [
+            "https://2027.agestock.jp/",
+            "https://x.com/_AGESTOCK/status/2130981031557877937"
+          ],
+          "applyStart": "2026-12-12T12:00",
+          "applyEnd": "2026-12-20T23:59",
+          "applicationStartVerified": true,
+          "applicationWindowVerified": true,
+          "applicationWindowSource": "https://x.com/_AGESTOCK/status/2130981031557877937",
+          "deadlineVerified": true,
+          "deadlineSource": "https://x.com/_AGESTOCK/status/2130981031557877937",
+          "applicationDisplayMode": "notice-only",
+          "ticketNoticeSecondaryUrl": "https://x.com/_AGESTOCK/status/2130981031557877937",
+          "sourceType": "official",
+          "primarySource": "official",
+          "ticketNotice": "12/12(土)12:00〜12/20(日)23:59。販売ページは主催者の案内をご確認ください。"
+        }
+      ],
+      "entityType": "performance",
+      "applicationDisplayMode": "offers",
+      "performanceEntityVersion": 1
     },
     {
       "id": "e91281fff4170bfa",
@@ -26749,17 +26778,17 @@
       "organizer": "ぴあふぇす実行委員会",
       "externalEventFamily": "piafes-okinawa-2027-day-one",
       "eventEndDate": "2027-04-17",
+      "ticketType": "最速先行（抽選）",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "known-piafes-okinawa-day-one-20270417"
       ],
       "mergedPublicEventIds": [
-        "performance-external-piafes-okinawa-2027-day-one-2027-04-17-14-00-aec"
+        "known-piafes-okinawa-day-one-20270417"
       ],
       "displayTitle": "ぴあふぇす in OKINAWA 2027 ～琉球海遊祭～",
-      "performanceKey": "external|piafes-okinawa-2027-day-one|2027-04-17|14:00|aecオープンエアーシアターぎのわん",
-      "ticketType": "最速先行（抽選）",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|piafes-okinawa-2027-day-one|2027-04-17|14:00|aecオープンエアーシアターぎのわん"
     },
     {
       "id": "3253edec171d76ee",
@@ -27261,29 +27290,24 @@
         }
       ],
       "eventScope": "kawaii-lab",
-      "sourceType": "derived",
+      "sourceType": "official",
       "primarySource": "official",
       "sourceChannel": "known-official-correction",
-      "url": "https://candytune.asobisystem.com/news/detail/92279",
+      "url": "https://kawaiilab.asobisystem.com/news/detail/92964",
       "urls": [
-        "https://candytune.asobisystem.com/news/detail/92279",
-        "https://candytune.asobisystem.com/live_information/detail/45890",
         "https://kawaiilab.asobisystem.com/news/detail/92964",
-        "https://candytune.asobisystem.com/news/detail/95730",
+        "https://candytune.asobisystem.com/live_information/detail/45890",
+        "https://candytune.asobisystem.com/news/detail/92279",
         "https://t.pia.jp/pia/ticketInformation.do?eventCd=2637488&rlsCd=001",
         "https://red-hot.ne.jp/play/detail.php?pid=py28763",
         "https://t.pia.jp/pia/event/event.do?eventCd=2637488",
-        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30732"
+        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30732",
+        "https://candytune.asobisystem.com/news/detail/95730"
       ],
-      "sourceCandidates": [
-        "official"
-      ],
-      "officialScheduleUrl": "https://candytune.asobisystem.com/live_information/detail/45890",
       "entityType": "performance",
       "performanceEntityVersion": 1,
       "performanceKey": "CANDY TUNE|2026-12-16|time|19:00|sgcホール有明",
       "sourceRowIds": [
-        "3757b3716e8c3d03",
         "candy-fukuyama-20261216-central-fc",
         "candy-fukuyama-20261216-group-fc",
         "candy-fukuyama-20261216-pia-general",
@@ -31791,6 +31815,7 @@
         "https://kawaiilab.asobisystem.com/news/detail/93156",
         "https://sweetsteady.asobisystem.com/news/detail/96141",
         "https://w.pia.jp/t/sweetsteady-winter2026/",
+        "https://sweetsteady.asobisystem.com/news/detail/99145",
         "https://red-hot.ne.jp/play/detail.php?pid=py28632",
         "https://t.pia.jp/",
         "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671721"
@@ -31909,8 +31934,9 @@
         {
           "sourceRowId": "sweet-winter-tokyo-cd-lottery-20261218",
           "provider": "official",
-          "url": "https://sweetsteady.asobisystem.com/news/detail/96141",
+          "url": "https://sweetsteady.asobisystem.com/news/detail/99145",
           "urls": [
+            "https://sweetsteady.asobisystem.com/news/detail/99145",
             "https://sweetsteady.asobisystem.com/news/detail/96141",
             "https://sweetsteady.asobisystem.com/live_information/detail/43909"
           ],
@@ -31918,11 +31944,11 @@
           "ticketProvider": "official",
           "applicationStatus": "observed",
           "applicationDisplayMode": "notice-only",
-          "ticketNotice": "会場CDブースで予約。お見送り会は前売券をお持ちのS賞当選者のみ。S賞の引換は開演まで。",
+          "ticketNotice": "CD先行販売 13:30〜16:30。お見送り会は前売券をお持ちのS賞当選者のみ。引換は開演まで。",
           "sourceType": "official-ticket",
           "sourceChannel": "known-official-correction",
           "primarySource": "official",
-          "sourcePublishedAt": "2026-11-12"
+          "sourcePublishedAt": "2026-12-10"
         },
         {
           "sourceRowId": "270ce0edc4f3f535",
