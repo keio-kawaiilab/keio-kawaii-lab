@@ -7,6 +7,23 @@ import prepare_release_candidate as prep
 class PrepareReleaseCandidateTests(unittest.TestCase):
     NOW = datetime.fromisoformat("2026-08-27T19:00:00+09:00")
 
+    def test_final_external_publication_merges_restored_piafest_schedule_shadow(self):
+        from apply_known_schedule_corrections import _upsert_piafes_okinawa_day_one
+        from normalize_external_event_public_view import normalize_public_events
+        known, _ = _upsert_piafes_okinawa_day_one([], include_missing=True)
+        shadow = dict(id="restored-index", group="FRUITS ZIPPER", eventDate="2027-04-17",
+                      title="ぴあふぇす in OKINAWA 2027~琉球海遊祭~", ticketType="現在受付なし",
+                      url="https://fruitszipper.asobisystem.com/live_information/detail/48551")
+        day_two = dict(shadow, id="different-day", eventDate="2027-04-18")
+        rows, _ = normalize_public_events([shadow, *known, day_two])
+        self.assertEqual(2, len(rows))
+        event, = [r for r in rows if r["eventDate"] == "2027-04-17"]
+        self.assertEqual(["FRUITS ZIPPER", "CUTIE STREET"], event["participants"])
+        self.assertIn(shadow["url"], event["urls"])
+        self.assertEqual(1, len(event["offers"]))
+        self.assertTrue(event["offers"][0]["url"].endswith("56544"))
+        self.assertIn(day_two, rows)
+
     def test_yui_publication_upgrades_collector_generic_fc_round(self):
         now = datetime.fromisoformat("2026-12-10T19:00:00+09:00")
         show = dict(group="FRUITS ZIPPER", title="櫻井優衣 2nd ソロコンサート",

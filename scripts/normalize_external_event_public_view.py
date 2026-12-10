@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
@@ -33,6 +34,9 @@ HBC_WINTER_2027_FAMILY = "hbc-idolfes-winter-2027"
 HBC_WINTER_2027_TITLE = "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter in Zepp Sapporo"
 HBC_WINTER_2027_ARTIST = "https://morestar.asobisystem.com/live_information/detail/47090"
 HBC_WINTER_2027_LAWSON = "https://l-tike.com/order/?gLcode=11338"
+PIAFES_OKINAWA_FAMILY = "piafes-okinawa-2027-day-one"
+PIAFES_OKINAWA_DAY = "2027-04-17"
+PIAFES_OKINAWA_TITLE = "ぴあふぇす in OKINAWA 2027 ～琉球海遊祭～"
 UNIHARU_2027_FAMILY = "uniharu-live-2027"
 UNIHARU_2027_DAYS = {"2027-02-27": "CUTIE STREET", "2027-02-28": "CANDY TUNE"}
 
@@ -50,6 +54,11 @@ HIROSHIMA_2026_RE = re.compile(r"HIROSHIMA\s+CONTI[\s‐‑–—-]*NEW\s+FES\s*
 
 UNIHARU_2027_RE = re.compile(r"ユニ春[!！]?\s*ライブ\s*2027")
 FAMILY_PROVENANCE = {
+    PIAFES_OKINAWA_FAMILY: {
+        "correctionId": "external-piafes-okinawa-2027-day-one",
+        "sourceUrl": "https://www.piafes.com/okinawa/",
+        "organizer": "ぴあふぇす実行委員会",
+    },
     HBC_WINTER_2027_FAMILY: {
         "correctionId": "external-hbc-winter-2027-lawson-11338",
         "sourceUrl": "https://www.hbc.co.jp/event/idolfes/",
@@ -131,6 +140,10 @@ def _title_text(event: dict[str, Any]) -> str:
 
 def _family(event: dict[str, Any]) -> str:
     text = _title_text(event)
+    if (_day(event) == PIAFES_OKINAWA_DAY
+            and event.get("group") in {"FRUITS ZIPPER", "CUTIE STREET", "KAWAII LAB.合同"}
+            and re.search(r"ぴあふぇす\s*in\s*OKINAWA\s*2027", unicodedata.normalize("NFKC", text), re.I)):
+        return PIAFES_OKINAWA_FAMILY
     if (event.get("group") == "FRUITS ZIPPER" and _day(event) == "2027-01-23"
             and re.search(r"オールナイトニッポン[XＸ].{0,28}横浜アリーナ", text, re.I)):
         return ANNX_YOKOHAMA_2027_FAMILY
@@ -219,6 +232,8 @@ def _candidate_titles(rows: list[dict[str, Any]], family: str) -> list[str]:
 
 
 def _canonical_title(rows: list[dict[str, Any]], family: str) -> str:
+    if family == PIAFES_OKINAWA_FAMILY:
+        return PIAFES_OKINAWA_TITLE
     if family == HBC_WINTER_2027_FAMILY:
         return HBC_WINTER_2027_TITLE
     if family == ANNX_YOKOHAMA_2027_FAMILY:
@@ -353,6 +368,9 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
     opened = _text(base.get("openTime")) or next((_text(row.get("openTime")) for row in rows if _text(row.get("openTime"))), "")
     venue = _text(base.get("venue")) or next((_text(row.get("venue")) for row in rows if _text(row.get("venue"))), "")
 
+    if family == PIAFES_OKINAWA_FAMILY:
+        opened, start, venue = "13:00", "14:00", "沖縄県 AECオープンエアーシアターぎのわん"
+        participants = ["FRUITS ZIPPER", "CUTIE STREET"]
     if family == HBC_WINTER_2027_FAMILY:
         opened, start, venue = "16:15", "17:00", "北海道 Zepp Sapporo"
         participants = ["MORE STAR"]
@@ -526,7 +544,7 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
             if preferred not in urls:
                 urls.append(preferred)
                 base["urls"] = urls
-        if family in {GIFT_2026_FAMILY, SSUGGOI_2026_FAMILY, DISASTER_RELIEF_2027_FAMILY, ANNX_YOKOHAMA_2027_FAMILY}:
+        if family in {GIFT_2026_FAMILY, SSUGGOI_2026_FAMILY, DISASTER_RELIEF_2027_FAMILY, ANNX_YOKOHAMA_2027_FAMILY, PIAFES_OKINAWA_FAMILY}:
             preferred = provenance["sourceUrl"]
             if preferred not in urls:
                 urls.append(preferred)
@@ -538,7 +556,7 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
         base["eventTitle"] = title
         base["displayTitle"] = title
 
-    if family in {KAWACOLLE_FAMILY, TGC_TOYAMA_FAMILY, CHIKAPPA_2026_FAMILY, GIFT_2026_FAMILY, DISASTER_RELIEF_2027_FAMILY, HIROSHIMA_2026_FAMILY}:
+    if family in {KAWACOLLE_FAMILY, TGC_TOYAMA_FAMILY, CHIKAPPA_2026_FAMILY, GIFT_2026_FAMILY, DISASTER_RELIEF_2027_FAMILY, HIROSHIMA_2026_FAMILY, PIAFES_OKINAWA_FAMILY}:
         base["group"] = "KAWAII LAB.合同"
         base["participants"] = participants
     elif family == UNIHARU_2027_FAMILY:
