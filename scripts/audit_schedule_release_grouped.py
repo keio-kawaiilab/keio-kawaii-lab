@@ -283,6 +283,33 @@ def audit_official_fc_offer_removals(
     return errors, warnings
 
 
+def _verified_fruits_bingo_split(previous: dict, candidate: dict) -> bool:
+    """The seller publishes two cutoffs under the same merchandise ID."""
+    product = "https://sukisuki-shop.com/goods/6500000005941"
+    expected = {"2026-12-17", "2026-12-18"}
+
+    def rows(payload):
+        return [r for r in _events(payload) if r.get("group") == "FRUITS ZIPPER"
+                and (r.get("url") == product or product in (r.get("urls") or []))]
+
+    before, after = rows(previous), rows(candidate)
+    if len(before) != 1 or set(event_days(before[0])) != expected or len(after) != 2:
+        return False
+    complete = set()
+    for row in after:
+        days = set(event_days(row))
+        if len(days) != 1:
+            return False
+        day, = days
+        if (day not in expected or row.get("url") != product or row.get("startTime") != "15:00"
+                or row.get("applyStart") != "2026-12-10T20:00" or row.get("applyEnd") != day + "T16:00"
+                or row.get("applicationWindowSource") != product or row.get("deadlineSource") != product
+                or row.get("applicationWindowVerified") is not True or row.get("deadlineVerified") is not True):
+            return False
+        complete.add(day)
+    return complete == expected
+
+
 def audit_grouped(previous: dict, candidate: dict, now: datetime):
     errors, warnings, report = audit(previous, candidate, now)
     today = now.astimezone(JST).date()
@@ -298,7 +325,14 @@ def audit_grouped(previous: dict, candidate: dict, now: datetime):
     filtered_errors: list[str] = []
     downgraded: list[str] = []
     reconciled_base_messages = 0
+    fruits_bingo_split = _verified_fruits_bingo_split(previous, candidate)
     for message in errors:
+        if fruits_bingo_split and message.startswith((
+            "future performance dates disappeared for sukisuki:6500000005941:",
+            "deadline moved earlier for sukisuki:6500000005941:",
+        )):
+            downgraded.append("Verified two date-specific deadlines on the same SUKISUKI product: " + message)
+            continue
         key = message_key(message)
         if key in x_reconciled_keys and message.startswith("future performance dates disappeared"):
             reconciled_base_messages += 1

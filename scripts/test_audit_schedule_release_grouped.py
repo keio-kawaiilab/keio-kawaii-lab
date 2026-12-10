@@ -39,6 +39,23 @@ def payload(events: list[dict]) -> dict:
 
 
 class GroupedReleaseAuditTests(unittest.TestCase):
+    def test_shared_sukisuki_bingo_requires_both_exact_verified_rounds(self):
+        from apply_known_schedule_corrections import _reconcile_fruits_christmas_bingo_deadlines as fix
+        day1, day2 = "2026-12-17", "2026-12-18"
+        goods = "https://sukisuki-shop.com/goods/6500000005941"
+        row = dict(id="old", group="FRUITS ZIPPER", title="FRUITS ZIPPER クリスマス オンライン特典会",
+                   eventCategory="online-benefit", eventScope="kawaii-lab", sourceType="sukisuki", ticketType="オンライン特典会・先着販売",
+                   eventDate=day1, eventDates=[day1,day2], eventEndDate=day2,
+                   schedule=[dict(date=d,startTime="15:00") for d in (day1,day2)],
+                   url=goods, venue="オンライン（SUKISUKI）",
+                   applyStart=day1+"T16:00", applyEnd=day2+"T16:00")
+        now = datetime.fromisoformat("2026-12-10T21:00:00+09:00")
+        split, _ = fix([row])
+        self.assertEqual([], audit_grouped(payload([row]), payload(split), now)[0])
+        self.assertTrue(audit_grouped(payload([row]), payload(split[:1]), now)[0])
+        incorrect = [{**split[0], "applyEnd": day1+"T15:00"}, split[1]]
+        self.assertTrue(audit_grouped(payload([row]), payload(incorrect), now)[0])
+
     def test_unchanged_shared_announcement_dates_do_not_false_fail(self):
         rows = [
             event("5th", "2026-09-24", "MORE STAR 単独ライブ 5th STAR"),
