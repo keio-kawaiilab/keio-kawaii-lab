@@ -15,6 +15,7 @@ class PrepareReleaseCandidateTests(unittest.TestCase):
                       title="ぴあふぇす in OKINAWA 2027~琉球海遊祭~", ticketType="現在受付なし",
                       url="https://fruitszipper.asobisystem.com/live_information/detail/48551")
         day_two = dict(shadow, id="different-day", eventDate="2027-04-18")
+        shadow.update(ticketType="チケット受付", applyStart="2027-12-10T18:00", applyEnd="2027-12-21T23:59")
         rows, _ = normalize_public_events([shadow, *known, day_two])
         self.assertEqual(2, len(rows))
         event, = [r for r in rows if r["eventDate"] == "2027-04-17"]
@@ -22,6 +23,7 @@ class PrepareReleaseCandidateTests(unittest.TestCase):
         self.assertIn(shadow["url"], event["urls"])
         self.assertEqual(1, len(event["offers"]))
         self.assertTrue(event["offers"][0]["url"].endswith("56544"))
+        self.assertEqual("2026-12-21T23:59", event["offers"][0]["applyEnd"])
         self.assertIn(day_two, rows)
 
     def test_yui_publication_upgrades_collector_generic_fc_round(self):

@@ -18,6 +18,22 @@ def _verified_replacement_represented(expected, public):
     # The central FC article labels its sole deadline 応募期間, so the generic
     # parser emits an unbounded FC presale. The verified replacement is a
     # different label for the exact article's viewing lottery, not a second sale.
+    piafest_artist = "https://fruitszipper.asobisystem.com/live_information/detail/48551"
+    piafest_lottery = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=56544"
+    if (expected.get("url") == piafest_artist and expected.get("group") == "FRUITS ZIPPER"
+            and expected.get("eventDate") == "2027-04-17" and expected.get("ticketType") == "チケット受付"
+            and expected.get("applyStart") == "2027-12-10T18:00"
+            and expected.get("applyEnd") == "2027-12-21T23:59"):
+        return any(
+            entity.get("eventDate") == expected["eventDate"] and entity.get("startTime") == "14:00"
+            and expected["group"] in (entity.get("participants") or [])
+            and piafest_artist in [entity.get("url"), *(entity.get("urls") or [])]
+            and offer.get("url") == piafest_lottery and offer.get("applicationWindowVerified") is True
+            and offer.get("deadlineSource") == piafest_lottery and offer.get("deadlineVerified") is True
+            and offer.get("applyStart") == "2026-12-10T18:00" and offer.get("applyEnd") == "2026-12-21T23:59"
+            for entity in public for offer in (entity.get("offers") or [])
+        )
+
     audience_source = "https://kawaiilab.asobisystem.com/news/detail/98556"
     if (expected.get("url") == audience_source
             and expected.get("group") == "KAWAII LAB.合同"
@@ -114,6 +130,17 @@ def _same_ticket_kind(expected, offer, entity):
             and offer.get("ticketType") in fc_aliases
             and "/news/detail/" in expected_url
             and expected_url in source_urls):
+        return True
+
+    # The exact same official article supplies the eligibility and signed-in
+    # application destination. The caller still compares date and full window.
+    if (expected_url == "https://fruitszipper.asobisystem.com/news/detail/98611"
+            and expected.get("group") == "FRUITS ZIPPER" and expected.get("eventDate") == "2027-02-04"
+            and expected.get("ticketType") in {"FC先行", "FRUITS ZIPPER FC先行"}
+            and offer.get("ticketType") == "FRUITS ZIPPER 年会費コース会員先行（同行者も年会費コース）"
+            and offer.get("url") == "https://fruitszipper.asobisystem.com/feature/ea34d6e27308eecd081c73e9e195b698?_normalbrowse_=1"
+            and offer.get("applicationWindowSource") == offer.get("deadlineSource") == expected_url
+            and offer.get("applicationWindowVerified") is True and offer.get("deadlineVerified") is True):
         return True
 
     # An already-collected CANDY 4th anniversary observation can carry the

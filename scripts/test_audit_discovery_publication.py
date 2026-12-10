@@ -6,6 +6,32 @@ from audit_discovery_publication import _verified_replacement_represented, audit
 
 
 class DiscoveryPublicationTest(unittest.TestCase):
+    def test_yui_annual_refinement_requires_exact_application_and_article(self):
+        from audit_discovery_publication import _same_ticket_kind
+        news = "https://fruitszipper.asobisystem.com/news/detail/98611"
+        observation = dict(url=news, group="FRUITS ZIPPER", eventDate="2027-02-04", ticketType="FC先行")
+        public = dict(ticketType="FRUITS ZIPPER 年会費コース会員先行（同行者も年会費コース）",
+                      url="https://fruitszipper.asobisystem.com/feature/ea34d6e27308eecd081c73e9e195b698?_normalbrowse_=1",
+                      applicationWindowSource=news, deadlineSource=news,
+                      applicationWindowVerified=True, deadlineVerified=True)
+        self.assertTrue(_same_ticket_kind(observation, public, {}))
+        for edits in (dict(url=news), dict(deadlineVerified=False), dict(deadlineSource="https://example.com")):
+            self.assertFalse(_same_ticket_kind(observation, {**public, **edits}, {}))
+
+    def test_piafest_inferred_year_requires_verified_seller_and_same_artist_provenance(self):
+        from audit_discovery_publication import _verified_replacement_represented as represented
+        artist = "https://fruitszipper.asobisystem.com/live_information/detail/48551"
+        pia = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=56544"
+        e = dict(url=artist, group="FRUITS ZIPPER", eventDate="2027-04-17", ticketType="チケット受付",
+                 applyStart="2027-12-10T18:00", applyEnd="2027-12-21T23:59")
+        offer = dict(url=pia, deadlineSource=pia, deadlineVerified=True, applicationWindowVerified=True,
+                     applyStart="2026-12-10T18:00", applyEnd="2026-12-21T23:59")
+        event = dict(eventDate=e["eventDate"], startTime="14:00", participants=["FRUITS ZIPPER", "CUTIE STREET"],
+                     urls=[artist], offers=[offer])
+        self.assertTrue(represented(e, [event]))
+        self.assertFalse(represented(e, [{**event, "urls": []}]))
+        self.assertFalse(represented(e, [{**event, "offers": [{**offer, "applyEnd": "2026-12-22T23:59"}]}]))
+
     def test_music_station_audience_alias_requires_the_same_verified_article_and_deadline(self):
         article = "https://kawaiilab.asobisystem.com/news/detail/98556"
         expected = dict(group="KAWAII LAB.合同", eventDate="2026-12-25", startTime="16:30",

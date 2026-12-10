@@ -36,6 +36,8 @@ HBC_WINTER_2027_ARTIST = "https://morestar.asobisystem.com/live_information/deta
 HBC_WINTER_2027_LAWSON = "https://l-tike.com/order/?gLcode=11338"
 PIAFES_OKINAWA_FAMILY = "piafes-okinawa-2027-day-one"
 PIAFES_OKINAWA_DAY = "2027-04-17"
+PIAFES_OKINAWA_ARTIST = "https://fruitszipper.asobisystem.com/live_information/detail/48551"
+PIAFES_OKINAWA_PIA = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=56544"
 PIAFES_OKINAWA_TITLE = "ぴあふぇす in OKINAWA 2027 ～琉球海遊祭～"
 UNIHARU_2027_FAMILY = "uniharu-live-2027"
 UNIHARU_2027_DAYS = {"2027-02-27": "CUTIE STREET", "2027-02-28": "CANDY TUNE"}
@@ -297,10 +299,30 @@ def _hiroshima_second_day_url(value: Any) -> bool:
     return "l-tike.com/order/" in url and re.search(r"[?&]gScheduleNo=2(?:&|$)", url) is not None
 
 
+def _piafest_year_inferred_shadow(offer: dict[str, Any]) -> bool:
+    return (
+        offer.get("url") == PIAFES_OKINAWA_ARTIST
+        and offer.get("ticketType") == "チケット受付"
+        and offer.get("applyStart") == "2027-12-10T18:00"
+        and offer.get("applyEnd") == "2027-12-21T23:59"
+    )
+
+
+def _piafest_has_verified_replacement(rows: list[dict[str, Any]]) -> bool:
+    return any(
+        offer.get("url") == PIAFES_OKINAWA_PIA
+        and offer.get("applyStart") == "2026-12-10T18:00"
+        and offer.get("applyEnd") == "2026-12-21T23:59"
+        and offer.get("applicationWindowVerified") is True
+        for row in rows for offer in [row, *(row.get("offers") or [])] if isinstance(offer, dict)
+    )
+
+
 def _merged_offers(rows: list[dict[str, Any]], family: str) -> list[dict[str, Any]]:
     def wrong_hiroshima_day(offer: dict[str, Any]) -> bool:
         return family == HIROSHIMA_2026_FAMILY and _hiroshima_second_day_url(offer.get("url"))
 
+    verified_piafest = family == PIAFES_OKINAWA_FAMILY and _piafest_has_verified_replacement(rows)
     merged: dict[tuple[str, ...], dict[str, Any]] = {}
     order: list[tuple[str, ...]] = []
     for row in rows:
@@ -310,7 +332,7 @@ def _merged_offers(rows: list[dict[str, Any]], family: str) -> list[dict[str, An
             if generated is not None:
                 offers.append(generated)
         for offer in offers:
-            if wrong_hiroshima_day(offer):
+            if wrong_hiroshima_day(offer) or (verified_piafest and _piafest_year_inferred_shadow(offer)):
                 continue
             marker = _offer_marker(offer)
             if marker not in merged:
@@ -577,9 +599,14 @@ def _merge_family_rows(rows: list[dict[str, Any]], family: str) -> dict[str, Any
 def _mark_raw_external(events: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
     result: list[dict[str, Any]] = []
     changed = 0
+    verified_piafest = _piafest_has_verified_replacement([r for r in events if _family(r) == PIAFES_OKINAWA_FAMILY])
     for event in events:
         row = deepcopy(event)
         family = _family(row)
+        if family == PIAFES_OKINAWA_FAMILY and verified_piafest and _piafest_year_inferred_shadow(row):
+            for field in TOP_LEVEL_TICKET_FIELDS:
+                row.pop(field, None)
+            row.update(ticketType="現在受付なし", applicationDisplayMode="schedule-only", applicationStatus="none")
         if family:
             provenance = FAMILY_PROVENANCE[family]
             if row.get("eventScope") != "external":
