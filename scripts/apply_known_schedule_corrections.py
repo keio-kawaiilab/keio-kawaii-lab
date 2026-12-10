@@ -5346,10 +5346,74 @@ def apply_known_corrections(
     out, fruit_christmas_aliases = _merge_fruits_christmas_online_schedule_aliases(out)
     report["fruitsChristmasOnlineAliasesConsolidated"] = fruit_christmas_aliases
 
+    out, report["piafesOkinawaDayOneReconciled"] = _upsert_piafes_okinawa_day_one(
+        out, include_missing=include_missing_verified
+    )
+
     out, removed, removed_ids = _dedupe_ticket_rows(out)
     report["semanticTicketDuplicatesRemoved"] = removed
     report["semanticTicketDuplicateIds"] = removed_ids
     return out, report
+
+
+def _upsert_piafes_okinawa_day_one(events: list[dict], *, include_missing: bool) -> tuple[list[dict], int]:
+    """Only the April 17 lineup contains the two target acts."""
+    day = "2027-04-17"
+    ident = "known-piafes-okinawa-day-one-20270417"
+    homepage = "https://www.piafes.com/okinawa/"
+    release = "https://prtimes.jp/main/html/rd/p/000004556.000011710.html"
+    lottery = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=56544"
+    bundle = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672866"
+    title = "ぴあふぇす in OKINAWA 2027 ～琉球海遊祭～"
+    venue = "沖縄県 AECオープンエアーシアターぎのわん"
+    begin, end = "2026-12-10T18:00", "2026-12-21T23:59"
+
+    def is_same(row):
+        name = unicodedata.normalize("NFKC", str(row.get("eventTitle") or row.get("title") or "")).lower()
+        return _day(row) == day and "ぴあふぇす" in name and "okinawa" in name
+
+    scoped = [r for r in events if is_same(r)]
+    old = [r for r in scoped if (
+        r.get("id") == ident or r.get("url") == lottery or (
+            not r.get("applyStart") and not r.get("applyEnd") and not r.get("offers")
+            and r.get("group") in {"FRUITS ZIPPER", "CUTIE STREET", "KAWAII LAB.合同"}
+        )
+    ) and not any(d != day for d in r.get("eventDates") or [])]
+    if not old and not include_missing:
+        return events, 0
+    status = next((o["applicationStatus"] for r in old for o in [r, *(r.get("offers") or [])]
+                   if isinstance(o, dict) and lottery in _urls(o)
+                   and o.get("applicationStatus") in {"sold_out", "ended", "closed"}), None)
+    other_offers = []
+    for original in old:
+        for item in original.get("offers") or []:
+            if (isinstance(item, dict) and item.get("sourceRowId") != ident + "-pia-56544"
+                    and item.get("url") != lottery and item not in other_offers):
+                other_offers.append(item)
+    offer = {
+        "sourceRowId": ident + "-pia-56544", "provider": "pia", "ticketProvider": "pia",
+        "ticketType": "最速先行（抽選）", "url": lottery, "urls": [lottery, bundle, homepage],
+        "sourceType": "pia", "primarySource": "pia", "sourceChannel": "known-official-correction",
+        "sourcePublishedAt": "2026-12-10", "applyStart": begin, "applyEnd": end,
+        "resultDate": "2026-12-23T18:00", "resultDateSource": lottery,
+        "applicationStartVerified": True, "applicationWindowVerified": True, "applicationWindowSource": lottery,
+        "deadlineVerified": True, "deadlineSource": lottery,
+        **({"applicationStatus": status} if status else {}),
+    }
+    row = {
+        "id": ident, "group": "KAWAII LAB.合同", "participants": ["FRUITS ZIPPER", "CUTIE STREET"],
+        "title": title, "eventTitle": title, "eventDate": day, "eventDates": [day], "eventCount": 1,
+        "venue": venue, "openTime": "13:00", "startTime": "14:00",
+        "schedule": [{"date": day, "venue": venue, "openTime": "13:00", "startTime": "14:00"}],
+        "eventScope": "external", "eventScopeSourceUrl": homepage,
+        "sourceType": "official-schedule", "primarySource": "official", "sourceChannel": "known-official-correction",
+        "sourcePublishedAt": "2026-12-10", "ticketType": "現在受付なし",
+        "url": homepage, "urls": [homepage, release], "entityType": "performance",
+        "performanceEntityVersion": 1, "applicationDisplayMode": "offers", "offers": [offer, *other_offers],
+    }
+    if old == [row]:
+        return events, 0
+    return [r for r in events if r not in old] + [row], 1
 
 
 def _enrich_sakurai_solo_time_and_notice(events: list[dict]) -> int:

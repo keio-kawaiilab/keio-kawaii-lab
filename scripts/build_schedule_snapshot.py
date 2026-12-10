@@ -4,7 +4,7 @@ from __future__ import annotations
 import html
 import json
 import re
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -466,7 +466,10 @@ def build_card(event: dict, now=None) -> str:
     if offer_rows:
         parts.append(offer_options_html(offer_rows))
     if url:
-        label = "チケットぴあを確認 →" if pia else ("SUKISUKIを確認 →" if "sukisuki-shop.com" in url else "情報源を確認 →")
+        source_host = (urlsplit(url).hostname or "").lower()
+        label = ("チケットぴあを確認 →" if source_host == "pia.jp" or source_host.endswith(".pia.jp")
+                 else "SUKISUKIを確認 →" if source_host == "sukisuki-shop.com" or source_host.endswith(".sukisuki-shop.com")
+                 else "情報源を確認 →")
         parts.append(f'<a class="src" href="{esc(url)}" target="_blank" rel="noopener">{label}</a>')
     parts.append('</article>')
     return "".join(parts)

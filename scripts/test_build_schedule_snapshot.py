@@ -26,6 +26,15 @@ class ScheduleSnapshotTests(unittest.TestCase):
         self.assertIn(".card.benefit-card{background-image:radial-gradient", design)
 
 
+    def test_source_label_tracks_actual_link_not_historical_ticket_provider(self):
+        url = "https://www.mellow-fan.com/ppv/example"
+        now = datetime.fromisoformat("2026-12-10T19:00:00+09:00")
+        row = dict(group="CUTIE STREET", title="配信", eventDate="2026-12-21",
+                   primarySource="pia", url=url, urls=[url, "https://t.pia.jp/example"])
+        markup = b.build_card(row, now=now)
+        self.assertIn('href="' + url + '"', markup)
+        self.assertNotIn("チケットぴあを確認", markup)
+
     def test_verified_stream_offer_link_override_is_idempotent(self):
         page = "<script>function providerUrl(e){return e.url}</script>"
         patched = b.ensure_verified_stream_offer_links(page)

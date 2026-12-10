@@ -646,6 +646,28 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual("2026-12-21T23:59", later["applyEnd"])
         self.assertEqual(0, enrich([solo, first, later]))
 
+    def test_okinawa_piafest_maps_day_one_only_and_keeps_another_round(self):
+        from apply_known_schedule_corrections import _upsert_piafes_okinawa_day_one as fix
+        shadow = dict(group="FRUITS ZIPPER", eventDate="2027-04-17",
+                      title="ぴあふぇす ｉｎ ＯＫＩＮＡＷＡ ２０２７", id="shadow")
+        other_day = dict(shadow, id="day-two", eventDate="2027-04-18", group="other")
+        other_round = dict(shadow, id="next-round", applyStart="2026-12-26T12:00", url="https://example.com")
+        rows, changed = fix([shadow, other_day, other_round], include_missing=False)
+        self.assertEqual(1, changed)
+        self.assertEqual([other_day, other_round], rows[:2])
+        joint = rows[-1]
+        self.assertEqual(["FRUITS ZIPPER", "CUTIE STREET"], joint["participants"])
+        self.assertEqual(["2027-04-17"], joint["eventDates"])
+        self.assertEqual("external", joint["eventScope"])
+        self.assertNotIn("applyEnd", joint)
+        offer, = joint["offers"]
+        self.assertEqual(("2026-12-10T18:00", "2026-12-21T23:59", "2026-12-23T18:00"),
+                         (offer["applyStart"], offer["applyEnd"], offer["resultDate"]))
+        self.assertEqual((rows, 0), fix(rows, include_missing=True))
+        next_offer = dict(url="https://example.com", applyStart="2026-12-26T12:00")
+        joint["offers"].append(next_offer)
+        self.assertEqual((rows, 0), fix(rows, include_missing=True))
+
     def test_sweet_tokyo_cd_lottery_is_an_onsite_notice_not_a_merch_sale(self):
         from apply_known_schedule_corrections import _add_sweet_tokyo_cd_lottery as enrich
         tokyo = dict(id="tokyo", group="SWEET STEADY", eventDate="2026-12-18",

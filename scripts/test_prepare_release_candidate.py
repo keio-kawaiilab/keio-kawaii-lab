@@ -7,6 +7,25 @@ import prepare_release_candidate as prep
 class PrepareReleaseCandidateTests(unittest.TestCase):
     NOW = datetime.fromisoformat("2026-08-27T19:00:00+09:00")
 
+    def test_yui_publication_upgrades_collector_generic_fc_round(self):
+        now = datetime.fromisoformat("2026-12-10T19:00:00+09:00")
+        show = dict(group="FRUITS ZIPPER", title="櫻井優衣 2nd ソロコンサート",
+                    eventDate="2027-02-04", venue="東京国際フォーラム", eventScope="external")
+        news = "https://fruitszipper.asobisystem.com/news/detail/98611"
+        rows = [dict(show, id="official-schedule", sourceType="official-schedule",
+                     url="https://fruitszipper.asobisystem.com/live_information/detail/48487"),
+                dict(show, id="official-fc", sourceType="official", ticketType="FC先行", url=news,
+                     applyStart="2026-12-10T18:00", applyEnd="2026-12-14T23:59")]
+        candidate = {"events": rows}
+        for _ in range(2):
+            candidate, _ = prep.prepare(candidate, candidate, now)
+            offers = [o for e in candidate["events"] for o in [e, *(e.get("offers") or [])]
+                      if o.get("applyStart") == "2026-12-10T18:00"]
+            offer, = offers
+            self.assertEqual(news, offer["deadlineSource"])
+            self.assertIn("同行者も年会費コース", offer["ticketType"])
+            self.assertIn("/feature/ea34", offer["url"])
+
     def test_online_viewing_link_survives_two_publish_preparations(self):
         now = datetime.fromisoformat("2026-12-10T15:10:00+09:00")
         day = "2026-12-10"

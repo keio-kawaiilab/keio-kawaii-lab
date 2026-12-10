@@ -10,7 +10,9 @@ from pathlib import Path
 import dedupe_official_x_series as official_x_dedupe
 import dedupe_verified_free_live as verified_free_live
 import sanitize_live_events as sanitizer
-from apply_known_schedule_corrections import _attach_shiraishi_online_benefit_viewing, apply_known_corrections
+from apply_known_schedule_corrections import (
+    _attach_shiraishi_online_benefit_viewing, _enrich_sakurai_solo_time_and_notice, apply_known_corrections,
+)
 from expand_special_event_entities import expand_payload
 from enforce_physical_event_invariant import enforce_payload
 from normalize_special_event_entities import venue_key
@@ -803,6 +805,9 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
     known_correction_report["shiraishiOnlineBenefitViewingAttached"] = (
         _attach_shiraishi_online_benefit_viewing(out["events"])
     )
+
+    # All publishers cross this boundary, including article-only refreshes.
+    known_correction_report["sakuraiSecondSoloFactsEnriched"] = _enrich_sakurai_solo_time_and_notice(out["events"])
 
     checked_at = now.astimezone(JST).isoformat(timespec="seconds")
     out["checkedAt"] = checked_at
