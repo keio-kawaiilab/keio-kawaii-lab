@@ -3249,5 +3249,37 @@ class December4VerifiedOffersTest(unittest.TestCase):
 
 
 
+
+class SsuggoiLovezDayTicketTest(unittest.TestCase):
+    def test_door_notice_does_not_reopen_advance_sale(self):
+        from apply_known_schedule_corrections import _add_ssuggoi_lovez_day_ticket as add
+        from normalize_external_event_public_view import normalize_public_events
+
+        anchor = dict(id="lovez", group="MORE STAR", eventDate="2026-12-10",
+                      venue="東京都 渋谷LOVEZ", startTime="12:15",
+                      title="ッスッゴイライブ -8th Anniversary SP-",
+                      url="https://morestar.asobisystem.com/live_information/detail/47350",
+                      ticketType="現在受付なし", applicationDisplayMode="schedule-only")
+        advance = dict(anchor, id="advance", ticketType="一般販売", ticketProvider="ticketdive",
+                       url="https://ticketdive.com/event/1210_ssuggoi_8th_lovez",
+                       applyStart="2026-11-09T21:00", applyEnd="2026-12-09T23:59",
+                       applicationDisplayMode="offers")
+        self.assertEqual(add([advance]), ([advance], 0))
+        corrected, count = add([anchor, advance])
+        self.assertEqual(count, 1)
+        self.assertEqual(add(corrected), (corrected, 0))
+        public, _ = normalize_public_events(build_public_events(corrected)[0])
+        self.assertEqual(len(public), 1)
+        self.assertEqual(public[0]["performanceTime"], "18:10")
+        self.assertEqual(len(public[0]["offers"]), 2)
+        presale = next(o for o in public[0]["offers"] if o.get("provider") == "ticketdive")
+        self.assertEqual(presale["applyEnd"], "2026-12-09T23:59")
+        notice = next(o for o in public[0]["offers"] if o.get("provider") == "official")
+        self.assertEqual(notice["applicationDisplayMode"], "notice-only")
+        self.assertTrue(notice["url"].endswith("2130804999240454318"))
+        self.assertNotIn("applyStart", notice)
+        self.assertNotIn("applyEnd", notice)
+
+
 if __name__ == "__main__":
     unittest.main()

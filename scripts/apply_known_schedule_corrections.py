@@ -5375,6 +5375,38 @@ def _enrich_sakurai_solo_time_and_notice(events: list[dict]) -> int:
         changed += int(row != before)
     return changed
 
+def _add_ssuggoi_lovez_day_ticket(events: list[dict]) -> tuple[list[dict], int]:
+    """A confirmed day-ticket notice is not a reopened TicketDive sale."""
+    day = "2026-12-10"
+    ident = "known-ssuggoi-lovez-20261210-door"
+    schedule = "https://morestar.asobisystem.com/live_information/detail/47350"
+    organizer = "https://x.com/ssuggoi_live/status/2130804999240454318"
+    artist = "https://x.com/MORE_STAR_/status/2130844959158772179"
+    same_day = [r for r in events if r.get("group") == "MORE STAR" and _day(r) == day]
+    if not any(schedule in _urls(r) and r.get("id") != ident for r in same_day):
+        return events, 0
+    old = [r for r in same_day if r.get("id") == ident]
+    if any(r.get("applicationStatus") in {"sold_out", "ended", "closed"} for r in old):
+        return events, 0
+    title = "ッスッゴイライブ -8th Anniversary SP-"
+    venue = "東京都 渋谷LOVEZ"
+    row = {
+        "id": ident, "group": "MORE STAR", "title": title, "eventTitle": title,
+        "eventDate": day, "venue": venue, "openTime": "11:15", "startTime": "12:15",
+        "schedule": [{"date": day, "venue": venue, "openTime": "11:15", "startTime": "12:15"}],
+        "url": organizer, "urls": [organizer, artist], "officialScheduleUrl": schedule,
+        "ticketType": "当日券（前方9,000円／一般4,500円・別途ドリンク代）",
+        "ticketProvider": "official", "applicationStatus": "observed",
+        "applicationDisplayMode": "notice-only", "ticketNoticeSecondaryUrl": artist,
+        "ticketNotice": "販売時刻・残数は公式案内を確認。前売のオンライン受付は終了。",
+        "sourceType": "official-ticket", "sourceChannel": "known-official-correction",
+        "primarySource": "official", "sourcePublishedAt": day, "eventScope": "external",
+    }
+    if old == [row]:
+        return events, 0
+    return [r for r in events if r not in old] + [row], 1
+
+
 def _reconcile_cutie_december_makeup_streams(events: list[dict]) -> tuple[list[dict], int]:
     """The Dec 10 notice covers two distinct makeup streams, not a new sale."""
     date = "2026-12-10"
@@ -5421,6 +5453,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     events, report = apply_known_corrections(
         out.get("events") or [], include_missing_verified=True
     )
+    events, report["ssuggoiLovezDayTicketAdded"] = _add_ssuggoi_lovez_day_ticket(events)
     events, report["cutieDecemberMakeupStreamsReconciled"] = _reconcile_cutie_december_makeup_streams(events)
     events, report["december9PiaAdmissionsUpserted"] = _upsert_december9_pia_admissions(events)
     report["sakuraiSecondSoloFactsEnriched"] = _enrich_sakurai_solo_time_and_notice(events)
