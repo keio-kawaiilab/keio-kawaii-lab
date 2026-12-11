@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-11T14:02:08.867392+09:00",
-  "candidateUpdatedAt": "2026-12-11T14:02:08+09:00",
-  "previousEventCount": 239,
-  "candidateEventCount": 251,
-  "protectedPreviousCount": 213,
+  "generatedAt": "2026-12-11T14:59:20.059987+09:00",
+  "candidateUpdatedAt": "2026-12-11T14:59:19+09:00",
+  "previousEventCount": 251,
+  "candidateEventCount": 250,
+  "protectedPreviousCount": 217,
   "errorCount": 0,
   "warningCount": 32,
   "errors": [],
@@ -42,7 +42,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）"
   ],
-  "candidateSha256": "b6196904042a2735c6404d46f11f10423b94b0afc1c390ec389335454eb30649",
+  "candidateSha256": "58ecba95b091ab5d7cc22517352786f1de52ad89c618fb38ee42ae961ca7e76f",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44993",
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
@@ -88,7 +88,6 @@
     "url:https://fruitszipper.asobisystem.com/news/detail/98611",
     "url:https://hearts-as-one.jp/",
     "url:https://kawaiilab.asobisystem.com/news/detail/84218",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/92964",
     "url:https://kawaiilab.asobisystem.com/news/detail/95985",
@@ -193,7 +192,6 @@
     "url:https://fruitszipper.asobisystem.com/news/detail/93365",
     "url:https://fruitszipper.asobisystem.com/news/detail/98611",
     "url:https://kawaiilab.asobisystem.com/news/detail/84218",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/92964",
     "url:https://kawaiilab.asobisystem.com/news/detail/95985",
@@ -244,7 +242,7 @@
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770",
     "url:https://x.com/MORE_STAR_/status/2130618474296922423"
   ],
-  "reconciledBaseDateMessageCount": 2,
+  "reconciledBaseDateMessageCount": 0,
   "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 29,
   "legacyProtectedErrors": [
@@ -439,7 +437,7 @@
       "restoredPreviousRows": 1
     },
     {
-      "error": "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-09T20:00 (manual review required)",
+      "error": "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-02T23:59 (manual review required)",
       "action": "restored previous rows for id:5431c52d5ce324c1",
       "restoredPreviousRows": 1
     },
@@ -451,6 +449,11 @@
     {
       "error": "deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
       "action": "restored previous rows for id:known-christmas-session-20261213-pia-general",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "deadline moved earlier for id:9a9c4a6d3261647d: 2026-12-13T23:59 -> 2026-12-07T18:00 (manual review required)",
+      "action": "restored previous rows for id:9a9c4a6d3261647d",
       "restoredPreviousRows": 1
     },
     {
@@ -740,11 +743,6 @@
     },
     {
       "error": "protected future/active official FC offer disappeared: MORE STAR / 2026.11.25 2026年12月22日（火）「MORE STAR 単独ライブ 8th STAR 〜きらきらクリスマス会☆〜」開催決定！FC先行受付開始！ / FC先行",
-      "action": "last-chance restored implicated previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: CUTIE STREET / 2026.11.20 2027年1月29日(金) 「CUTIE STREET 桜庭遥花 生誕祭 2027」開催決定！CUTIE STREET OFFICIAL FANCLUB会員先行開始！ / FC先行",
       "action": "last-chance restored implicated previous row",
       "restoredPreviousRows": 1
     },
