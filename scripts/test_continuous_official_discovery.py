@@ -11,6 +11,43 @@ from resolve_source_priority import resolve
 
 
 class ContinuousDiscoveryTests(unittest.TestCase):
+    def test_central_release_itinerary_uses_exclusive_per_date_lineups_without_sales(self):
+        candidate = discovery.parser.Candidate("KAWAII LAB. FC", "5EVER KAWAII", discovery.FIVEVER_RELEASE_ARTICLE)
+        response = unittest.mock.Mock()
+        response.text = """<div class="section--detail"><h1>TEAM KAWAII LAB. 1stシングル『5EVER KAWAII♡』発売決定</h1>
+        <p>2026.12.11</p><p>発売日：2027年4月7日（水）<br>CD予約はこちら：<a href="https://lnk.to/KWL_5EVERKAWAII_CD">CD予約</a></p>
+        <p>＜リリースイベント＞<br>
+        ・1月16日(土)【神奈川県】アリオ橋本 1F 屋外イベント広場<br>SWEET STEADY／MORE STAR リリースイベント<br>
+        ・1月17日(日)【埼玉県】イオンレイクタウンkaze 1F光の広場<br>SWEET STEADY リリースイベント<br>
+        ・1月24日(日)【東京都】ベルサール渋谷ガーデン<br>SWEET STEADY／MORE STAR 大特典会<br>
+        ・2月7日(日)【千葉県】幕張メッセ11ホール<br>FRUITS ZIPPER／CANDY TUNE 大特典会<br>
+        ・2月23日(火・祝)【東京都】ベルサール渋谷ガーデンB1F<br>SWEET STEADY／CUTIE STREET 大特典会<br>
+        ※詳細は後日発表します。</p>
+        <p>【予約者優先 先着オリジナル特典】<br>
+        ・2月10日(水)【北海道】対象外<br>MORE STAR リリースイベント</p></div>"""
+        with patch.object(discovery.requests.Session, "get", return_value=response):
+            rows, review, status = discovery.read_candidate(candidate, {"events": []}, {})
+        self.assertEqual(("schedule-only", None), (status, review))
+        self.assertEqual(
+            [("2027-01-16", ["SWEET STEADY", "MORE STAR"], "release-event"),
+             ("2027-01-17", ["SWEET STEADY"], "release-event"),
+             ("2027-01-24", ["SWEET STEADY", "MORE STAR"], "large-benefit"),
+             ("2027-02-07", ["FRUITS ZIPPER", "CANDY TUNE"], "large-benefit"),
+             ("2027-02-23", ["SWEET STEADY", "CUTIE STREET"], "large-benefit")],
+            [(r["eventDate"], r["participants"], r["eventCategory"]) for r in rows],
+        )
+        for row in rows:
+            self.assertEqual([candidate.url], row["urls"])
+            self.assertNotIn("applyStart", row)
+            self.assertNotIn("applyEnd", row)
+            self.assertNotIn("startTime", row)
+        from normalize_special_event_entities import normalize_events
+        entities, _ = normalize_events(rows)
+        self.assertEqual(5, len(entities))
+        joint_release = next(event for event in entities if event["eventDate"] == "2027-01-16")
+        self.assertIn("リリースイベント", joint_release["displayTitle"])
+        self.assertEqual([], joint_release["offers"])
+
     def test_fanplus_quoted_two_day_annual_fc_reception(self):
         candidate = discovery.parser.Candidate(
             "CANDY TUNE", "CANDY TUNE 4th ANNIVERSARY LIVE 2027",

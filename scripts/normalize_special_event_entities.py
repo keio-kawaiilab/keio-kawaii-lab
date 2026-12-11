@@ -695,7 +695,8 @@ def make_entity(items: list[dict]) -> dict:
     if len(participants) > 1:
         entity["group"] = "KAWAII LAB.合同"
         entity["participants"] = participants
-        entity["displayTitle"] = f"{'／'.join(participants)} 大特典会"
+        if entity["eventCategory"] == "large-benefit":
+            entity["displayTitle"] = f"{'／'.join(participants)} 大特典会"
     entity["schedule"] = schedule
     entity["eventCount"] = len(schedule)
     if dates:

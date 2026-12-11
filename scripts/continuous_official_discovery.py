@@ -10,7 +10,7 @@ import re
 import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import date, datetime
 from types import SimpleNamespace
 from urllib.parse import urlparse
 
@@ -940,6 +940,64 @@ def confirmed_start_only_rows(candidate, title, text, existing):
     return source_rows
 
 
+FIVEVER_RELEASE_ARTICLE = "https://kawaiilab.asobisystem.com/news/detail/99378"
+
+
+def announced_release_itinerary(url, article, title):
+    """The central release itinerary has rotating per-date lineups, not ticket windows."""
+    if url != FIVEVER_RELEASE_ARTICLE or "5EVER KAWAII" not in title.upper():
+        return []
+    published = parser.article_date_from_text(article)
+    release = re.search(r"発売日[:：]\s*(20\d{2})年(\d{1,2})月(\d{1,2})日", article)
+    section = re.search(r"^<リリースイベント>\s*\n(.*?)(?=^※|^【|\Z)", article, re.M | re.S)
+    if not (published and release and section):
+        return []
+    try:
+        published_day = date.fromisoformat(published)
+        release_day = date(*map(int, release.groups()))
+    except ValueError:
+        return []
+    # Only the calendar block is authoritative for appearances. The CD
+    # reservation and the unrelated retailer novelties are not admission.
+    target = r"(?:FRUITS ZIPPER|CANDY TUNE|SWEET STEADY|CUTIE STREET|MORE STAR)"
+    entry = re.compile(
+        r"^・\s*(\d{1,2})月(\d{1,2})日\s*\(([月火水木金土日])[^)]*\)\s*"
+        r"【([^】]+)】\s*([^\n]+)\n\s*"
+        rf"({target}(?:\s*/\s*{target})*)\s+(大特典会|リリースイベント)\s*$",
+        re.M,
+    )
+    rows = []
+    for match in entry.finditer(section[1]):
+        month, day, weekday, prefecture, hall, acts, label = match.groups()
+        possible = []
+        for year in range(published_day.year, release_day.year + 1):
+            try:
+                event_day = date(year, int(month), int(day))
+            except ValueError:
+                continue
+            if published_day <= event_day <= release_day and "月火水木金土日"[event_day.weekday()] == weekday:
+                possible.append(event_day)
+        if len(possible) != 1:
+            continue
+        day = possible[0].isoformat()
+        participants = re.split(r"\s*/\s*", acts)
+        group = participants[0] if len(participants) == 1 else "KAWAII LAB.合同"
+        venue = parser.normalize_space(f"{prefecture} {hall}")
+        name = f"{'／'.join(participants)} 『5EVER KAWAII♡』{label}"
+        rows.append({
+            "id": parser.event_id(group, url, day, venue, label),
+            "group": group, "participants": participants,
+            "title": name, "eventTitle": name, "displayTitle": name,
+            "eventCategory": "large-benefit" if label == "大特典会" else "release-event",
+            "eventDate": day, "venue": venue, "url": url, "urls": [url],
+            "ticketType": "現在受付なし", "applicationStatus": "none",
+            "applicationDisplayMode": "schedule-only", "specialDetailsStatus": "awaiting-details",
+            "sourceType": "official-special", "primarySource": "official", "sourcePublishedAt": published,
+            "eventScope": "kawaii-lab",
+        })
+    return rows
+
+
 def read_candidate(candidate, existing, headers):
     with requests.Session() as session:
         session.headers.update(headers)
@@ -966,6 +1024,12 @@ def read_candidate(candidate, existing, headers):
     # (e.g. 2026年11⽉6⽇); normalize before date/window extraction.
     title = unicodedata.normalize("NFKC", title)
     text = unicodedata.normalize("NFKC", soup.get_text("\n", strip=True))
+    if candidate.url == FIVEVER_RELEASE_ARTICLE:
+        itinerary = announced_release_itinerary(candidate.url, text, title)
+        if itinerary:
+            return itinerary, None, "schedule-only"
+        return [], {"group": candidate.group, "title": title, "url": candidate.url,
+                    "reason": "公式リリース日程欄を再確認します。購入情報は申込として扱いません。"}, "pending"
     # These verified directories contain dated sections for independent shows.
     # Parsing them as one notice has spread an old FC deadline onto unrelated
     # performances. Keep them in inventory; the source articles are collected
