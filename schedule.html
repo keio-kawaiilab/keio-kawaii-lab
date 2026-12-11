@@ -165,7 +165,82 @@ function effectiveBand(e){if(/^(sold_out|ended|closed)$/.test(e.applicationStatu
 function performanceTitleKey(e){return String(title(e)||'').toLowerCase().replace(/\s+/g,'').replace(/[!！・|｜\-–—_\[\]()（）『』「」]/g,'')}function performanceVenueKey(e,o){var v=String((o&&o.venue)||e.venue||'').toLowerCase();v=v.replace(/^(?:北海道|東京都|京都府|大阪府|.{2,3}県)\s*/,'').replace(/\s+/g,'').replace(/[!！・|｜\-–—_\[\]()（）『』「」]/g,'');return v}function performanceKey(e,o){var day=String((o&&o.date)||e.eventDate||'').slice(0,10),time=String((o&&o.startTime)||e.startTime||'').replace(/\s+/g,''),venue=performanceVenueKey(e,o),titleKey=performanceTitleKey(e),group=String(e.group||'').trim();if(fifthTour(e))return ['KAWAII-LAB-5TH-TOUR',day].join('|');if(e.eventCategory==='release-event'||e.eventCategory==='large-benefit')return [group,day,'special'].join('|');if(scopeOf(e)==='external')return ['EXTERNAL',day,time?'time':'fallback',time||'',venue,titleKey].join('|');if(day&&time)return [group,day,'time',time].join('|');return [group,day,'fallback',venue,titleKey].join('|')}function performanceKeyForEvent(e){var rows=occ(e).slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date))}),chosen=rows.filter(function(o){var x=p(o.date);return x&&x>=today})[0]||rows[0];return chosen?performanceKey(e,chosen):''}
 function performanceModels(vis){var map={},out=[];vis.forEach(function(e){occ(e).forEach(function(o){var od=p(o.date);if(od&&od<today&&!hasArchivePurchase(e))return;var k=performanceKey(e,o),m=map[k];if(!m){m=map[k]={key:k,event:e,group:e.group||'KAWAII LAB.',participants:parts(e),title:title(e),date:o.date,venue:o.venue||e.venue||'',openTime:o.openTime||e.openTime||'',startTime:o.startTime||e.startTime||'',online:online(e),kind:eventKind(e),offers:[],sources:[]};out.push(m)}else{parts(e).forEach(function(g){if(m.participants.indexOf(g)<0)m.participants.push(g)});var kawaiiParticipants=m.participants.filter(function(g){return['FRUITS ZIPPER','CANDY TUNE','SWEET STEADY','CUTIE STREET','MORE STAR'].indexOf(g)>=0});if(kawaiiParticipants.length>1)m.group='KAWAII LAB.合同';if(!playguide(e)&&!online(e)){m.event=e;m.title=title(e);m.venue=o.venue||m.venue}if(!m.openTime)m.openTime=o.openTime||e.openTime||'';if(!m.startTime)m.startTime=o.startTime||e.startTime||''}var u=providerUrl(e),band=effectiveBand(e),isOffer=family(e)!=='schedule'&&(band||e.applyStart||e.applyEnd||e.applicationDisplayMode==='notice-only');if(isOffer&&u){var ok=[providerId(e),e.ticketType||'',e.applyStart||'',e.applyEnd||'',u].join('|');if(!m.offers.some(function(x){return x.key===ok}))m.offers.push({key:ok,event:e,provider:providerId(e),label:(e.sourceGroup&&e.sourceGroup!=='KAWAII LAB.合同'?e.sourceGroup+' / ':'')+providerName(e),url:u,ticketType:e.ticketType||'受付',applyStart:e.applyStart,applyEnd:e.applyEnd,synthetic:!!(band&&band.synthetic)})}var su=officialUrl(e);if(su&&m.sources.indexOf(su)<0)m.sources.push(su)})});out.sort(function(a,b){return String(a.date).localeCompare(String(b.date))||String(a.group).localeCompare(String(b.group))||String(a.title).localeCompare(String(b.title))});return out}
 function lane(items){items.sort(function(a,b){return a.s-b.s||a.end-b.end});var ends=[];items.forEach(function(x){var n=0;while(n<ends.length&&x.s<=ends[n])n++;x.lane=n;ends[n]=x.end});return ends.length}
-function scrollPerformance(key){var c=document.querySelector('[data-performance-key="'+String(key||'').replace(/"/g,'\\"')+'"]');if(!c)return;[].slice.call(document.querySelectorAll('.card.is-target')).forEach(function(x){x.classList.remove('is-target')});c.classList.add('is-target');c.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){c.classList.remove('is-target')},2400)}
+// Keep a calendar jump anchored to its event even when async sections change card heights.
+var performanceScroll=null,performanceHighlightTimer=0;
+function findScrollCard(key){
+  var cards=document.querySelectorAll('#cards .card[data-performance-key]');
+  for(var i=0;i<cards.length;i++)if(cards[i].getAttribute('data-performance-key')===key)return cards[i];
+  return null;
+}
+function cancelPerformanceScroll(){
+  var state=performanceScroll;if(!state)return;
+  performanceScroll=null;
+  if(state.frame)cancelAnimationFrame(state.frame);
+  if(state.mutations)state.mutations.disconnect();
+  if(state.resize)state.resize.disconnect();
+  clearTimeout(state.expiry);
+  document.documentElement.style.overflowAnchor=state.oldAnchor;
+}
+function performanceDestination(card){
+  var margin=parseFloat(getComputedStyle(card).scrollMarginTop)||0;
+  var root=document.scrollingElement||document.documentElement;
+  return Math.max(0,Math.min(root.scrollHeight-root.clientHeight,window.scrollY+card.getBoundingClientRect().top-margin));
+}
+function updatePerformanceAnchor(state){
+  if(performanceScroll!==state||state.animating)return;
+  var card=findScrollCard(state.key);
+  if(!card){cancelPerformanceScroll();return}
+  if(state.card!==card){
+    state.card=card;
+    if(state.highlight)card.classList.add('is-target');
+  }
+  var destination=performanceDestination(card);
+  if(Math.abs(destination-state.destination)>1){
+    state.destination=destination;
+    if(Math.abs(window.scrollY-destination)>1)window.scrollTo({top:destination,behavior:'instant'});
+  }
+}
+function scrollPerformance(key){
+  key=String(key||'');var card=findScrollCard(key);if(!card)return;
+  cancelPerformanceScroll();
+  clearTimeout(performanceHighlightTimer);
+  [].slice.call(document.querySelectorAll('.card.is-target')).forEach(function(x){x.classList.remove('is-target')});
+  card.classList.add('is-target');
+  var state={key:key,card:card,animating:true,highlight:true,frame:0,destination:0,oldAnchor:document.documentElement.style.overflowAnchor};
+  performanceScroll=state;
+  document.documentElement.style.overflowAnchor='none';
+  var origin=window.scrollY,first=null,reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var duration=reduced?0:Math.min(550,Math.max(240,Math.abs(performanceDestination(card)-origin)*0.18));
+  function frame(now){
+    if(performanceScroll!==state)return;
+    var current=findScrollCard(key);if(!current){cancelPerformanceScroll();return}
+    if(state.card!==current){state.card=current;current.classList.add('is-target')}
+    if(first===null)first=now;
+    var t=duration?Math.min(1,(now-first)/duration):1;
+    var destination=performanceDestination(current);
+    var y=origin+(destination-origin)*(1-Math.pow(1-t,3));
+    window.scrollTo({top:y,behavior:'instant'});
+    if(t<1){state.frame=requestAnimationFrame(frame);return}
+    state.frame=0;state.animating=false;state.destination=destination;
+    if(typeof MutationObserver==='function'){
+      state.mutations=new MutationObserver(function(){updatePerformanceAnchor(state)});
+      state.mutations.observe(document.querySelector('main'),{childList:true,subtree:true,characterData:true});
+    }
+    if(typeof ResizeObserver==='function'){
+      state.resize=new ResizeObserver(function(){updatePerformanceAnchor(state)});
+      state.resize.observe(document.querySelector('main'));
+    }
+    state.expiry=setTimeout(function(){if(performanceScroll===state)cancelPerformanceScroll()},12000);
+    performanceHighlightTimer=setTimeout(function(){
+      state.highlight=false;
+      [].slice.call(document.querySelectorAll('.card.is-target')).forEach(function(x){x.classList.remove('is-target')});
+    },2400);
+  }
+  state.frame=requestAnimationFrame(frame);
+}
+['pointerdown','touchstart','wheel','keydown'].forEach(function(type){
+  window.addEventListener(type,cancelPerformanceScroll,{capture:true,passive:true});
+});
 function button(week,item,base,step,kind){var e=item.event,b=document.createElement('button'),ek=eventKind(e);b.type='button';b.className='mark '+kind+' '+gc(e)+(online(e)?' online':'')+((ek==='benefit'||ek==='release')?' special-event':'')+(scopeOf(e)==='external'?' external-mark':'');if(kind==='performance')b.textContent=eventIcon(e)+' '+(item.prefecture?item.prefecture+'｜':'')+shortTitle(e);else if(kind==='band'){var r=item.band,loc=item.location||bandLocation(e);b.setAttribute('data-band-group',String(e.group||''));b.setAttribute('data-band-provider',providerId(e));b.setAttribute('data-band-ticket-type',String(e.ticketType||''));b.setAttribute('data-band-apply-start',String(e.applyStart||''));b.setAttribute('data-band-apply-end',String(e.applyEnd||''));b.innerHTML='<strong>'+esc((loc?loc+'｜':'')+shortTitle(e))+'</strong><span>'+esc(providerName(e)+'｜'+(item.ticketDisplay||e.ticketType||'申込')+'｜'+(r.openEnded?'終了日時未発表':fmt(e.applyEnd)+'まで'))+'</span>'}else b.textContent=item.icon+' '+shortTitle(e);b.title=title(e)+'｜'+(kind==='band'?providerName(e):'イベント詳細');b.style.left='calc('+(item.s/7*100)+'% + 2px)';b.style.width='calc('+((item.end-item.s+1)/7*100)+'% - 4px)';b.style.top=(base+item.lane*step)+'px';b.onclick=function(){scrollPerformance(item.performanceKey||performanceKeyForEvent(e))};week.appendChild(b);return b}
 function render(){var cal=document.getElementById('calendar');cal.innerHTML='';var gs=d(start,-start.getDay()),ge=d(gs,34);document.getElementById('range').textContent=sd(start)+'〜'+sd(ge)+'（5週間）';document.getElementById('prev').disabled=gs<=d(initial,-initial.getDay());var vis=events.filter(function(e){return match(e,selected)&&scopeMatch(e)}),applicationBands=groupedApplicationBands(vis);for(var w=0;w<5;w++){var ws=d(gs,w*7),we=d(ws,6),week=document.createElement('div');week.className='week';for(var j=0;j<7;j++){var dt=d(ws,j),cell=document.createElement('div');cell.className='day'+(dt<start?' out':'')+(dt.getTime()===today.getTime()?' today':'');cell.textContent=dt<start?'':sd(dt);week.appendChild(cell)}var perf=[],bands=[],miles=[],perfSeen={};vis.forEach(function(e){occ(e).forEach(function(o){var dt=p(o.date);if(dt&&dt>=start&&dt>=ws&&dt<=we){var i=Math.round((dt-ws)/86400000),pk=performanceKey(e,o),ps=(playguide(e)?1:3)+(family(e)==='schedule'?2:0),oldp=perfSeen[pk];if(!oldp){var pe={event:e,s:i,end:i,score:ps,performanceKey:pk,prefecture:online(e)?'':prefecture(o.venue||e.venue||'')};perfSeen[pk]=pe;perf.push(pe)}else if(ps>oldp.score){oldp.event=e;oldp.score=ps;oldp.prefecture=online(e)?'':(prefecture(o.venue||e.venue||'')||oldp.prefecture)}}});[["resultDate","🎫"],["paymentEnd","💳"]].forEach(function(m){var dt=p(e[m[0]]);if(dt&&dt>=start&&dt>=ws&&dt<=we){var i=Math.round((dt-ws)/86400000);miles.push({event:e,s:i,end:i,icon:m[1],performanceKey:performanceKeyForEvent(e)})}})});applicationBands.forEach(function(item){var r=item.band;if(r.end>=ws&&r.start<=we){var aa=r.start<ws?ws:r.start,zz=r.end>we?we:r.end;bands.push({event:item.event,s:Math.round((aa-ws)/86400000),end:Math.round((zz-ws)/86400000),band:r,location:item.location,ticketDisplay:item.ticketDisplay,performanceKey:item.performanceKey})}});var pl=lane(perf),bl=lane(bands),ml=lane(miles),mobile=window.matchMedia&&window.matchMedia('(max-width:620px)').matches,pstep=mobile?26:29,bstep=mobile?38:44,pbase=31,bbase=pbase+pl*pstep+8,mbase=bbase+bl*bstep+8;var height=Math.max(105,mbase+ml*30+10);week.style.minHeight=height+'px';perf.forEach(function(x){button(week,x,pbase,pstep,'performance')});bands.forEach(function(x){button(week,x,bbase,bstep,'band')});miles.forEach(function(x){button(week,x,mbase,30,'milestone')});cal.appendChild(week)}renderCards(vis)}
 function startText(e){var r=effectiveBand(e),missingStart=!e.applyStart||(r&&r.synthetic);return missingStart?'日時未取得':fmt(e.applyStart)}
