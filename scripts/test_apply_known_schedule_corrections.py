@@ -1631,7 +1631,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             for event in public for o in event.get("offers", [])
             if event.get("eventDate") == "2026-12-26"
         }
-        for start, suffix, end in (("15:30", "1st", "16:00"), ("18:30", "2nd", "19:00")):
+        for start, suffix, end in (("15:30", "1st", "16:00"), ("18:30", "2nd", "16:00")):
             url = f"https://livepocket.jp/e/sweetest_story_261226_{suffix}"
             self.assertEqual(
                 (url, "2026-12-06T23:59", "2026-12-10T18:00"),
@@ -1651,6 +1651,20 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         repaired, repaired_report = apply_known_corrections(contaminated)
         self.assertEqual(corrected, repaired)
         self.assertEqual(2, repaired_report["sweetestStoryDecemberWrongPartOffersRemoved"])
+        # A stale 19:00 offer from the promoter's generic rule must be
+        # replaced by the 16:00 cutoff shown in the LivePocket widget.
+        old_part2 = [{**row, "offers": [
+            {**o, "applyEnd": "2026-12-26T19:00",
+             "deadlineSource": "https://sweeteststory.jp/"}
+            if o["sourceRowId"].endswith("-general") else o
+            for o in row["offers"]
+        ]} if row is part2 else row for row in corrected]
+        repaired, repaired_report = apply_known_corrections(old_part2)
+        self.assertEqual(corrected, repaired)
+        self.assertEqual(1, repaired_report["sweetestStoryDecemberSellerWindowsFixed"])
+        evening = next(row for row in repaired if row["startTime"] == "18:30")
+        (general,) = [o for o in evening["offers"] if "一般" in o["ticketType"]]
+        self.assertEqual(general["url"], general["deadlineSource"])
         again, second_report = apply_known_corrections(corrected)
         self.assertEqual(corrected, again)
         self.assertEqual(0, second_report["sweetestStoryDecemberOffersFixed"])
