@@ -47,6 +47,12 @@ class ContinuousDiscoveryTests(unittest.TestCase):
         joint_release = next(event for event in entities if event["eventDate"] == "2027-01-16")
         self.assertIn("リリースイベント", joint_release["displayTitle"])
         self.assertEqual([], joint_release["offers"])
+        from merge_distributed_schedule_snapshots import merge_payloads
+        merged = merge_payloads({"events": entities}, {"events": []}, {"events": []}, {"events": []})
+        self.assertEqual(
+            sorted(row["eventDate"] for row in rows),
+            sorted(event["eventDate"] for event in merged["events"] if event.get("url") == candidate.url),
+        )
 
     def test_fanplus_quoted_two_day_annual_fc_reception(self):
         candidate = discovery.parser.Candidate(

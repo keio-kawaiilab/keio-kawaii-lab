@@ -992,7 +992,8 @@ def announced_release_itinerary(url, article, title):
             "eventDate": day, "venue": venue, "url": url, "urls": [url],
             "ticketType": "現在受付なし", "applicationStatus": "none",
             "applicationDisplayMode": "schedule-only", "specialDetailsStatus": "awaiting-details",
-            "sourceType": "official-special", "primarySource": "official", "sourcePublishedAt": published,
+            # Core owns announced dates; the special collector owns later detailed offers.
+            "sourceType": "official-schedule", "primarySource": "official", "sourcePublishedAt": published,
             "eventScope": "kawaii-lab",
         })
     return rows
