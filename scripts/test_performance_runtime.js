@@ -19,7 +19,7 @@ async function harness(failFetch) {
   get('snapshot-data').textContent=JSON.stringify(snapshot);
   const context={console,Date,encodeURIComponent,setTimeout(){},
     document:{getElementById:get,createElement:element,querySelector(){return null},querySelectorAll(){return []}},
-    window:{matchMedia(){return {matches:false}}},
+    window:Object.assign(new EventTarget(),{matchMedia(){return {matches:false}}}),
     fetch(){return failFetch?Promise.reject(new Error('offline')):Promise.resolve({ok:true,json:()=>Promise.resolve(payload)})}};
   vm.runInNewContext(exported,context);
   await new Promise(resolve=>setImmediate(resolve));

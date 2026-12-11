@@ -65,7 +65,7 @@ const context = {
     querySelector() { return null; },
     querySelectorAll() { return []; },
   },
-  window: { matchMedia() { return { matches: false }; } },
+  window: Object.assign(new EventTarget(), { matchMedia() { return { matches: false }; } }),
   fetch() { return Promise.reject(new Error('disabled in unit test')); },
 };
 context.globalThis = context;
