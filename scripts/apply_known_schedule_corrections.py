@@ -2057,6 +2057,7 @@ def _attach_hawaii_2027_and_ponta_notices(events: list[dict]) -> tuple[int, int]
     artist = "https://sweetsteady.asobisystem.com/live_information/detail/48542"
     stream = "https://au.utapass.auone.jp/lp/pontapass-listen-with-sweet-steady/index.html"
     seller = "https://eventhawaii.com/collections/asobiexpo-hawaii"
+    local_seller = "https://www.ticketmaster.com/asobiexpo-hawaii-2027-honolulu-hawaii-03-08-2027/event/0A00657EE24D9E6F"
     hawaii_count = ponta_count = 0
     for row in events:
         day, urls = _day(row), set(_urls(row))
@@ -2078,6 +2079,23 @@ def _attach_hawaii_2027_and_ponta_notices(events: list[dict]) -> tuple[int, int]
                             slot[field] = row[field]
             ident = "asobiexpo-hawaii-2027-jtb-general"
             offers = [o for o in row.get("offers") or [] if o.get("sourceRowId") != ident]
+            local_ident = "asobiexpo-hawaii-2027-ticketmaster-general"
+            local_start = "2026-12-12T05:00"
+            # The venue's official Ticketmaster listing is a separate sale
+            # (10:00 HST instead of the organizer's EventHawaii 15:00 HST).
+            # Retain later, independently collected data for this exact event.
+            direct_index = next((i for i, o in enumerate(offers)
+                                 if o.get("url") == local_seller and o.get("applyStart") == local_start), None)
+            if direct_index is None:
+                offers.insert(0, dict(
+                    sourceRowId=local_ident, provider="official", ticketProvider="official",
+                    ticketType="一般発売（会場公式・Ticketmaster）", url=local_seller, urls=[local_seller],
+                    applyStart=local_start, applyEnd="2027-03-09T15:30", applicationStartVerified=True,
+                    applicationWindowVerified=True, applicationWindowSource=local_seller,
+                    deadlineVerified=True, deadlineSource=local_seller,
+                    sourceType="official", primarySource="official",
+                    ticketNotice="日本時間12/12(土)05:00発売（ハワイ時間12/11(金)10:00）。EventHawaiiとは別の窓口です。",
+                ))
             # Organizer's Japan-facing window. A distinct, dated seller offer
             # on the exact destination supersedes the announcement, not vice versa.
             if not any(o.get("url", "").startswith(seller) and o.get("applyStart") == "2026-12-12T10:00"

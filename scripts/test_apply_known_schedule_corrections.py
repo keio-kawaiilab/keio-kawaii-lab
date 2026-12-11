@@ -149,7 +149,11 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(1, report["hawaii2027GeneralNoticed"])
         self.assertEqual(1, report["pontaSweetAudioNoticed"])
         self.assertEqual(["FRUITS ZIPPER", "CANDY TUNE", "CUTIE STREET"], by_id["hawaii"]["participants"])
-        general, = by_id["hawaii"]["offers"]
+        venue_general, general = by_id["hawaii"]["offers"]
+        self.assertEqual("2026-12-12T05:00", venue_general["applyStart"])
+        self.assertTrue(venue_general["url"].endswith("/event/0A00657EE24D9E6F"))
+        self.assertEqual("2027-03-09T15:30", venue_general["applyEnd"])
+        self.assertNotEqual(venue_general["url"], general["url"])
         self.assertEqual("2026-12-12T10:00", general["applyStart"])
         self.assertNotIn("applyEnd", general)
         self.assertEqual("https://asobiexpo.com/hawaii2027/", general["url"])
