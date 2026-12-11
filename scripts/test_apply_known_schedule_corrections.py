@@ -45,6 +45,40 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_hawaii_and_ponta_organizer_notices(self):
+        hawaii = {
+            "id": "hawaii", "group": "KAWAII LAB.合同",
+            "participants": ["FRUITS ZIPPER", "CUTIE STREET"],
+            "title": "ASOBIEXPO HAWAII 2027",
+            "eventDate": "2027-03-08",
+            "url": "https://fruitszipper.asobisystem.com/live_information/detail/44008",
+            "venue": "TOM MOFFATT WAIKIKI SHELL",
+        }
+        ponta = {
+            "id": "ponta", "group": "SWEET STEADY", "title": "『Pontaパス Listen with #2』",
+            "eventDate": "2026-12-11", "startTime": "19:00", "venue": "東京都 都内某所",
+            "url": "https://sweetsteady.asobisystem.com/live_information/detail/48542",
+        }
+        unrelated = {**hawaii, "id": "decoy", "eventDate": "2027-03-09"}
+        result, report = apply_known_corrections([hawaii, ponta, unrelated])
+        by_id = {row["id"]: row for row in result}
+        self.assertEqual(1, report["hawaii2027GeneralNoticed"])
+        self.assertEqual(1, report["pontaSweetAudioNoticed"])
+        self.assertEqual(["FRUITS ZIPPER", "CANDY TUNE", "CUTIE STREET"], by_id["hawaii"]["participants"])
+        general, = by_id["hawaii"]["offers"]
+        self.assertEqual("2026-12-12T10:00", general["applyStart"])
+        self.assertNotIn("applyEnd", general)
+        self.assertEqual("https://asobiexpo.com/hawaii2027/", general["url"])
+        audio, = by_id["ponta"]["offers"]
+        self.assertEqual("notice-only", audio["applicationDisplayMode"])
+        self.assertIn("Unlimited", audio["ticketNotice"])
+        self.assertFalse("applyStart" in audio or "applyEnd" in audio)
+        self.assertNotIn("offers", by_id["decoy"])
+        again, report = apply_known_corrections(result)
+        self.assertEqual(0, report["hawaii2027GeneralNoticed"])
+        self.assertEqual(0, report["pontaSweetAudioNoticed"])
+        self.assertEqual(by_id["hawaii"], next(row for row in again if row["id"] == "hawaii"))
+
     def test_candy_tokyo_exchange_sales_preserve_resale_and_day_specific_links(self):
         from apply_known_schedule_corrections import _add_candy_tokyo_exchange_sales
 

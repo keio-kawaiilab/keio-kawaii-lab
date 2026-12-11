@@ -2046,6 +2046,57 @@ def _attach_agestock_first_round_notice(events: list[dict]) -> int:
     return changed
 
 
+def _attach_hawaii_2027_and_ponta_notices(events: list[dict]) -> tuple[int, int]:
+    """Fill organizer-only details missing from the two artist schedule entries."""
+    hawaii = "https://asobiexpo.com/hawaii2027/"
+    hawaii_artist = {
+        "https://fruitszipper.asobisystem.com/live_information/detail/44008",
+        "https://cutiestreet.asobisystem.com/live_information/detail/43881",
+    }
+    artist = "https://sweetsteady.asobisystem.com/live_information/detail/48542"
+    stream = "https://au.utapass.auone.jp/lp/pontapass-listen-with-sweet-steady/index.html"
+    seller = "https://eventhawaii.com/collections/asobiexpo-hawaii"
+    hawaii_count = ponta_count = 0
+    for row in events:
+        day, urls = _day(row), set(_urls(row))
+        title = str(row.get("title") or row.get("eventTitle") or "")
+        before = deepcopy(row)
+        if day == "2027-03-08" and "ASOBIEXPO HAWAII 2027" in title.upper() and urls.intersection(hawaii_artist):
+            row.update(group="KAWAII LAB.合同", participants=["FRUITS ZIPPER", "CANDY TUNE", "CUTIE STREET"],
+                       eventScope="external", urls=list(dict.fromkeys([*_urls(row), hawaii])))
+            ident = "asobiexpo-hawaii-2027-jtb-general"
+            offers = [o for o in row.get("offers") or [] if o.get("sourceRowId") != ident]
+            # Organizer's Japan-facing window. A distinct, dated seller offer
+            # on the exact destination supersedes the announcement, not vice versa.
+            if not any(o.get("url", "").startswith(seller) and o.get("applyStart") == "2026-12-12T10:00"
+                       for o in offers):
+                offers.append(dict(
+                    sourceRowId=ident, provider="official", ticketProvider="official",
+                    ticketType="一般発売（チケットのみ）", url=hawaii, urls=[hawaii, seller],
+                    applyStart="2026-12-12T10:00", applicationStartVerified=True,
+                    applicationWindowVerified=True, applicationWindowSource=hawaii,
+                    applicationDisplayMode="notice-only", sourceType="official", primarySource="official",
+                    ticketNotice="日本時間12/12(土)10:00発売。ハワイ時間12/11(金)15:00。終了時刻は未発表。",
+                ))
+            row.update(offers=offers, entityType="performance", performanceEntityVersion=1,
+                       applicationDisplayMode="offers")
+            hawaii_count += row != before
+        elif day == "2026-12-11" and row.get("group") == "SWEET STEADY" and artist in urls and "Listen with #2" in title:
+            ident = "sweet-steady-ponta-listen-with-20261211-audio"
+            offers = [o for o in row.get("offers") or [] if o.get("sourceRowId") != ident]
+            if not any(o.get("url") == stream and "音声" in str(o.get("ticketType") or "") for o in offers):
+                offers.append(dict(
+                    sourceRowId=ident, provider="official", ticketProvider="official", ticketType="音声生配信（有料会員向け）",
+                    url=stream, urls=[stream], applicationStatus="observed",
+                    applicationDisplayMode="notice-only", sourceType="official", primarySource="official",
+                    ticketNotice="12/11(金)19:00。Pontaパスまたはauミュージックパス Unlimitedの有料会員は、auミュージックパスアプリで追加料金なし。会場の募集とは別です。",
+                ))
+            row.update(offers=offers, entityType="performance", performanceEntityVersion=1,
+                       applicationDisplayMode="offers")
+            ponta_count += row != before
+    return hawaii_count, ponta_count
+
+
 def _has_impossible_birthday_year(event: dict) -> bool:
     title = str(event.get("title") or event.get("eventTitle") or "")
     match = re.search(r"生誕祭\s*(20\d{2})", title)
@@ -5420,6 +5471,7 @@ def apply_known_corrections(
     report["fruitsChristmasOnlineAliasesConsolidated"] = fruit_christmas_aliases
     out, report["fruitsChristmasBingoDeadlinesFixed"] = _reconcile_fruits_christmas_bingo_deadlines(out)
     report["candyAgestockFirstRoundAnnounced"] = _attach_agestock_first_round_notice(out)
+    report["hawaii2027GeneralNoticed"], report["pontaSweetAudioNoticed"] = _attach_hawaii_2027_and_ponta_notices(out)
 
     out, report["piafesOkinawaDayOneReconciled"] = _upsert_piafes_okinawa_day_one(
         out, include_missing=include_missing_verified
