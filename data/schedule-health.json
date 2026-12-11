@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-11T21:59:20.815122+09:00",
-  "candidateUpdatedAt": "2026-12-11T21:59:20+09:00",
-  "previousEventCount": 192,
-  "candidateEventCount": 190,
-  "protectedPreviousCount": 159,
+  "generatedAt": "2026-12-11T22:59:05.870358+09:00",
+  "candidateUpdatedAt": "2026-12-11T22:59:05+09:00",
+  "previousEventCount": 190,
+  "candidateEventCount": 192,
+  "protectedPreviousCount": 157,
   "errorCount": 0,
   "warningCount": 31,
   "errors": [],
@@ -41,7 +41,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）"
   ],
-  "candidateSha256": "5bcd68c786576b48e195b575011234616dea4a973d592c763cfb082520d1e5db",
+  "candidateSha256": "86dd07e0aa4a68ca2ee1b54d5e19a59fe3c397c762bc8b8e5e585c2b50101f3c",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44993",
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
@@ -467,7 +467,7 @@
       "restoredPreviousRows": 1
     },
     {
-      "error": "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
+      "error": "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-09T20:00 (manual review required)",
       "action": "restored previous rows for id:5431c52d5ce324c1",
       "restoredPreviousRows": 1
     },
@@ -601,15 +601,6 @@
       },
       {
         "group": "SWEET STEADY",
-        "date": "2026-12-12",
-        "url": "https://sweetsteady.asobisystem.com/live_information/detail/44467",
-        "candidateIds": [
-          "50b9854365caddd1",
-          "71c8e4138f04f23b"
-        ]
-      },
-      {
-        "group": "SWEET STEADY",
         "date": "2027-01-07",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47116",
         "candidateIds": [
@@ -630,6 +621,15 @@
           "b34b2751467228f9",
           "04f713a3e69d69c6",
           "55a25fd9b88802b6"
+        ]
+      },
+      {
+        "group": "SWEET STEADY",
+        "date": "2026-12-12",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/44467",
+        "candidateIds": [
+          "50b9854365caddd1",
+          "71c8e4138f04f23b"
         ]
       },
       {
