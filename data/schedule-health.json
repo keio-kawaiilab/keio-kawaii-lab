@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-12T06:50:15.189195+09:00",
-  "candidateUpdatedAt": "2026-12-12T06:50:14+09:00",
-  "previousEventCount": 251,
-  "candidateEventCount": 263,
-  "protectedPreviousCount": 225,
+  "generatedAt": "2026-12-12T07:58:36.579302+09:00",
+  "candidateUpdatedAt": "2026-12-12T07:58:36+09:00",
+  "previousEventCount": 263,
+  "candidateEventCount": 260,
+  "protectedPreviousCount": 229,
   "errorCount": 0,
   "warningCount": 31,
   "errors": [],
@@ -41,7 +41,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）"
   ],
-  "candidateSha256": "7ffffa4d5013446ef83ead179292ea26c70d29d7597cc5eb45a6b066aa2d2a07",
+  "candidateSha256": "c3d96761f2eb15f6e0ba26970a04fda1079814ffeb4f01b46257ded9ed02919e",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44993",
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
@@ -87,7 +87,6 @@
     "url:https://fruitszipper.asobisystem.com/news/detail/98611",
     "url:https://hearts-as-one.jp/",
     "url:https://kawaiilab.asobisystem.com/news/detail/84218",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/92964",
     "url:https://kawaiilab.asobisystem.com/news/detail/95344",
@@ -196,7 +195,6 @@
     "url:https://fruitszipper.asobisystem.com/news/detail/93365",
     "url:https://fruitszipper.asobisystem.com/news/detail/98611",
     "url:https://kawaiilab.asobisystem.com/news/detail/84218",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/92964",
     "url:https://kawaiilab.asobisystem.com/news/detail/95344",
@@ -251,7 +249,7 @@
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770",
     "url:https://x.com/MORE_STAR_/status/2130618474296922423"
   ],
-  "reconciledBaseDateMessageCount": 2,
+  "reconciledBaseDateMessageCount": 0,
   "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 28,
   "legacyProtectedErrors": [
@@ -403,7 +401,7 @@
     "deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)"
   ],
   "rowFailuresCanBlockRelease": false,
-  "quarantineCount": 47,
+  "quarantineCount": 46,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -486,7 +484,7 @@
       "restoredPreviousRows": 2
     },
     {
-      "error": "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-02T23:59 (manual review required)",
+      "error": "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
       "action": "restored previous rows for id:5431c52d5ce324c1",
       "restoredPreviousRows": 1
     },
@@ -634,11 +632,6 @@
       "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
       "action": "last-chance restored implicated previous row",
       "restoredPreviousRows": 2
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: CUTIE STREET / 2026.11.20 2027年1月29日(金) 「CUTIE STREET 桜庭遥花 生誕祭 2027」開催決定！CUTIE STREET OFFICIAL FANCLUB会員先行開始！ / FC先行",
-      "action": "last-chance restored implicated previous row",
-      "restoredPreviousRows": 1
     }
   ],
   "officialIndexReconciledAfterQuarantine": {
@@ -720,12 +713,6 @@
       },
       {
         "group": "CUTIE STREET",
-        "date": "2027-04-17",
-        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48559",
-        "representedBy": "4f521219162140cb"
-      },
-      {
-        "group": "CUTIE STREET",
         "date": "2027-05-09",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/48080",
         "representedBy": "0d0464decae0798b"
@@ -735,6 +722,12 @@
         "date": "2027-05-22",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/48081",
         "representedBy": "0d0464decae0798b"
+      },
+      {
+        "group": "CUTIE STREET",
+        "date": "2027-04-17",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48559",
+        "representedBy": "4f521219162140cb"
       }
     ],
     "duplicateOfficialResaleWindowsRemoved": 0
