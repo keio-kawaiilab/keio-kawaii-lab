@@ -211,6 +211,37 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([], current_offer_rows(final, after))
         self.assertEqual(0, enrich([], as_of="2026-12-31T20:01"))
 
+    def test_christmas_session_ppv_only_appears_on_day2(self):
+        from apply_known_schedule_corrections import _attach_christmas_session_day2_ppv as enrich
+        from build_schedule_snapshot import visible_event, current_offer_rows, parse_moment
+
+        base = "https://kawaiilab.asobisystem.com/live_information/detail/"
+        seller = "https://www.mellow-fan.com/ppv/Christmas_SESSION26"
+        pia = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
+        rows = [
+            dict(id=day, group="KAWAII LAB.合同", title="KAWAII LAB. Christmas SESSION 2026",
+                 eventDate=day, startTime=starts, openTime=opened, venue="東京都 有明アリーナ",
+                 url=pia, urls=[pia, base + article], sourceType="pia", ticketType="一般発売（先着）",
+                 applyStart="2026-12-09T20:00", applyEnd="2026-12-12T23:59")
+            for day, starts, opened, article in (
+                ("2026-12-12", "17:00", "15:00", "44571"),
+                ("2026-12-13", "16:00", "14:00", "44572"),
+            )
+        ]
+        self.assertEqual(1, enrich(rows, as_of="2026-12-11T15:00"))
+        self.assertEqual(0, enrich(rows, as_of="2026-12-11T15:00"))
+        first, second = sorted(build_public_events(rows)[0], key=lambda e: e["eventDate"])
+        self.assertEqual([pia], [o["url"] for o in first["offers"]])
+        self.assertEqual({seller, pia}, {o["url"] for o in second["offers"]})
+        offer, = [o for o in second["offers"] if o["url"] == seller]
+        self.assertEqual(("2026-12-11T14:00", "2026-12-31T20:00", "2026-12-31T23:59"),
+                         tuple(offer[k] for k in ("applyStart", "applyEnd", "archiveViewEnd")))
+        before, after = map(parse_moment, ("2026-12-31T19:59", "2026-12-31T20:01"))
+        self.assertTrue(visible_event(second, before.date(), before))
+        self.assertEqual(1, len(current_offer_rows(second, before)))
+        self.assertEqual([], current_offer_rows(second, after))
+        self.assertEqual(0, enrich([], as_of="2026-12-31T20:01"))
+
     def test_more_star_showroom_bundle_is_one_offer_with_separate_archive_cutoff(self):
         from apply_known_schedule_corrections import _attach_more_star_anniversary_ppv as enrich
         from performance_entities import build_public_events

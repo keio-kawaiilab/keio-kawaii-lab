@@ -3591,6 +3591,41 @@ def _attach_candy_circus_final_ppv(events: list[dict], *, as_of: str | None = No
     )
 
 
+def _attach_christmas_session_day2_ppv(events: list[dict], *, as_of: str | None = None) -> int:
+    # Artist posts link directly to the seller. The opening paragraph mentions
+    # both venue dates, but the verified checkout is for Day2 only.
+    checked_at = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
+    if checked_at[:16] > "2026-12-31T20:00":
+        return 0
+    day2_source = "https://kawaiilab.asobisystem.com/live_information/detail/44572"
+    admission = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
+    ident = "kawaiilab-christmas-session-20261213-ppv"
+    if not any(
+        row.get("group") == "KAWAII LAB.合同" and _day(row) == "2026-12-13"
+        and (
+            row.get("id") == ident
+            or day2_source in _urls(row)
+            or (admission in _urls(row) and "有明アリーナ" in str(row.get("venue") or "")
+                and row.get("startTime") == "16:00")
+        )
+        for row in events
+    ):
+        return 0
+    return _attach_verified_ppv(
+        events, ident=ident,
+        group="KAWAII LAB.合同", day="2026-12-13",
+        title="KAWAII LAB. Christmas SESSION 2026 Day2",
+        title_marker="Christmas SESSION 2026", venue="東京都 有明アリーナ",
+        opened="14:00", starts="16:00",
+        artist_schedule=day2_source,
+        announcement="https://x.com/SWEET_STEADY/status/2131252639073775994",
+        seller="https://www.mellow-fan.com/ppv/Christmas_SESSION26",
+        ticket_label="Day2 PPV視聴券（通常3,500円・対象サブスク会員Web 3,000円／アーカイブ視聴は12/31 23:59まで）",
+        buy_start="2026-12-11T14:00", buy_end="2026-12-31T20:00", view_end="2026-12-31T23:59",
+        allow_missing_anchor=True,
+    )
+
+
 def _attach_more_star_anniversary_ppv(events: list[dict], *, as_of: str | None = None) -> int:
     # SHOWROOM links the two programs to a single paid bundle. Use the
     # main-show checkout on the existing venue card; do not duplicate the sale.
@@ -5491,6 +5526,7 @@ def apply_known_corrections(
 
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
     report["shiraishiBirthdayPpvAdded"] = _attach_shiraishi_birthday_ppv(out)
+    report["christmasSessionDay2PpvAdded"] = _attach_christmas_session_day2_ppv(out)
 
     out, fruit_christmas_aliases = _merge_fruits_christmas_online_schedule_aliases(out)
     report["fruitsChristmasOnlineAliasesConsolidated"] = fruit_christmas_aliases
