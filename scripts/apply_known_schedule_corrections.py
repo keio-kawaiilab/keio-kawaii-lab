@@ -2049,6 +2049,7 @@ def _attach_agestock_first_round_notice(events: list[dict]) -> int:
 def _attach_hawaii_2027_and_ponta_notices(events: list[dict]) -> tuple[int, int]:
     """Fill organizer-only details missing from the two artist schedule entries."""
     hawaii = "https://asobiexpo.com/hawaii2027/"
+    hawaii_announcement = "https://asobiexpo.com/hawaii2027/archives/769"
     hawaii_artist = {
         "https://fruitszipper.asobisystem.com/live_information/detail/44008",
         "https://cutiestreet.asobisystem.com/live_information/detail/43881",
@@ -2063,7 +2064,18 @@ def _attach_hawaii_2027_and_ponta_notices(events: list[dict]) -> tuple[int, int]
         before = deepcopy(row)
         if day == "2027-03-08" and "ASOBIEXPO HAWAII 2027" in title.upper() and urls.intersection(hawaii_artist):
             row.update(group="KAWAII LAB.合同", participants=["FRUITS ZIPPER", "CANDY TUNE", "CUTIE STREET"],
-                       eventScope="external", urls=list(dict.fromkeys([*_urls(row), hawaii])))
+                       eventScope="external", urls=list(dict.fromkeys([*_urls(row), hawaii, hawaii_announcement])))
+            # The date and performance times in the organizer's release are local.
+            # Do not substitute a JST date or overwrite independently collected times.
+            time_fields = {"openTime": "16:30", "startTime": "17:30"}
+            for field, value in time_fields.items():
+                if not row.get(field):
+                    row[field] = value
+            for slot in row.get("schedule") or []:
+                if isinstance(slot, dict) and slot.get("date") == day:
+                    for field, value in time_fields.items():
+                        if not slot.get(field):
+                            slot[field] = row[field]
             ident = "asobiexpo-hawaii-2027-jtb-general"
             offers = [o for o in row.get("offers") or [] if o.get("sourceRowId") != ident]
             # Organizer's Japan-facing window. A distinct, dated seller offer
@@ -2072,11 +2084,11 @@ def _attach_hawaii_2027_and_ponta_notices(events: list[dict]) -> tuple[int, int]
                        for o in offers):
                 offers.append(dict(
                     sourceRowId=ident, provider="official", ticketProvider="official",
-                    ticketType="一般発売（チケットのみ）", url=hawaii, urls=[hawaii, seller],
+                    ticketType="一般発売（チケットのみ）", url=hawaii, urls=[hawaii, hawaii_announcement, seller],
                     applyStart="2026-12-12T10:00", applicationStartVerified=True,
-                    applicationWindowVerified=True, applicationWindowSource=hawaii,
+                    applicationWindowVerified=True, applicationWindowSource=hawaii_announcement,
                     applicationDisplayMode="notice-only", sourceType="official", primarySource="official",
-                    ticketNotice="日本時間12/12(土)10:00発売。ハワイ時間12/11(金)15:00。終了時刻は未発表。",
+                    ticketNotice="日本時間12/12(土)10:00発売（ハワイ時間12/11(金)15:00）。終了時刻は未発表。公演の開場・開演はハワイ現地時間（予定）。",
                 ))
             row.update(offers=offers, entityType="performance", performanceEntityVersion=1,
                        applicationDisplayMode="offers")

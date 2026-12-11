@@ -153,6 +153,10 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual("2026-12-12T10:00", general["applyStart"])
         self.assertNotIn("applyEnd", general)
         self.assertEqual("https://asobiexpo.com/hawaii2027/", general["url"])
+        self.assertEqual("https://asobiexpo.com/hawaii2027/archives/769", general["applicationWindowSource"])
+        self.assertEqual("16:30", by_id["hawaii"]["openTime"])
+        self.assertEqual("17:30", by_id["hawaii"]["startTime"])
+        self.assertIn("ハワイ現地時間（予定）", general["ticketNotice"])
         audio, = by_id["ponta"]["offers"]
         self.assertEqual("notice-only", audio["applicationDisplayMode"])
         self.assertIn("Unlimited", audio["ticketNotice"])
