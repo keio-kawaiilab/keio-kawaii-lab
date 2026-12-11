@@ -45,6 +45,44 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_otoi_mayama_listed_as_external_viewing_not_ticket(self):
+        from unittest.mock import patch
+        from datetime import datetime
+        with patch("apply_known_schedule_corrections.datetime", wraps=datetime) as clock:
+            clock.now.return_value = datetime(2026, 12, 11, 21)
+            result, _ = apply_known_corrections([], include_missing_verified=True)
+        event = next(row for row in result if row["id"] == "sweet-steady-otoi-mayama-20261217-live")
+        self.assertEqual("https://live.nicovideo.jp/watch/lv351931251", event["url"])
+        self.assertEqual(("2026-12-17", "20:00", "external", "notice-only"),
+                         (event["eventDate"], event["startTime"], event["eventScope"], event["applicationDisplayMode"]))
+        self.assertIn("前半は無料、後半は番組のチャンネル会員限定", event["ticketNotice"])
+        self.assertNotIn("applyStart", event)
+        self.assertNotIn("applyEnd", event)
+        result, _ = apply_known_corrections(result)
+        self.assertEqual(1, sum(row["id"] == event["id"] for row in result))
+
+    def test_ariake_cd_lottery_stays_notice_only_across_refreshes(self):
+        seller = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
+        source = "https://kawaiilab.asobisystem.com/news/detail/99383"
+        title = "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ"
+        rows = [dict(id="combined-seller", eventDate="2026-12-12", group="KAWAII LAB.合同",
+                     title=title, venue="東京都 有明アリーナ", url=seller,
+                     schedule=[dict(date="2026-12-12", startTime="17:00"),
+                               dict(date="2026-12-13", startTime="16:00")])]
+        for _ in range(2):
+            rows, _report = apply_known_corrections(rows)
+            notices = [row for row in rows if row.get("url") == source]
+            self.assertEqual(2, len(notices))
+            for day, sales, present in (("2026-12-12", "11:00", "17:00"),
+                                        ("2026-12-13", "10:30", "16:00")):
+                row = next(r for r in notices if r["eventDate"] == day)
+                self.assertEqual("notice-only", row["applicationDisplayMode"])
+                self.assertEqual(present, row["startTime"])
+                self.assertIn(sales, row["ticketNotice"])
+                self.assertIn("前売券所持者のみ（当日券不可）", row["ticketNotice"])
+                self.assertNotIn("applyEnd", row)
+                self.assertNotIn("offers", row)
+
     def test_christmas_session_lineup_notice_preserves_admission(self):
         from apply_known_schedule_corrections import _attach_christmas_session_lineup_notice
 

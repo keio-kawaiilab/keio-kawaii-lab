@@ -3593,7 +3593,30 @@ def _attach_candy_circus_final_ppv(events: list[dict], *, as_of: str | None = No
 
 def _attach_christmas_session_lineup_notice(events: list[dict]) -> int:
     """An artist-confirmed lineup change, not a new ticket offer or cancellation."""
-    post = "https://x.com/CANDY_TUNE_/status/2131297940769497221"
+    return _upsert_christmas_session_on_site_notice(
+        events, "candy-lineup-notice", "出演変更のお知らせ",
+        "https://x.com/CANDY_TUNE_/status/2131297940769497221",
+        {day: "CANDY TUNEの村川緋杏は、12/12・12/13の両公演への出演を見合わせます。"
+         for day in CHRISTMAS_SESSION_DAYS},
+    )
+
+
+def _attach_christmas_session_cd_lottery(events: list[dict]) -> int:
+    """Reservation at the venue only; do not turn a prize into an admission sale."""
+    terms = ("会場で対象CDを予約。抽選はチケットなしでも参加可。"
+             "S賞のお見送り会は前売券所持者のみ（当日券不可）、当選引換は開演まで。"
+             "販売・抽選は終演後に列が途切れ次第終了。")
+    return _upsert_christmas_session_on_site_notice(
+        events, "cd-lottery-notice", "会場CD予約・特別抽選会",
+        "https://kawaiilab.asobisystem.com/news/detail/99383",
+        {"2026-12-12": "12/12(土) 11:00販売開始予定。" + terms,
+         "2026-12-13": "12/13(日) 10:30販売開始予定。" + terms},
+    )
+
+
+def _upsert_christmas_session_on_site_notice(
+    events: list[dict], suffix: str, label: str, source: str, descriptions: dict[str, str]
+) -> int:
     admission = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
     changed = 0
     existing = {row.get("id"): i for i, row in enumerate(events)}
@@ -3622,7 +3645,7 @@ def _attach_christmas_session_lineup_notice(events: list[dict]) -> int:
         ), None)
         if anchor is None:
             continue
-        ident = f"christmas-session-{day}-candy-lineup-notice"
+        ident = f"christmas-session-{day}-{suffix}"
         # Store separately so the verified admission row and its deadline
         # evidence survive release auditing unchanged.
         title = "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ"
@@ -3631,10 +3654,10 @@ def _attach_christmas_session_lineup_notice(events: list[dict]) -> int:
             eventDate=day, title=title, eventTitle=title, venue="東京都 有明アリーナ",
             openTime=opens, startTime=starts,
             eventScope="kawaii-lab", ticketProvider="official",
-            ticketType="出演変更のお知らせ", url=post, urls=[post],
+            ticketType=label, url=source, urls=[source],
             sourceType="official", primarySource="official",
             applicationDisplayMode="notice-only", applicationStatus="observed",
-            ticketNotice="CANDY TUNEの村川緋杏は、12/12・12/13の両公演への出演を見合わせます。",
+            ticketNotice=descriptions[day],
         )
         index = existing.get(ident)
         if index is None:
@@ -3647,6 +3670,44 @@ def _attach_christmas_session_lineup_notice(events: list[dict]) -> int:
             continue
         changed += 1
     return changed
+
+
+def _upsert_otoi_mayama_live_viewing(events: list[dict], *, allow_missing: bool = False) -> int:
+    """The producer lists a free first half and a channel-member second half."""
+    if datetime.now(ZoneInfo("Asia/Tokyo")).date().isoformat() > "2027-01-17":
+        return 0
+    source = "https://live.nicovideo.jp/watch/lv351931251"
+    organizer = "https://x.com/mayaani300/status/2131343242306183239"
+    ident = "sweet-steady-otoi-mayama-20261217-live"
+    day = "2026-12-17"
+    title = "真山りかのアニメ300％（ゲスト：音井結衣）"
+    for index, row in enumerate(events):
+        if _day(row) != day or row.get("group") != "SWEET STEADY":
+            continue
+        if row.get("id") != ident and source not in _urls(row):
+            continue
+        break
+    else:
+        if not allow_missing:
+            return 0
+        index = len(events)
+        row = {}
+    notice = dict(
+        id=ident, group="SWEET STEADY", title=title, eventTitle=title,
+        eventDate=day, venue="オンライン（ニコニコ生放送）", startTime="20:00",
+        eventScope="external", ticketProvider="official",
+        ticketType="ニコニコ生放送・視聴案内", url=source, urls=[source, organizer],
+        applicationDisplayMode="notice-only", applicationStatus="observed",
+        ticketNotice="12/17(木) 20:00配信。前半は無料、後半は番組のチャンネル会員限定。",
+        sourceType="official", primarySource="official",
+    )
+    if row == notice:
+        return 0
+    if index == len(events):
+        events.append(notice)
+    else:
+        events[index] = notice
+    return 1
 
 
 def _attach_christmas_session_day2_ppv(events: list[dict], *, as_of: str | None = None) -> int:
@@ -5587,6 +5648,10 @@ def apply_known_corrections(
     report["shiraishiBirthdayPpvAdded"] = _attach_shiraishi_birthday_ppv(out)
     report["christmasSessionDay2PpvAdded"] = _attach_christmas_session_day2_ppv(out)
     report["christmasSessionLineupNoticed"] = _attach_christmas_session_lineup_notice(out)
+    report["christmasSessionCdLotteryNoticed"] = _attach_christmas_session_cd_lottery(out)
+    report["otoiMayamaLiveViewingNoticed"] = _upsert_otoi_mayama_live_viewing(
+        out, allow_missing=include_missing_verified
+    )
 
     out, fruit_christmas_aliases = _merge_fruits_christmas_online_schedule_aliases(out)
     report["fruitsChristmasOnlineAliasesConsolidated"] = fruit_christmas_aliases
