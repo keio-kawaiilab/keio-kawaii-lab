@@ -48,7 +48,11 @@ class ContinuousDiscoveryTests(unittest.TestCase):
         self.assertIn("リリースイベント", joint_release["displayTitle"])
         self.assertEqual([], joint_release["offers"])
         from merge_distributed_schedule_snapshots import merge_payloads
-        merged = merge_payloads({"events": entities}, {"events": []}, {"events": []}, {"events": []})
+        from update_official_schedule import merge as refresh_schedule
+        # Replacing the separate official schedule feed must not delete these
+        # news itinerary rows before the distributed merger sees them.
+        core, _ = refresh_schedule({"events": entities}, [], unittest.mock.Mock())
+        merged = merge_payloads(core, {"events": []}, {"events": []}, {"events": []})
         self.assertEqual(
             sorted(row["eventDate"] for row in rows),
             sorted(event["eventDate"] for event in merged["events"] if event.get("url") == candidate.url),

@@ -81,6 +81,14 @@ def replace_owned_rows(
     }
 
 
+def is_core_special_schedule(event: dict) -> bool:
+    """Official calendar and central itinerary rows also come from the core snapshot."""
+    return is_special_event(event) and (
+        str(event.get("sourceType") or "").lower() == "official-schedule"
+        or event.get("sourceChannel") == "official-release-itinerary"
+    )
+
+
 def replace_special_rows(current: list[dict], snapshot: list[dict]) -> tuple[list[dict], dict]:
     """Replace special-collector rows without deleting fresh core placeholders.
 
@@ -89,17 +97,17 @@ def replace_special_rows(current: list[dict], snapshot: list[dict]) -> tuple[lis
     run, while the independently running special collector cannot yet have
     that new schedule URL in its starting snapshot.  Treating every event with
     a special category as special-owned therefore dropped the new core row at
-    merge time.  Official-schedule placeholders belong to the core collector;
-    the special collector owns the richer non-schedule rows.
+    merge time.  Official calendar and central itinerary placeholders belong
+    to the core collector; the special collector owns richer non-schedule rows.
     """
     previous_owned = [row for row in current if is_special_event(row)]
     new_owned = [
         row for row in snapshot
-        if is_special_event(row) and str(row.get("sourceType") or "").lower() != "official-schedule"
+        if is_special_event(row) and not is_core_special_schedule(row)
     ]
     core_schedule = [
         row for row in current
-        if is_special_event(row) and str(row.get("sourceType") or "").lower() == "official-schedule"
+        if is_core_special_schedule(row)
     ]
     merged = [row for row in current if not is_special_event(row)] + core_schedule + new_owned
     return dedupe_by_id(merged), {
