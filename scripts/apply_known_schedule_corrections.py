@@ -3591,6 +3591,42 @@ def _attach_candy_circus_final_ppv(events: list[dict], *, as_of: str | None = No
     )
 
 
+def _attach_christmas_session_lineup_notice(events: list[dict]) -> int:
+    """An artist-confirmed lineup change, not a new ticket offer or cancellation."""
+    post = "https://x.com/CANDY_TUNE_/status/2131297940769497221"
+    admission = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
+    changed = 0
+    existing = {row.get("id") for row in events}
+    for row in list(events):
+        day = _day(row)
+        if not (
+            day in CHRISTMAS_SESSION_DAYS
+            and row.get("id") == f"known-christmas-session-{day.replace('-', '')}-pia-general"
+            and row.get("group") == "KAWAII LAB.合同"
+            and admission in _urls(row)
+        ):
+            continue
+        ident = f"christmas-session-{day}-candy-lineup-notice"
+        if ident in existing:
+            continue
+        # Store separately so the verified admission row and its deadline
+        # evidence survive release auditing unchanged.
+        title = "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ"
+        events.append(dict(
+            id=ident, group=row["group"], participants=list(row.get("participants") or []),
+            eventDate=day, title=title, eventTitle=title, venue=row.get("venue"),
+            openTime=row.get("openTime"), startTime=row.get("startTime"),
+            eventScope="kawaii-lab", ticketProvider="official",
+            ticketType="出演変更のお知らせ", url=post, urls=[post],
+            sourceType="official", primarySource="official",
+            applicationDisplayMode="notice-only", applicationStatus="observed",
+            ticketNotice="CANDY TUNEの村川緋杏は、12/12・12/13の両公演への出演を見合わせます。",
+        ))
+        existing.add(ident)
+        changed += 1
+    return changed
+
+
 def _attach_christmas_session_day2_ppv(events: list[dict], *, as_of: str | None = None) -> int:
     # Artist posts link directly to the seller. The opening paragraph mentions
     # both venue dates, but the verified checkout is for Day2 only.
@@ -5527,6 +5563,7 @@ def apply_known_corrections(
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
     report["shiraishiBirthdayPpvAdded"] = _attach_shiraishi_birthday_ppv(out)
     report["christmasSessionDay2PpvAdded"] = _attach_christmas_session_day2_ppv(out)
+    report["christmasSessionLineupNoticed"] = _attach_christmas_session_lineup_notice(out)
 
     out, fruit_christmas_aliases = _merge_fruits_christmas_online_schedule_aliases(out)
     report["fruitsChristmasOnlineAliasesConsolidated"] = fruit_christmas_aliases

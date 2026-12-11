@@ -45,6 +45,28 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_christmas_session_lineup_notice_preserves_admission(self):
+        from apply_known_schedule_corrections import _attach_christmas_session_lineup_notice
+
+        seller = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
+        admission = dict(url=seller, ticketType="一般発売（先着）", applyEnd="2026-12-12T23:59")
+        days = ["2026-12-12", "2026-12-13", "2026-12-14"]
+        rows = [
+            dict(id=f"known-christmas-session-{day.replace('-', '')}-pia-general",
+                 eventDate=day, group="KAWAII LAB.合同", url=seller, offers=[admission])
+            for day in days
+        ]
+        self.assertEqual(2, _attach_christmas_session_lineup_notice(rows))
+        self.assertEqual(0, _attach_christmas_session_lineup_notice(rows))
+        for row in rows[:3]:
+            self.assertEqual([admission], row["offers"])
+        self.assertEqual(days[:2], [row["eventDate"] for row in rows[3:]])
+        for notice in rows[3:]:
+            self.assertEqual("notice-only", notice["applicationDisplayMode"])
+            self.assertIn("村川緋杏", notice["ticketNotice"])
+            self.assertNotIn("applyStart", notice)
+            self.assertNotIn("applyEnd", notice)
+
     def test_hawaii_and_ponta_organizer_notices(self):
         hawaii = {
             "id": "hawaii", "group": "KAWAII LAB.合同",
