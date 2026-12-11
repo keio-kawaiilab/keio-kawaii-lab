@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-11T20:41:54.324829+09:00",
-  "candidateUpdatedAt": "2026-12-11T20:41:54+09:00",
+  "generatedAt": "2026-12-11T20:58:57.891959+09:00",
+  "candidateUpdatedAt": "2026-12-11T20:58:57+09:00",
   "previousEventCount": 190,
-  "candidateEventCount": 190,
+  "candidateEventCount": 192,
   "protectedPreviousCount": 157,
   "errorCount": 0,
   "warningCount": 32,
@@ -42,7 +42,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）"
   ],
-  "candidateSha256": "9b627c111895d43b2aa995b43581bc1dc7c7a384f10192004b0e5fc0907171fe",
+  "candidateSha256": "88d8c80a8e97849b5b7888193264ed743187fe4dc7eb31bc5aefc98574202d3e",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44993",
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
@@ -133,7 +133,6 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/93737",
     "url:https://sweetsteady.asobisystem.com/news/detail/96141",
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
-    "url:https://sweetsteady.asobisystem.com/news/detail/99145",
     "url:https://t.pia.jp/",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
@@ -231,7 +230,6 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/93737",
     "url:https://sweetsteady.asobisystem.com/news/detail/96141",
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
-    "url:https://sweetsteady.asobisystem.com/news/detail/99145",
     "url:https://x.com/CANDY_TUNE_/status/2131297940769497221",
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770",
     "url:https://x.com/MORE_STAR_/status/2130618474296922423"
@@ -446,12 +444,25 @@
     "reassignedCount": 0,
     "hydratedCount": 0,
     "restoredFromSourceSnapshotCount": 0,
-    "ambiguousCount": 0,
+    "ambiguousCount": 1,
     "unresolvedCount": 4,
     "reassigned": [],
     "hydrated": [],
     "restoredFromSourceSnapshot": [],
-    "ambiguous": [],
+    "ambiguous": [
+      {
+        "group": "CANDY TUNE",
+        "date": "2026-12-16",
+        "url": "https://candytune.asobisystem.com/live_information/detail/45890",
+        "candidateIds": [
+          "candy-fukuyama-20261216-central-fc",
+          "candy-fukuyama-20261216-group-fc",
+          "candy-fukuyama-20261216-pia-general",
+          "candy-fukuyama-20261216-pia-presale",
+          "candy-fukuyama-20261216-upgrade"
+        ]
+      }
+    ],
     "unresolved": [
       {
         "group": "FRUITS ZIPPER",
