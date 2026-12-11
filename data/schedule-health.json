@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-11T22:59:05.870358+09:00",
-  "candidateUpdatedAt": "2026-12-11T22:59:05+09:00",
-  "previousEventCount": 190,
+  "generatedAt": "2026-12-11T23:59:07.385306+09:00",
+  "candidateUpdatedAt": "2026-12-11T23:59:07+09:00",
+  "previousEventCount": 192,
   "candidateEventCount": 192,
-  "protectedPreviousCount": 157,
+  "protectedPreviousCount": 159,
   "errorCount": 0,
   "warningCount": 31,
   "errors": [],
@@ -41,7 +41,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）"
   ],
-  "candidateSha256": "86dd07e0aa4a68ca2ee1b54d5e19a59fe3c397c762bc8b8e5e585c2b50101f3c",
+  "candidateSha256": "f6e13a34046392658737b89dfddae9594a130dccb3452b9ed281197ecf001b5f",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44993",
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
@@ -389,7 +389,7 @@
     "deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)"
   ],
   "rowFailuresCanBlockRelease": false,
-  "quarantineCount": 33,
+  "quarantineCount": 34,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -467,7 +467,7 @@
       "restoredPreviousRows": 1
     },
     {
-      "error": "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-09T20:00 (manual review required)",
+      "error": "deadline moved earlier for id:5431c52d5ce324c1: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
       "action": "restored previous rows for id:5431c52d5ce324c1",
       "restoredPreviousRows": 1
     },
@@ -479,6 +479,11 @@
     {
       "error": "deadline moved earlier for id:known-christmas-session-20261213-pia-general: 2026-12-12T23:59 -> 2026-12-12T23:59 (manual review required)",
       "action": "restored previous rows for id:known-christmas-session-20261213-pia-general",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "deadline moved earlier for id:9a9c4a6d3261647d: 2026-12-13T23:59 -> 2026-12-07T18:00 (manual review required)",
+      "action": "restored previous rows for id:9a9c4a6d3261647d",
       "restoredPreviousRows": 1
     },
     {
@@ -601,6 +606,15 @@
       },
       {
         "group": "SWEET STEADY",
+        "date": "2026-12-12",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/44467",
+        "candidateIds": [
+          "50b9854365caddd1",
+          "71c8e4138f04f23b"
+        ]
+      },
+      {
+        "group": "SWEET STEADY",
         "date": "2027-01-07",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47116",
         "candidateIds": [
@@ -621,15 +635,6 @@
           "b34b2751467228f9",
           "04f713a3e69d69c6",
           "55a25fd9b88802b6"
-        ]
-      },
-      {
-        "group": "SWEET STEADY",
-        "date": "2026-12-12",
-        "url": "https://sweetsteady.asobisystem.com/live_information/detail/44467",
-        "candidateIds": [
-          "50b9854365caddd1",
-          "71c8e4138f04f23b"
         ]
       },
       {
