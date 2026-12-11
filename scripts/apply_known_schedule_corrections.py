@@ -3596,33 +3596,55 @@ def _attach_christmas_session_lineup_notice(events: list[dict]) -> int:
     post = "https://x.com/CANDY_TUNE_/status/2131297940769497221"
     admission = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
     changed = 0
-    existing = {row.get("id") for row in events}
-    for row in list(events):
-        day = _day(row)
-        if not (
-            day in CHRISTMAS_SESSION_DAYS
-            and row.get("id") == f"known-christmas-session-{day.replace('-', '')}-pia-general"
-            and row.get("group") == "KAWAII LAB.合同"
-            and admission in _urls(row)
-        ):
+    existing = {row.get("id"): i for i, row in enumerate(events)}
+    occurrences = {
+        "2026-12-12": ("15:00", "17:00", "44993"),
+        "2026-12-13": ("14:00", "16:00", "44994"),
+    }
+    for day, (opens, starts, detail_id) in occurrences.items():
+        artist = f"https://candytune.asobisystem.com/live_information/detail/{detail_id}"
+        anchor = next((
+            row for row in events
+            if row.get("group") == "KAWAII LAB.合同"
+            and "CHRISTMAS SESSION 2026" in str(row.get("eventTitle") or row.get("title") or "").upper()
+            and "有明アリーナ" in str(row.get("venue") or "")
+            and (
+                (_day(row) == day and artist in _urls(row))
+                or (
+                    admission in _urls(row)
+                    and (
+                        (_day(row) == day and row.get("startTime") == starts)
+                        or any(slot.get("date") == day and slot.get("startTime") == starts
+                               for slot in (row.get("schedule") or []) if isinstance(slot, dict))
+                    )
+                )
+            )
+        ), None)
+        if anchor is None:
             continue
         ident = f"christmas-session-{day}-candy-lineup-notice"
-        if ident in existing:
-            continue
         # Store separately so the verified admission row and its deadline
         # evidence survive release auditing unchanged.
         title = "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ"
-        events.append(dict(
-            id=ident, group=row["group"], participants=list(row.get("participants") or []),
-            eventDate=day, title=title, eventTitle=title, venue=row.get("venue"),
-            openTime=row.get("openTime"), startTime=row.get("startTime"),
+        notice = dict(
+            id=ident, group="KAWAII LAB.合同", participants=list(anchor.get("participants") or []),
+            eventDate=day, title=title, eventTitle=title, venue="東京都 有明アリーナ",
+            openTime=opens, startTime=starts,
             eventScope="kawaii-lab", ticketProvider="official",
             ticketType="出演変更のお知らせ", url=post, urls=[post],
             sourceType="official", primarySource="official",
             applicationDisplayMode="notice-only", applicationStatus="observed",
             ticketNotice="CANDY TUNEの村川緋杏は、12/12・12/13の両公演への出演を見合わせます。",
-        ))
-        existing.add(ident)
+        )
+        index = existing.get(ident)
+        if index is None:
+            existing[ident] = len(events)
+            events.append(notice)
+        elif events[index] != notice:
+            # Recover any persisted notice previously classified as a sale.
+            events[index] = notice
+        else:
+            continue
         changed += 1
     return changed
 
@@ -5218,6 +5240,7 @@ def apply_known_corrections(
         )}
         if not (
             event.get("group") == "KAWAII LAB.合同"
+            and event.get("applicationDisplayMode") != "notice-only"
             and "Christmas SESSION 2026" in title
             and event_days & CHRISTMAS_SESSION_DAYS
         ):

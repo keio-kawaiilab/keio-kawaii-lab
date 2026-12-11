@@ -53,7 +53,9 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         days = ["2026-12-12", "2026-12-13", "2026-12-14"]
         rows = [
             dict(id=f"known-christmas-session-{day.replace('-', '')}-pia-general",
-                 eventDate=day, group="KAWAII LAB.合同", url=seller, offers=[admission])
+                 eventDate=day, group="KAWAII LAB.合同", url=seller, offers=[admission],
+                 title="KAWAII LAB. Christmas SESSION 2026", venue="東京都 有明アリーナ",
+                 startTime="16:00" if day.endswith("13") else "17:00")
             for day in days
         ]
         self.assertEqual(2, _attach_christmas_session_lineup_notice(rows))
@@ -66,6 +68,28 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             self.assertIn("村川緋杏", notice["ticketNotice"])
             self.assertNotIn("applyStart", notice)
             self.assertNotIn("applyEnd", notice)
+
+    def test_christmas_lineup_survives_repeated_promotion_and_repairs_corrupted_rows(self):
+        from apply_known_schedule_corrections import _attach_christmas_session_lineup_notice
+
+        seller = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
+        title = "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ"
+        # The backfill may merge the two date-specific sale anchors into
+        # one shared seller row; the notice still applies to each performance.
+        rows = [dict(id="combined-seller", eventDate="2026-12-12",
+                     group="KAWAII LAB.合同", title=title, venue="東京都 有明アリーナ",
+                     schedule=[dict(date="2026-12-12", startTime="17:00"),
+                               dict(date="2026-12-13", startTime="16:00")],
+                     url=seller, ticketType="一般発売（先着）")]
+        self.assertEqual(2, _attach_christmas_session_lineup_notice(rows))
+        original_notices = {row["id"]: dict(row) for row in rows[1:]}
+        for repeat in range(3):
+            rows, _ = apply_known_corrections(rows)
+            notices = {row["id"]: row for row in rows if row["id"] in original_notices}
+            self.assertEqual(original_notices, notices)
+            if repeat == 1:
+                for row in notices.values():
+                    row.update(applicationDisplayMode="offers", offers=[{"ticketType": "プレリザーブ3次"}])
 
     def test_hawaii_and_ponta_organizer_notices(self):
         hawaii = {
