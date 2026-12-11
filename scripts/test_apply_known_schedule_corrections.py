@@ -680,7 +680,11 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             self.assertEqual("2026-12-10T23:59", by_type[False]["applyEnd"])
             self.assertEqual("2026-12-09T" + ("12:00" if day.endswith("12") else "20:00"),
                              by_type[True]["applyStart"])
-            self.assertFalse(by_type[True].get("applyEnd"))
+            self.assertEqual(day + ("T13:30" if day.endswith("12") else "T13:00"),
+                             by_type[True]["applyEnd"])
+            self.assertTrue(by_type[True]["deadlineVerified"])
+            self.assertEqual("https://kawaiilab.asobisystem.com/news/detail/98855",
+                             by_type[True]["deadlineSource"])
 
     def test_candy_tokyo_goods_reservations_keep_each_day_and_no_guessed_end(self):
         anchor = {

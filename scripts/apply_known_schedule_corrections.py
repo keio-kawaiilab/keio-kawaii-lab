@@ -2725,7 +2725,10 @@ def _upsert_christmas_session_goods(events: list[dict]) -> tuple[list[dict], int
     """Use the central organizer's four distinct venue merchandise windows.
 
     Group reposts repeat the same app intake. Do not use the performance
-    admission offer or the pickup hours as an application window.
+    admission offer or the pickup hours as an application window. The
+    organizer says app intake lasts until same-day numbered-ticket distribution
+    closes and publishes its last time separately for each day (capacity may
+    close an earlier slot).
     """
     official = "https://kawaiilab.asobisystem.com/news/detail/98855"
     title = "Christmas SESSION 2026 @有明アリーナ"
@@ -2745,7 +2748,7 @@ def _upsert_christmas_session_goods(events: list[dict]) -> tuple[list[dict], int
             continue
         for phase, label, begin, end in (
             ("pickup", "会場物販・事前決済（会場受取）", f"2026-12-08T{pickup_start}", "2026-12-10T23:59"),
-            ("queue", f"会場物販整理券（{use_start}〜{use_end}利用分）", f"2026-12-09T{queue_start}", None),
+            ("queue", f"会場物販整理券（{use_start}〜{use_end}利用分）", f"2026-12-09T{queue_start}", f"{day}T{use_end}"),
         ):
             row = {
                 "id": f"christmas-session-goods-{day}-{phase}", "group": "KAWAII LAB.合同",
@@ -2760,11 +2763,9 @@ def _upsert_christmas_session_goods(events: list[dict]) -> tuple[list[dict], int
                 "applicationStartVerified": True, "applicationWindowVerified": True,
                 "applicationWindowSource": official,
             }
-            if end:
-                row.update(deadlineVerified=True, deadlineSource=official)
-            else:
-                row.update(windowCompleteness="start-only-capacity-limited",
-                           useStart=f"{day}T{use_start}", useEnd=f"{day}T{use_end}")
+            row.update(deadlineVerified=True, deadlineSource=official)
+            if phase == "queue":
+                row.update(useStart=f"{day}T{use_start}", useEnd=f"{day}T{use_end}")
             rows.append(row)
     existing = {row.get("id"): row for row in events}
     updates = {row["id"]: row for row in rows if existing.get(row["id"]) != row}
