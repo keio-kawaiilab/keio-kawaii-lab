@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T23:56:18+09:00",
+  "checkedAt": "2026-12-12T23:59:18+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-12T19:01:14+09:00",
     "scannedPages": {
@@ -176,6 +176,7 @@
       ],
       "url": "https://kawaiilab.asobisystem.com/news/detail/93695",
       "urls": [
+        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://candytune.asobisystem.com/news/detail/93706",
         "https://candytune.asobisystem.com/feature/6eb8e3c96d6f97adcc18f9bebd263edc?_normalbrowse_=1",
         "https://sweetsteady.asobisystem.com/news/detail/93708",
@@ -184,7 +185,6 @@
         "https://cutiestreet.asobisystem.com/feature/b0da2ae3d091956d61d96b98551c772a?_normalbrowse_=1",
         "https://morestar.asobisystem.com/news/detail/93710",
         "https://morestar.asobisystem.com/feature/4887f2d087c4dd1ed6a0f466e46d1b56?_normalbrowse_=1",
-        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://kawaiilab.asobisystem.com/feature/952c3d505aa47ae5719a9a05de62fff8?_normalbrowse_=1"
       ],
       "ticketType": "現在受付なし",
@@ -2363,13 +2363,7 @@
     {
       "id": "christmas-session-2026-12-12-candy-lineup-notice",
       "group": "KAWAII LAB.合同",
-      "participants": [
-        "FRUITS ZIPPER",
-        "CANDY TUNE",
-        "SWEET STEADY",
-        "CUTIE STREET",
-        "MORE STAR"
-      ],
+      "participants": [],
       "eventDate": "2026-12-12",
       "title": "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ",
       "eventTitle": "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ",
@@ -2392,13 +2386,7 @@
     {
       "id": "christmas-session-2026-12-12-cd-lottery-notice",
       "group": "KAWAII LAB.合同",
-      "participants": [
-        "FRUITS ZIPPER",
-        "CANDY TUNE",
-        "SWEET STEADY",
-        "CUTIE STREET",
-        "MORE STAR"
-      ],
+      "participants": [],
       "eventDate": "2026-12-12",
       "title": "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ",
       "eventTitle": "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ",
@@ -3486,53 +3474,6 @@
           "applicationStatus": "open"
         }
       ]
-    },
-    {
-      "id": "3757b3716e8c3d03",
-      "group": "CANDY TUNE",
-      "title": "CANDY TUNE 福山梨乃 生誕祭 2026",
-      "eventTitle": "CANDY TUNE 福山梨乃 生誕祭 2026",
-      "eventDate": "2026-12-16",
-      "eventDates": [
-        "2026-12-16"
-      ],
-      "eventCount": 1,
-      "venue": "東京都 SGCホール有明",
-      "openTime": "17:30",
-      "startTime": "19:00",
-      "schedule": [
-        {
-          "date": "2026-12-16",
-          "venue": "東京都 SGCホール有明",
-          "openTime": "17:30",
-          "startTime": "19:00"
-        }
-      ],
-      "eventScope": "kawaii-lab",
-      "sourceType": "derived",
-      "primarySource": "official",
-      "sourceChannel": "known-official-correction",
-      "ticketType": "現在受付なし",
-      "url": "https://candytune.asobisystem.com/news/detail/92279",
-      "urls": [
-        "https://candytune.asobisystem.com/news/detail/92279",
-        "https://candytune.asobisystem.com/live_information/detail/45890",
-        "https://kawaiilab.asobisystem.com/news/detail/92964",
-        "https://candytune.asobisystem.com/news/detail/95730"
-      ],
-      "applyStart": null,
-      "applyEnd": null,
-      "applicationWindowVerified": true,
-      "deadlineVerified": true,
-      "applicationWindowSource": "https://candytune.asobisystem.com/news/detail/95730",
-      "deadlineSource": "https://candytune.asobisystem.com/news/detail/95730",
-      "applicationStatus": "none",
-      "resultDate": null,
-      "paymentEnd": null,
-      "sourceCandidates": [
-        "official"
-      ],
-      "officialScheduleUrl": "https://candytune.asobisystem.com/live_information/detail/45890"
     },
     {
       "id": "candy-fukuyama-20261216-central-fc",
@@ -7742,7 +7683,8 @@
       "deadlineVerified": true,
       "deadlineSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=38202",
       "applicationDisplayMode": "offers",
-      "resultDateSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=38202"
+      "resultDateSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=38202",
+      "eventScope": "kawaii-lab"
     },
     {
       "id": "29a1b4127a25aa58",
@@ -12926,7 +12868,24 @@
       "duplicateEventIdsDisambiguated": 0,
       "duplicateEventIdRepairs": [],
       "onlinePlaceholderOccurrencesMerged": 0,
-      "fiveverDatedScheduleSourcesAttached": 0
+      "fiveverDatedScheduleSourcesAttached": 0,
+      "publicEvents": {
+        "sourceSpecialRows": 7,
+        "canonicalSpecialEvents": 7,
+        "rowsCollapsed": 0,
+        "releaseEventEntities": 3,
+        "largeBenefitEntities": 4,
+        "onlineBenefitEntities": 15,
+        "onlineSaleRowsCollapsed": 0,
+        "alreadyCanonicalRows": 7,
+        "internalScheduleRowsCollapsed": 0,
+        "duplicateEventIdCollisions": 0,
+        "duplicateEventRowsCollapsed": 0,
+        "duplicateEventIdsDisambiguated": 0,
+        "duplicateEventIdRepairs": [],
+        "onlinePlaceholderOccurrencesMerged": 0,
+        "fiveverDatedScheduleSourcesAttached": 0
+      }
     },
     "specialEventsBeforePhysicalMerge": 7,
     "specialEventsAfterPhysicalMerge": 7,
@@ -12984,11 +12943,11 @@
     "failures": []
   },
   "publicEventModelReport": {
-    "rawEventCount": 275,
+    "rawEventCount": 274,
     "passthroughEventCount": 68,
     "performanceEntityCount": 41,
-    "sourceOccurrenceCount": 279,
-    "mergedSourceOccurrences": 238,
+    "sourceOccurrenceCount": 278,
+    "mergedSourceOccurrences": 237,
     "offerCount": 149,
     "outOfScopeSoloEventCount": 0
   },
@@ -13010,7 +12969,7 @@
     "failures": []
   },
   "releasePreparation": {
-    "preparedAt": "2026-12-12T23:31:00+09:00",
+    "preparedAt": "2026-12-12T23:59:14+09:00",
     "normalizedSpecialEvents": 7,
     "duplicateIdsRemoved": 0,
     "duplicateOfficialFcOffersRemoved": 0,
@@ -13080,7 +13039,7 @@
       "fruitsJoyFanclubLiveAdded": 0,
       "fruitsJoyFcOfferAdded": 0,
       "kawaiilabFcFreeLiveAdded": 0,
-      "kawaiilabFcFreeLiveOffersUpdated": 1,
+      "kawaiilabFcFreeLiveOffersUpdated": 0,
       "christmasPiaPresaleOffersAdded": 10,
       "staleChristmasRowsRemoved": 0,
       "fmAichiFixed": 0,
@@ -13183,7 +13142,24 @@
         "duplicateEventIdsDisambiguated": 0,
         "duplicateEventIdRepairs": [],
         "onlinePlaceholderOccurrencesMerged": 0,
-        "fiveverDatedScheduleSourcesAttached": 0
+        "fiveverDatedScheduleSourcesAttached": 0,
+        "publicEvents": {
+          "sourceSpecialRows": 7,
+          "canonicalSpecialEvents": 7,
+          "rowsCollapsed": 0,
+          "releaseEventEntities": 3,
+          "largeBenefitEntities": 4,
+          "onlineBenefitEntities": 15,
+          "onlineSaleRowsCollapsed": 0,
+          "alreadyCanonicalRows": 7,
+          "internalScheduleRowsCollapsed": 0,
+          "duplicateEventIdCollisions": 0,
+          "duplicateEventRowsCollapsed": 0,
+          "duplicateEventIdsDisambiguated": 0,
+          "duplicateEventIdRepairs": [],
+          "onlinePlaceholderOccurrencesMerged": 0,
+          "fiveverDatedScheduleSourcesAttached": 0
+        }
       },
       "specialEventsBeforePhysicalMerge": 7,
       "specialEventsAfterPhysicalMerge": 7,
@@ -13197,8 +13173,8 @@
     "redundantSpecialOffersRemoved": 0,
     "redundantSpecialOfferIds": [],
     "eventPayloadChanged": true,
-    "publicUpdatedAt": "2026-12-12T23:31:00+09:00",
-    "checkedAt": "2026-12-12T23:31:00+09:00"
+    "publicUpdatedAt": "2026-12-12T23:59:14+09:00",
+    "checkedAt": "2026-12-12T23:59:14+09:00"
   },
   "renderWarnings": [],
   "resaleDiagnostics": {
@@ -25467,41 +25443,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-12T23:56:18+09:00",
-  "specialEventNormalization": {
-    "sourceSpecialRows": 7,
-    "canonicalSpecialEvents": 7,
-    "rowsCollapsed": 0,
-    "releaseEventEntities": 3,
-    "largeBenefitEntities": 4,
-    "onlineBenefitEntities": 15,
-    "onlineSaleRowsCollapsed": 0,
-    "alreadyCanonicalRows": 7,
-    "internalScheduleRowsCollapsed": 0,
-    "duplicateEventIdCollisions": 0,
-    "duplicateEventRowsCollapsed": 0,
-    "duplicateEventIdsDisambiguated": 0,
-    "duplicateEventIdRepairs": [],
-    "onlinePlaceholderOccurrencesMerged": 0,
-    "fiveverDatedScheduleSourcesAttached": 0,
-    "publicEvents": {
-      "sourceSpecialRows": 7,
-      "canonicalSpecialEvents": 7,
-      "rowsCollapsed": 0,
-      "releaseEventEntities": 3,
-      "largeBenefitEntities": 4,
-      "onlineBenefitEntities": 15,
-      "onlineSaleRowsCollapsed": 0,
-      "alreadyCanonicalRows": 7,
-      "internalScheduleRowsCollapsed": 0,
-      "duplicateEventIdCollisions": 0,
-      "duplicateEventRowsCollapsed": 0,
-      "duplicateEventIdsDisambiguated": 0,
-      "duplicateEventIdRepairs": [],
-      "onlinePlaceholderOccurrencesMerged": 0,
-      "fiveverDatedScheduleSourcesAttached": 0
-    }
-  },
+  "updatedAt": "2026-12-12T23:59:18+09:00",
   "publicEvents": [
     {
       "id": "special-06f94c5ab6c32d1b",
@@ -26994,7 +26936,6 @@
       "startTime": "18:00",
       "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
       "urls": [
-        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
         "https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175",
         "https://eplus.jp/sf/detail/4639060001-P0030001P021001",
         "https://hearts-as-one.jp/",
@@ -27005,6 +26946,7 @@
         "https://fruitszipper.asobisystem.com/live_information/detail/46305",
         "https://candytune.asobisystem.com/live_information/detail/46043",
         "https://sweetsteady.asobisystem.com/live_information/detail/47118",
+        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
         "https://hearts-as-one.jp/news/66/",
         "https://w.pia.jp/t/cc2027-soluna/",
         "https://t.pia.jp/pia/event/event.do?eventCd=2690954",
@@ -27214,6 +27156,9 @@
           "primarySource": "pia"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "0345c01bda9df7ef",
         "09417bdbfe1618ab",
@@ -27230,14 +27175,23 @@
         "known-disaster-relief-20270119-pia-second-special"
       ],
       "mergedPublicEventIds": [
-        "performance-external-disaster-relief-concert-2027-2027-01-19-18-00"
+        "0345c01bda9df7ef",
+        "09417bdbfe1618ab",
+        "41b2f8b660fdb7b6",
+        "4eca6b88f9b2400a",
+        "550df856e6a89e0a",
+        "6b0ecd14c4088e04",
+        "80823d65f57d5f7c",
+        "8283e371da3f9d73",
+        "ae436fcfc24874c2",
+        "ba90d3cb863b5bfd",
+        "d35905d3d5b3f017",
+        "known-disaster-relief-20270119-pia-general",
+        "known-disaster-relief-20270119-pia-second-special"
       ],
       "eventTitle": "災害支援基金コンサート",
       "displayTitle": "災害支援基金コンサート",
-      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館"
     },
     {
       "id": "performance-external-fruits-zipper-annx-yokohama-2027-2027-01-23-16-30",
@@ -27264,7 +27218,6 @@
       "startTime": "16:30",
       "url": "https://event.1242.com/events/fzannx/",
       "urls": [
-        "https://event.1242.com/events/fzannx/",
         "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=36115",
         "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
         "https://w.pia.jp/t/fruitszipper-annx/",
@@ -27272,7 +27225,8 @@
         "https://fruitszipper.asobisystem.com/live_information/detail/44470",
         "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=55349",
         "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46654",
-        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=28163"
+        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=28163",
+        "https://event.1242.com/events/fzannx/"
       ],
       "sourceType": "ticket-history-guard",
       "sourcePublishedAt": null,
@@ -27384,6 +27338,9 @@
           "primarySource": "pia"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "4c481b0d52c8fbda",
         "64e109f5224038c6",
@@ -27392,17 +27349,18 @@
         "d344521c692ff2e1"
       ],
       "mergedPublicEventIds": [
-        "performance-external-fruits-zipper-annx-yokohama-2027-2027-01-23-16-30"
+        "4c481b0d52c8fbda",
+        "64e109f5224038c6",
+        "7e57768d9d18b0b3",
+        "b3a3d7d35c2e5602",
+        "d344521c692ff2e1"
       ],
       "eventTitle": "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ",
       "displayTitle": "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ",
       "participants": [
         "FRUITS ZIPPER"
       ],
-      "performanceKey": "external|fruits-zipper-annx-yokohama-2027|2027-01-23|16:30|横浜アリーナ",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|fruits-zipper-annx-yokohama-2027|2027-01-23|16:30|横浜アリーナ"
     },
     {
       "id": "special-597ec644cbc323ed",
@@ -27759,21 +27717,22 @@
           "sourceObservedAt": "2026-12-12T23:25:52+09:00"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "0ad20fb66edd6283",
         "81bdc847c388b8aa"
       ],
       "mergedPublicEventIds": [
-        "performance-external-hbc-idolfes-winter-2027-2027-02-11-17-00-zeppsapporo"
+        "0ad20fb66edd6283",
+        "81bdc847c388b8aa"
       ],
       "displayTitle": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter in Zepp Sapporo",
       "participants": [
         "MORE STAR"
       ],
-      "performanceKey": "external|hbc-idolfes-winter-2027|2027-02-11|17:00|zeppsapporo",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|hbc-idolfes-winter-2027|2027-02-11|17:00|zeppsapporo"
     },
     {
       "id": "special-784f8ce6c30d6f32",
@@ -27935,6 +27894,9 @@
           "sourceObservedAt": "2026-12-12T23:25:52+09:00"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "231c5771526f79bf",
         "4ff05ae7bdc0a7f0",
@@ -27942,16 +27904,16 @@
         "98b9c588eb2f64b1"
       ],
       "mergedPublicEventIds": [
-        "performance-external-uniharu-live-2027-2027-02-27-11-15"
+        "231c5771526f79bf",
+        "4ff05ae7bdc0a7f0",
+        "913b977ea8b5ddca",
+        "98b9c588eb2f64b1"
       ],
       "displayTitle": "ユニ春！ライブ 2027 CUTIE STREET",
       "participants": [
         "CUTIE STREET"
       ],
-      "performanceKey": "external|uniharu-live-2027|2027-02-27|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|uniharu-live-2027|2027-02-27|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場"
     },
     {
       "id": "performance-external-uniharu-live-2027-2027-02-28-11-15",
@@ -28061,6 +28023,9 @@
           "sourceObservedAt": "2026-12-12T23:25:52+09:00"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "0769a3469ffc8c25",
         "0a7541f8e16a513a",
@@ -28068,16 +28033,16 @@
         "c2f047191cafb9c0"
       ],
       "mergedPublicEventIds": [
-        "performance-external-uniharu-live-2027-2027-02-28-11-15"
+        "0769a3469ffc8c25",
+        "0a7541f8e16a513a",
+        "a3c7b38bb859d81c",
+        "c2f047191cafb9c0"
       ],
       "displayTitle": "ユニ春！ライブ 2027 CANDY TUNE",
       "participants": [
         "CANDY TUNE"
       ],
-      "performanceKey": "external|uniharu-live-2027|2027-02-28|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|uniharu-live-2027|2027-02-28|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場"
     },
     {
       "id": "0cba97d181a4392a",
@@ -28619,17 +28584,17 @@
       "organizer": "ぴあふぇす実行委員会",
       "externalEventFamily": "piafes-okinawa-2027-day-one",
       "eventEndDate": "2027-04-17",
+      "ticketType": "最速先行（抽選）",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "known-piafes-okinawa-day-one-20270417"
       ],
       "mergedPublicEventIds": [
-        "performance-external-piafes-okinawa-2027-day-one-2027-04-17-14-00-aec"
+        "known-piafes-okinawa-day-one-20270417"
       ],
       "displayTitle": "ぴあふぇす in OKINAWA 2027 ～琉球海遊祭～",
-      "performanceKey": "external|piafes-okinawa-2027-day-one|2027-04-17|14:00|aecオープンエアーシアターぎのわん",
-      "ticketType": "最速先行（抽選）",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|piafes-okinawa-2027-day-one|2027-04-17|14:00|aecオープンエアーシアターぎのわん"
     },
     {
       "id": "3253edec171d76ee",
@@ -29133,29 +29098,24 @@
         }
       ],
       "eventScope": "kawaii-lab",
-      "sourceType": "derived",
+      "sourceType": "official",
       "primarySource": "official",
       "sourceChannel": "known-official-correction",
-      "url": "https://candytune.asobisystem.com/news/detail/92279",
+      "url": "https://kawaiilab.asobisystem.com/news/detail/92964",
       "urls": [
-        "https://candytune.asobisystem.com/news/detail/92279",
-        "https://candytune.asobisystem.com/live_information/detail/45890",
         "https://kawaiilab.asobisystem.com/news/detail/92964",
-        "https://candytune.asobisystem.com/news/detail/95730",
+        "https://candytune.asobisystem.com/live_information/detail/45890",
+        "https://candytune.asobisystem.com/news/detail/92279",
         "https://t.pia.jp/pia/ticketInformation.do?eventCd=2637488&rlsCd=001",
         "https://red-hot.ne.jp/play/detail.php?pid=py28763",
         "https://t.pia.jp/pia/event/event.do?eventCd=2637488",
-        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30732"
+        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30732",
+        "https://candytune.asobisystem.com/news/detail/95730"
       ],
-      "sourceCandidates": [
-        "official"
-      ],
-      "officialScheduleUrl": "https://candytune.asobisystem.com/live_information/detail/45890",
       "entityType": "performance",
       "performanceEntityVersion": 1,
       "performanceKey": "CANDY TUNE|2026-12-16|time|19:00|sgcホール有明",
       "sourceRowIds": [
-        "3757b3716e8c3d03",
         "candy-fukuyama-20261216-central-fc",
         "candy-fukuyama-20261216-group-fc",
         "candy-fukuyama-20261216-pia-general",
@@ -34902,5 +34862,39 @@
       "applicationDisplayMode": "offers",
       "applicationStatus": "offers"
     }
-  ]
+  ],
+  "specialEventNormalization": {
+    "sourceSpecialRows": 7,
+    "canonicalSpecialEvents": 7,
+    "rowsCollapsed": 0,
+    "releaseEventEntities": 3,
+    "largeBenefitEntities": 4,
+    "onlineBenefitEntities": 15,
+    "onlineSaleRowsCollapsed": 0,
+    "alreadyCanonicalRows": 7,
+    "internalScheduleRowsCollapsed": 0,
+    "duplicateEventIdCollisions": 0,
+    "duplicateEventRowsCollapsed": 0,
+    "duplicateEventIdsDisambiguated": 0,
+    "duplicateEventIdRepairs": [],
+    "onlinePlaceholderOccurrencesMerged": 0,
+    "fiveverDatedScheduleSourcesAttached": 0,
+    "publicEvents": {
+      "sourceSpecialRows": 7,
+      "canonicalSpecialEvents": 7,
+      "rowsCollapsed": 0,
+      "releaseEventEntities": 3,
+      "largeBenefitEntities": 4,
+      "onlineBenefitEntities": 15,
+      "onlineSaleRowsCollapsed": 0,
+      "alreadyCanonicalRows": 7,
+      "internalScheduleRowsCollapsed": 0,
+      "duplicateEventIdCollisions": 0,
+      "duplicateEventRowsCollapsed": 0,
+      "duplicateEventIdsDisambiguated": 0,
+      "duplicateEventIdRepairs": [],
+      "onlinePlaceholderOccurrencesMerged": 0,
+      "fiveverDatedScheduleSourcesAttached": 0
+    }
+  }
 }
