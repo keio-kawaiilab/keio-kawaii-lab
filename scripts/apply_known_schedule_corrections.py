@@ -3986,8 +3986,6 @@ def _attach_christmas_session_day1_counter(events: list[dict], *, as_of: str | N
         return events, 0
     old = [r for r in candidates if r.get("id") == ident or (
         r.get("url") in {article, post} and "当日券" in str(r.get("ticketType") or ""))]
-    if any(r.get("applicationStatus") in {"sold_out", "sold-out", "ended", "closed"} for r in old):
-        return events, 0
     venue = "東京都 有明アリーナ"
     title = "KAWAII LAB. Christmas SESSION 2026 Day1"
     row = {
@@ -4010,6 +4008,18 @@ def _attach_christmas_session_day1_counter(events: list[dict], *, as_of: str | N
         row["applicationCloseSource"] = completion
         row["ticketNotice"] = "Day1は終了しました。当日券は15:00から会場正面入口付近の窓口で販売されました。"
         row["urls"].append(completion)
+    # The official collector can rediscover the original start-only notice
+    # after the confirmed end. Merge its alias even if the correction already
+    # exists, rather than allowing an "observed" copy back onto the card.
+    strongest = next((r for r in old
+                      if r.get("applicationStatus") in {"sold_out", "sold-out", "closed"}), None)
+    if strongest is not None:
+        row["applicationStatus"] = strongest["applicationStatus"]
+        for key in ("applicationCloseSource", "applicationClosedAt", "ticketNotice"):
+            if strongest.get(key):
+                row[key] = strongest[key]
+        if strongest.get("applicationCloseSource"):
+            row["urls"] = list(dict.fromkeys([*row["urls"], strongest["applicationCloseSource"]]))
     if old == [row]:
         return events, 0
     return [r for r in events if r not in old] + [row], 1

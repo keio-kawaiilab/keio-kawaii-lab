@@ -63,6 +63,27 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(([{**base, "eventDate": "2026-12-13"}], 0),
                          _attach_christmas_session_day1_counter([{**base, "eventDate": "2026-12-13"}]))
 
+    def test_ariake_counter_rediscovered_article_cannot_restore_open_copy(self):
+        title = "KAWAII LAB. Christmas SESSION 2026"
+        article = "https://kawaiilab.asobisystem.com/news/detail/99432"
+        base = dict(id="day1", group="KAWAII LAB.合同", title=title, eventDate="2026-12-12",
+                    venue="有明アリーナ", startTime="17:00", url="https://kawaiilab.asobisystem.com/live_information/detail/44571")
+        alias = dict(base, id="collector-alias", title=f"{title} Day1 当日券販売のお知らせ",
+                     url=article, urls=[article], applicationStatus="observed", ticketType="当日券",
+                     applicationDisplayMode="notice-only", applyStart="2026-12-12T15:00")
+        day2 = dict(base, id="day2", eventDate="2026-12-13", startTime="16:00",
+                    url="https://kawaiilab.asobisystem.com/live_information/detail/44572")
+        done, _ = _attach_christmas_session_day1_counter([base, day2], as_of="2026-12-12T21:00:00")
+        merged, changed = _attach_christmas_session_day1_counter([*done, alias], as_of="2026-12-12T22:00:00")
+        self.assertEqual(1, changed)
+        self.assertEqual(done, merged)
+        for recovery in build_public_events(merged)[0]:
+            offers = [o for o in recovery.get("offers", []) if o.get("url") == article]
+            self.assertEqual(1 if recovery["eventDate"] == "2026-12-12" else 0, len(offers))
+            for offer in offers:
+                self.assertEqual("ended", offer["applicationStatus"])
+                self.assertFalse(offer.get("applyEnd"))
+
     def test_k_arena_members_draw_is_distinct_and_limited_to_yokohama(self):
         from apply_known_schedule_corrections import _add_k_arena_club_tour_lottery
 
