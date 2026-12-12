@@ -149,18 +149,19 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(1, report["hawaii2027GeneralNoticed"])
         self.assertEqual(1, report["pontaSweetAudioNoticed"])
         self.assertEqual(["FRUITS ZIPPER", "CANDY TUNE", "CUTIE STREET"], by_id["hawaii"]["participants"])
-        venue_general, general = by_id["hawaii"]["offers"]
-        self.assertEqual("2026-12-12T05:00", venue_general["applyStart"])
-        self.assertTrue(venue_general["url"].endswith("/event/0A00657EE24D9E6F"))
-        self.assertEqual("2027-03-09T15:30", venue_general["applyEnd"])
-        self.assertNotEqual(venue_general["url"], general["url"])
-        self.assertEqual("2026-12-12T10:00", general["applyStart"])
-        self.assertNotIn("applyEnd", general)
-        self.assertEqual("https://asobiexpo.com/hawaii2027/", general["url"])
-        self.assertEqual("https://asobiexpo.com/hawaii2027/archives/769", general["applicationWindowSource"])
+        general, guide = by_id["hawaii"]["offers"]
+        self.assertEqual("2026-12-12T05:00", general["applyStart"])
+        self.assertTrue(general["url"].endswith("/event/0A00657EE24D9E6F"))
+        self.assertEqual("2027-03-09T15:30", general["applyEnd"])
+        self.assertEqual("https://eventhawaii.com/pages/ticket-2027", guide["url"])
+        self.assertEqual("notice-only", guide["applicationDisplayMode"])
+        self.assertNotIn("applyStart", guide)
+        self.assertNotIn("applyEnd", guide)
+        self.assertIn("12/12(土)10:00", guide["ticketNotice"])
+        self.assertIn("同じTicketmaster", guide["ticketNotice"])
         self.assertEqual("16:30", by_id["hawaii"]["openTime"])
         self.assertEqual("17:30", by_id["hawaii"]["startTime"])
-        self.assertIn("ハワイ現地時間（予定）", general["ticketNotice"])
+        self.assertIn("ハワイ現地時間（予定）", guide["ticketNotice"])
         audio, = by_id["ponta"]["offers"]
         self.assertEqual("notice-only", audio["applicationDisplayMode"])
         self.assertIn("Unlimited", audio["ticketNotice"])
@@ -170,6 +171,26 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(0, report["hawaii2027GeneralNoticed"])
         self.assertEqual(0, report["pontaSweetAudioNoticed"])
         self.assertEqual(by_id["hawaii"], next(row for row in again if row["id"] == "hawaii"))
+
+    def test_hawaii_merges_same_sale_aliases_and_keeps_unrelated_offers(self):
+        hawaii = {
+            "group": "KAWAII LAB.合同", "title": "ASOBIEXPO HAWAII 2027",
+            "eventDate": "2027-03-08",
+            "url": "https://fruitszipper.asobisystem.com/live_information/detail/44008",
+            "offers": [
+                {"sourceRowId": "asobiexpo-hawaii-2027-jtb-general", "ticketType": "一般発売"},
+                {"ticketType": "一般発売", "url": "https://eventhawaii.com/pages/ticket-2027"},
+                {"ticketType": "一般発売", "url": "https://www.ticketmaster.com/event/0A00657EE24D9E6F",
+                 "applicationStatus": "sold_out"},
+                {"ticketType": "FCツアー", "url": "https://www.jtb.co.jp/entertainment/tour/2027/asobiexpo27/third.php"},
+            ],
+        }
+        from apply_known_schedule_corrections import _attach_hawaii_2027_and_ponta_notices
+        self.assertEqual((1, 0), _attach_hawaii_2027_and_ponta_notices([hawaii]))
+        self.assertEqual(["FCツアー", "一般発売（Ticketmaster）", "公演・販売の案内"],
+                         [o["ticketType"] for o in hawaii["offers"]])
+        self.assertEqual("sold_out", hawaii["offers"][1]["applicationStatus"])
+        self.assertEqual((0, 0), _attach_hawaii_2027_and_ponta_notices([hawaii]))
 
     def test_candy_tokyo_exchange_sales_preserve_resale_and_day_specific_links(self):
         from apply_known_schedule_corrections import _add_candy_tokyo_exchange_sales

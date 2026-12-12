@@ -2056,7 +2056,9 @@ def _attach_hawaii_2027_and_ponta_notices(events: list[dict]) -> tuple[int, int]
     }
     artist = "https://sweetsteady.asobisystem.com/live_information/detail/48542"
     stream = "https://au.utapass.auone.jp/lp/pontapass-listen-with-sweet-steady/index.html"
-    seller = "https://eventhawaii.com/collections/asobiexpo-hawaii"
+    seller_collection = "https://eventhawaii.com/collections/asobiexpo-hawaii"
+    seller_guide = "https://eventhawaii.com/pages/ticket-2027"
+    local_short = "https://www.ticketmaster.com/event/0A00657EE24D9E6F"
     local_seller = "https://www.ticketmaster.com/asobiexpo-hawaii-2027-honolulu-hawaii-03-08-2027/event/0A00657EE24D9E6F"
     hawaii_count = ponta_count = 0
     for row in events:
@@ -2077,37 +2079,48 @@ def _attach_hawaii_2027_and_ponta_notices(events: list[dict]) -> tuple[int, int]
                     for field, value in time_fields.items():
                         if not slot.get(field):
                             slot[field] = row[field]
-            ident = "asobiexpo-hawaii-2027-jtb-general"
-            offers = [o for o in row.get("offers") or [] if o.get("sourceRowId") != ident]
             local_ident = "asobiexpo-hawaii-2027-ticketmaster-general"
-            local_start = "2026-12-12T05:00"
-            # The venue's official Ticketmaster listing is a separate sale
-            # (10:00 HST instead of the organizer's EventHawaii 15:00 HST).
-            # Retain later, independently collected data for this exact event.
-            direct_index = next((i for i, o in enumerate(offers)
-                                 if o.get("url") == local_seller and o.get("applyStart") == local_start), None)
-            if direct_index is None:
-                offers.insert(0, dict(
-                    sourceRowId=local_ident, provider="official", ticketProvider="official",
-                    ticketType="一般発売（会場公式・Ticketmaster）", url=local_seller, urls=[local_seller],
-                    applyStart=local_start, applyEnd="2027-03-09T15:30", applicationStartVerified=True,
-                    applicationWindowVerified=True, applicationWindowSource=local_seller,
-                    deadlineVerified=True, deadlineSource=local_seller,
-                    sourceType="official", primarySource="official",
-                    ticketNotice="日本時間12/12(土)05:00発売（ハワイ時間12/11(金)10:00）。EventHawaiiとは別の窓口です。",
-                ))
-            # Organizer's Japan-facing window. A distinct, dated seller offer
-            # on the exact destination supersedes the announcement, not vice versa.
-            if not any(o.get("url", "").startswith(seller) and o.get("applyStart") == "2026-12-12T10:00"
-                       for o in offers):
-                offers.append(dict(
-                    sourceRowId=ident, provider="official", ticketProvider="official",
-                    ticketType="一般発売（チケットのみ）", url=hawaii, urls=[hawaii, hawaii_announcement, seller],
-                    applyStart="2026-12-12T10:00", applicationStartVerified=True,
-                    applicationWindowVerified=True, applicationWindowSource=hawaii_announcement,
-                    applicationDisplayMode="notice-only", sourceType="official", primarySource="official",
-                    ticketNotice="日本時間12/12(土)10:00発売（ハワイ時間12/11(金)15:00）。終了時刻は未発表。公演の開場・開演はハワイ現地時間（予定）。",
-                ))
+            guide_ident = "asobiexpo-hawaii-2027-jtb-ticket-guide"
+            existing = row.get("offers") or []
+            # The EventHawaii ticket guide links to the same Ticketmaster
+            # event ID. Keep one general sale; the two published opening
+            # times are source information, not two purchase channels.
+            def same_general(offer: dict) -> bool:
+                return (
+                    offer.get("sourceRowId") == local_ident
+                    or ("一般" in str(offer.get("ticketType") or "")
+                        and any(u.split("?", 1)[0] in {local_seller, local_short}
+                                for u in _urls(offer)))
+                )
+
+            offers = [o for o in existing if (
+                o.get("sourceRowId") not in {"asobiexpo-hawaii-2027-jtb-general", guide_ident}
+                and not same_general(o)
+                and not ("一般" in str(o.get("ticketType") or "")
+                         and o.get("url") in {hawaii, hawaii_announcement, seller_collection, seller_guide})
+            )]
+            matches = [o for o in existing if same_general(o)]
+            general = dict(max(matches, key=lambda o: (
+                str(o.get("sourceObservedAt") or ""),
+                o.get("applicationStatus") in {"sold_out", "ended", "closed"},
+                len(o),
+            ), default={}))
+            general.pop("ticketNotice", None)
+            general.update(
+                sourceRowId=local_ident, provider="official", ticketProvider="official",
+                ticketType="一般発売（Ticketmaster）", url=local_seller,
+                urls=list(dict.fromkeys([local_seller, *_urls(general), seller_guide, hawaii_announcement])),
+                applyStart="2026-12-12T05:00", applyEnd="2027-03-09T15:30",
+                applicationStartVerified=True, applicationWindowVerified=True, applicationWindowSource=local_seller,
+                deadlineVerified=True, deadlineSource=local_seller, applicationDisplayMode="offers",
+                sourceType="official", primarySource="official",
+            )
+            offers.extend([general, dict(
+                sourceRowId=guide_ident, provider="official", ticketProvider="official",
+                ticketType="公演・販売の案内", url=seller_guide, urls=[seller_guide, hawaii_announcement, seller_collection],
+                applicationDisplayMode="notice-only", sourceType="official", primarySource="official",
+                ticketNotice="開場・開演はハワイ現地時間（予定）。主催者案内では日本時間12/12(土)10:00、Ticketmasterでは05:00。購入先は同じTicketmasterです。",
+            )])
             row.update(offers=offers, entityType="performance", performanceEntityVersion=1,
                        applicationDisplayMode="offers")
             hawaii_count += row != before
