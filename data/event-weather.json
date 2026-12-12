@@ -1,56 +1,43 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "horizonDays": 7,
-  "generatedAt": "2026-12-11T19:35+09:00",
+  "generatedAt": "2026-12-12T11:16+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
   },
   "entries": [
     {
-      "date": "2026-12-11",
-      "venue": "東京都 都内某所",
-      "venueKey": "都内某所",
-      "eventIds": [
-        "fc033d332a041c06"
-      ],
-      "areaCode": "130010",
-      "areaName": "東京地方",
-      "precision": "area",
-      "label": "くもり",
-      "max": null,
-      "min": null,
-      "pop": "10",
-      "popLabel": "18〜00時",
-      "issuedAt": "2026-12-11T17:00:00+09:00",
-      "meshTime": null,
-      "meshTempBand": null,
-      "coordinates": null
-    },
-    {
       "date": "2026-12-12",
-      "venue": "東京都 有明アリーナ",
+      "venue": "有明アリーナ",
       "venueKey": "有明アリーナ",
       "eventIds": [
+        "b8cdf88fb9ec00a5",
+        "23bb822ffe54f4f5",
+        "aca7a556c915ae31",
+        "6e098218f620a851",
+        "96ee0f4231457b8f",
         "50b9854365caddd1",
         "5431c52d5ce324c1",
         "71c8e4138f04f23b",
+        "bf51818ecac0f9fd",
         "christmas-session-2026-12-12-candy-lineup-notice",
+        "christmas-session-2026-12-12-cd-lottery-notice",
         "christmas-session-goods-2026-12-12-pickup",
         "christmas-session-goods-2026-12-12-queue",
-        "f48fb67870a10a40",
-        "known-christmas-session-20261212-pia-general"
+        "c55d4648f3f8ce88",
+        "b0d191472c1c935c"
       ],
       "areaCode": "130010",
       "areaName": "東京地方",
       "precision": "mesh5km",
       "label": "くもり",
-      "max": 14.0,
-      "min": 9.0,
+      "max": 15.0,
+      "min": 15.0,
       "pop": "20",
-      "popLabel": "当日最大",
-      "issuedAt": "2026-12-11T17:00:00+09:00",
-      "meshTime": "15:00",
+      "popLabel": "12〜18時",
+      "issuedAt": "2026-12-12T11:00:00+09:00",
+      "meshTime": "18:00",
       "meshTempBand": "10〜14℃",
       "coordinates": {
         "lat": 35.64241,
@@ -58,28 +45,10 @@
       },
       "meshTimeline": [
         {
-          "time": "06:00",
-          "label": "くもり",
-          "validAt": "2026-12-12T06:00+09:00",
-          "temp": 11
-        },
-        {
-          "time": "09:00",
-          "label": "くもり",
-          "validAt": "2026-12-12T09:00+09:00",
-          "temp": 12
-        },
-        {
-          "time": "12:00",
-          "label": "くもり",
-          "validAt": "2026-12-12T12:00+09:00",
-          "temp": 12
-        },
-        {
           "time": "15:00",
-          "label": "くもり",
+          "label": "晴れ",
           "validAt": "2026-12-12T15:00+09:00",
-          "temp": 13
+          "temp": 14
         },
         {
           "time": "18:00",
@@ -97,7 +66,14 @@
           "time": "24:00",
           "label": "晴れ",
           "validAt": "2026-12-13T00:00+09:00",
-          "temp": 11
+          "temp": 10
+        }
+      ],
+      "hourlyRain": [
+        {
+          "time": "18:00",
+          "rain": false,
+          "validAt": "2026-12-12T18:00+09:00"
         }
       ]
     },
@@ -109,31 +85,87 @@
         "50b9854365caddd1",
         "5431c52d5ce324c1",
         "71c8e4138f04f23b",
+        "bf51818ecac0f9fd",
+        "0b700245c24b6d4b",
+        "c785cc9ead6463e5",
+        "8f7398781176eaf3",
+        "e341fb496ec91da4",
+        "a24d90197e4c361e",
         "christmas-session-2026-12-13-candy-lineup-notice",
+        "christmas-session-2026-12-13-cd-lottery-notice",
         "christmas-session-goods-2026-12-13-pickup",
         "christmas-session-goods-2026-12-13-queue",
         "kawaiilab-christmas-session-20261213-ppv",
-        "known-christmas-session-20261213-pia-general",
-        "fe0e57a7f293cffe"
+        "4a8f61161c9e01d0",
+        "fe0e57a7f293cffe",
+        "c679303b13345ec8"
       ],
       "areaCode": "130010",
       "areaName": "東京地方",
-      "precision": "area",
+      "precision": "mesh5km",
       "label": "くもり",
-      "max": null,
-      "min": null,
-      "pop": null,
-      "popLabel": "",
-      "issuedAt": "2026-12-11T17:00:00+09:00",
-      "meshTime": null,
-      "meshTempBand": null,
-      "coordinates": null
+      "max": 13.0,
+      "min": 6.0,
+      "pop": "60",
+      "popLabel": "当日最大",
+      "issuedAt": "2026-12-12T11:00:00+09:00",
+      "meshTime": "15:00",
+      "meshTempBand": "10〜14℃",
+      "coordinates": {
+        "lat": 35.64241,
+        "lon": 139.795013
+      },
+      "meshTimeline": [
+        {
+          "time": "06:00",
+          "label": "晴れ",
+          "validAt": "2026-12-13T06:00+09:00",
+          "temp": 8
+        },
+        {
+          "time": "09:00",
+          "label": "くもり",
+          "validAt": "2026-12-13T09:00+09:00",
+          "temp": 10
+        },
+        {
+          "time": "12:00",
+          "label": "くもり",
+          "validAt": "2026-12-13T12:00+09:00",
+          "temp": 12
+        },
+        {
+          "time": "15:00",
+          "label": "くもり",
+          "validAt": "2026-12-13T15:00+09:00",
+          "temp": 11
+        },
+        {
+          "time": "18:00",
+          "label": "くもり",
+          "validAt": "2026-12-13T18:00+09:00",
+          "temp": 11
+        },
+        {
+          "time": "21:00",
+          "label": "雨",
+          "validAt": "2026-12-13T21:00+09:00",
+          "temp": 10
+        },
+        {
+          "time": "24:00",
+          "label": "雨",
+          "validAt": "2026-12-14T00:00+09:00",
+          "temp": 8
+        }
+      ]
     },
     {
       "date": "2026-12-16",
       "venue": "東京都 SGCホール有明",
       "venueKey": "sgcホール有明",
       "eventIds": [
+        "3757b3716e8c3d03",
         "candy-fukuyama-20261216-central-fc",
         "candy-fukuyama-20261216-group-fc",
         "candy-fukuyama-20261216-pia-general",
@@ -145,10 +177,10 @@
       "precision": "area",
       "label": "くもり",
       "max": 11.0,
-      "min": 2.0,
+      "min": 3.0,
       "pop": "40",
       "popLabel": "1日",
-      "issuedAt": "2026-12-11T17:00:00+09:00",
+      "issuedAt": "2026-12-12T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -158,7 +190,7 @@
       "venue": "SGCホール有明",
       "venueKey": "sgcホール有明",
       "eventIds": [
-        "c269606736e2de18",
+        "a51b898777084469",
         "noel-annual",
         "noel-central",
         "noel-group",
@@ -169,11 +201,11 @@
       "areaName": "東京地方",
       "precision": "area",
       "label": "くもり一時雨",
-      "max": 12.0,
+      "max": 10.0,
       "min": 4.0,
-      "pop": "50",
+      "pop": "60",
       "popLabel": "1日",
-      "issuedAt": "2026-12-11T17:00:00+09:00",
+      "issuedAt": "2026-12-12T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -190,10 +222,10 @@
       "precision": "area",
       "label": "くもり時々晴れ",
       "max": 15.0,
-      "min": 9.0,
+      "min": 8.0,
       "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2026-12-11T17:00:00+09:00",
+      "issuedAt": "2026-12-12T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -217,24 +249,24 @@
       "precision": "area",
       "label": "くもり時々晴れ",
       "max": 15.0,
-      "min": 9.0,
+      "min": 8.0,
       "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2026-12-11T17:00:00+09:00",
+      "issuedAt": "2026-12-12T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
     }
   ],
   "stats": {
-    "occurrencesInRange": 48,
-    "uniqueVenueDates": 11,
-    "weatherEntries": 7,
-    "meshEntries": 1,
+    "occurrencesInRange": 65,
+    "uniqueVenueDates": 10,
+    "weatherEntries": 6,
+    "meshEntries": 2,
     "failures": 4,
-    "meshTimelineEntries": 1,
-    "meshExactTempSlots": 7,
-    "hourlyRainEntries": 0
+    "meshTimelineEntries": 2,
+    "meshExactTempSlots": 11,
+    "hourlyRainEntries": 1
   },
   "failures": [
     {
