@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T23:31:02+09:00",
+  "checkedAt": "2026-12-12T23:56:18+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-12T19:01:14+09:00",
     "scannedPages": {
@@ -176,7 +176,6 @@
       ],
       "url": "https://kawaiilab.asobisystem.com/news/detail/93695",
       "urls": [
-        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://candytune.asobisystem.com/news/detail/93706",
         "https://candytune.asobisystem.com/feature/6eb8e3c96d6f97adcc18f9bebd263edc?_normalbrowse_=1",
         "https://sweetsteady.asobisystem.com/news/detail/93708",
@@ -185,6 +184,7 @@
         "https://cutiestreet.asobisystem.com/feature/b0da2ae3d091956d61d96b98551c772a?_normalbrowse_=1",
         "https://morestar.asobisystem.com/news/detail/93710",
         "https://morestar.asobisystem.com/feature/4887f2d087c4dd1ed6a0f466e46d1b56?_normalbrowse_=1",
+        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://kawaiilab.asobisystem.com/feature/952c3d505aa47ae5719a9a05de62fff8?_normalbrowse_=1"
       ],
       "ticketType": "現在受付なし",
@@ -2312,39 +2312,6 @@
       "performanceMatchedToOfficial": true
     },
     {
-      "id": "9ce7883c1615f86668ca76",
-      "group": "KAWAII LAB.合同",
-      "title": "12月12日(土)「KAWAII LAB. Christmas SESSION 2026」Day1 機材席解放による当日券販売のお知らせ",
-      "eventTitle": "KAWAII LAB.合同 12月12日(土)「KAWAII LAB. Christmas SESSION 2026」Day1 機材席解放による",
-      "ticketType": "当日券",
-      "eventDate": "2026-12-12",
-      "venue": "有明アリーナ",
-      "openTime": "15:00",
-      "startTime": "17:00",
-      "applyStart": "2026-12-12T15:00",
-      "applyEnd": null,
-      "url": "https://kawaiilab.asobisystem.com/news/detail/99432",
-      "urls": [
-        "https://kawaiilab.asobisystem.com/news/detail/99432"
-      ],
-      "sourceType": "auto",
-      "sourceChannel": "official-continuous",
-      "primarySource": "official",
-      "applicationStatus": "observed",
-      "applicationStartVerified": true,
-      "applicationWindowVerified": true,
-      "applicationWindowSource": "https://kawaiilab.asobisystem.com/news/detail/99432",
-      "windowCompleteness": "start-only",
-      "sourcePublishedAt": "2026-12-12",
-      "eventScope": "kawaii-lab",
-      "applicationDisplayMode": "notice-only",
-      "ticketNotice": "15:00会場販売開始。販売場所・購入条件は公式案内をご確認ください。",
-      "displayTitle": "KAWAII LAB. Christmas SESSION 2026",
-      "sourceCandidates": [
-        "official"
-      ]
-    },
-    {
       "id": "bf51818ecac0f9fd",
       "group": "KAWAII LAB.合同",
       "participants": [],
@@ -2396,7 +2363,13 @@
     {
       "id": "christmas-session-2026-12-12-candy-lineup-notice",
       "group": "KAWAII LAB.合同",
-      "participants": [],
+      "participants": [
+        "FRUITS ZIPPER",
+        "CANDY TUNE",
+        "SWEET STEADY",
+        "CUTIE STREET",
+        "MORE STAR"
+      ],
       "eventDate": "2026-12-12",
       "title": "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ",
       "eventTitle": "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ",
@@ -2419,7 +2392,13 @@
     {
       "id": "christmas-session-2026-12-12-cd-lottery-notice",
       "group": "KAWAII LAB.合同",
-      "participants": [],
+      "participants": [
+        "FRUITS ZIPPER",
+        "CANDY TUNE",
+        "SWEET STEADY",
+        "CUTIE STREET",
+        "MORE STAR"
+      ],
       "eventDate": "2026-12-12",
       "title": "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ",
       "eventTitle": "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ",
@@ -2558,13 +2537,7 @@
       "primarySource": "official",
       "sourcePublishedAt": "2026-12-12",
       "eventScope": "kawaii-lab",
-      "applicationCloseSource": "https://x.com/MORE_STAR_/status/2131708851233890676",
-      "sourceStale": true,
-      "sourceStaleSince": "2026-12-12T23:29:40+09:00",
-      "releaseRetentionReason": "missing-from-current-refresh",
-      "sourceCandidates": [
-        "official"
-      ]
+      "applicationCloseSource": "https://x.com/MORE_STAR_/status/2131708851233890676"
     },
     {
       "id": "c55d4648f3f8ce88",
@@ -13011,12 +12984,12 @@
     "failures": []
   },
   "publicEventModelReport": {
-    "rawEventCount": 276,
+    "rawEventCount": 275,
     "passthroughEventCount": 68,
     "performanceEntityCount": 41,
-    "sourceOccurrenceCount": 280,
-    "mergedSourceOccurrences": 239,
-    "offerCount": 150,
+    "sourceOccurrenceCount": 279,
+    "mergedSourceOccurrences": 238,
+    "offerCount": 149,
     "outOfScopeSoloEventCount": 0
   },
   "publicEventModelVersion": 1,
@@ -25494,7 +25467,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-12T23:31:02+09:00",
+  "updatedAt": "2026-12-12T23:56:18+09:00",
   "specialEventNormalization": {
     "sourceSpecialRows": 7,
     "canonicalSpecialEvents": 7,
@@ -25510,7 +25483,24 @@
     "duplicateEventIdsDisambiguated": 0,
     "duplicateEventIdRepairs": [],
     "onlinePlaceholderOccurrencesMerged": 0,
-    "fiveverDatedScheduleSourcesAttached": 0
+    "fiveverDatedScheduleSourcesAttached": 0,
+    "publicEvents": {
+      "sourceSpecialRows": 7,
+      "canonicalSpecialEvents": 7,
+      "rowsCollapsed": 0,
+      "releaseEventEntities": 3,
+      "largeBenefitEntities": 4,
+      "onlineBenefitEntities": 15,
+      "onlineSaleRowsCollapsed": 0,
+      "alreadyCanonicalRows": 7,
+      "internalScheduleRowsCollapsed": 0,
+      "duplicateEventIdCollisions": 0,
+      "duplicateEventRowsCollapsed": 0,
+      "duplicateEventIdsDisambiguated": 0,
+      "duplicateEventIdRepairs": [],
+      "onlinePlaceholderOccurrencesMerged": 0,
+      "fiveverDatedScheduleSourcesAttached": 0
+    }
   },
   "publicEvents": [
     {
@@ -30387,10 +30377,10 @@
         "https://w.pia.jp/v/kls-xmas26-2upg5/?_normalbrowse_=1",
         "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001",
         "https://x.com/MORE_STAR_/status/2130618474296922423",
-        "https://kawaiilab.asobisystem.com/news/detail/99432",
         "https://x.com/CANDY_TUNE_/status/2131297940769497221",
         "https://kawaiilab.asobisystem.com/news/detail/99383",
         "https://kawaiilab.asobisystem.com/news/detail/98855",
+        "https://kawaiilab.asobisystem.com/news/detail/99432",
         "https://x.com/KAWAII__LAB/status/2131584842408284580",
         "https://kawaiilab.asobisystem.com/live_information/detail/44571",
         "https://x.com/MORE_STAR_/status/2131708851233890676"
@@ -30427,7 +30417,6 @@
         "96ee0f4231457b8f",
         "50b9854365caddd1",
         "5431c52d5ce324c1",
-        "9ce7883c1615f86668ca76",
         "bf51818ecac0f9fd",
         "christmas-session-2026-12-12-candy-lineup-notice",
         "christmas-session-2026-12-12-cd-lottery-notice",
@@ -30527,25 +30516,6 @@
           "sourceType": "pia",
           "sourceChannel": "known-official-correction",
           "primarySource": "pia"
-        },
-        {
-          "sourceRowId": "9ce7883c1615f86668ca76",
-          "provider": "official",
-          "url": "https://kawaiilab.asobisystem.com/news/detail/99432",
-          "urls": [
-            "https://kawaiilab.asobisystem.com/news/detail/99432"
-          ],
-          "ticketType": "当日券",
-          "applyStart": "2026-12-12T15:00",
-          "applicationStatus": "observed",
-          "applicationWindowVerified": true,
-          "applicationDisplayMode": "notice-only",
-          "ticketNotice": "15:00会場販売開始。販売場所・購入条件は公式案内をご確認ください。",
-          "applicationWindowSource": "https://kawaiilab.asobisystem.com/news/detail/99432",
-          "sourceType": "auto",
-          "sourceChannel": "official-continuous",
-          "primarySource": "official",
-          "sourcePublishedAt": "2026-12-12"
         },
         {
           "sourceRowId": "bf51818ecac0f9fd",
