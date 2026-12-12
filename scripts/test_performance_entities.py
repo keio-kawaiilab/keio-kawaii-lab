@@ -409,6 +409,28 @@ class PerformanceEntitiesTest(unittest.TestCase):
             self.assertIn("https://kawaiilab.asobisystem.com/news/detail/87775", event["urls"])
             self.assertEqual(len(event["performanceFactSources"]), 2)
 
+    def test_christmas_group_membership_survives_thin_preferred_base(self):
+        thin = {
+            "id": "z-preferred-catalogue-mirror", "group": "KAWAII LAB.合同",
+            "title": "KAWAII LAB. Christmas SESSION 2026", "eventDate": "2026-12-12",
+            "venue": "有明アリーナ", "openTime": "15:00", "startTime": "17:00",
+            "url": "https://w.pia.jp/v/kls-xmas26-2upg6/?_normalbrowse_=1",
+            "sourceType": "auto", "primarySource": "official", "eventScope": "kawaii-lab",
+            "participants": [],
+        }
+        verified = {**thin, "id": "a-official-notice",
+                    "url": "https://kawaiilab.asobisystem.com/news/detail/99432",
+                    "ticketType": "当日券", "applicationDisplayMode": "notice-only"}
+        [public], _ = build_public_events([thin, verified])
+        self.assertEqual("2026-12-12", public["eventDate"])
+        self.assertEqual("17:00", public["startTime"])
+        self.assertIn("CUTIE STREET", public["participants"])
+        self.assertIn("FRUITS ZIPPER", public["participants"])
+        self.assertIn("MORE STAR", public["participants"])
+        self.assertEqual([], thin["participants"])
+        [unverified], _ = build_public_events([thin])
+        self.assertEqual([], unverified["participants"])
+
     def test_out_of_scope_solo_groups_are_not_published_but_joint_sources_remain(self):
         joint_rows = self.christmas_fixture()[:8]
         solo_rows = [

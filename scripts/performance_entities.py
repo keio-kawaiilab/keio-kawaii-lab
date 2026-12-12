@@ -855,6 +855,9 @@ def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]
         base["url"] = (official_urls[0] if official_urls else all_urls[0])
     if official_urls:
         base["primarySource"] = "official"
+    # The preferred catalogue row may omit participants. At this point the
+    # canonical performance has the combined source URLs for this date.
+    _reconcile_verified_christmas_session(base)
     return base
 
 
