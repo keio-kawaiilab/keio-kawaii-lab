@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-12T21:59:24.907921+09:00",
-  "candidateUpdatedAt": "2026-12-12T21:59:24+09:00",
-  "previousEventCount": 271,
-  "candidateEventCount": 269,
-  "protectedPreviousCount": 237,
+  "generatedAt": "2026-12-12T22:01:51.437578+09:00",
+  "candidateUpdatedAt": "2026-12-12T22:01:51+09:00",
+  "previousEventCount": 269,
+  "candidateEventCount": 268,
+  "protectedPreviousCount": 235,
   "errorCount": 0,
   "warningCount": 28,
   "errors": [],
@@ -38,7 +38,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）"
   ],
-  "candidateSha256": "68e7a7956a62c6da3910ae4a90797430660923dcec14bafa7a4d694d848460a8",
+  "candidateSha256": "76923e540fb81db650a6a46d2c127c2127c065c3f8bf9d64fb3660db4c1a28c1",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
@@ -132,8 +132,6 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
     "url:https://sweetsteady.asobisystem.com/news/detail/99145",
     "url:https://t.pia.jp/",
-    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
-    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30327",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=45715",
     "url:https://w.pia.jp/t/charityconcert2027/",
@@ -387,12 +385,25 @@
     "reassignedCount": 0,
     "hydratedCount": 0,
     "restoredFromSourceSnapshotCount": 0,
-    "ambiguousCount": 0,
+    "ambiguousCount": 1,
     "unresolvedCount": 4,
     "reassigned": [],
     "hydrated": [],
     "restoredFromSourceSnapshot": [],
-    "ambiguous": [],
+    "ambiguous": [
+      {
+        "group": "CANDY TUNE",
+        "date": "2026-12-16",
+        "url": "https://candytune.asobisystem.com/live_information/detail/45890",
+        "candidateIds": [
+          "candy-fukuyama-20261216-central-fc",
+          "candy-fukuyama-20261216-group-fc",
+          "candy-fukuyama-20261216-pia-general",
+          "candy-fukuyama-20261216-pia-presale",
+          "candy-fukuyama-20261216-upgrade"
+        ]
+      }
+    ],
     "unresolved": [
       {
         "group": "FRUITS ZIPPER",
