@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-13T01:59:04.079842+09:00",
-  "candidateUpdatedAt": "2026-12-13T01:59:03+09:00",
-  "previousEventCount": 273,
+  "generatedAt": "2026-12-13T02:59:05.950228+09:00",
+  "candidateUpdatedAt": "2026-12-13T02:59:05+09:00",
+  "previousEventCount": 274,
   "candidateEventCount": 273,
-  "protectedPreviousCount": 227,
+  "protectedPreviousCount": 228,
   "errorCount": 0,
   "warningCount": 27,
   "errors": [],
@@ -37,7 +37,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売"
   ],
-  "candidateSha256": "4297abf8df73174c312fa69bdb87e477a2ca438316ca373f3a9b5476e803503a",
+  "candidateSha256": "cd42a7e0ac3ce51c940af623299670b4cace489d3ce535ea07e6da8ceaf35576",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
@@ -375,7 +375,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 19,
+  "quarantineCount": 20,
   "quarantineActions": [
     {
       "error": "Pia row contains FC/upgrade-only sale: CUTIE STREET / CUTIE STREET 佐野愛花 生誕祭 2026 / アップグレード抽選",
@@ -420,6 +420,11 @@
     {
       "error": "future performance dates disappeared for pia:event:2631397:001: 2026-12-13",
       "action": "restored previous rows for pia:event:2631397:001",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "deadline moved earlier for id:a51b898777084469: 2026-12-16T23:59 -> 2026-12-11T12:00 (manual review required)",
+      "action": "restored previous rows for id:a51b898777084469",
       "restoredPreviousRows": 1
     },
     {
@@ -499,18 +504,27 @@
         "date": "2026-12-17",
         "url": "https://fruitszipper.asobisystem.com/live_information/detail/46190",
         "candidateIds": [
-          "a51b898777084469",
           "noel-annual",
           "noel-central",
           "noel-group",
           "noel-pia",
-          "noel-upgrade"
+          "noel-upgrade",
+          "a51b898777084469"
         ]
       },
       {
         "group": "CANDY TUNE",
         "date": "2026-12-13",
         "url": "https://candytune.asobisystem.com/live_information/detail/44994",
+        "candidateIds": [
+          "fe0e57a7f293cffe",
+          "50b9854365caddd1"
+        ]
+      },
+      {
+        "group": "SWEET STEADY",
+        "date": "2026-12-13",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/46636",
         "candidateIds": [
           "fe0e57a7f293cffe",
           "50b9854365caddd1"
@@ -536,15 +550,6 @@
           "otoi-birthday-pia2",
           "b34b2751467228f9",
           "9809f872c79c6cf0"
-        ]
-      },
-      {
-        "group": "SWEET STEADY",
-        "date": "2026-12-13",
-        "url": "https://sweetsteady.asobisystem.com/live_information/detail/46636",
-        "candidateIds": [
-          "fe0e57a7f293cffe",
-          "50b9854365caddd1"
         ]
       },
       {
