@@ -887,7 +887,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertTrue(all(r["applyStart"] == "2026-12-10T20:00" and len(r["eventDates"]) == 1 for r in rows[1:]))
         self.assertEqual((rows,0), fix(rows))
 
-    def test_candy_agestock2027_uses_external_schedule_with_verified_notice(self):
+    def test_candy_agestock2027_uses_external_schedule_with_verified_pia_round(self):
         rows, report = apply_known_corrections([], include_missing_verified=True)
         event = next(r for r in rows if r.get("id") == "known-candy-tune-agestock2027-20270307")
         self.assertEqual(1, report["candyAgestock2027Added"])
@@ -900,15 +900,30 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertNotIn("applyEnd", event)
         self.assertEqual("https://2027.agestock.jp/", event["url"])
         offer, = event["offers"]
-        self.assertEqual(("2026-12-12T12:00", "2026-12-20T23:59", "notice-only"),
-                         (offer["applyStart"], offer["applyEnd"], offer["applicationDisplayMode"]))
+        self.assertEqual(("2026-12-12T12:00", "2026-12-20T23:59", "pia"),
+                         (offer["applyStart"], offer["applyEnd"], offer["ticketProvider"]))
+        self.assertEqual("https://w.pia.jp/t/agestock2027/", offer["url"])
+        self.assertTrue(offer["applicationWindowVerified"])
         self.assertEqual(rows, apply_known_corrections(rows, include_missing_verified=True)[0])
         official = {**event, "id": "seller", "title": "ＡＧＥＳＴＯＣＫ ２０２７", "eventTitle": None,
                     "url": "https://t.pia.jp/example", "urls": [], "applyStart": "2026-12-20T18:00"}
         different = {**official, "id": "other-artist", "group": "MORE STAR"}
         self.assertIn(event, apply_known_corrections([event, different], include_missing_verified=True)[0])
         corrected, _ = apply_known_corrections([*rows, official], include_missing_verified=True)
-        self.assertEqual([official], [r for r in corrected if r.get("eventDate") == event["eventDate"]])
+        actual, = [r for r in corrected if r.get("eventDate") == event["eventDate"]]
+        self.assertEqual(official["id"], actual["id"])
+        self.assertEqual([offer], actual["offers"])
+        artist = {**event, "id": "artist", "url": "https://candytune.asobisystem.com/live_information/detail/48449",
+                  "openTime": None, "startTime": None, "schedule": [{"date": event["eventDate"], "venue": event["venue"]}]}
+        legacy_notice = {**offer, "url": event["url"], "applicationDisplayMode": "notice-only"}
+        native = {**offer, "sourceRowId": "collector-round", "applicationStatus": "sold_out"}
+        upgrade = {**offer, "sourceRowId": "upgrade", "url": "https://w.pia.jp/t/agestock2027/",
+                   "applyStart": "2026-12-21T12:00", "ticketType": "アップグレード抽選"}
+        artist["offers"] = [legacy_notice, native, upgrade]
+        corrected, _ = apply_known_corrections([artist])
+        updated = next(r for r in corrected if r["id"] == "artist")
+        self.assertEqual([native, upgrade], updated["offers"])
+        self.assertEqual(("17:00", "18:00"), (updated["schedule"][0]["openTime"], updated["schedule"][0]["startTime"]))
 
     def test_fifth_tour_pia_repair_scopes_stale_rows_to_exact_application(self):
         base = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd="

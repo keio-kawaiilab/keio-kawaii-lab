@@ -2015,34 +2015,64 @@ def _reconcile_fruits_christmas_bingo_deadlines(events: list[dict]) -> tuple[lis
 
 
 def _attach_agestock_first_round_notice(events: list[dict]) -> int:
-    """Organizer confirms a window; the official ticket destination is not yet open."""
+    """Fill the organizer's performance times and the exact verified first Pia sale."""
     artist = "https://candytune.asobisystem.com/live_information/detail/48449"
     organizer = "https://2027.agestock.jp/"
     post = "https://x.com/_AGESTOCK/status/2130981031557877937"
+    seller = "https://w.pia.jp/t/agestock2027/"
+    listing = "https://t.pia.jp/pia/event/event.do?eventCd=2643878"
     ident = "known-agestock-first-sale-20261212"
+    day = "2027-03-07"
     begin, end = "2026-12-12T12:00", "2026-12-20T23:59"
-    matches = [r for r in events if r.get("group") == "CANDY TUNE" and _day(r) == "2027-03-07"
-               and (artist in _urls(r) or "AGESTOCK2027" in str(r.get("title") or "").replace(" ", "").upper())]
-    has_real = any(isinstance(o, dict) and o.get("sourceRowId") != ident and o.get("url") and o.get("url") not in {organizer, artist, post}
-                   and o.get("applyStart") == begin and o.get("applyEnd") == end
-                   for r in matches for o in [r, *(r.get("offers") or [])])
+    matches = [r for r in events if r.get("group") == "CANDY TUNE" and _day(r) == day
+               and (artist in _urls(r) or "AGESTOCK2027" in re.sub(
+                   r"\s+", "", unicodedata.normalize("NFKC", str(r.get("eventTitle") or r.get("title") or ""))).upper())]
+    def same_round(offer):
+        url = str(offer.get("url") or "").replace("&amp;", "&")
+        # The event landing page is shared with later phases: require the
+        # first sale's window on ambiguous links, or the exact round URL.
+        legacy = (offer.get("applyStart"), offer.get("applyEnd")) == (begin, end)
+        return legacy and (url in {seller, listing} or (
+            url.startswith("https://t.pia.jp/pia/ticketInformation.do?")
+            and re.search(r"[?&]eventCd=2643878(?:[&#]|$)", url)))
+
+    has_native = any(isinstance(o, dict) and o.get("sourceRowId") != ident and same_round(o)
+                     for r in matches for o in [r, *(r.get("offers") or [])])
     target = next((r for r in matches if r.get("url") == artist), matches[0] if matches else None)
     changed = 0
     for row in matches:
+        before = deepcopy(row)
         offers = [o for o in row.get("offers") or [] if not isinstance(o, dict) or o.get("sourceRowId") != ident]
-        if row is target and not has_real:
-            offers.append({"sourceRowId": ident, "provider": "official", "ticketProvider": "official",
-                           "ticketType": "一次先行販売（先着・3,000円）", "url": organizer, "urls": [organizer, post],
-                           "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
-                           "applicationWindowVerified": True, "applicationWindowSource": post,
-                           "deadlineVerified": True, "deadlineSource": post, "applicationDisplayMode": "notice-only",
-                           "ticketNoticeSecondaryUrl": post, "sourceType": "official", "primarySource": "official",
-                           "ticketNotice": "12/12(土)12:00〜12/20(日)23:59。販売ページは主催者の案内をご確認ください。"})
+        if row is target:
+            # Fill missing values, rather than overwriting any future artist update.
+            for key, value in (("openTime", "17:00"), ("startTime", "18:00")):
+                if not row.get(key):
+                    row[key] = value
+            slots = row.get("schedule") or [{"date": day, "venue": row.get("venue")}]
+            row["schedule"] = [
+                {**slot, **{key: row[key] for key in ("openTime", "startTime") if not slot.get(key)}}
+                if isinstance(slot, dict) and slot.get("date") == day else slot
+                for slot in slots
+            ]
+            row["urls"] = list(dict.fromkeys([*_urls(row), organizer]))
+            if not has_native:
+                prior = next((o for o in row.get("offers") or [] if isinstance(o, dict)
+                              and o.get("sourceRowId") == ident and o.get("url") == seller), {})
+                offer = {"sourceRowId": ident, "provider": "pia", "ticketProvider": "pia",
+                         "ticketType": "一次先行販売（先着・3,000円）", "url": seller,
+                         "urls": [seller, organizer, post],
+                         "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
+                         "applicationWindowVerified": True, "applicationWindowSource": organizer,
+                         "deadlineVerified": True, "deadlineSource": organizer,
+                         "sourceType": "pia", "primarySource": "pia"}
+                if prior.get("applicationStatus") in {"sold_out", "sold-out", "closed", "ended"}:
+                    offer["applicationStatus"] = prior["applicationStatus"]
+                offers.append(offer)
         if offers != (row.get("offers") or []):
             row["offers"] = offers
             if offers:
                 row.update(entityType="performance", applicationDisplayMode="offers", performanceEntityVersion=1)
-            changed += 1
+        changed += row != before
     return changed
 
 
