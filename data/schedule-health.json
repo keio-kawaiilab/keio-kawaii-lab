@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-13T06:58:49.960847+09:00",
-  "candidateUpdatedAt": "2026-12-13T06:58:49+09:00",
-  "previousEventCount": 270,
-  "candidateEventCount": 271,
-  "protectedPreviousCount": 224,
+  "generatedAt": "2026-12-13T07:58:11.979095+09:00",
+  "candidateUpdatedAt": "2026-12-13T07:58:11+09:00",
+  "previousEventCount": 272,
+  "candidateEventCount": 269,
+  "protectedPreviousCount": 226,
   "errorCount": 0,
   "warningCount": 27,
   "errors": [],
@@ -37,7 +37,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売"
   ],
-  "candidateSha256": "0396a1d0b953a0d3ac6419f0b415021283a346d65bcd271c1949e7b56deaa12a",
+  "candidateSha256": "8cd2c7181f34ca5e29cc91e4c76ae546801abf88aa6ae21413e685baa15e4a02",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
@@ -375,7 +375,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 55,
+  "quarantineCount": 54,
   "quarantineActions": [
     {
       "error": "Pia row contains FC/upgrade-only sale: CUTIE STREET / CUTIE STREET 佐野愛花 生誕祭 2026 / アップグレード抽選",
@@ -420,11 +420,6 @@
     {
       "error": "future performance dates disappeared for pia:event:2631397:001: 2026-12-13",
       "action": "restored previous rows for pia:event:2631397:001",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:a51b898777084469: 2026-12-16T23:59 -> 2026-12-11T12:00 (manual review required)",
-      "action": "restored previous rows for id:a51b898777084469",
       "restoredPreviousRows": 1
     },
     {
@@ -679,12 +674,12 @@
         "date": "2026-12-17",
         "url": "https://fruitszipper.asobisystem.com/live_information/detail/46190",
         "candidateIds": [
+          "a51b898777084469",
           "noel-annual",
           "noel-central",
           "noel-group",
           "noel-pia",
-          "noel-upgrade",
-          "a51b898777084469"
+          "noel-upgrade"
         ]
       },
       {
@@ -753,15 +748,15 @@
     "unresolved": [
       {
         "group": "FRUITS ZIPPER",
-        "date": "2027-04-17",
-        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48551",
-        "representedBy": "4f521219162140cb"
-      },
-      {
-        "group": "FRUITS ZIPPER",
         "date": "2027-01-19",
         "url": "https://fruitszipper.asobisystem.com/live_information/detail/46305",
         "representedBy": "8aade57487be9a36"
+      },
+      {
+        "group": "FRUITS ZIPPER",
+        "date": "2027-04-17",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48551",
+        "representedBy": "4f521219162140cb"
       },
       {
         "group": "CANDY TUNE",
@@ -777,12 +772,6 @@
       },
       {
         "group": "CUTIE STREET",
-        "date": "2027-04-17",
-        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48559",
-        "representedBy": "4f521219162140cb"
-      },
-      {
-        "group": "CUTIE STREET",
         "date": "2027-05-09",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/48080",
         "representedBy": "0d0464decae0798b"
@@ -792,6 +781,12 @@
         "date": "2027-05-22",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/48081",
         "representedBy": "0d0464decae0798b"
+      },
+      {
+        "group": "CUTIE STREET",
+        "date": "2027-04-17",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48559",
+        "representedBy": "4f521219162140cb"
       }
     ],
     "duplicateOfficialResaleWindowsRemoved": 0
