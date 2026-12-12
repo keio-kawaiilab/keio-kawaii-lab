@@ -31,10 +31,13 @@ OKUDA_BIRTHDAY_PIA = "https://t.pia.jp/pia/event/event.do?eventCd=2643526"
 OKUDA_BIRTHDAY_TITLE = "SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027"
 OTOI_BIRTHDAY_PIA = "https://t.pia.jp/pia/event/event.do?eventCd=2643527"
 OTOI_BIRTHDAY_TITLE = "SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027"
+SWEET_BUDOKAN_PIA = "https://t.pia.jp/pia/event/event.do?eventCd=2640601"
+SWEET_BUDOKAN_TITLE = "SWEET STEADY 3rd ANNIVERSARY LIVE"
 SEEDED_EVENT_PAGES = {
     "SWEET STEADY": [
         (OKUDA_BIRTHDAY_PIA, OKUDA_BIRTHDAY_TITLE),
         (OTOI_BIRTHDAY_PIA, OTOI_BIRTHDAY_TITLE),
+        (SWEET_BUDOKAN_PIA, SWEET_BUDOKAN_TITLE),
         ("https://t.pia.jp/pia/event/event.do?eventCd=2638738", "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026"),
         ("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670866", "SWEET STEADY 単独公演 お花見会"),
     ],
@@ -75,6 +78,17 @@ VERIFIED_EVENT_PAGE_OVERRIDES = {
                 "ticketType": "3次先行", "applyStart": "2026-11-10T00:00",
                 "applyEnd": "2026-11-24T01:00", "resultDate": "2026-11-27T18:00",
                 "resultDeliveryNotice": "18:00頃から順次",
+            },
+        },
+    },
+    "2640601": {
+        "title": SWEET_BUDOKAN_TITLE,
+        "detailOffers": {
+            # Pia's exact detail and the official anniversary feature agree.
+            "53546": {
+                "ticketType": "プレリザーブ", "applyStart": "2026-12-12T18:00",
+                "applyEnd": "2026-12-21T23:59", "windowEvidenceUrl": SWEET_BUDOKAN_PIA,
+                "resultDate": "2026-12-24T20:00", "resultDeliveryNotice": "20:00頃から順次",
             },
         },
     },

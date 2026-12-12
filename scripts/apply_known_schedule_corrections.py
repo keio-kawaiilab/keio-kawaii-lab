@@ -2005,6 +2005,7 @@ def _add_sweet_budokan_prereserve(events: list[dict]) -> int:
     begin, end = "2026-12-12T18:00", "2026-12-21T23:59"
     source = "https://sweetsteady.asobisystem.com/feature/sweetsteady_3rdanniversarylive_NipponBudokan"
     seller = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=53546"
+    listing = "https://t.pia.jp/pia/event/event.do?eventCd=2640601"
     portal = "https://w.pia.jp/t/sweetsteady-3rdanniversary/"
     ident = "known-sweet-steady-20270304-budokan-pia-prereserve"
 
@@ -2021,7 +2022,23 @@ def _add_sweet_budokan_prereserve(events: list[dict]) -> int:
               if (offer.get("ticketProvider") or offer.get("provider") or offer.get("sourceType")) == "pia"
               and (offer.get("url") == seller or (offer.get("applyStart"), offer.get("applyEnd")) == (begin, end))
               and "プレリザーブ" in str(offer.get("ticketType") or "")]
+    window = {
+        "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
+        "applicationWindowVerified": True, "applicationWindowSource": seller,
+        "deadlineVerified": True, "deadlineSource": seller,
+    }
+    result = {"resultDate": "2026-12-24T20:00", "resultDateSource": seller,
+              "resultDeliveryNotice": "20:00頃から順次"}
     if rounds:
+        for offer in rounds:
+            if offer.get("url") != seller:
+                continue
+            offer.update(window)
+            if not offer.get("resultDate"):
+                offer.update(result)
+            offer["urls"] = list(dict.fromkeys([*_urls(offer), seller, listing, source, portal]))
+            if str(offer.get("applicationStatus", "")).lower() not in {"closed", "ended", "sold_out", "sold-out"}:
+                offer["applicationDisplayMode"] = "band"
         # Let a directly collected seller offer own the live state/CTA.
         if any(offer.get("id", offer.get("sourceRowId")) != ident for offer in rounds):
             events[:] = [row for row in events if row.get("id") != ident]
@@ -2030,10 +2047,8 @@ def _add_sweet_budokan_prereserve(events: list[dict]) -> int:
         "id": ident, "group": "SWEET STEADY", "title": "SWEET STEADY 3rd ANNIVERSARY LIVE",
         "eventDate": event_day, "venue": "東京都 日本武道館", "openTime": "17:00", "startTime": "18:30",
         "ticketProvider": "pia", "ticketType": "プレリザーブ", "applicationStatus": "open",
-        "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
-        "applicationWindowVerified": True, "applicationWindowSource": source,
-        "deadlineVerified": True, "deadlineSource": seller, "applicationDisplayMode": "band",
-        "url": seller, "urls": [seller, source, portal], "eventScope": "kawaii-lab",
+        **window, **result, "applicationDisplayMode": "band",
+        "url": seller, "urls": [seller, listing, source, portal], "eventScope": "kawaii-lab",
         "sourceType": "official-ticket", "sourceChannel": "known-official-correction", "primarySource": "official",
     })
     return 1

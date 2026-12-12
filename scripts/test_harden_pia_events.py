@@ -41,6 +41,23 @@ class HardenPiaEventsTests(unittest.TestCase):
         other, _ = h.harden([unrelated], DummySession("アクセスが集中しております"))
         self.assertFalse(other[0]["applicationWindowVerified"])
 
+    def test_budokan_exact_lot_survives_unavailable_detail(self):
+        from update_pia_events import SWEET_BUDOKAN_PIA, SWEET_BUDOKAN_TITLE
+        from audit_schedule_release import source_evidence_for_deadline
+        lot = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=53546"
+        only_deadline = "2026-12-21T23:59"
+        sale = {"id": "budokan-round", "group": "SWEET STEADY", "title": SWEET_BUDOKAN_TITLE,
+                "eventDate": "2027-03-04", "ticketType": "プレリザーブ", "sourceType": "pia",
+                "applicationStatus": "open", "url": lot, "urls": [lot, SWEET_BUDOKAN_PIA],
+                "applyEnd": only_deadline}
+        [kept], rejected = h.harden([sale], DummySession("アクセスが集中しております"))
+        self.assertFalse(rejected)
+        self.assertEqual(("2026-12-12T18:00", only_deadline), (kept["applyStart"], kept["applyEnd"]))
+        self.assertTrue(source_evidence_for_deadline(kept))
+        [different], _ = h.harden([{**sale, "url": lot.replace("53546", "38200"),
+                                   "urls": [SWEET_BUDOKAN_PIA]}], DummySession("アクセスが集中しております"))
+        self.assertIsNone(different["applyStart"])
+
     def test_exact_period_requires_both_bounds(self):
         text = "抽選受付期間 2026/8/15(土) 11:00 ～ 2026/8/25(火) 23:59"
         self.assertEqual(
