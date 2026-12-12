@@ -1999,6 +1999,44 @@ def _reconcile_disaster_relief_pia_second_sale(events: list[dict]) -> tuple[list
     return out, int(out != events)
 
 
+def _add_k_arena_club_tour_lottery(events: list[dict]) -> int:
+    """The venue's separate members' draw covers only the two Yokohama shows."""
+    notice = "https://members.k-arena-club.com/sitenews_det.php?id=22262"
+    members_entry = "https://members.k-arena-club.com/sitenews_det.php?id=22263"
+    venue_schedule = "https://k-arena.com/schedule/20270213-1/"
+    dates = {"2027-02-13": ("15:00", "17:00"), "2027-02-14": ("14:00", "16:00")}
+    title = "KAWAII LAB. 5th ANNIVERSARY TOUR"
+    participants = ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "MORE STAR"]
+    count = 0
+    for day, (doors, start) in dates.items():
+        shows = [r for r in events if r.get("group") == "KAWAII LAB.合同"
+                 and "5TH ANNIVERSARY TOUR" in str(r.get("title") or r.get("eventTitle") or "").upper()
+                 and "Kアリーナ横浜" in str(r.get("venue") or "").replace("Ｋ", "K")
+                 and (_day(r) == day or any(slot.get("date") == day
+                                            and slot.get("startTime") == start
+                                            for slot in r.get("schedule") or []))]
+        if not shows or any(o.get("url") == members_entry
+                           for r in shows for o in [r, *(r.get("offers") or [])]):
+            continue
+        events.append({
+            "id": f"known-k-arena-club-tour-lottery-{day}",
+            "group": "KAWAII LAB.合同", "participants": participants.copy(),
+            "title": title, "eventDate": day, "venue": "Kアリーナ横浜",
+            "openTime": doors, "startTime": start, "eventScope": "kawaii-lab",
+            "url": members_entry, "urls": [members_entry, notice, venue_schedule],
+            "ticketProvider": "official", "ticketType": "Ｋアリーナクラブ会員限定抽選",
+            "ticketNotice": "Ｋアリーナクラブ会員向け。詳細は会場公式のお知らせをご確認ください。",
+            "applyStart": "2026-12-12T12:00", "applyEnd": "2026-12-17T23:59",
+            "applicationStartVerified": True, "applicationWindowVerified": True,
+            "applicationWindowSource": notice, "deadlineVerified": True, "deadlineSource": notice,
+            "applicationStatus": "observed", "applicationDisplayMode": "band",
+            "sourceChannel": "known-official-correction", "sourceType": "official-ticket",
+            "primarySource": "official",
+        })
+        count += 1
+    return count
+
+
 def _add_sweet_budokan_prereserve(events: list[dict]) -> int:
     """Recover the new round announced on the fixed show microsite, not NEWS."""
     event_day = "2027-03-04"
@@ -5609,6 +5647,7 @@ def apply_known_corrections(
     report["disasterReliefConcertGeneralSalesAdded"] = disaster_relief_sales_added
 
     report["sweetBudokanPrereserveAdded"] = _add_sweet_budokan_prereserve(out)
+    report["kArenaClubTourLotteryAdded"] = _add_k_arena_club_tour_lottery(out)
 
     out, sweet_online_removed = _collapse_sweet_online_20261023(out)
     report["sweetOnline20261023RowsCollapsed"] = sweet_online_removed

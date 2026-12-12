@@ -535,6 +535,20 @@ def ensure_verified_stream_offer_links(page: str) -> str:
     return page
 
 
+def ensure_verified_venue_member_link(page: str) -> str:
+    """Keep the confirmed venue member offer from pointing to unrelated artist FC."""
+    anchor = "return verifiedStream;"
+    addition = (
+        "var venueMember='https://members.k-arena-club.com/sitenews_det.php?id=22263';"
+        "if(e.applicationWindowVerified===true&&e.deadlineVerified===true"
+        "&&e.applicationWindowSource==='https://members.k-arena-club.com/sitenews_det.php?id=22262'"
+        "&&urls(e).indexOf(venueMember)>=0)return venueMember;"
+    )
+    if page.count(anchor) == 1 and anchor + addition not in page:
+        return page.replace(anchor, anchor + addition, 1)
+    return page
+
+
 def main() -> int:
     payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     page = PAGE_PATH.read_text(encoding="utf-8")
@@ -546,6 +560,7 @@ def main() -> int:
     page = ensure_site_navigation(page)
     page = ensure_renewal_design(page)
     page = ensure_verified_stream_offer_links(page)
+    page = ensure_verified_venue_member_link(page)
     if 'href="./train-status.css?v=20260914-event"' not in page:
         page = page.replace("<style>", '<link rel="stylesheet" href="./train-status.css?v=20260914-event">\n<style>', 1)
     page = re.sub(r'<script src="\./train-status\.js(?:\?v=[^"]*)?"></script>\s*', "", page)

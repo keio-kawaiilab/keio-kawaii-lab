@@ -63,6 +63,29 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(([{**base, "eventDate": "2026-12-13"}], 0),
                          _attach_christmas_session_day1_counter([{**base, "eventDate": "2026-12-13"}]))
 
+    def test_k_arena_members_draw_is_distinct_and_limited_to_yokohama(self):
+        from apply_known_schedule_corrections import _add_k_arena_club_tour_lottery
+
+        tour = dict(group="KAWAII LAB.合同", title="KAWAII LAB. 5th ANNIVERSARY TOUR",
+                    venue="Kアリーナ横浜", ticketType="プレリザーブ",
+                    url="https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=44981",
+                    applyStart="2026-12-02T12:00", applyEnd="2026-12-17T23:59")
+        rows = [{**tour, "id": "pia-13", "eventDate": "2027-02-13", "startTime": "17:00"},
+                {**tour, "id": "pia-14", "eventDate": "2027-02-14", "startTime": "16:00"},
+                {**tour, "id": "pia-fukuoka", "eventDate": "2027-04-04", "venue": "マリンメッセ福岡A館"}]
+        self.assertEqual(2, _add_k_arena_club_tour_lottery(rows))
+        self.assertEqual(0, _add_k_arena_club_tour_lottery(rows))
+        self.assertEqual({"2027-02-13", "2027-02-14"}, {r["eventDate"] for r in rows[3:]})
+        for r in rows[3:]:
+            self.assertEqual("Ｋアリーナクラブ会員限定抽選", r["ticketType"])
+            self.assertEqual("2026-12-12T12:00", r["applyStart"])
+            self.assertEqual("2026-12-17T23:59", r["applyEnd"])
+            self.assertEqual("https://members.k-arena-club.com/sitenews_det.php?id=22263", r["url"])
+            self.assertEqual("https://members.k-arena-club.com/sitenews_det.php?id=22262", r["applicationWindowSource"])
+            self.assertNotIn("resultDate", r)
+        self.assertEqual("プレリザーブ", rows[0]["ticketType"])
+        self.assertEqual(0, _add_k_arena_club_tour_lottery([{**tour, "eventDate": "2027-02-12"}]))
+
     def test_sweet_budokan_microsite_adds_only_the_current_round(self):
         show = {"id": "official-budokan", "group": "SWEET STEADY",
                 "title": "SWEET STEADY 3rd ANNIVERSARY LIVE 2027", "venue": "日本武道館",

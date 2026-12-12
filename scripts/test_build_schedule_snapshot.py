@@ -44,6 +44,15 @@ class ScheduleSnapshotTests(unittest.TestCase):
         self.assertEqual(patched, b.ensure_verified_stream_offer_links(patched))
         self.assertEqual("<script></script>", b.ensure_verified_stream_offer_links("<script></script>"))
 
+    def test_venue_member_route_preserves_stream_override_with_rebuilds(self):
+        page = "<script>function providerUrl(e){return e.url}</script>"
+        stream = b.ensure_verified_stream_offer_links(page)
+        patched = b.ensure_verified_venue_member_link(stream)
+        self.assertIn("return venueMember;return e.url", patched)
+        self.assertIn("sitenews_det.php?id=22262'", patched)
+        self.assertIn("sitenews_det.php?id=22263'", patched)
+        self.assertEqual(patched, b.ensure_verified_venue_member_link(b.ensure_verified_stream_offer_links(patched)))
+
     def test_online_card_displays_verified_start_time(self):
         event = {
             "id": "online-reschedule",
