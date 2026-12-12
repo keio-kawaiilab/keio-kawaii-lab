@@ -28,6 +28,19 @@ class AuditTicketSourcesTests(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertEqual(warnings, [])
 
+    def test_k_arena_club_membership_window_has_its_own_direct_source(self):
+        registry = audit.load(Path(__file__).resolve().parents[1] / audit.REGISTRY_PATH)
+        notice = "https://members.k-arena-club.com/sitenews_det.php?id=22262"
+        login = "https://members.k-arena-club.com/sitenews_det.php?id=22263"
+        listing = "https://k-arena.com/schedule/20270213-1/"
+        self.assertEqual("k-arena-club", audit.mapped_source(notice, registry))
+        self.assertEqual("k-arena-club", audit.mapped_source(login, registry))
+        self.assertIsNone(audit.mapped_source(listing, registry))
+        event = dict(group="KAWAII LAB.合同", eventDate="2027-02-13", eventScope="kawaii-lab",
+                     ticketType="Ｋアリーナクラブ会員限定抽選", applyStart="2026-12-12T12:00",
+                     applyEnd="2026-12-17T23:59", url=login, applicationWindowSource=notice)
+        self.assertEqual(([], []), audit.audit_live_source_coverage(registry, {"events": [event]}))
+
     def test_history_accepts_registered_source_subdomain(self):
         registry = {
             "sources": {

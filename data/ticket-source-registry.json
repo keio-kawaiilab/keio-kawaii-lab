@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-03",
+  "updatedAt": "2026-12-12",
   "policy": {
     "preserveEndedReceptions": true,
     "predictFutureStages": false,
@@ -125,6 +125,16 @@
       ],
       "baseUrl": "https://red-hot.ne.jp"
     },
+    "k-arena-club": {
+      "label": "Ｋアリーナクラブ（会場公式の会員チケット）",
+      "kind": "venue-membership",
+      "publishPolicy": "direct",
+      "authority": [
+        "venue-member-sale-window"
+      ],
+      "baseUrl": "https://members.k-arena-club.com",
+      "note": "公演日・対象会員・抽選受付期間は会場クラブの公開告知で確認し、ログインが必要な応募先とは区別する。"
+    },
     "mellow-fan": {
       "label": "mellow-fan（公式配信チケット）",
       "kind": "streaming",
@@ -166,6 +176,7 @@
     "eplus.jp": "eplus",
     "l-tike.com": "lawson",
     "red-hot.ne.jp": "promoter",
+    "members.k-arena-club.com": "k-arena-club",
     "www.mellow-fan.com": "mellow-fan",
     "showroom-live.com": "showroom"
   }
