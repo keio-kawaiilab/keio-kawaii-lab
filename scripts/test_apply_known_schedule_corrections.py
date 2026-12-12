@@ -324,6 +324,24 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([], current_offer_rows(final, after))
         self.assertEqual(0, enrich([], as_of="2026-12-31T20:01"))
 
+    def test_christmas_day1_counter_is_a_separate_in_person_notice(self):
+        from apply_known_schedule_corrections import _attach_christmas_session_day1_counter as patch
+        day1 = {"id": "day1", "group": "KAWAII LAB.合同", "title": "KAWAII LAB. Christmas SESSION 2026 Day1",
+                "eventDate": "2026-12-12", "url": "https://t.pia.jp/pia/test",
+                "venue": "有明アリーナ", "startTime": "17:00",
+                "applicationStatus": "sold_out", "ticketType": "一般発売"}
+        day2 = {**day1, "id": "day2", "eventDate": "2026-12-13", "title": day1["title"].replace("Day1", "Day2")}
+        self.assertEqual(([day2], 0), patch([day2]))
+        out, changed = patch([day1, day2])
+        self.assertEqual(1, changed)
+        self.assertEqual([day1, day2], out[:2])
+        added = out[2]
+        self.assertEqual(("2026-12-12", "2026-12-12T15:00", "notice-only"),
+                         (added["eventDate"], added["applyStart"], added["applicationDisplayMode"]))
+        self.assertNotIn("applyEnd", added)
+        self.assertIn("10,500円", added["ticketType"])
+        self.assertEqual((out, 0), patch(out))
+
     def test_christmas_session_ppv_only_appears_on_day2(self):
         from apply_known_schedule_corrections import _attach_christmas_session_day2_ppv as enrich
         from build_schedule_snapshot import visible_event, current_offer_rows, parse_moment

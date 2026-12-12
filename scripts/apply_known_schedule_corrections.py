@@ -3808,6 +3808,46 @@ def _upsert_otoi_mayama_live_viewing(events: list[dict], *, allow_missing: bool 
     return 1
 
 
+def _attach_christmas_session_day1_counter(events: list[dict]) -> tuple[list[dict], int]:
+    """Keep the venue-only equipment-seat release separate from Pia general sale."""
+    day = "2026-12-12"
+    article = "https://kawaiilab.asobisystem.com/news/detail/99432"
+    post = "https://x.com/KAWAII__LAB/status/2131584842408284580"
+    schedule = "https://kawaiilab.asobisystem.com/live_information/detail/44571"
+    ident = "kawaiilab-christmas-session-20261212-counter"
+    candidates = [r for r in events if r.get("group") == "KAWAII LAB.合同" and _day(r) == day
+                  and "Christmas SESSION 2026" in str(r.get("eventTitle") or r.get("title") or "")]
+    if not any(r.get("applicationDisplayMode") != "notice-only"
+               and "有明アリーナ" in str(r.get("venue") or "")
+               and (schedule in _urls(r) or r.get("startTime") == "17:00")
+               for r in candidates):
+        return events, 0
+    old = [r for r in candidates if r.get("id") == ident or (
+        r.get("url") in {article, post} and "当日券" in str(r.get("ticketType") or ""))]
+    if any(r.get("applicationStatus") in {"sold_out", "sold-out", "ended", "closed"} for r in old):
+        return events, 0
+    venue = "東京都 有明アリーナ"
+    title = "KAWAII LAB. Christmas SESSION 2026 Day1"
+    row = {
+        "id": ident, "group": "KAWAII LAB.合同", "title": title, "eventTitle": title,
+        "eventDate": day, "venue": venue, "openTime": "15:00", "startTime": "17:00",
+        "schedule": [{"date": day, "venue": venue, "openTime": "15:00", "startTime": "17:00"}],
+        "url": article, "urls": [article, post, schedule], "officialScheduleUrl": schedule,
+        "ticketType": "当日券（機材席開放・一般指定席10,500円／現金のみ）",
+        "ticketProvider": "official", "applicationStatus": "observed",
+        "applicationDisplayMode": "notice-only",
+        "ticketNotice": "15:00から正面入口付近の当日券窓口で販売。若干枚数、先着（状況により抽選）、1人1枚。有効な本人確認書類の原本が必要。",
+        "applyStart": day + "T15:00", "applicationStartVerified": True,
+        "applicationWindowVerified": True, "applicationWindowSource": article,
+        "windowCompleteness": "start-only", "ticketNoticeSecondaryUrl": post,
+        "sourceType": "official-ticket", "sourceChannel": "known-official-correction",
+        "primarySource": "official", "sourcePublishedAt": day, "eventScope": "kawaii-lab",
+    }
+    if old == [row]:
+        return events, 0
+    return [r for r in events if r not in old] + [row], 1
+
+
 def _attach_christmas_session_day2_ppv(events: list[dict], *, as_of: str | None = None) -> int:
     # Artist posts link directly to the seller. The opening paragraph mentions
     # both venue dates, but the verified checkout is for Day2 only.
@@ -5744,6 +5784,7 @@ def apply_known_corrections(
 
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
     report["shiraishiBirthdayPpvAdded"] = _attach_shiraishi_birthday_ppv(out)
+    out, report["christmasSessionDay1CounterNoticed"] = _attach_christmas_session_day1_counter(out)
     report["christmasSessionDay2PpvAdded"] = _attach_christmas_session_day2_ppv(out)
     report["christmasSessionLineupNoticed"] = _attach_christmas_session_lineup_notice(out)
     report["christmasSessionCdLotteryNoticed"] = _attach_christmas_session_cd_lottery(out)
