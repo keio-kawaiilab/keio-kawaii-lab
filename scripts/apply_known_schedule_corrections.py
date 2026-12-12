@@ -1999,6 +1999,46 @@ def _reconcile_disaster_relief_pia_second_sale(events: list[dict]) -> tuple[list
     return out, int(out != events)
 
 
+def _add_sweet_budokan_prereserve(events: list[dict]) -> int:
+    """Recover the new round announced on the fixed show microsite, not NEWS."""
+    event_day = "2027-03-04"
+    begin, end = "2026-12-12T18:00", "2026-12-21T23:59"
+    source = "https://sweetsteady.asobisystem.com/feature/sweetsteady_3rdanniversarylive_NipponBudokan"
+    seller = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=53546"
+    portal = "https://w.pia.jp/t/sweetsteady-3rdanniversary/"
+    ident = "known-sweet-steady-20270304-budokan-pia-prereserve"
+
+    def same_show(row):
+        title = str(row.get("title") or row.get("eventTitle") or "").upper()
+        return (row.get("group") == "SWEET STEADY" and _day(row) == event_day
+                and "日本武道館" in str(row.get("venue") or "")
+                and "3RD ANNIVERSARY LIVE" in title)
+
+    rows = [row for row in events if same_show(row)]
+    if not rows:
+        return 0
+    rounds = [offer for row in rows for offer in [row, *(row.get("offers") or [])]
+              if (offer.get("ticketProvider") or offer.get("provider") or offer.get("sourceType")) == "pia"
+              and (offer.get("url") == seller or (offer.get("applyStart"), offer.get("applyEnd")) == (begin, end))
+              and "プレリザーブ" in str(offer.get("ticketType") or "")]
+    if rounds:
+        # Let a directly collected seller offer own the live state/CTA.
+        if any(offer.get("id", offer.get("sourceRowId")) != ident for offer in rounds):
+            events[:] = [row for row in events if row.get("id") != ident]
+        return 0
+    events.append({
+        "id": ident, "group": "SWEET STEADY", "title": "SWEET STEADY 3rd ANNIVERSARY LIVE",
+        "eventDate": event_day, "venue": "東京都 日本武道館", "openTime": "17:00", "startTime": "18:30",
+        "ticketProvider": "pia", "ticketType": "プレリザーブ", "applicationStatus": "open",
+        "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
+        "applicationWindowVerified": True, "applicationWindowSource": source,
+        "deadlineVerified": True, "deadlineSource": seller, "applicationDisplayMode": "band",
+        "url": seller, "urls": [seller, source, portal], "eventScope": "kawaii-lab",
+        "sourceType": "official-ticket", "sourceChannel": "known-official-correction", "primarySource": "official",
+    })
+    return 1
+
+
 def _is_candy_online_20261020(event: dict) -> bool:
     return (
         event.get("group") == "CANDY TUNE"
@@ -5543,6 +5583,8 @@ def apply_known_corrections(
     out, disaster_relief_sales_added = _upsert_disaster_relief_general_sales(out)
     out, report["disasterReliefPiaSecondSaleReconciled"] = _reconcile_disaster_relief_pia_second_sale(out)
     report["disasterReliefConcertGeneralSalesAdded"] = disaster_relief_sales_added
+
+    report["sweetBudokanPrereserveAdded"] = _add_sweet_budokan_prereserve(out)
 
     out, sweet_online_removed = _collapse_sweet_online_20261023(out)
     report["sweetOnline20261023RowsCollapsed"] = sweet_online_removed

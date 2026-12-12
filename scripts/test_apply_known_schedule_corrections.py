@@ -40,11 +40,32 @@ from apply_known_schedule_corrections import (
     SWEET_IDOL_HALLOWEEN_SCHEDULE,
     SWEET_IDOL_HALLOWEEN_TICKET,
     _disaster_relief_general_sales,
+    _add_sweet_budokan_prereserve,
     apply_known_corrections,
 )
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_sweet_budokan_microsite_adds_only_the_current_round(self):
+        show = {"id": "official-budokan", "group": "SWEET STEADY",
+                "title": "SWEET STEADY 3rd ANNIVERSARY LIVE 2027", "venue": "日本武道館",
+                "eventDate": "2027-03-04", "startTime": "18:30",
+                "offers": [{"ticketProvider": "pia", "ticketType": "いち早プレリザーブ",
+                            "applyStart": "2026-11-07T12:00", "applyEnd": "2026-11-12T23:59"}]}
+        self.assertEqual(0, _add_sweet_budokan_prereserve([{**show, "eventDate": "2027-03-05"}]))
+        rows = [show]
+        self.assertEqual(1, _add_sweet_budokan_prereserve(rows))
+        self.assertEqual(0, _add_sweet_budokan_prereserve(rows))
+        current = rows[1]
+        self.assertEqual(("プレリザーブ", "2026-12-12T18:00", "2026-12-21T23:59"),
+                         (current["ticketType"], current["applyStart"], current["applyEnd"]))
+        self.assertEqual("https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=53546", current["url"])
+        exact = {**current, "id": "collected-pia", "applicationStatus": "closed"}
+        rows.append(exact)
+        self.assertEqual(0, _add_sweet_budokan_prereserve(rows))
+        self.assertEqual([show, exact], rows)
+        self.assertEqual("いち早プレリザーブ", show["offers"][0]["ticketType"])
+
     def test_otoi_mayama_listed_as_external_viewing_not_ticket(self):
         from unittest.mock import patch
         from datetime import datetime
