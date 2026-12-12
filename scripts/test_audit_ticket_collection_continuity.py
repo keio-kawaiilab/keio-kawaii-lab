@@ -7,6 +7,18 @@ import audit_ticket_collection_continuity as audit
 
 
 class TicketCollectionContinuityTests(unittest.TestCase):
+    def test_playguide_excludes_early_closure_but_keeps_genuine_scrape_miss(self):
+        ticket = {"group": "KAWAII LAB.合同", "ticketProvider": "pia",
+                  "ticketType": "一般発売", "eventDate": "2026-12-13",
+                  "applyEnd": "2026-12-12T23:59", "sourceStale": True}
+        statuses = ("sold_out", "sold-out", "closed", "ended", "cancelled", "open", None)
+        raw = [{**ticket, "applicationStatus": status, "url": f"https://t.pia.jp/{index}"}
+               for index, status in enumerate(statuses)]
+        rows = audit.active_playguide_rows({"events": raw}, date(2026, 12, 12))
+        self.assertEqual(["https://t.pia.jp/5", "https://t.pia.jp/6"], [r["url"] for r in rows])
+        self.assertTrue(all(r["sourceStale"] for r in rows))
+        self.assertTrue(all(r["applyEnd"] == "2026-12-12T23:59" for r in raw))
+
     def test_http_429_is_not_retried_and_preserves_status(self):
         response = SimpleNamespace(status_code=429)
         with patch.object(audit.requests, "get", return_value=response) as get:

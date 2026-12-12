@@ -122,7 +122,12 @@ def is_ticket_row(event: dict) -> bool:
 
 def is_active(event: dict, today: date) -> bool:
     end = parse_day(event.get("applyEnd"))
-    return bool(end and end >= today and is_ticket_row(event))
+    # A seller may close an allotment before its advertised deadline.
+    # Keep that deadline in the archive, but don't count the closed lot as a
+    # live scrape miss; never infer closure from sourceStale alone.
+    status = clean(event.get("applicationStatus")).lower().replace("-", "_")
+    return bool(status not in {"closed", "ended", "sold_out", "cancelled", "canceled"}
+                and end and end >= today and is_ticket_row(event))
 
 
 def source_endpoints(registry: dict) -> list[dict]:
