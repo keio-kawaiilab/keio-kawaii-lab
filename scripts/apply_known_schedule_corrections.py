@@ -1938,6 +1938,67 @@ def _upsert_disaster_relief_general_sales(events: list[dict]) -> tuple[list[dict
     return out, added
 
 
+def _reconcile_disaster_relief_pia_second_sale(events: list[dict]) -> tuple[list[dict], int]:
+    """Organizer retired general phase one; Pia offers a separate first-come lot."""
+    day = "2027-01-19"
+    begin, end = "2026-12-12T10:00", "2026-12-20T23:59"
+    announcement = "https://hearts-as-one.jp/news/67/"
+    closure = "https://hearts-as-one.jp/news/66/"
+    portal = "https://w.pia.jp/t/cc2027-soluna/"
+    seller_event = "https://t.pia.jp/pia/event/event.do?eventCd=2690954"
+    # The organizer's Pia link loads the verified portal, whose 1/19 lot is
+    # 002. The exact detail returned a Pia error page during verification.
+    # Do not replace the working official portal with that unstable deep link.
+    exact = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2690954&rlsCd=002"
+    old_general = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2640190&rlsCd=001"
+    ident = "known-disaster-relief-20270119-pia-second-special"
+    if not any(_is_disaster_relief_concert(r) for r in events):
+        return events, 0
+    out = []
+    previous = []
+    for row in events:
+        if not _is_disaster_relief_concert(row):
+            out.append(row)
+            continue
+        url = str(row.get("url") or "").replace("&amp;", "&")
+        typ = str(row.get("ticketType") or "")
+        windows = (row.get("applyStart"), row.get("applyEnd"))
+        provider = row.get("ticketProvider") or row.get("sourceType")
+        if row.get("id") == ident or (provider == "pia" and (
+            url == exact or (url in {portal, seller_event} and windows == (begin, end))
+        )):
+            previous.append(row)
+            continue
+        if (provider == "pia" and "一般発売" in typ
+                and (url == old_general or (url == DISASTER_RELIEF_PIA_GENERAL
+                     and row.get("applyStart") == "2026-11-21T10:00"))):
+            # Keep the advertised window for history; don't turn the stale
+            # vendor landing-card schedule into a live CTA after termination.
+            status = row.get("applicationStatus")
+            row = {**row, "applicationStatus": status if status in {"sold_out", "sold-out", "ended"} else "closed",
+                   "applicationClosedAt": "2026-12-10T18:00", "applicationCloseSource": closure,
+                   "urls": list(dict.fromkeys([*_urls(row), closure]))}
+        out.append(row)
+    closed = next((r.get("applicationStatus") for r in previous if r.get("applicationStatus")
+                   in {"sold_out", "sold-out", "ended", "closed"}), None)
+    ticket = {
+        "id": ident, "group": "KAWAII LAB.合同", "title": "災害支援基金コンサート",
+        "participants": ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY"],
+        "eventDate": day, "venue": "東京都 日本武道館", "openTime": "17:00", "startTime": "18:00",
+        "ticketType": "2次特別受付（1/19公演・先着）",
+        "ticketProvider": "pia", "url": portal,
+        "urls": [portal, seller_event, announcement],
+        "applyStart": begin, "applyEnd": end,
+        "applicationStatus": closed or "open",
+        "applicationStartVerified": True, "applicationWindowVerified": True,
+        "applicationWindowSource": announcement, "deadlineVerified": True, "deadlineSource": announcement,
+        "applicationDisplayMode": "band", "eventScope": "external",
+        "sourceChannel": "known-official-correction", "sourceType": "pia", "primarySource": "pia",
+    }
+    out.append(ticket)
+    return out, int(out != events)
+
+
 def _is_candy_online_20261020(event: dict) -> bool:
     return (
         event.get("group") == "CANDY TUNE"
@@ -5480,6 +5541,7 @@ def apply_known_corrections(
     out, disaster_relief_removed = _collapse_disaster_relief_concert(out)
     report["disasterReliefConcertRowsCollapsed"] = disaster_relief_removed
     out, disaster_relief_sales_added = _upsert_disaster_relief_general_sales(out)
+    out, report["disasterReliefPiaSecondSaleReconciled"] = _reconcile_disaster_relief_pia_second_sale(out)
     report["disasterReliefConcertGeneralSalesAdded"] = disaster_relief_sales_added
 
     out, sweet_online_removed = _collapse_sweet_online_20261023(out)

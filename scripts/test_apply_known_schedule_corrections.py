@@ -2615,12 +2615,34 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                      "sourceType": "official-schedule",
                      "url": "https://sweetsteady.asobisystem.com/live_information/detail/47118"}
         corrected, report = apply_known_corrections([row, duplicate])
-        self.assertEqual(3, len(corrected))
+        self.assertEqual(4, len(corrected))
         self.assertEqual(1, report["disasterReliefConcertRowsCollapsed"])
         legacy = next(event for event in corrected if event.get("applyEnd") == "2026-11-01T23:59")
         self.assertEqual("KAWAII LAB.合同", legacy["group"])
         self.assertEqual(("17:00", "18:00"), (legacy["openTime"], legacy["startTime"]))
         self.assertIn("https://sweetsteady.asobisystem.com/live_information/detail/47118", legacy["urls"])
+
+    def test_disaster_relief_pia_second_phase_is_separate_and_no_stale_general_cta(self):
+        from apply_known_schedule_corrections import _reconcile_disaster_relief_pia_second_sale as patch
+        first = {"id": "pia-first", "group": "KAWAII LAB.合同", "title": "災害支援基金コンサート",
+                 "eventDate": "2027-01-19", "ticketProvider": "pia", "ticketType": "一般発売",
+                 "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
+                 "applicationStatus": "open", "applyStart": "2026-11-21T10:00", "applyEnd": "2027-01-07T23:59"}
+        native = {**first, "id": "native-second", "ticketType": "2次特別受付",
+                  "url": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2690954&rlsCd=002",
+                  "applyStart": "2026-12-12T10:00", "applyEnd": "2026-12-20T23:59"}
+        other = {**native, "id": "eplus-second", "ticketProvider": "eplus", "url": "https://eplus.jp/example"}
+        out, count = patch([first, native, other])
+        self.assertEqual(1, count)
+        general, eplus, pia = out
+        self.assertEqual("closed", general["applicationStatus"])
+        self.assertEqual(("2026-12-10T18:00", "2027-01-07T23:59"),
+                         (general["applicationClosedAt"], general["applyEnd"]))
+        self.assertEqual(other, eplus)
+        self.assertEqual(("2027-01-19", "2026-12-12T10:00", "2026-12-20T23:59",
+                          "https://w.pia.jp/t/cc2027-soluna/"),
+                         (pia["eventDate"], pia["applyStart"], pia["applyEnd"], pia["url"]))
+        self.assertEqual((out, 0), patch(out))
 
     def test_disaster_relief_general_sales_stay_on_day1_and_day2_pollution_is_removed(self):
         base = {
