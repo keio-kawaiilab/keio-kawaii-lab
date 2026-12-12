@@ -41,11 +41,28 @@ from apply_known_schedule_corrections import (
     SWEET_IDOL_HALLOWEEN_TICKET,
     _disaster_relief_general_sales,
     _add_sweet_budokan_prereserve,
+    _attach_christmas_session_day1_counter,
     apply_known_corrections,
 )
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_ariake_day1_counter_leaves_active_display_after_confirmed_show_end(self):
+        base = {"id": "ariake", "group": "KAWAII LAB.合同",
+                "title": "KAWAII LAB. Christmas SESSION 2026", "eventDate": "2026-12-12",
+                "startTime": "17:00", "venue": "有明アリーナ"}
+        rows, _ = _attach_christmas_session_day1_counter([base], as_of="2026-12-12T19:00:00")
+        self.assertEqual("observed", rows[-1]["applicationStatus"])
+        rows, _ = _attach_christmas_session_day1_counter(rows, as_of="2026-12-12T21:00:00")
+        counter = rows[-1]
+        self.assertEqual("ended", counter["applicationStatus"])
+        self.assertEqual("2026-12-12T15:00", counter["applyStart"])
+        self.assertNotIn("applyEnd", counter)
+        self.assertIn("2131708851233890676", counter["applicationCloseSource"])
+        self.assertEqual((rows, 0), _attach_christmas_session_day1_counter(rows))
+        self.assertEqual(([{**base, "eventDate": "2026-12-13"}], 0),
+                         _attach_christmas_session_day1_counter([{**base, "eventDate": "2026-12-13"}]))
+
     def test_sweet_budokan_microsite_adds_only_the_current_round(self):
         show = {"id": "official-budokan", "group": "SWEET STEADY",
                 "title": "SWEET STEADY 3rd ANNIVERSARY LIVE 2027", "venue": "日本武道館",

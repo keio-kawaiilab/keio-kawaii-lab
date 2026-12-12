@@ -3928,11 +3928,15 @@ def _upsert_otoi_mayama_live_viewing(events: list[dict], *, allow_missing: bool 
     return 1
 
 
-def _attach_christmas_session_day1_counter(events: list[dict]) -> tuple[list[dict], int]:
+def _attach_christmas_session_day1_counter(events: list[dict], *, as_of: str | None = None) -> tuple[list[dict], int]:
     """Keep the venue-only equipment-seat release separate from Pia general sale."""
     day = "2026-12-12"
     article = "https://kawaiilab.asobisystem.com/news/detail/99432"
     post = "https://x.com/KAWAII__LAB/status/2131584842408284580"
+    completion = "https://x.com/MORE_STAR_/status/2131708851233890676"
+    # Official post confirms Day1 ended by 20:12:50 JST, not the sell-out or counter closing time.
+    checked = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
+    completed = checked[:19] >= "2026-12-12T20:12:50"
     schedule = "https://kawaiilab.asobisystem.com/live_information/detail/44571"
     ident = "kawaiilab-christmas-session-20261212-counter"
     candidates = [r for r in events if r.get("group") == "KAWAII LAB.合同" and _day(r) == day
@@ -3963,6 +3967,11 @@ def _attach_christmas_session_day1_counter(events: list[dict]) -> tuple[list[dic
         "sourceType": "official-ticket", "sourceChannel": "known-official-correction",
         "primarySource": "official", "sourcePublishedAt": day, "eventScope": "kawaii-lab",
     }
+    if completed:
+        row["applicationStatus"] = "ended"
+        row["applicationCloseSource"] = completion
+        row["ticketNotice"] = "Day1は終了しました。当日券は15:00から会場正面入口付近の窓口で販売されました。"
+        row["urls"].append(completion)
     if old == [row]:
         return events, 0
     return [r for r in events if r not in old] + [row], 1
