@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
   "horizonDays": 7,
-  "generatedAt": "2026-12-12T11:16+09:00",
+  "generatedAt": "2026-12-12T16:37+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -9,7 +9,7 @@
   "entries": [
     {
       "date": "2026-12-12",
-      "venue": "有明アリーナ",
+      "venue": "東京都 有明アリーナ",
       "venueKey": "有明アリーナ",
       "eventIds": [
         "b8cdf88fb9ec00a5",
@@ -19,12 +19,13 @@
         "96ee0f4231457b8f",
         "50b9854365caddd1",
         "5431c52d5ce324c1",
-        "71c8e4138f04f23b",
         "bf51818ecac0f9fd",
         "christmas-session-2026-12-12-candy-lineup-notice",
         "christmas-session-2026-12-12-cd-lottery-notice",
         "christmas-session-goods-2026-12-12-pickup",
         "christmas-session-goods-2026-12-12-queue",
+        "f48fb67870a10a40",
+        "kawaiilab-christmas-session-20261212-counter",
         "c55d4648f3f8ce88",
         "b0d191472c1c935c"
       ],
@@ -71,9 +72,9 @@
       ],
       "hourlyRain": [
         {
-          "time": "18:00",
+          "time": "16:00",
           "rain": false,
-          "validAt": "2026-12-12T18:00+09:00"
+          "validAt": "2026-12-12T16:00+09:00"
         }
       ]
     },
@@ -84,7 +85,6 @@
       "eventIds": [
         "50b9854365caddd1",
         "5431c52d5ce324c1",
-        "71c8e4138f04f23b",
         "bf51818ecac0f9fd",
         "0b700245c24b6d4b",
         "c785cc9ead6463e5",
@@ -106,10 +106,10 @@
       "label": "くもり",
       "max": 13.0,
       "min": 6.0,
-      "pop": "60",
-      "popLabel": "当日最大",
+      "pop": "20",
+      "popLabel": "12〜18時",
       "issuedAt": "2026-12-12T11:00:00+09:00",
-      "meshTime": "15:00",
+      "meshTime": "18:00",
       "meshTempBand": "10〜14℃",
       "coordinates": {
         "lat": 35.64241,
@@ -165,7 +165,6 @@
       "venue": "東京都 SGCホール有明",
       "venueKey": "sgcホール有明",
       "eventIds": [
-        "3757b3716e8c3d03",
         "candy-fukuyama-20261216-central-fc",
         "candy-fukuyama-20261216-group-fc",
         "candy-fukuyama-20261216-pia-general",
@@ -236,6 +235,7 @@
       "venueKey": "sgchallariake",
       "eventIds": [
         "dbf7e8201a6cac45",
+        "53c766cb4c34575e",
         "9ab127c38d75ea88",
         "fcca9a89c5bd50b0",
         "known-sweet-winter-presale-20261218",
@@ -259,7 +259,7 @@
     }
   ],
   "stats": {
-    "occurrencesInRange": 65,
+    "occurrencesInRange": 64,
     "uniqueVenueDates": 10,
     "weatherEntries": 6,
     "meshEntries": 2,
