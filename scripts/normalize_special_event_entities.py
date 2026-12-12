@@ -1017,12 +1017,40 @@ def reconcile_online_placeholders(events: list[dict]) -> tuple[list[dict], int]:
     return output, matched
 
 
+def reconnect_fivever_more_star_schedule_sources(events: list[dict]) -> int:
+    """Preserve dated group programme pages on the central release itinerary.
+
+    The merged itinerary already has both performances. Restore exact official
+    provenance, not another card or an assumed ticket acceptance.
+    """
+    official = "https://kawaiilab.asobisystem.com/news/detail/99378"
+    aliases = {
+        ("2027-02-06", venue_key("東京都 都内某所")): "https://morestar.asobisystem.com/live_information/detail/48638",
+        ("2027-02-10", venue_key("北海道 サッポロファクトリー アトリウム")): "https://morestar.asobisystem.com/live_information/detail/48639",
+    }
+    added = 0
+    for row in events:
+        urls = all_urls(row)
+        if (row.get("group") != "MORE STAR" or event_category(row) != "release-event"
+                or "5EVER KAWAII" not in str(row.get("title") or "").upper()
+                or official not in urls):
+            continue
+        matches = occurrence_keys(row)
+        extra = [url for slot, url in aliases.items() if slot in matches and url not in urls]
+        if extra:
+            row["urls"] = [*urls, *extra]
+            added += len(extra)
+    return added
+
+
 def normalize_payload(payload: dict) -> tuple[dict, dict]:
     rows = [dict(event) for event in payload.get("events", []) if isinstance(event, dict)]
     rows, online_matched = reconcile_online_placeholders(rows)
     normalized, report = normalize_events(rows)
     normalized, id_report = repair_duplicate_event_ids(normalized)
-    report = {**report, **id_report, "onlinePlaceholderOccurrencesMerged": online_matched}
+    attached = reconnect_fivever_more_star_schedule_sources(normalized)
+    report = {**report, **id_report, "onlinePlaceholderOccurrencesMerged": online_matched,
+              "fiveverDatedScheduleSourcesAttached": attached}
     out = dict(payload)
     out["events"] = normalized
     public = payload.get("publicEvents")
@@ -1031,11 +1059,13 @@ def normalize_payload(payload: dict) -> tuple[dict, dict]:
         public_rows, public_online_matched = reconcile_online_placeholders(public_rows)
         public_normalized, public_report = normalize_events(public_rows)
         public_normalized, public_id_report = repair_duplicate_event_ids(public_normalized)
+        public_attached = reconnect_fivever_more_star_schedule_sources(public_normalized)
         out["publicEvents"] = public_normalized
         report["publicEvents"] = {
             **public_report,
             **public_id_report,
             "onlinePlaceholderOccurrencesMerged": public_online_matched,
+            "fiveverDatedScheduleSourcesAttached": public_attached,
         }
     out["specialEventNormalization"] = report
     return out, report

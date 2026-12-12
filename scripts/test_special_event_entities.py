@@ -8,6 +8,34 @@ from normalize_special_event_entities import normalize_payload, validate
 
 
 class SpecialEventEntityTests(unittest.TestCase):
+    def test_fivever_more_star_preserves_dated_official_sources_without_extra_cards(self):
+        from audit_public_schedule_coverage import _public_match
+
+        central = "https://kawaiilab.asobisystem.com/news/detail/99378"
+        schedule = [{"date": "2027-02-06", "venue": "東京都 都内某所"},
+                    {"date": "2027-02-10", "venue": "北海道 サッポロファクトリー アトリウム"}]
+        row = dict(id="central-alias", title="MORE STAR 『5EVER KAWAII♡』リリースイベント",
+                   group="MORE STAR", participants=["MORE STAR"], eventScope="kawaii-lab",
+                   entityType="special-event", specialEventEntityVersion=1, eventCategory="release-event",
+                   eventDate="2027-02-06", schedule=schedule, url=central, ticketType="現在受付なし",
+                   applicationStatus="none", applicationDisplayMode="schedule-only", offers=[])
+        indices = [dict(group="MORE STAR", date=slot["date"], representedBy=f"schedule-{ident}",
+                        url=f"https://morestar.asobisystem.com/live_information/detail/{ident}")
+                   for slot, ident in zip(schedule, (48638, 48639))]
+        result, _ = normalize_payload({"events": [row], "publicEvents": [row]})
+        for key in ("events", "publicEvents"):
+            self.assertEqual(1, len(result[key]))
+            event = result[key][0]
+            self.assertEqual([], event["offers"])
+            self.assertTrue(all(_public_match(event, idx) for idx in indices))
+        again, _ = normalize_payload(result)
+        self.assertEqual(result["publicEvents"], again["publicEvents"])
+        wrong = {**row, "schedule": [{"date": "2027-02-06", "venue": "別会場"}]}
+        untrusted = {**row, "url": "https://example.com/not-the-itinerary"}
+        for lookalike in [wrong, untrusted]:
+            other, _ = normalize_payload({"events": [lookalike]})
+            self.assertFalse(any(_public_match(other["events"][0], idx) for idx in indices))
+
     def online_rows(self):
         return [
             {"id": "official", "group": "CANDY TUNE", "title": "CANDY TUNE オンライン特典会",
