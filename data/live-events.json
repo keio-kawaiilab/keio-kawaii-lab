@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T15:59:19+09:00",
+  "checkedAt": "2026-12-12T16:01:15+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-11T18:27:05+09:00",
     "scannedPages": {
@@ -176,7 +176,6 @@
       ],
       "url": "https://kawaiilab.asobisystem.com/news/detail/93695",
       "urls": [
-        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://candytune.asobisystem.com/news/detail/93706",
         "https://candytune.asobisystem.com/feature/6eb8e3c96d6f97adcc18f9bebd263edc?_normalbrowse_=1",
         "https://sweetsteady.asobisystem.com/news/detail/93708",
@@ -185,6 +184,7 @@
         "https://cutiestreet.asobisystem.com/feature/b0da2ae3d091956d61d96b98551c772a?_normalbrowse_=1",
         "https://morestar.asobisystem.com/news/detail/93710",
         "https://morestar.asobisystem.com/feature/4887f2d087c4dd1ed6a0f466e46d1b56?_normalbrowse_=1",
+        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://kawaiilab.asobisystem.com/feature/952c3d505aa47ae5719a9a05de62fff8?_normalbrowse_=1"
       ],
       "ticketType": "現在受付なし",
@@ -2378,7 +2378,13 @@
     {
       "id": "christmas-session-2026-12-12-candy-lineup-notice",
       "group": "KAWAII LAB.合同",
-      "participants": [],
+      "participants": [
+        "FRUITS ZIPPER",
+        "CANDY TUNE",
+        "SWEET STEADY",
+        "CUTIE STREET",
+        "MORE STAR"
+      ],
       "eventDate": "2026-12-12",
       "title": "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ",
       "eventTitle": "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ",
@@ -2401,7 +2407,13 @@
     {
       "id": "christmas-session-2026-12-12-cd-lottery-notice",
       "group": "KAWAII LAB.合同",
-      "participants": [],
+      "participants": [
+        "FRUITS ZIPPER",
+        "CANDY TUNE",
+        "SWEET STEADY",
+        "CUTIE STREET",
+        "MORE STAR"
+      ],
       "eventDate": "2026-12-12",
       "title": "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ",
       "eventTitle": "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ",
@@ -6934,7 +6946,7 @@
       "venue": "東京都 日本武道館",
       "openTime": "17:00",
       "startTime": "18:00",
-      "applicationStatus": "open",
+      "applicationStatus": "closed",
       "applicationWindowVerified": true,
       "deadlineVerified": true,
       "applicationDisplayMode": "band",
@@ -6948,7 +6960,8 @@
         "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
         "https://hearts-as-one.jp/",
         "https://fruitszipper.asobisystem.com/news/detail/93365",
-        "https://w.pia.jp/t/charityconcert2027/"
+        "https://w.pia.jp/t/charityconcert2027/",
+        "https://hearts-as-one.jp/news/66/"
       ],
       "sourceType": "pia",
       "primarySource": "pia",
@@ -6962,7 +6975,48 @@
       "eventScopeSourceUrl": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
       "organizer": "災害支援基金 実行委員会",
       "eventTitle": "CANDY TUNE 2027年1月19日(火)・20日(水)災害支援基金コンサート出演決定",
-      "performanceMatchedToOfficial": true
+      "performanceMatchedToOfficial": true,
+      "applicationClosedAt": "2026-12-10T18:00",
+      "applicationCloseSource": "https://hearts-as-one.jp/news/66/"
+    },
+    {
+      "id": "known-disaster-relief-20270119-pia-second-special",
+      "group": "KAWAII LAB.合同",
+      "title": "災害支援基金コンサート",
+      "participants": [
+        "FRUITS ZIPPER",
+        "CANDY TUNE",
+        "SWEET STEADY"
+      ],
+      "eventDate": "2027-01-19",
+      "venue": "東京都 日本武道館",
+      "openTime": "17:00",
+      "startTime": "18:00",
+      "ticketType": "2次特別受付（1/19公演・先着）",
+      "ticketProvider": "pia",
+      "url": "https://w.pia.jp/t/cc2027-soluna/",
+      "urls": [
+        "https://w.pia.jp/t/cc2027-soluna/",
+        "https://t.pia.jp/pia/event/event.do?eventCd=2690954",
+        "https://hearts-as-one.jp/news/67/"
+      ],
+      "applyStart": "2026-12-12T10:00",
+      "applyEnd": "2026-12-20T23:59",
+      "applicationStatus": "open",
+      "applicationStartVerified": true,
+      "applicationWindowVerified": true,
+      "applicationWindowSource": "https://hearts-as-one.jp/news/67/",
+      "deadlineVerified": true,
+      "deadlineSource": "https://hearts-as-one.jp/news/67/",
+      "applicationDisplayMode": "band",
+      "eventScope": "external",
+      "sourceChannel": "known-official-correction",
+      "sourceType": "pia",
+      "primarySource": "pia",
+      "eventScopeCorrectionId": "P2-external-disaster-relief-concert-2027",
+      "eventScopeSource": "verified-organizer",
+      "eventScopeSourceUrl": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
+      "organizer": "災害支援基金 実行委員会"
     },
     {
       "id": "23ecdbc3cfa163a3",
@@ -12688,8 +12742,8 @@
     "failures": []
   },
   "publicEventModelReport": {
-    "rawEventCount": 265,
-    "passthroughEventCount": 65,
+    "rawEventCount": 266,
+    "passthroughEventCount": 66,
     "performanceEntityCount": 41,
     "sourceOccurrenceCount": 271,
     "mergedSourceOccurrences": 230,
@@ -25165,7 +25219,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-12T15:59:19+09:00",
+  "updatedAt": "2026-12-12T16:01:15+09:00",
   "publicEvents": [
     {
       "id": "special-06f94c5ab6c32d1b",
@@ -26670,7 +26724,11 @@
         "https://fruitszipper.asobisystem.com/news/detail/92309",
         "https://fruitszipper.asobisystem.com/live_information/detail/46305",
         "https://candytune.asobisystem.com/live_information/detail/46043",
-        "https://sweetsteady.asobisystem.com/live_information/detail/47118"
+        "https://sweetsteady.asobisystem.com/live_information/detail/47118",
+        "https://hearts-as-one.jp/news/66/",
+        "https://w.pia.jp/t/cc2027-soluna/",
+        "https://t.pia.jp/pia/event/event.do?eventCd=2690954",
+        "https://hearts-as-one.jp/news/67/"
       ],
       "sourceType": "eplus",
       "primarySource": "eplus",
@@ -26839,18 +26897,42 @@
             "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
             "https://hearts-as-one.jp/",
             "https://fruitszipper.asobisystem.com/news/detail/93365",
-            "https://w.pia.jp/t/charityconcert2027/"
+            "https://w.pia.jp/t/charityconcert2027/",
+            "https://hearts-as-one.jp/news/66/"
           ],
           "ticketType": "一般発売",
           "ticketProvider": "pia",
           "applyStart": "2026-11-21T10:00",
           "applyEnd": "2027-01-07T23:59",
-          "applicationStatus": "open",
+          "applicationStatus": "closed",
           "applicationWindowVerified": true,
           "deadlineVerified": true,
           "applicationDisplayMode": "band",
           "applicationWindowSource": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
           "deadlineSource": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
+          "sourceType": "pia",
+          "sourceChannel": "known-official-correction",
+          "primarySource": "pia"
+        },
+        {
+          "sourceRowId": "known-disaster-relief-20270119-pia-second-special",
+          "provider": "pia",
+          "url": "https://w.pia.jp/t/cc2027-soluna/",
+          "urls": [
+            "https://w.pia.jp/t/cc2027-soluna/",
+            "https://t.pia.jp/pia/event/event.do?eventCd=2690954",
+            "https://hearts-as-one.jp/news/67/"
+          ],
+          "ticketType": "2次特別受付（1/19公演・先着）",
+          "ticketProvider": "pia",
+          "applyStart": "2026-12-12T10:00",
+          "applyEnd": "2026-12-20T23:59",
+          "applicationStatus": "open",
+          "applicationWindowVerified": true,
+          "deadlineVerified": true,
+          "applicationDisplayMode": "band",
+          "applicationWindowSource": "https://hearts-as-one.jp/news/67/",
+          "deadlineSource": "https://hearts-as-one.jp/news/67/",
           "sourceType": "pia",
           "sourceChannel": "known-official-correction",
           "primarySource": "pia"
@@ -26868,7 +26950,8 @@
         "ae436fcfc24874c2",
         "ba90d3cb863b5bfd",
         "d35905d3d5b3f017",
-        "known-disaster-relief-20270119-pia-general"
+        "known-disaster-relief-20270119-pia-general",
+        "known-disaster-relief-20270119-pia-second-special"
       ],
       "mergedPublicEventIds": [
         "performance-external-disaster-relief-concert-2027-2027-01-19-18-00"
