@@ -2019,7 +2019,8 @@ def _attach_agestock_first_round_notice(events: list[dict]) -> int:
     artist = "https://candytune.asobisystem.com/live_information/detail/48449"
     organizer = "https://2027.agestock.jp/"
     post = "https://x.com/_AGESTOCK/status/2130981031557877937"
-    seller = "https://w.pia.jp/t/agestock2027/"
+    redirect = "https://w.pia.jp/t/agestock2027/"
+    seller = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643878&rlsCd=002"
     listing = "https://t.pia.jp/pia/event/event.do?eventCd=2643878"
     ident = "known-agestock-first-sale-20261212"
     day = "2027-03-07"
@@ -2031,10 +2032,13 @@ def _attach_agestock_first_round_notice(events: list[dict]) -> int:
         url = str(offer.get("url") or "").replace("&amp;", "&")
         # The event landing page is shared with later phases: require the
         # first sale's window on ambiguous links, or the exact round URL.
-        legacy = (offer.get("applyStart"), offer.get("applyEnd")) == (begin, end)
-        return legacy and (url in {seller, listing} or (
-            url.startswith("https://t.pia.jp/pia/ticketInformation.do?")
-            and re.search(r"[?&]eventCd=2643878(?:[&#]|$)", url)))
+        exact = (url.startswith("https://t.pia.jp/pia/ticketInformation.do?")
+                 and re.search(r"[?&]eventCd=2643878(?:[&#]|$)", url)
+                 and re.search(r"[?&]rlsCd=0*2(?:[&#]|$)", url))
+        old_link = url in {redirect, listing}
+        verified_window = (offer.get("applyStart"), offer.get("applyEnd")) == (begin, end)
+        terminal = offer.get("applicationStatus") in {"sold_out", "sold-out", "closed", "ended"}
+        return bool((exact or old_link) and (verified_window or (exact and terminal)))
 
     has_native = any(isinstance(o, dict) and o.get("sourceRowId") != ident and same_round(o)
                      for r in matches for o in [r, *(r.get("offers") or [])])
@@ -2057,13 +2061,13 @@ def _attach_agestock_first_round_notice(events: list[dict]) -> int:
             row["urls"] = list(dict.fromkeys([*_urls(row), organizer]))
             if not has_native:
                 prior = next((o for o in row.get("offers") or [] if isinstance(o, dict)
-                              and o.get("sourceRowId") == ident and o.get("url") == seller), {})
+                              and o.get("sourceRowId") == ident and same_round(o)), {})
                 offer = {"sourceRowId": ident, "provider": "pia", "ticketProvider": "pia",
                          "ticketType": "一次先行販売（先着・3,000円）", "url": seller,
-                         "urls": [seller, organizer, post],
+                         "urls": [seller, redirect, organizer, post],
                          "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
                          "applicationWindowVerified": True, "applicationWindowSource": organizer,
-                         "deadlineVerified": True, "deadlineSource": organizer,
+                         "deadlineVerified": True, "deadlineSource": seller,
                          "sourceType": "pia", "primarySource": "pia"}
                 if prior.get("applicationStatus") in {"sold_out", "sold-out", "closed", "ended"}:
                     offer["applicationStatus"] = prior["applicationStatus"]

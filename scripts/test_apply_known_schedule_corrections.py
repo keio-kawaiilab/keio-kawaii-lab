@@ -920,7 +920,9 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         offer, = event["offers"]
         self.assertEqual(("2026-12-12T12:00", "2026-12-20T23:59", "pia"),
                          (offer["applyStart"], offer["applyEnd"], offer["ticketProvider"]))
-        self.assertEqual("https://w.pia.jp/t/agestock2027/", offer["url"])
+        self.assertEqual("https://t.pia.jp/pia/ticketInformation.do?eventCd=2643878&rlsCd=002", offer["url"])
+        self.assertEqual(offer["url"], offer["deadlineSource"])
+        self.assertIn("https://w.pia.jp/t/agestock2027/", offer["urls"])
         self.assertTrue(offer["applicationWindowVerified"])
         self.assertEqual(rows, apply_known_corrections(rows, include_missing_verified=True)[0])
         official = {**event, "id": "seller", "title": "ＡＧＥＳＴＯＣＫ ２０２７", "eventTitle": None,
@@ -941,6 +943,10 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         corrected, _ = apply_known_corrections([artist])
         updated = next(r for r in corrected if r["id"] == "artist")
         self.assertEqual([native, upgrade], updated["offers"])
+        other_round = {**offer, "sourceRowId": "different-allotment", "url": offer["url"].replace("002", "003")}
+        corrected, _ = apply_known_corrections([{**artist, "offers": [legacy_notice, other_round]}])
+        updated = next(r for r in corrected if r["id"] == "artist")
+        self.assertEqual([other_round, offer], updated["offers"])
         self.assertEqual(("17:00", "18:00"), (updated["schedule"][0]["openTime"], updated["schedule"][0]["startTime"]))
 
     def test_fifth_tour_pia_repair_scopes_stale_rows_to_exact_application(self):
