@@ -2787,12 +2787,16 @@ def _upsert_christmas_session_goods(events: list[dict]) -> tuple[list[dict], int
     return [row for row in events if row.get("id") not in updates] + list(updates.values()), len(updates)
 
 
-def _upsert_december9_pia_admissions(events: list[dict]) -> tuple[list[dict], int]:
+def _upsert_december9_pia_admissions(events: list[dict], *, as_of: str | None = None) -> tuple[list[dict], int]:
     """Independently verified public Pia rounds; never replace FC/merch offers."""
     general = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
     # The live sales page (not the prelaunch notice) gives one closing time
     # above the two performances. Individual dates can sell out earlier.
     general_end = "2026-12-12T23:59"
+    # At 10:53 JST, both the exact Pia round and its event page marked
+    # the shared lot sold out; each of the two date rows had no allotment.
+    exact_sold_out_observed = "2026-12-12T10:53"
+    checked_at = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
     more_presale = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=47219"
     notices = [
         ("known-christmas-session-20261212-pia-general", "KAWAII LAB.合同", "Christmas SESSION 2026",
@@ -2806,7 +2810,25 @@ def _upsert_december9_pia_admissions(events: list[dict]) -> tuple[list[dict], in
          "2026-12-09T18:00", "2026-12-14T23:59", "2026-12-16T18:00",
          "https://x.com/MORE_STAR_/status/2130588272141476054"),
     ]
-    out, count = list(events), 0
+    observed_bundle = next((row for row in events if (
+        checked_at[:16] >= exact_sold_out_observed
+        and row.get("url") == general and row.get("group") == "KAWAII LAB.合同"
+        and set(row.get("eventDates") or []) == CHRISTMAS_SESSION_DAYS
+        and row.get("applyEnd") == general_end
+    )), None)
+    if observed_bundle:
+        # Keep the actual shared sale as one acquisition lot. Its occurrence
+        # schedule renders on both cards; its nested historical offers stay.
+        # Drop only the two generated per-day copies of this same sale.
+        retained = {"known-christmas-session-20261212-pia-general",
+                    "known-christmas-session-20261213-pia-general"}
+        repaired = {**observed_bundle, "applicationStatus": "sold_out"}
+        prepared = [repaired if row is observed_bundle else row for row in events
+                    if row.get("id") not in retained]
+        notices = [n for n in notices if n[7] != general]
+    else:
+        prepared = events
+    out, count = list(prepared), int(prepared != events)
     closed_status = {"sold-out", "sold_out", "ended", "closed"}
     for ident, group, hint, day, venue, opened, start, url, label, begin, end, result, announcement in notices:
         def same_round(value):
@@ -2839,6 +2861,8 @@ def _upsert_december9_pia_admissions(events: list[dict]) -> tuple[list[dict], in
                         and len(row.get("eventDates") or []) <= 1
                         and offer.get("applicationStatus") in closed_status):
                     observed = offer["applicationStatus"].replace("-", "_")
+        if url == general and checked_at[:16] >= exact_sold_out_observed:
+            observed = "sold_out"
         # Match the exact round, not all Pia or all general-sale offers. The
         # bundle shared by the two Christmas dates is materialized below once
         # per occurrence, as is any copy nested on a performance parent.

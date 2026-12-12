@@ -295,11 +295,16 @@ def matching_embedded_offer(old: dict, candidate: dict) -> dict | None:
         return None
     old_urls = set(urls(old))
     old_id = str(old.get("id") or "")
-    for offer in offers:
-        if not isinstance(offer, dict):
-            continue
-        if old_id and str(offer.get("sourceRowId") or "") == old_id:
-            return offer
+    nested = [offer for offer in offers if isinstance(offer, dict)]
+    exact_id = next((o for o in nested if old_id and str(o.get("sourceRowId") or "") == old_id), None)
+    if exact_id:
+        return exact_id
+    old_lot = lot_key(old)
+    if old_lot:
+        # Official / X announcement URLs may be shared by several rounds.
+        # Only the exact seller lot can prove that the deadline was retained.
+        return next((o for o in nested if lot_key(o) == old_lot), None)
+    for offer in nested:
         if old_urls.intersection(urls(offer)):
             return offer
     return None

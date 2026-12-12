@@ -2162,10 +2162,10 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                  url="https://kawaiilab.asobisystem.com/news/detail/98122", ticketType="KAWAII LAB. FC先行",
                  applyStart="2026-12-02T18:00", applyEnd="2026-12-06T23:59", startTime="18:00"),
         ]
-        updated, changes = upsert(vals)
+        updated, changes = upsert(vals, as_of="2026-12-12T10:52")
         self.assertEqual(3, changes)
         self.assertNotIn("bundle", [e["id"] for e in updated])
-        self.assertEqual((updated, 0), upsert(updated))
+        self.assertEqual((updated, 0), upsert(updated, as_of="2026-12-12T10:52"))
         public, _ = build_public_events(updated)
         self.assertEqual(3, len(public))
         for day in days:
@@ -2183,6 +2183,41 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(("2026-12-14T23:59", "2026-12-16T18:00"), (offer["applyEnd"], offer["resultDate"]))
         self.assertTrue(any(o["url"].endswith("98122") for o in event["offers"]))
         self.assertEqual([], current_offer_rows(event, parse_moment("2026-12-15T00:01")))
+
+        sold, _ = upsert(vals, as_of="2026-12-12T10:54")
+        sold_public, _ = build_public_events(sold)
+        for day in days:
+            event = next(e for e in sold_public if e["eventDate"] == day)
+            offer, = [o for o in event["offers"] if o["url"] == general]
+            self.assertEqual("sold_out", offer["applicationStatus"])
+            self.assertEqual("2026-12-12T23:59", offer["applyEnd"])
+            self.assertFalse(any(o["url"] == general for o, _ in
+                                 current_offer_rows(event, parse_moment("2026-12-12T11:00"))))
+
+    def test_ariake_verified_bundle_stays_single_lot_after_both_dates_sell_out(self):
+        from apply_known_schedule_corrections import _upsert_december9_pia_admissions as upsert
+        from performance_entities import build_public_events
+
+        days = ["2026-12-12", "2026-12-13"]
+        sale = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
+        historical = {"ticketType": "先行", "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30327"}
+        bundle = dict(id="shared", group="KAWAII LAB.合同", title="Christmas SESSION 2026 @有明アリーナ",
+                      venue="東京都 有明アリーナ", eventDate=days[0], eventDates=days, eventEndDate=days[1],
+                      schedule=[dict(date=d, venue="東京都 有明アリーナ", startTime=t)
+                                for d, t in zip(days, ["17:00", "16:00"])],
+                      ticketType="一般発売", ticketProvider="pia", url=sale, sourceType="pia",
+                      applyStart="2026-12-09T20:00", applyEnd="2026-12-12T23:59", offers=[historical])
+        derived = [dict(bundle, id="known-christmas-session-" + d.replace("-", "") + "-pia-general",
+                        eventDate=d, eventEndDate=d, eventDates=[d], offers=[]) for d in days]
+        fixed, count = upsert([bundle, *derived], as_of="2026-12-12T10:54")
+        self.assertEqual(1, count)
+        self.assertEqual([dict(bundle, applicationStatus="sold_out")], fixed)
+        self.assertEqual((fixed, 0), upsert(fixed, as_of="2026-12-12T10:55"))
+        public, _ = build_public_events(fixed)
+        self.assertEqual(days, sorted({d for row in public for d in row["eventDates"]}))
+        for row in public:
+            self.assertFalse(any(o["url"] == sale and o.get("applicationStatus") != "sold_out"
+                                 for o in row["offers"]))
 
     def test_christmas_session_gets_current_pia_presale_on_both_days(self):
         events = [

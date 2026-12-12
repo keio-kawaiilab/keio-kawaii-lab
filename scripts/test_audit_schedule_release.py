@@ -5,7 +5,7 @@ import copy
 import unittest
 from datetime import datetime, timezone
 
-from audit_schedule_release import audit
+from audit_schedule_release import audit, matching_embedded_offer
 
 NOW = datetime(2026, 8, 23, 13, 30, tzinfo=timezone.utc)
 
@@ -74,6 +74,17 @@ def payload(events):
 
 
 class AuditScheduleReleaseTests(unittest.TestCase):
+    def test_pia_embedded_match_cannot_substitute_earlier_round_from_shared_article(self):
+        article = "https://kawaiilab.asobisystem.com/news/detail/84218"
+        sale = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
+        first = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30327"
+        old = base_pia(url=sale, urls=[sale, article])
+        earlier = dict(url=first, urls=[first, article])
+        exact = dict(url=sale, urls=[sale, article])
+        self.assertIsNone(matching_embedded_offer(old, {"offers": [earlier]}))
+        self.assertEqual(exact, matching_embedded_offer(old, {"offers": [earlier, exact]}))
+
+
     def test_unchanged_good_release_passes(self):
         old = payload([base_pia()])
         errors, warnings, report = audit(old, copy.deepcopy(old), NOW)
