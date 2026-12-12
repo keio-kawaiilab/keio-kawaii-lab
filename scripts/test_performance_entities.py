@@ -499,6 +499,36 @@ class PerformanceEntitiesTest(unittest.TestCase):
         self.assertEqual(len([e for e in public if e["group"] == "KAWAII LAB.合同"]), 2)
         self.assertTrue(any(e.get("startTime") == "20:00" for e in public))
 
+    def test_christmas_resale_rebuild_restores_group_filters_and_day2_time(self):
+        day1, day2 = "2026-12-12", "2026-12-13"
+        article = "https://kawaiilab.asobisystem.com/news/detail/84218"
+        sale = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
+        counter = "https://kawaiilab.asobisystem.com/news/detail/99432"
+        fixture = {"group": "KAWAII LAB.合同", "title": "KAWAII LAB. Christmas SESSION 2026 @有明アリーナ",
+                   "venue": "有明アリーナ", "eventScope": "kawaii-lab", "eventDate": day1,
+                   "openTime": "15:00", "startTime": "17:00"}
+        schedule = {**fixture, "id": "artist-bundle", "sourceType": "derived",
+                    "url": "https://fruitszipper.asobisystem.com/live_information/detail/42961",
+                    "schedule": [{"date": d, "venue": fixture["venue"]} for d in (day1, day2)]}
+        pia = {**fixture, "id": "seller-bundle", "url": sale, "urls": [sale, article],
+               "schedule": [{"date": d, "venue": fixture["venue"]} for d in (day1, day2)],
+               "ticketType": "一般発売", "ticketProvider": "pia", "applicationStatus": "sold_out",
+               "applyStart": "2026-12-09T20:00", "applyEnd": "2026-12-12T23:59"}
+        venue = {**fixture, "id": "counter", "url": counter, "ticketType": "当日券",
+                 "applicationDisplayMode": "notice-only", "applicationStatus": "observed",
+                 "applyStart": "2026-12-12T15:00"}
+        rows = [schedule, pia, venue]
+        original = deepcopy(rows)
+        public, _ = build_public_events(rows)
+        self.assertEqual(original, rows)
+        self.assertEqual([(day1, "17:00"), (day2, "16:00")],
+                         [(row["eventDate"], row["startTime"]) for row in public])
+        for row in public:
+            self.assertIn("CUTIE STREET", row["participants"])
+            self.assertIn("FRUITS ZIPPER", row["participants"])
+            self.assertEqual(row["eventDate"] == day1, any(o.get("url") == counter for o in row["offers"]))
+            self.assertEqual("sold_out", next(o["applicationStatus"] for o in row["offers"] if o["url"] == sale))
+
     def test_christmas_day2_new_time_is_not_overwritten_by_old_correction(self):
         row = self.christmas_fixture()[-1]
         row["schedule"][0].update(openTime="18:00", startTime="20:00")

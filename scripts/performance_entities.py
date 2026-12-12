@@ -200,6 +200,20 @@ def _reconcile_verified_christmas_session(event: dict[str, Any]) -> None:
         "https://kawaiilab.asobisystem.com/live_information/detail/44571",
         day2_source,
         "https://candytune.asobisystem.com/news/detail/85442",
+        "https://kawaiilab.asobisystem.com/news/detail/84218",
+        "https://kawaiilab.asobisystem.com/news/detail/99432",
+        "https://kawaiilab.asobisystem.com/news/detail/98855",
+        "https://kawaiilab.asobisystem.com/news/detail/99383",
+        "https://fruitszipper.asobisystem.com/live_information/detail/42961",
+        "https://fruitszipper.asobisystem.com/live_information/detail/42962",
+        "https://candytune.asobisystem.com/live_information/detail/44993",
+        "https://candytune.asobisystem.com/live_information/detail/44994",
+        "https://sweetsteady.asobisystem.com/live_information/detail/44467",
+        "https://sweetsteady.asobisystem.com/live_information/detail/46636",
+        "https://cutiestreet.asobisystem.com/live_information/detail/46376",
+        "https://cutiestreet.asobisystem.com/live_information/detail/46375",
+        "https://morestar.asobisystem.com/live_information/detail/45679",
+        "https://morestar.asobisystem.com/live_information/detail/45680",
         # Second upgrade lottery mirrors published on 2026-11-12.  Each
         # participant has its own application path, but all articles describe
         # the same two joint performances and link back to central NEWS 95985.
@@ -230,17 +244,27 @@ def _reconcile_verified_christmas_session(event: dict[str, Any]) -> None:
             row["venue"] = "有明アリーナ"
     if any(not _text(row.get("venue")) for row in occurrences):
         return
+    # A combined official schedule can retain only Day1's parent times after
+    # a resale-only rewrite flattens the slots. Don't let that fallback create
+    # a phantom Day2 17:00 show. Keep genuinely different explicit times.
+    defaults = {"2026-12-12": ("15:00", "17:00"), "2026-12-13": ("14:00", "16:00")}
+    for row in occurrences:
+        day = row["date"]
+        opened, started = defaults[day]
+        inherited_day1 = (
+            day == "2026-12-13" and (len(days) == 2 or day2_source in urls)
+            and (row["openTime"], row["startTime"]) == defaults["2026-12-12"]
+        )
+        if inherited_day1:
+            row["openTime"], row["startTime"] = opened, started
+        else:
+            row["openTime"] = row["openTime"] or opened
+            row["startTime"] = row["startTime"] or started
     event["schedule"] = occurrences
     if len(occurrences) == 1:
         event["venue"] = occurrences[0]["venue"]
-    # Preserve distinct starts unless this is the specifically identified stale
-    # central Day2 schedule row. Never merge arbitrary same-day performances.
-    if (day2_source in urls and days == {"2026-12-13"}
-            and all((row["openTime"], row["startTime"]) == ("15:00", "17:00") for row in occurrences)):
-        event["openTime"], event["startTime"] = "14:00", "16:00"
-        for row in occurrences:
-            row["openTime"], row["startTime"] = "14:00", "16:00"
-        event["schedule"] = occurrences
+        event["openTime"] = occurrences[0]["openTime"]
+        event["startTime"] = occurrences[0]["startTime"]
     event["group"] = "KAWAII LAB.合同"
     event["participants"] = [
         "FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET",
