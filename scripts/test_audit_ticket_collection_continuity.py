@@ -19,6 +19,16 @@ class TicketCollectionContinuityTests(unittest.TestCase):
         self.assertTrue(all(r["sourceStale"] for r in rows))
         self.assertTrue(all(r["applyEnd"] == "2026-12-12T23:59" for r in raw))
 
+    def test_access_denial_is_not_retried_and_preserves_status(self):
+        for status in (401, 403):
+            with self.subTest(status=status), patch.object(
+                audit.requests, "get", return_value=SimpleNamespace(status_code=status)
+            ) as get, patch.object(audit.time, "sleep") as sleep:
+                self.assertEqual((False, f"HTTP {status}: access unavailable", status),
+                                 audit.fetch_check("https://t.pia.jp/pia/artist/artists.do?artistsCd=test"))
+                self.assertEqual(1, get.call_count)
+                sleep.assert_not_called()
+
     def test_http_429_is_not_retried_and_preserves_status(self):
         response = SimpleNamespace(status_code=429)
         with patch.object(audit.requests, "get", return_value=response) as get:

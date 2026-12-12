@@ -159,6 +159,11 @@ def fetch_check(url: str, marker: str | None = None) -> tuple[bool, str, int | N
         try:
             response = requests.get(request_url, timeout=timeout, headers=headers)
             status = response.status_code
+            if status in {401, 403}:
+                # The server declined this request. Preserve the response
+                # code and wait for a future audit, rather than immediately
+                # repeating a refused request or calling it a broken link.
+                return False, f"HTTP {status}: access unavailable", status
             if status == 429:
                 # Retrying immediately increases load on a throttled provider.
                 return False, "HTTP 429: rate limited", status
