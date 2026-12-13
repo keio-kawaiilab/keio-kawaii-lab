@@ -1028,6 +1028,32 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         later = dict(notice, id="new-tokyo", url="https://sweetsteady.asobisystem.com/news/detail/example")
         self.assertEqual([tokyo, unrelated, later], enrich([*rows, later])[0])
 
+    def test_more_star_anniversary_cd_lottery_separate_from_admission_and_ppv(self):
+        from apply_known_schedule_corrections import _add_more_star_anniversary_cd_lottery as enrich
+        schedule = "https://morestar.asobisystem.com/live_information/detail/47281"
+        article = "https://morestar.asobisystem.com/news/detail/99477"
+        base = dict(id="more", group="MORE STAR", eventDate="2026-12-14",
+                    title="MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」", url=schedule)
+        admission = dict(base, id="admission", ticketType="一般発売", url="https://t.pia.jp/example",
+                         applyEnd="2026-12-13T23:59")
+        stream = dict(base, id="ppv", ticketType="SHOWROOM配信券", url="https://www.showroom-live.com/example")
+        other = dict(base, id="other", eventDate="2026-12-15")
+        wrong_title = dict(base, title="MORE STAR another performance")
+        stale = dict(base, id="stale", url=article, ticketType="抽選受付", applyEnd="2026-12-14T18:00")
+        self.assertEqual(([other, wrong_title], 0), enrich([other, wrong_title]))
+        rows, n = enrich([base, admission, stream, other, stale])
+        self.assertEqual(1, n)
+        self.assertEqual([base, admission, stream, other], rows[:-1])
+        notice = rows[-1]
+        self.assertEqual(article, notice["url"])
+        self.assertEqual("notice-only", notice["applicationDisplayMode"])
+        self.assertNotIn("applyStart", notice)
+        self.assertNotIn("applyEnd", notice)
+        self.assertIn("14:30販売開始予定", notice["ticketNotice"])
+        self.assertIn("先行販売は公演券不要", notice["ticketNotice"])
+        self.assertIn("終演後30分以内", notice["ticketNotice"])
+        self.assertEqual((rows, 0), enrich(rows))
+
     def test_fruits_bingo_shared_listing_uses_two_session_deadlines(self):
         from apply_known_schedule_corrections import _reconcile_fruits_christmas_bingo_deadlines as fix
         first, second = "2026-12-17", "2026-12-18"
