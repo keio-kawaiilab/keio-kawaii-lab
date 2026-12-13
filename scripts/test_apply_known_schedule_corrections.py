@@ -105,9 +105,21 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         for public in build_public_events(rows)[0]:
             exact = [o for o in public.get("offers", []) if o.get("url") == offer["url"]]
             self.assertEqual(int(public["eventDate"] == "2026-12-13"), len(exact))
-        later, _ = patch(rows, as_of="2026-12-14T00:00:00")
-        self.assertEqual("ended", later[-1]["applicationStatus"])
-        self.assertNotIn("applyEnd", later[-1])
+        self.assertEqual((rows, 0), patch(rows, as_of="2026-12-13T18:41:13"))
+        closed, change_count = patch(rows, as_of="2026-12-13T18:41:15")
+        self.assertEqual(1, change_count)
+        self.assertEqual(rows[:-1], closed[:-1])
+        ended = closed[-1]
+        self.assertEqual("ended", ended["applicationStatus"])
+        self.assertEqual("https://x.com/MORE_STAR_/status/2132048189931020773",
+                         ended["applicationCloseSource"])
+        self.assertIn(ended["applicationCloseSource"], ended["urls"])
+        self.assertNotIn("applyEnd", ended)
+        self.assertNotIn("applicationClosedAt", ended)
+        self.assertEqual((closed, 0), patch(closed, as_of="2026-12-14T00:00:00"))
+        sold_out = dict(offer, applicationStatus="sold_out", applicationCloseSource=offer["url"])
+        updated, _ = patch([day1, day2, sold_out], as_of="2026-12-13T18:42:00")
+        self.assertEqual("sold_out", updated[-1]["applicationStatus"])
 
     def test_k_arena_members_draw_is_distinct_and_limited_to_yokohama(self):
         from apply_known_schedule_corrections import _add_k_arena_club_tour_lottery

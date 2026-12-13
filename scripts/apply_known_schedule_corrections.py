@@ -4073,6 +4073,7 @@ def _attach_christmas_session_day2_counter(events: list[dict], *, as_of: str | N
     day = "2026-12-13"
     main_post = "https://x.com/KAWAII__LAB/status/2131932115855909178"
     details = "https://x.com/MORE_STAR_/status/2131942671044481332"
+    completion = "https://x.com/MORE_STAR_/status/2132048189931020773"
     schedule = "https://kawaiilab.asobisystem.com/live_information/detail/44572"
     ident = "kawaiilab-christmas-session-20261213-counter"
     candidates = [r for r in events if _day(r) == day and r.get("group") == "KAWAII LAB.合同"
@@ -4084,7 +4085,10 @@ def _attach_christmas_session_day2_counter(events: list[dict], *, as_of: str | N
     duplicates = [r for r in candidates if r.get("id") == ident or (
         {main_post, details}.intersection(_urls(r)) and "当日券" in str(r.get("ticketType") or ""))]
     checked = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
-    ended = checked[:10] > day
+    # The announcement confirms the show had ended by this time, not the
+    # exact time the ticket counter closed or whether seats sold out.
+    completed = checked[:19] >= "2026-12-13T18:41:14"
+    ended = completed or checked[:10] > day
     venue, title = "東京都 有明アリーナ", "KAWAII LAB. Christmas SESSION 2026 Day2"
     row = {
         "id": ident, "group": "KAWAII LAB.合同", "title": title, "eventTitle": title,
@@ -4094,7 +4098,7 @@ def _attach_christmas_session_day2_counter(events: list[dict], *, as_of: str | N
         "ticketType": "当日券（機材席開放・一般指定席10,500円／現金のみ）",
         "ticketProvider": "official", "applicationStatus": "ended" if ended else "observed",
         "applicationDisplayMode": "notice-only",
-        "ticketNotice": ("Day2当日の会場販売の案内です。14:00から正面入口付近で販売。若干枚数。"
+        "ticketNotice": ("Day2は終了しました。当日券は14:00から会場正面入口付近で販売されました。"
                          if ended else "14:00から会場正面入口付近で販売。若干枚数。"),
         "applyStart": day + "T14:00", "applicationStartVerified": True,
         "applicationWindowVerified": True, "applicationWindowSource": details,
@@ -4102,6 +4106,9 @@ def _attach_christmas_session_day2_counter(events: list[dict], *, as_of: str | N
         "sourceType": "official-ticket", "sourceChannel": "known-official-correction",
         "primarySource": "official", "sourcePublishedAt": day, "eventScope": "kawaii-lab",
     }
+    if completed:
+        row["applicationCloseSource"] = completion
+        row["urls"].append(completion)
     # Preserve authoritative closure even if the original announcement is collected again.
     strongest = next((r for r in duplicates if r.get("applicationStatus") in
                       {"closed", "sold_out", "sold-out"} and r.get("applicationCloseSource")), None)
