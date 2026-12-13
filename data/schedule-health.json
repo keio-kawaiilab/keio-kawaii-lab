@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-13T08:57:50.298342+09:00",
-  "candidateUpdatedAt": "2026-12-13T08:57:49+09:00",
-  "previousEventCount": 270,
-  "candidateEventCount": 271,
-  "protectedPreviousCount": 224,
+  "generatedAt": "2026-12-13T09:58:05.697597+09:00",
+  "candidateUpdatedAt": "2026-12-13T09:58:05+09:00",
+  "previousEventCount": 272,
+  "candidateEventCount": 269,
+  "protectedPreviousCount": 226,
   "errorCount": 0,
   "warningCount": 27,
   "errors": [],
@@ -37,7 +37,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売"
   ],
-  "candidateSha256": "e052e62b7193dbee187bd967cd94f8fd6e8b56caee1a9c8090a4f38645fa5ed9",
+  "candidateSha256": "470da8208ddefb70b6c23bd549a0fbe21b0d7c7ae5120f1da2f73ee546b176a9",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
@@ -693,6 +693,15 @@
       },
       {
         "group": "SWEET STEADY",
+        "date": "2026-12-13",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/46636",
+        "candidateIds": [
+          "fe0e57a7f293cffe",
+          "50b9854365caddd1"
+        ]
+      },
+      {
+        "group": "SWEET STEADY",
         "date": "2027-01-07",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47116",
         "candidateIds": [
@@ -718,15 +727,6 @@
         ]
       },
       {
-        "group": "SWEET STEADY",
-        "date": "2026-12-13",
-        "url": "https://sweetsteady.asobisystem.com/live_information/detail/46636",
-        "candidateIds": [
-          "fe0e57a7f293cffe",
-          "50b9854365caddd1"
-        ]
-      },
-      {
         "group": "CUTIE STREET",
         "date": "2026-12-13",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/46375",
@@ -748,15 +748,15 @@
     "unresolved": [
       {
         "group": "FRUITS ZIPPER",
-        "date": "2027-04-17",
-        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48551",
-        "representedBy": "4f521219162140cb"
-      },
-      {
-        "group": "FRUITS ZIPPER",
         "date": "2027-01-19",
         "url": "https://fruitszipper.asobisystem.com/live_information/detail/46305",
         "representedBy": "8aade57487be9a36"
+      },
+      {
+        "group": "FRUITS ZIPPER",
+        "date": "2027-04-17",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48551",
+        "representedBy": "4f521219162140cb"
       },
       {
         "group": "CANDY TUNE",
