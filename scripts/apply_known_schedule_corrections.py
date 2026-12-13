@@ -4025,6 +4025,53 @@ def _attach_christmas_session_day1_counter(events: list[dict], *, as_of: str | N
     return [r for r in events if r not in old] + [row], 1
 
 
+def _attach_christmas_session_day2_counter(events: list[dict], *, as_of: str | None = None) -> tuple[list[dict], int]:
+    """Keep the verified Dec 13 equipment-seat counter sale separate from Day1 and Pia."""
+    day = "2026-12-13"
+    main_post = "https://x.com/KAWAII__LAB/status/2131932115855909178"
+    details = "https://x.com/MORE_STAR_/status/2131942671044481332"
+    schedule = "https://kawaiilab.asobisystem.com/live_information/detail/44572"
+    ident = "kawaiilab-christmas-session-20261213-counter"
+    candidates = [r for r in events if _day(r) == day and r.get("group") == "KAWAII LAB.合同"
+                  and "Christmas SESSION 2026" in str(r.get("eventTitle") or r.get("title") or "")]
+    if not any(r.get("applicationDisplayMode") != "notice-only"
+               and "有明アリーナ" in str(r.get("venue") or "")
+               and (schedule in _urls(r) or r.get("startTime") == "16:00") for r in candidates):
+        return events, 0
+    duplicates = [r for r in candidates if r.get("id") == ident or (
+        {main_post, details}.intersection(_urls(r)) and "当日券" in str(r.get("ticketType") or ""))]
+    checked = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
+    ended = checked[:10] > day
+    venue, title = "東京都 有明アリーナ", "KAWAII LAB. Christmas SESSION 2026 Day2"
+    row = {
+        "id": ident, "group": "KAWAII LAB.合同", "title": title, "eventTitle": title,
+        "eventDate": day, "venue": venue, "openTime": "14:00", "startTime": "16:00",
+        "schedule": [{"date": day, "venue": venue, "openTime": "14:00", "startTime": "16:00"}],
+        "url": details, "urls": [details, main_post, schedule], "officialScheduleUrl": schedule,
+        "ticketType": "当日券（機材席開放・一般指定席10,500円／現金のみ）",
+        "ticketProvider": "official", "applicationStatus": "ended" if ended else "observed",
+        "applicationDisplayMode": "notice-only",
+        "ticketNotice": ("Day2当日の会場販売の案内です。14:00から正面入口付近で販売。若干枚数。"
+                         if ended else "14:00から会場正面入口付近で販売。若干枚数。"),
+        "applyStart": day + "T14:00", "applicationStartVerified": True,
+        "applicationWindowVerified": True, "applicationWindowSource": details,
+        "windowCompleteness": "start-only", "ticketNoticeSecondaryUrl": main_post,
+        "sourceType": "official-ticket", "sourceChannel": "known-official-correction",
+        "primarySource": "official", "sourcePublishedAt": day, "eventScope": "kawaii-lab",
+    }
+    # Preserve authoritative closure even if the original announcement is collected again.
+    strongest = next((r for r in duplicates if r.get("applicationStatus") in
+                      {"closed", "sold_out", "sold-out"} and r.get("applicationCloseSource")), None)
+    if strongest:
+        for key in ("applicationStatus", "applicationCloseSource", "applicationClosedAt", "ticketNotice"):
+            if strongest.get(key):
+                row[key] = strongest[key]
+        row["urls"] = list(dict.fromkeys([*row["urls"], strongest["applicationCloseSource"]]))
+    if duplicates == [row]:
+        return events, 0
+    return [r for r in events if r not in duplicates] + [row], 1
+
+
 def _attach_christmas_session_day2_ppv(events: list[dict], *, as_of: str | None = None) -> int:
     # Artist posts link directly to the seller. The opening paragraph mentions
     # both venue dates, but the verified checkout is for Day2 only.
@@ -5966,6 +6013,7 @@ def apply_known_corrections(
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
     report["shiraishiBirthdayPpvAdded"] = _attach_shiraishi_birthday_ppv(out)
     out, report["christmasSessionDay1CounterNoticed"] = _attach_christmas_session_day1_counter(out)
+    out, report["christmasSessionDay2CounterNoticed"] = _attach_christmas_session_day2_counter(out)
     report["christmasSessionDay2PpvAdded"] = _attach_christmas_session_day2_ppv(out)
     report["christmasSessionLineupNoticed"] = _attach_christmas_session_lineup_notice(out)
     report["christmasSessionCdLotteryNoticed"] = _attach_christmas_session_cd_lottery(out)

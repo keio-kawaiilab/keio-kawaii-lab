@@ -42,6 +42,7 @@ from apply_known_schedule_corrections import (
     _disaster_relief_general_sales,
     _add_sweet_budokan_prereserve,
     _attach_christmas_session_day1_counter,
+    _attach_christmas_session_day2_counter,
     apply_known_corrections,
 )
 
@@ -83,6 +84,30 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             for offer in offers:
                 self.assertEqual("ended", offer["applicationStatus"])
                 self.assertFalse(offer.get("applyEnd"))
+
+    def test_ariake_day2_counter_is_single_date_and_notice_only(self):
+        day1 = dict(id="day1", group="KAWAII LAB.合同", title="KAWAII LAB. Christmas SESSION 2026",
+                    eventDate="2026-12-12", venue="有明アリーナ", startTime="17:00")
+        day2 = dict(day1, id="day2", eventDate="2026-12-13", startTime="16:00")
+        wrong = dict(day2, venue="別会場")
+        patch = _attach_christmas_session_day2_counter
+        self.assertEqual(([day1, wrong], 0), patch([day1, wrong]))
+        rows, count = patch([day1, day2], as_of="2026-12-13T11:55:00")
+        self.assertEqual(1, count)
+        offer = rows[-1]
+        self.assertEqual("2026-12-13T14:00", offer["applyStart"])
+        self.assertEqual("observed", offer["applicationStatus"])
+        self.assertEqual("notice-only", offer["applicationDisplayMode"])
+        self.assertIn("現金のみ", offer["ticketType"])
+        self.assertNotIn("applyEnd", offer)
+        alias = dict(offer, id="collector-alias", url=offer["ticketNoticeSecondaryUrl"])
+        self.assertEqual((rows, 1), patch([*rows, alias], as_of="2026-12-13T11:56:00"))
+        for public in build_public_events(rows)[0]:
+            exact = [o for o in public.get("offers", []) if o.get("url") == offer["url"]]
+            self.assertEqual(int(public["eventDate"] == "2026-12-13"), len(exact))
+        later, _ = patch(rows, as_of="2026-12-14T00:00:00")
+        self.assertEqual("ended", later[-1]["applicationStatus"])
+        self.assertNotIn("applyEnd", later[-1])
 
     def test_k_arena_members_draw_is_distinct_and_limited_to_yokohama(self):
         from apply_known_schedule_corrections import _add_k_arena_club_tour_lottery
