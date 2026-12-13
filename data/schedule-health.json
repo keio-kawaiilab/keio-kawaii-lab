@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-13T22:29:07.564606+09:00",
-  "candidateUpdatedAt": "2026-12-13T22:29:07+09:00",
-  "previousEventCount": 270,
-  "candidateEventCount": 265,
-  "protectedPreviousCount": 231,
+  "generatedAt": "2026-12-13T22:59:20.195249+09:00",
+  "candidateUpdatedAt": "2026-12-13T22:59:19+09:00",
+  "previousEventCount": 266,
+  "candidateEventCount": 267,
+  "protectedPreviousCount": 228,
   "errorCount": 0,
-  "warningCount": 26,
+  "warningCount": 25,
   "errors": [],
   "warnings": [
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -33,10 +33,9 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
-    "ended playguide row removed: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし"
   ],
-  "candidateSha256": "58193076dc2af1edbe4812a234c23c011d96b36567e5ecbfed0781a7c2b9fdb1",
+  "candidateSha256": "b1acb59511edd4dc14948eed27802cd643fe791603ba05362744c890ed654d5d",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
@@ -232,7 +231,7 @@
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 1,
+  "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 25,
   "legacyProtectedErrors": [
     {
@@ -564,6 +563,12 @@
       },
       {
         "group": "CUTIE STREET",
+        "date": "2027-04-17",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48559",
+        "representedBy": "4f521219162140cb"
+      },
+      {
+        "group": "CUTIE STREET",
         "date": "2027-05-09",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/48080",
         "representedBy": "0d0464decae0798b"
@@ -573,12 +578,6 @@
         "date": "2027-05-22",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/48081",
         "representedBy": "0d0464decae0798b"
-      },
-      {
-        "group": "CUTIE STREET",
-        "date": "2027-04-17",
-        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48559",
-        "representedBy": "4f521219162140cb"
       }
     ],
     "duplicateOfficialResaleWindowsRemoved": 0
