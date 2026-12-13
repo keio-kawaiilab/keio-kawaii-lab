@@ -1254,6 +1254,35 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertIn("モデル出演あり", row["displayTitle"])
         self.assertIn(anchor, row["urls"])
 
+    def test_tgc_shizuoka_second_upgrades_keep_vendor_windows_and_dates(self):
+        from apply_known_schedule_corrections import _add_tgc_shizuoka_second_upgrades as patch
+
+        base = dict(id="tgc-main", group="KAWAII LAB.合同", eventDate="2027-01-09",
+                    title="SDGs推進 TGC しずおか 2027", venue="ツインメッセ静岡 北館大展示場",
+                    startTime="14:00", openTime="12:30", eventScope="external",
+                    url="https://fruitszipper.asobisystem.com/live_information/detail/47463",
+                    offers=[dict(ticketType="一般", url="https://ticket.tickebo.jp/show/event.html?info=16467")])
+        kawacolle = {**base, "eventDate": "2027-01-10", "title": "KAWAII LAB. COLLECTION SHIZUOKA 2027"}
+        wrong_source = {**base, "url": "https://example.org/tgc"}
+        rows = [{**base}, {**kawacolle}, {**wrong_source}]
+        self.assertEqual(1, patch(rows))
+        self.assertEqual(0, patch(rows))
+        self.assertEqual([kawacolle, wrong_source], rows[1:])
+        general, board, d_ticket = rows[0]["offers"]
+        self.assertEqual(base["offers"][0], general)
+        self.assertEqual(("ticket-board", "d-ticket"), (board["provider"], d_ticket["provider"]))
+        self.assertEqual("https://ticket.tickebo.jp/show/event.html?info=17238", board["url"])
+        self.assertIn("/lottery/", d_ticket["url"])
+        self.assertNotEqual(board["url"], general["url"])
+        self.assertEqual("2026-12-11T18:00", board["applyStart"])
+        self.assertEqual("2026-12-11T15:00", d_ticket["applyStart"])
+        self.assertIn("販売元を確認", board["ticketType"])
+        for offer in (board, d_ticket):
+            self.assertEqual("2026-12-20T23:59", offer["applyEnd"])
+            self.assertEqual("2026-12-23T15:00", offer["resultDate"])
+        self.assertNotIn("paymentEnd", board)
+        self.assertEqual("2026-12-24T22:00", d_ticket["paymentEnd"])
+
     def test_candy_kyushu_lawson_sales_are_backfilled_per_performance(self):
         performances = [
             {

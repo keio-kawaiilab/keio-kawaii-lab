@@ -49,7 +49,13 @@ class GeneralSalesTest(unittest.TestCase):
                          ['ticket-board', 'd-ticket', 'tgc-card'])
         for offer in performance['offers']:
             self.assertEqual(offer['applyStart'], '2026-10-24T10:00')
-            self.assertIsNone(offer['applyEnd'])
+            if offer['provider'] == 'tgc-card':
+                self.assertIsNone(offer['applyEnd'])
+                self.assertFalse(offer.get('deadlineVerified'))
+            else:
+                self.assertEqual('2027-01-08T23:59', offer['applyEnd'])
+                self.assertTrue(offer['deadlineVerified'])
+                self.assertEqual(offer['url'], offer['deadlineSource'])
         self.assertNotIn('offers', wrong_source)
         self.assertNotIn('offers', kawacolle)
         once = deepcopy(events)

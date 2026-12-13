@@ -232,6 +232,56 @@ def _reconcile_tgc_shizuoka_main_cast(events: list[dict]) -> int:
     return changed
 
 
+def _add_tgc_shizuoka_second_upgrades(events: list[dict]) -> int:
+    """Only Jan 9: organizer ticket sections are separate from Jan 10's FC upgrade."""
+    organizer = "https://tgc.girlswalker.com/shizuoka/2027/"
+    details = organizer + "ticket/"
+    group_schedule = "https://fruitszipper.asobisystem.com/live_information/detail/47463"
+    dticket = "https://dticket.docomo.ne.jp/event/venue/270109TGCS01"
+    board = "https://ticket.tickebo.jp/show/event.html?info=17238"
+    # The seller and organizer disagree on the base ticket's purchase
+    # eligibility cutoff, not on when this upgrade lottery closes.
+    rounds = [
+        ("board", "ticket-board", board, board, "18:00", None,
+         "第2弾アップグレード抽選（ticket board／購入条件は販売元を確認）",
+         "指定席購入済みの方が対象。元の指定席購入期限は販売元に12/13、主催案内に12/20と記載。販売元の条件を確認してください。"),
+        ("d", "d-ticket", "https://dticket.docomo.ne.jp/lottery/7HJVhnPs4T_YIVz94nMy7LLga3gw9V40K2n6Rae2Uo4=",
+         dticket, "15:00", "2026-12-24T22:00",
+         "第2弾アップグレード抽選（d ticket／対象の指定席購入者限定）",
+         "12/20 23:59までに対象の指定席を購入済みで、アップグレードチケットをお持ちでない方。"),
+    ]
+    changed = 0
+    for row in events:
+        if not (_day(row) == "2027-01-09" and row.get("group") == "KAWAII LAB.合同"
+                and row.get("eventScope") == "external" and row.get("startTime") == "14:00"
+                and "TGC しずおか 2027" in str(row.get("eventTitle") or row.get("title") or "")
+                and {organizer, group_schedule}.intersection(_urls(row))):
+            continue
+        before = deepcopy(row)
+        offers = list(row.get("offers") or [])
+        for slug, provider, url, seller, start, payment, label, notice in rounds:
+            ident = "tgc-shizuoka-20270109-upgrade2-" + slug
+            existing = next((o for o in offers if isinstance(o, dict) and
+                             (o.get("sourceRowId") == ident or o.get("url") == url)), None)
+            if existing is not None:
+                continue
+            offers.append(dict(
+                sourceRowId=ident, ticketType=label, ticketNotice=notice,
+                url=url, urls=list(dict.fromkeys([url, seller, details])),
+                provider=provider, ticketProvider=provider,
+                sourceType="official-ticket", primarySource="official",
+                sourceChannel="known-official-correction", sourcePublishedAt="2026-12-09",
+                applyStart="2026-12-11T" + start, applyEnd="2026-12-20T23:59",
+                resultDate="2026-12-23T15:00", resultDateSource=seller,
+                applicationStartVerified=True, applicationWindowVerified=True,
+                applicationWindowSource=details, deadlineVerified=True, deadlineSource=seller,
+                **({"paymentEnd": payment} if payment else {}),
+            ))
+        row.update(offers=offers, applicationDisplayMode="offers", applicationStatus="offers")
+        changed += row != before
+    return changed
+
+
 def _reconcile_tgc_spring_runway(events: list[dict]) -> int:
     """Keep the exact March 6 runway occurrence and the organizer's rounds."""
     anchor = "https://candytune.asobisystem.com/live_information/detail/47659"
@@ -5769,6 +5819,7 @@ def apply_known_corrections(
     out, shizuoka_removed = _collapse_kawacolle_shizuoka(out)
     report["kawacolleShizuokaRowsCollapsed"] = shizuoka_removed
     report["tgcShizuokaMainCastReconciled"] = _reconcile_tgc_shizuoka_main_cast(out)
+    report["tgcShizuokaSecondUpgradesAdded"] = _add_tgc_shizuoka_second_upgrades(out)
     report["tgcSpringRunwayReconciled"] = _reconcile_tgc_spring_runway(out)
     out, broadcast_changes = _reconcile_super_live_audience(out)
     report["musicStationSuperLiveAudienceReconciled"] = broadcast_changes
