@@ -1,7 +1,7 @@
 {
   "date": "2026-12-13",
   "horizonDays": 7,
-  "generatedAt": "2026-12-13T14:55+09:00",
+  "generatedAt": "2026-12-13T17:52+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -13,52 +13,34 @@
       "venueKey": "有明アリーナ",
       "eventIds": [
         "50b9854365caddd1",
-        "5431c52d5ce324c1",
         "bf51818ecac0f9fd",
-        "0b700245c24b6d4b",
-        "c785cc9ead6463e5",
-        "8f7398781176eaf3",
-        "e341fb496ec91da4",
-        "a24d90197e4c361e",
+        "4d0ee61eb1e85eee",
+        "9132762ddc4240d3",
         "christmas-session-2026-12-13-candy-lineup-notice",
         "christmas-session-2026-12-13-cd-lottery-notice",
         "christmas-session-goods-2026-12-13-pickup",
         "christmas-session-goods-2026-12-13-queue",
         "kawaiilab-christmas-session-20261213-counter",
         "kawaiilab-christmas-session-20261213-ppv",
-        "4a8f61161c9e01d0",
-        "e6dcd37889e046ed",
-        "fe0e57a7f293cffe",
-        "c679303b13345ec8"
+        "known-christmas-session-20261213-pia-general",
+        "fe0e57a7f293cffe"
       ],
       "areaCode": "130010",
       "areaName": "東京地方",
       "precision": "mesh5km",
-      "label": "くもり",
-      "max": 12.0,
-      "min": 12.0,
-      "pop": "20",
-      "popLabel": "12〜18時",
-      "issuedAt": "2026-12-13T11:00:00+09:00",
-      "meshTime": "18:00",
+      "label": "雨",
+      "max": null,
+      "min": null,
+      "pop": "60",
+      "popLabel": "18〜00時",
+      "issuedAt": "2026-12-13T17:00:00+09:00",
+      "meshTime": "21:00",
       "meshTempBand": "10〜14℃",
       "coordinates": {
         "lat": 35.64241,
         "lon": 139.795013
       },
       "meshTimeline": [
-        {
-          "time": "15:00",
-          "label": "くもり",
-          "validAt": "2026-12-13T15:00+09:00",
-          "temp": 11
-        },
-        {
-          "time": "18:00",
-          "label": "くもり",
-          "validAt": "2026-12-13T18:00+09:00",
-          "temp": 11
-        },
         {
           "time": "21:00",
           "label": "雨",
@@ -74,19 +56,19 @@
       ],
       "hourlyRain": [
         {
-          "time": "16:30",
+          "time": "15:00",
           "rain": false,
-          "validAt": "2026-12-13T16:30+09:00"
+          "validAt": "2026-12-13T15:00+09:00"
         },
         {
-          "time": "17:30",
+          "time": "16:00",
           "rain": true,
-          "validAt": "2026-12-13T17:30+09:00"
+          "validAt": "2026-12-13T16:00+09:00"
         },
         {
-          "time": "18:30",
+          "time": "17:00",
           "rain": true,
-          "validAt": "2026-12-13T18:30+09:00"
+          "validAt": "2026-12-13T17:00+09:00"
         }
       ]
     },
@@ -110,7 +92,7 @@
       "min": 3.0,
       "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2026-12-13T11:00:00+09:00",
+      "issuedAt": "2026-12-13T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -135,7 +117,7 @@
       "min": 4.0,
       "pop": "70",
       "popLabel": "1日",
-      "issuedAt": "2026-12-13T11:00:00+09:00",
+      "issuedAt": "2026-12-13T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -155,7 +137,7 @@
       "min": 8.0,
       "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2026-12-13T11:00:00+09:00",
+      "issuedAt": "2026-12-13T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -182,20 +164,20 @@
       "min": 8.0,
       "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2026-12-13T11:00:00+09:00",
+      "issuedAt": "2026-12-13T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
     }
   ],
   "stats": {
-    "occurrencesInRange": 52,
+    "occurrencesInRange": 46,
     "uniqueVenueDates": 9,
     "weatherEntries": 5,
     "meshEntries": 1,
     "failures": 4,
     "meshTimelineEntries": 1,
-    "meshExactTempSlots": 4,
+    "meshExactTempSlots": 2,
     "hourlyRainEntries": 1
   },
   "failures": [
