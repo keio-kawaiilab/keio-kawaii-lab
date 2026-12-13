@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-13T21:58:47.490425+09:00",
-  "candidateUpdatedAt": "2026-12-13T21:58:47+09:00",
-  "previousEventCount": 256,
-  "candidateEventCount": 269,
-  "protectedPreviousCount": 223,
+  "generatedAt": "2026-12-13T22:04:29.595362+09:00",
+  "candidateUpdatedAt": "2026-12-13T22:04:29+09:00",
+  "previousEventCount": 271,
+  "candidateEventCount": 266,
+  "protectedPreviousCount": 232,
   "errorCount": 0,
   "warningCount": 26,
   "errors": [],
@@ -36,7 +36,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし"
   ],
-  "candidateSha256": "3a002ac004f75ade0ab4e6a8dab1c41578cf88d8fab6345d15429e3f37092244",
+  "candidateSha256": "77d03e2a5cb55bd97d1e7c9aa104b6ff5ac7c6defc13713862fadac82d90baa8",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/44994",
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
@@ -79,7 +79,6 @@
     "url:https://fruitszipper.asobisystem.com/news/detail/98611",
     "url:https://hearts-as-one.jp/",
     "url:https://kawaiilab.asobisystem.com/news/detail/84218",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/92964",
     "url:https://kawaiilab.asobisystem.com/news/detail/95344",
@@ -104,9 +103,9 @@
     "url:https://morestar.asobisystem.com/live_information/detail/47281",
     "url:https://morestar.asobisystem.com/live_information/detail/48348",
     "url:https://morestar.asobisystem.com/news/detail/93746",
-    "url:https://morestar.asobisystem.com/news/detail/95458",
     "url:https://morestar.asobisystem.com/news/detail/96004",
     "url:https://morestar.asobisystem.com/news/detail/97020",
+    "url:https://red-hot.ne.jp/play/detail.php?pid=py28828",
     "url:https://red-hot.ne.jp/play/detail.php?pid=py29027",
     "url:https://sukisuki-shop.com/goods/6500000005941",
     "url:https://sweetsteady.asobisystem.com/feature/c096a1bd2a9d62d9f69bffa83187e511?_normalbrowse_=1",
@@ -135,7 +134,9 @@
     "url:https://t.pia.jp/",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
+    "url:https://t.pia.jp/pia/event/event.do?eventCd=2639364",
     "url:https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001",
+    "url:https://t.pia.jp/pia/ticketInformation.do?eventCd=2639364&rlsCd=001",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30327",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=45715",
     "url:https://w.pia.jp/t/charityconcert2027/",
@@ -185,7 +186,6 @@
     "url:https://fruitszipper.asobisystem.com/news/detail/93365",
     "url:https://fruitszipper.asobisystem.com/news/detail/98611",
     "url:https://kawaiilab.asobisystem.com/news/detail/84218",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/92964",
     "url:https://kawaiilab.asobisystem.com/news/detail/95344",
@@ -210,7 +210,6 @@
     "url:https://morestar.asobisystem.com/live_information/detail/47281",
     "url:https://morestar.asobisystem.com/live_information/detail/48348",
     "url:https://morestar.asobisystem.com/news/detail/93746",
-    "url:https://morestar.asobisystem.com/news/detail/95458",
     "url:https://morestar.asobisystem.com/news/detail/96004",
     "url:https://morestar.asobisystem.com/news/detail/97020",
     "url:https://sweetsteady.asobisystem.com/feature/c096a1bd2a9d62d9f69bffa83187e511?_normalbrowse_=1",
@@ -240,7 +239,7 @@
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770",
     "url:https://x.com/MORE_STAR_/status/2130618474296922423"
   ],
-  "reconciledBaseDateMessageCount": 2,
+  "reconciledBaseDateMessageCount": 0,
   "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 26,
   "legacyProtectedErrors": [
@@ -375,7 +374,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 27,
+  "quarantineCount": 25,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -406,11 +405,6 @@
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
       "action": "restored previous row",
       "restoredPreviousRows": 4
-    },
-    {
-      "error": "active Pia row has no sale-detail URL: MORE STAR / MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」 / 一般発売",
-      "action": "restored previous row",
-      "restoredPreviousRows": 2
     },
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -506,11 +500,6 @@
       "error": "protected future/active official FC offer disappeared: MORE STAR / 2026.11.25 2026年12月22日（火）「MORE STAR 単独ライブ 8th STAR 〜きらきらクリスマス会☆〜」開催決定！FC先行受付開始！ / FC先行",
       "action": "last-chance restored implicated previous row",
       "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: CUTIE STREET / 2026.11.20 2027年1月29日(金) 「CUTIE STREET 桜庭遥花 生誕祭 2027」開催決定！CUTIE STREET OFFICIAL FANCLUB会員先行開始！ / FC先行",
-      "action": "last-chance restored implicated previous row",
-      "restoredPreviousRows": 1
     }
   ],
   "rowFailuresCanBlockRelease": false,
@@ -530,7 +519,7 @@
         "date": "2026-12-17",
         "url": "https://fruitszipper.asobisystem.com/live_information/detail/46190",
         "candidateIds": [
-          "c269606736e2de18",
+          "a51b898777084469",
           "noel-annual",
           "noel-central",
           "noel-group",
