@@ -999,6 +999,36 @@ def announced_release_itinerary(url, article, title):
     return rows
 
 
+def _clarify_more_star_anniversary_schedule(candidate, text, rows, review):
+    """Separate two seller deadlines from the venue activities on this mirror."""
+    if candidate.url != "https://morestar.asobisystem.com/live_information/detail/47281":
+        return rows, review
+    facts = (
+        ("https://t.pia.jp/pia/event/event.do?eventCd=2643345", "販売期間:〜12/13(日)23:59"),
+        ("https://www.showroom-live.com/premium_live/morestar_1stanniversary/E71612",
+         "販売期間:〜2027/1/3(日)19:59"),
+    )
+    if not all(f"{url}\n{deadline}" in text for url, deadline in facts):
+        return rows, review
+    # The exact Pia offer and SHOWROOM bundle are published independently.
+    # The mirror prints closing times only; it does not announce a new Pia
+    # opening at its own close. Leave any different round or window visible.
+    rows = [row for row in rows if not (
+        row.get("url") == candidate.url and row.get("group") == "MORE STAR"
+        and row.get("eventDate") == "2026-12-14" and row.get("startTime") == "18:00"
+        and row.get("ticketType") == "一般発売" and row.get("applyStart") == "2026-12-13T23:59"
+        and not row.get("applyEnd")
+    )]
+    if review and review.get("url") == candidate.url and review.get("windows") == [
+        {"applyStart": "2026-12-13T23:59", "applyEnd": "2027-01-03T19:59"},
+        {"applyStart": "2027-01-03T19:59", "applyEnd": "2027-12-14T14:30"},
+    ]:
+        # Generic range scanning crossed separate sales and the 14:30 venue
+        # merchandise start. Neither apparent range was printed on the page.
+        review = None
+    return rows, review
+
+
 def read_candidate(candidate, existing, headers):
     with requests.Session() as session:
         session.headers.update(headers)
@@ -1172,6 +1202,7 @@ def read_candidate(candidate, existing, headers):
     for row in sales:
         if not any(all(old.get(k) == row.get(k) for k in ("eventDate", "startTime", "ticketType", "applyStart")) for old in rows):
             rows.append(row)
+    rows, review = _clarify_more_star_anniversary_schedule(candidate, text, rows, review)
     if not rows and not review:
         if source_notice_is_already_represented(candidate, title, existing):
             return [], None, "represented"

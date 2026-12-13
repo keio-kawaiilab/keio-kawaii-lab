@@ -320,6 +320,38 @@ class ContinuousDiscoveryTests(unittest.TestCase):
         found = discovery.revisit_candidates(existing, date(2099, 9, 1))
         self.assertEqual(set(found), {base + "old", base + "retry"})
 
+    def test_more_star_schedule_does_not_read_separate_deadlines_as_a_new_sale(self):
+        class AnniversaryDateTime(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return cls(2026, 12, 13, 21, 0, tzinfo=tz)
+
+        candidate = discovery.parser.Candidate(
+            "MORE STAR", "MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」",
+            "https://morestar.asobisystem.com/live_information/detail/47281",
+        )
+        response = unittest.mock.Mock()
+        response.text = """<div class="section--detail">
+        <h1>MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」</h1>
+        <p>公演日<br>2026.12.14<br>[MON]<br>開催場所・会場<br>東京都<br>Zepp Shinjuku (TOKYO)</p>
+        <p>12/14(月)<br>📍Zepp Shinjuku(TOKYO)<br>OPEN 17:00 / START 18:00<br>
+        🎫チケット《一般発売中》<br>https://t.pia.jp/pia/event/event.do?eventCd=2643345<br>
+        販売期間:〜12/13(日)23:59<br>入場時に本人確認を実施いたします<br>
+        SHOWROOM独占生配信<br>https://www.showroom-live.com/premium_live/morestar_1stanniversary/E71612<br>
+        販売期間:〜2027/1/3(日)19:59<br>物販情報はこちら<br>先行販売:12/14(月)14:30〜予定<br>
+        CD抽選会はこちら<br>販売時間:12/14(月)14:30〜予定</p></div>"""
+        existing = {"events": [{"group": "MORE STAR", "eventDate": "2026-12-14",
+                                 "startTime": "18:00", "venue": "Zepp Shinjuku (TOKYO)", "url": candidate.url}]}
+        with (patch.object(discovery.requests.Session, "get", return_value=response),
+              patch.object(discovery, "datetime", AnniversaryDateTime)):
+            self.assertEqual(([], None, "schedule-only"), discovery.read_candidate(candidate, existing, {}))
+        # Never suppress a different, explicitly announced round on this page.
+        response.text = response.text.replace("</p></div>", "<br>一般発売:2026/12/11(金)10:00〜</p></div>")
+        with (patch.object(discovery.requests.Session, "get", return_value=response),
+              patch.object(discovery, "datetime", AnniversaryDateTime)):
+            rows, _, _ = discovery.read_candidate(candidate, existing, {})
+        self.assertIn("2026-12-11T10:00", {r.get("applyStart") for r in rows})
+
     def test_new_general_sale_flows_from_article_into_public_offer(self):
         candidate = discovery.parser.Candidate("CANDY TUNE", "CANDY TUNE 新ツアー", "https://candytune.asobisystem.com/news/detail/new")
         text = "2099.09.01\n日程：2099年10月1日\n会場：Test Hall\nOPEN 17:00 START 18:00\n一般発売：2099年9月10日10:00〜"
