@@ -1,14 +1,15 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-13T22:59:20.195249+09:00",
-  "candidateUpdatedAt": "2026-12-13T22:59:19+09:00",
-  "previousEventCount": 266,
-  "candidateEventCount": 267,
-  "protectedPreviousCount": 228,
+  "generatedAt": "2026-12-14T00:00:36.342590+09:00",
+  "candidateUpdatedAt": "2026-12-14T00:00:35+09:00",
+  "previousEventCount": 268,
+  "candidateEventCount": 266,
+  "protectedPreviousCount": 213,
   "errorCount": 0,
   "warningCount": 25,
   "errors": [],
   "warnings": [
+    "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -32,12 +33,10 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売"
   ],
-  "candidateSha256": "b1acb59511edd4dc14948eed27802cd643fe791603ba05362744c890ed654d5d",
+  "candidateSha256": "ef2d207216a51436eec31e54a17e61bb8e95818e0a9c7b33a51d7932ab4d6770",
   "sharedSourceDateSetsReconciled": [
-    "url:https://candytune.asobisystem.com/live_information/detail/44994",
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/news/detail/92279",
@@ -55,10 +54,8 @@
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46321",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46322",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46323",
-    "url:https://cutiestreet.asobisystem.com/live_information/detail/46375",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46962",
     "url:https://cutiestreet.asobisystem.com/news/detail/98036",
-    "url:https://fruitszipper.asobisystem.com/live_information/detail/42962",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46190",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46295",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46296",
@@ -76,18 +73,13 @@
     "url:https://fruitszipper.asobisystem.com/news/detail/93365",
     "url:https://fruitszipper.asobisystem.com/news/detail/98611",
     "url:https://hearts-as-one.jp/",
-    "url:https://kawaiilab.asobisystem.com/news/detail/84218",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/92964",
     "url:https://kawaiilab.asobisystem.com/news/detail/95344",
     "url:https://kawaiilab.asobisystem.com/news/detail/95387",
-    "url:https://kawaiilab.asobisystem.com/news/detail/95985",
     "url:https://kawaiilab.asobisystem.com/news/detail/96770",
     "url:https://kawaiilab.asobisystem.com/news/detail/98122",
-    "url:https://kawaiilab.asobisystem.com/news/detail/98855",
     "url:https://kawaiilab.asobisystem.com/news/detail/99378",
-    "url:https://kawaiilab.asobisystem.com/news/detail/99383",
-    "url:https://morestar.asobisystem.com/live_information/detail/45680",
     "url:https://morestar.asobisystem.com/live_information/detail/46449",
     "url:https://morestar.asobisystem.com/live_information/detail/46450",
     "url:https://morestar.asobisystem.com/live_information/detail/46451",
@@ -101,14 +93,12 @@
     "url:https://morestar.asobisystem.com/live_information/detail/47281",
     "url:https://morestar.asobisystem.com/live_information/detail/48348",
     "url:https://morestar.asobisystem.com/news/detail/93746",
-    "url:https://morestar.asobisystem.com/news/detail/96004",
     "url:https://morestar.asobisystem.com/news/detail/97020",
     "url:https://red-hot.ne.jp/play/detail.php?pid=py29027",
     "url:https://sukisuki-shop.com/goods/6500000005941",
     "url:https://sweetsteady.asobisystem.com/feature/c096a1bd2a9d62d9f69bffa83187e511?_normalbrowse_=1",
     "url:https://sweetsteady.asobisystem.com/feature/sweetsteady_japanhalltour2026",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/43909",
-    "url:https://sweetsteady.asobisystem.com/live_information/detail/46636",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47116",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47117",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47119",
@@ -131,17 +121,11 @@
     "url:https://t.pia.jp/",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
-    "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=30327",
-    "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=45715",
     "url:https://w.pia.jp/t/charityconcert2027/",
     "url:https://w.pia.jp/t/sweetsteady-winter2026/",
-    "url:https://w.pia.jp/v/kls-xmas26-2upg5/?_normalbrowse_=1",
-    "url:https://w.pia.jp/v/kls-xmas26-2upg6/?_normalbrowse_=1",
-    "url:https://x.com/CANDY_TUNE_/status/2131297940769497221",
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
   ],
   "officialXSharedSourceKeysReconciled": [
-    "url:https://candytune.asobisystem.com/live_information/detail/44994",
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/news/detail/92279",
@@ -157,10 +141,8 @@
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46321",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46322",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46323",
-    "url:https://cutiestreet.asobisystem.com/live_information/detail/46375",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46962",
     "url:https://cutiestreet.asobisystem.com/news/detail/98036",
-    "url:https://fruitszipper.asobisystem.com/live_information/detail/42962",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46190",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46295",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46296",
@@ -177,18 +159,13 @@
     "url:https://fruitszipper.asobisystem.com/live_information/detail/48487",
     "url:https://fruitszipper.asobisystem.com/news/detail/93365",
     "url:https://fruitszipper.asobisystem.com/news/detail/98611",
-    "url:https://kawaiilab.asobisystem.com/news/detail/84218",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/92964",
     "url:https://kawaiilab.asobisystem.com/news/detail/95344",
     "url:https://kawaiilab.asobisystem.com/news/detail/95387",
-    "url:https://kawaiilab.asobisystem.com/news/detail/95985",
     "url:https://kawaiilab.asobisystem.com/news/detail/96770",
     "url:https://kawaiilab.asobisystem.com/news/detail/98122",
-    "url:https://kawaiilab.asobisystem.com/news/detail/98855",
     "url:https://kawaiilab.asobisystem.com/news/detail/99378",
-    "url:https://kawaiilab.asobisystem.com/news/detail/99383",
-    "url:https://morestar.asobisystem.com/live_information/detail/45680",
     "url:https://morestar.asobisystem.com/live_information/detail/46449",
     "url:https://morestar.asobisystem.com/live_information/detail/46450",
     "url:https://morestar.asobisystem.com/live_information/detail/46451",
@@ -202,12 +179,10 @@
     "url:https://morestar.asobisystem.com/live_information/detail/47281",
     "url:https://morestar.asobisystem.com/live_information/detail/48348",
     "url:https://morestar.asobisystem.com/news/detail/93746",
-    "url:https://morestar.asobisystem.com/news/detail/96004",
     "url:https://morestar.asobisystem.com/news/detail/97020",
     "url:https://sweetsteady.asobisystem.com/feature/c096a1bd2a9d62d9f69bffa83187e511?_normalbrowse_=1",
     "url:https://sweetsteady.asobisystem.com/feature/sweetsteady_japanhalltour2026",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/43909",
-    "url:https://sweetsteady.asobisystem.com/live_information/detail/46636",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47116",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47117",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47119",
@@ -227,12 +202,11 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
     "url:https://sweetsteady.asobisystem.com/news/detail/98310",
     "url:https://sweetsteady.asobisystem.com/news/detail/99145",
-    "url:https://x.com/CANDY_TUNE_/status/2131297940769497221",
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
   ],
   "reconciledBaseDateMessageCount": 0,
   "downgradedFalsePositiveCount": 0,
-  "legacyProtectedErrorCount": 25,
+  "legacyProtectedErrorCount": 24,
   "legacyProtectedErrors": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -353,14 +327,14 @@
       "error": "active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
       "label": "CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
       "action": "retained unchanged previous row; validator regression downgraded to warning"
-    },
-    {
-      "error": "duplicate Pia lot pia:30327: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
-      "label": "KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 現在受付なし",
-      "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 25,
+  "residualLocalIsolationCount": 1,
+  "residualLocalIsolations": [
+    "duplicate Pia lot pia:event:2631397:001: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 @有明アリーナ / 一般発売（先着）"
+  ],
+  "rowFailuresCanBlockRelease": false,
+  "quarantineCount": 23,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -443,19 +417,9 @@
       "restoredPreviousRows": 1
     },
     {
-      "error": "future performance dates disappeared for url:https://kawaiilab.asobisystem.com/news/detail/84218 [MORE STAR]: 2026-12-13",
-      "action": "restored previous rows for url:https://kawaiilab.asobisystem.com/news/detail/84218",
-      "restoredPreviousRows": 3
-    },
-    {
       "error": "future performance dates disappeared for url:https://kawaiilab.asobisystem.com/news/detail/92410 [SWEET STEADY]: 2027-04-03",
       "action": "restored previous rows for url:https://kawaiilab.asobisystem.com/news/detail/92410",
       "restoredPreviousRows": 51
-    },
-    {
-      "error": "future performance dates disappeared for url:https://kawaiilab.asobisystem.com/news/detail/95985 [MORE STAR]: 2026-12-13",
-      "action": "restored previous rows for url:https://kawaiilab.asobisystem.com/news/detail/95985",
-      "restoredPreviousRows": 9
     },
     {
       "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
@@ -488,7 +452,6 @@
       "restoredPreviousRows": 1
     }
   ],
-  "rowFailuresCanBlockRelease": false,
   "officialIndexReconciledAfterQuarantine": {
     "projectedJointParticipantCount": 0,
     "reassignedCount": 0,
@@ -539,15 +502,15 @@
     "unresolved": [
       {
         "group": "FRUITS ZIPPER",
-        "date": "2027-01-19",
-        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46305",
-        "representedBy": "8aade57487be9a36"
-      },
-      {
-        "group": "FRUITS ZIPPER",
         "date": "2027-04-17",
         "url": "https://fruitszipper.asobisystem.com/live_information/detail/48551",
         "representedBy": "4f521219162140cb"
+      },
+      {
+        "group": "FRUITS ZIPPER",
+        "date": "2027-01-19",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46305",
+        "representedBy": "8aade57487be9a36"
       },
       {
         "group": "CANDY TUNE",
