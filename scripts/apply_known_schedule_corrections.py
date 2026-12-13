@@ -2092,6 +2092,49 @@ def _add_sweet_budokan_prereserve(events: list[dict]) -> int:
     return 1
 
 
+def _add_sweet_sakina_prereserve(events: list[dict]) -> int:
+    """Anchor the X-announced Pia round to the existing birthday performance."""
+    day = "2027-02-28"
+    listing = "https://t.pia.jp/pia/event/event.do?eventCd=2690200"
+    seller = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=49183"
+    official = "https://x.com/SWEET_STEADY/status/2131947218646990896"
+    ident = "sweet-sakina-pia-49183-20270228"
+
+    def same_show(row):
+        venue = str(row.get("venue") or "").upper()
+        return (row.get("group") == "SWEET STEADY" and _day(row) == day
+                and "山内咲奈" in str(row.get("eventTitle") or row.get("title") or "")
+                and ("SGC HALL ARIAKE" in venue or "SGCホール有明" in venue))
+
+    rows = [row for row in events if same_show(row)]
+    if not rows:
+        return 0
+    offers = [offer for row in rows for offer in (row, *(row.get("offers") or []))
+              if offer.get("url") == seller]
+    if any(offer.get("id", offer.get("sourceRowId")) != ident for offer in offers):
+        # The exact seller's own row wins, including closures and later edits.
+        events[:] = [row for row in events if row.get("id") != ident]
+        return 0
+    if offers:
+        return 0
+    title = "SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027"
+    venue = "東京都 SGCホール有明"
+    events.append({
+        "id": ident, "group": "SWEET STEADY", "title": title, "eventTitle": title,
+        "eventDate": day, "venue": venue, "openTime": "17:30", "startTime": "19:00",
+        "eventScope": "kawaii-lab", "sourceType": "official-ticket",
+        "sourceChannel": "known-official-correction", "primarySource": "official",
+        "url": seller, "urls": [seller, listing, official], "ticketProvider": "pia",
+        "ticketType": "プレリザーブ", "applicationStatus": "open", "applicationDisplayMode": "band",
+        "applyStart": "2026-12-13T12:00", "applyEnd": "2026-12-17T23:59",
+        "applicationStartVerified": True, "applicationWindowVerified": True,
+        "applicationWindowSource": seller, "deadlineVerified": True, "deadlineSource": seller,
+        "resultDate": "2026-12-23T20:00", "resultDateSource": seller,
+        "resultDeliveryNotice": "20:00頃から順次",
+    })
+    return 1
+
+
 def _is_candy_online_20261020(event: dict) -> bool:
     return (
         event.get("group") == "CANDY TUNE"
@@ -5704,6 +5747,7 @@ def apply_known_corrections(
     report["disasterReliefConcertGeneralSalesAdded"] = disaster_relief_sales_added
 
     report["sweetBudokanPrereserveAdded"] = _add_sweet_budokan_prereserve(out)
+    report["sweetSakinaPiaPrereserveAdded"] = _add_sweet_sakina_prereserve(out)
     report["kArenaClubTourLotteryAdded"] = _add_k_arena_club_tour_lottery(out)
 
     out, sweet_online_removed = _collapse_sweet_online_20261023(out)

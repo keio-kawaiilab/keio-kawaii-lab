@@ -33,11 +33,14 @@ OTOI_BIRTHDAY_PIA = "https://t.pia.jp/pia/event/event.do?eventCd=2643527"
 OTOI_BIRTHDAY_TITLE = "SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027"
 SWEET_BUDOKAN_PIA = "https://t.pia.jp/pia/event/event.do?eventCd=2640601"
 SWEET_BUDOKAN_TITLE = "SWEET STEADY 3rd ANNIVERSARY LIVE"
+SAKINA_BIRTHDAY_PIA = "https://t.pia.jp/pia/event/event.do?eventCd=2690200"
+SAKINA_BIRTHDAY_TITLE = "SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027"
 SEEDED_EVENT_PAGES = {
     "SWEET STEADY": [
         (OKUDA_BIRTHDAY_PIA, OKUDA_BIRTHDAY_TITLE),
         (OTOI_BIRTHDAY_PIA, OTOI_BIRTHDAY_TITLE),
         (SWEET_BUDOKAN_PIA, SWEET_BUDOKAN_TITLE),
+        (SAKINA_BIRTHDAY_PIA, SAKINA_BIRTHDAY_TITLE),
         ("https://t.pia.jp/pia/event/event.do?eventCd=2638738", "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026"),
         ("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670866", "SWEET STEADY 単独公演 お花見会"),
     ],
@@ -89,6 +92,18 @@ VERIFIED_EVENT_PAGE_OVERRIDES = {
                 "ticketType": "プレリザーブ", "applyStart": "2026-12-12T18:00",
                 "applyEnd": "2026-12-21T23:59", "windowEvidenceUrl": SWEET_BUDOKAN_PIA,
                 "resultDate": "2026-12-24T20:00", "resultDeliveryNotice": "20:00頃から順次",
+            },
+        },
+    },
+    "2690200": {
+        "title": SAKINA_BIRTHDAY_TITLE,
+        "detailOffers": {
+            # The artist's public post links to this event page; only its
+            # exact seller lot supplies the opening time and results notice.
+            "49183": {
+                "ticketType": "プレリザーブ", "applyStart": "2026-12-13T12:00",
+                "applyEnd": "2026-12-17T23:59", "resultDate": "2026-12-23T20:00",
+                "resultDeliveryNotice": "20:00頃から順次",
             },
         },
     },

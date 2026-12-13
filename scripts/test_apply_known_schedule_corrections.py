@@ -152,6 +152,26 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([show, exact], rows)
         self.assertEqual("いち早プレリザーブ", show["offers"][0]["ticketType"])
 
+    def test_sakina_presale_is_exact_and_yields_to_seller_closure(self):
+        from apply_known_schedule_corrections import _add_sweet_sakina_prereserve as attach
+        anchor = {"id": "fc", "group": "SWEET STEADY",
+                  "title": "SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027",
+                  "eventDate": "2027-02-28", "venue": "東京都 SGCホール有明",
+                  "ticketType": "FC先行", "applyEnd": "2026-12-09T23:59"}
+        self.assertEqual(0, attach([{**anchor, "eventDate": "2027-02-27"}]))
+        self.assertEqual(0, attach([{**anchor, "venue": "日本武道館"}]))
+        rows = [anchor]
+        self.assertEqual(1, attach(rows))
+        self.assertEqual(0, attach(rows))
+        sale = rows[1]
+        self.assertEqual(("2026-12-13T12:00", "2026-12-17T23:59", "2026-12-23T20:00"),
+                         (sale["applyStart"], sale["applyEnd"], sale["resultDate"]))
+        self.assertEqual("https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=49183", sale["url"])
+        native = {**sale, "id": "pia-native", "applicationStatus": "closed"}
+        rows.append(native)
+        self.assertEqual(0, attach(rows))
+        self.assertEqual([anchor, native], rows)
+
     def test_otoi_mayama_listed_as_external_viewing_not_ticket(self):
         from unittest.mock import patch
         from datetime import datetime
