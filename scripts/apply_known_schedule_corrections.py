@@ -6330,6 +6330,12 @@ def _upsert_piafes_okinawa_day_one(events: list[dict], *, include_missing: bool)
     ident = "known-piafes-okinawa-day-one-20270417"
     homepage = "https://www.piafes.com/okinawa/"
     release = "https://prtimes.jp/main/html/rd/p/000004556.000011710.html"
+    # Both artist schedules identify exactly April 17. Keep their URLs on the
+    # canonical row so reconciling the schedule index cannot orphan either act.
+    artist_schedules = [
+        "https://fruitszipper.asobisystem.com/live_information/detail/48551",
+        "https://cutiestreet.asobisystem.com/live_information/detail/48559",
+    ]
     lottery = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=56544"
     bundle = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672866"
     title = "ぴあふぇす in OKINAWA 2027 ～琉球海遊祭～"
@@ -6376,7 +6382,7 @@ def _upsert_piafes_okinawa_day_one(events: list[dict], *, include_missing: bool)
         "eventScope": "external", "eventScopeSourceUrl": homepage,
         "sourceType": "official-schedule", "primarySource": "official", "sourceChannel": "known-official-correction",
         "sourcePublishedAt": "2026-12-10", "ticketType": "現在受付なし",
-        "url": homepage, "urls": [homepage, release], "entityType": "performance",
+        "url": homepage, "urls": [homepage, release, *artist_schedules], "entityType": "performance",
         "performanceEntityVersion": 1, "applicationDisplayMode": "offers", "offers": [offer, *other_offers],
     }
     if old == [row]:

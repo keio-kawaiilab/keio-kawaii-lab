@@ -1042,6 +1042,14 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(["FRUITS ZIPPER", "CUTIE STREET"], joint["participants"])
         self.assertEqual(["2027-04-17"], joint["eventDates"])
         self.assertEqual("external", joint["eventScope"])
+        from reconcile_official_schedule_index import event_matches_entry
+        for group, url in (
+            ("FRUITS ZIPPER", "https://fruitszipper.asobisystem.com/live_information/detail/48551"),
+            ("CUTIE STREET", "https://cutiestreet.asobisystem.com/live_information/detail/48559"),
+        ):
+            entry = dict(group=group, date="2027-04-17", url=url)
+            self.assertTrue(event_matches_entry(joint, entry))
+            self.assertFalse(event_matches_entry(joint, {**entry, "date": "2027-04-18"}))
         self.assertNotIn("applyEnd", joint)
         offer, = joint["offers"]
         self.assertEqual(("2026-12-10T18:00", "2026-12-21T23:59", "2026-12-23T18:00"),
