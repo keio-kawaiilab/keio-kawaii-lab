@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-14T21:21:06.330640+09:00",
-  "candidateUpdatedAt": "2026-12-14T21:21:06+09:00",
+  "generatedAt": "2026-12-14T21:58:34.442310+09:00",
+  "candidateUpdatedAt": "2026-12-14T21:58:34+09:00",
   "previousEventCount": 190,
-  "candidateEventCount": 189,
+  "candidateEventCount": 187,
   "protectedPreviousCount": 158,
   "errorCount": 0,
   "warningCount": 45,
@@ -55,7 +55,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "7bf74066c399cc864709fbdfe784846b35608e80f8a2abf72b03e3e3d3855dac",
+  "candidateSha256": "662d219d46f56a5036e4d950dd5145df494032959db43bb684a02d16feb42c62",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -488,15 +488,15 @@
     "unresolved": [
       {
         "group": "FRUITS ZIPPER",
-        "date": "2027-04-17",
-        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48551",
-        "representedBy": "4f521219162140cb"
-      },
-      {
-        "group": "FRUITS ZIPPER",
         "date": "2027-01-19",
         "url": "https://fruitszipper.asobisystem.com/live_information/detail/46305",
         "representedBy": "8aade57487be9a36"
+      },
+      {
+        "group": "FRUITS ZIPPER",
+        "date": "2027-04-17",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48551",
+        "representedBy": "4f521219162140cb"
       },
       {
         "group": "CANDY TUNE",
@@ -512,12 +512,6 @@
       },
       {
         "group": "CUTIE STREET",
-        "date": "2027-04-17",
-        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48559",
-        "representedBy": "4f521219162140cb"
-      },
-      {
-        "group": "CUTIE STREET",
         "date": "2027-05-09",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/48080",
         "representedBy": "0d0464decae0798b"
@@ -527,6 +521,12 @@
         "date": "2027-05-22",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/48081",
         "representedBy": "0d0464decae0798b"
+      },
+      {
+        "group": "CUTIE STREET",
+        "date": "2027-04-17",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48559",
+        "representedBy": "4f521219162140cb"
       }
     ],
     "duplicateOfficialResaleWindowsRemoved": 0
