@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-14T13:58:48.305330+09:00",
-  "candidateUpdatedAt": "2026-12-14T13:58:48+09:00",
-  "previousEventCount": 250,
+  "generatedAt": "2026-12-14T14:07:04.387908+09:00",
+  "candidateUpdatedAt": "2026-12-14T14:07:04+09:00",
+  "previousEventCount": 251,
   "candidateEventCount": 250,
-  "protectedPreviousCount": 211,
+  "protectedPreviousCount": 212,
   "errorCount": 0,
   "warningCount": 24,
   "errors": [],
@@ -34,7 +34,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売"
   ],
-  "candidateSha256": "41753d6173c8df2d96e5c4131ed41ff4d0495a7f16fbc915d96b389f8c14a967",
+  "candidateSha256": "727db3fe1e53d0778c29e06278496bec170451735095e58d3865ff0c009ea217",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -326,7 +326,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 60,
+  "quarantineCount": 61,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -406,6 +406,11 @@
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
       "action": "withheld new/ambiguous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "deadline moved earlier for id:a51b898777084469: 2026-12-16T23:59 -> 2026-12-11T12:00 (manual review required)",
+      "action": "restored previous rows for id:a51b898777084469",
       "restoredPreviousRows": 1
     },
     {
@@ -646,12 +651,12 @@
         "date": "2026-12-17",
         "url": "https://fruitszipper.asobisystem.com/live_information/detail/46190",
         "candidateIds": [
-          "a51b898777084469",
           "noel-annual",
           "noel-central",
           "noel-group",
           "noel-pia",
-          "noel-upgrade"
+          "noel-upgrade",
+          "a51b898777084469"
         ]
       },
       {
@@ -684,15 +689,15 @@
     "unresolved": [
       {
         "group": "FRUITS ZIPPER",
-        "date": "2027-04-17",
-        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48551",
-        "representedBy": "4f521219162140cb"
-      },
-      {
-        "group": "FRUITS ZIPPER",
         "date": "2027-01-19",
         "url": "https://fruitszipper.asobisystem.com/live_information/detail/46305",
         "representedBy": "8aade57487be9a36"
+      },
+      {
+        "group": "FRUITS ZIPPER",
+        "date": "2027-04-17",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48551",
+        "representedBy": "4f521219162140cb"
       },
       {
         "group": "CANDY TUNE",
