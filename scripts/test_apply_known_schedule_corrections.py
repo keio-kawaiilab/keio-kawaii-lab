@@ -1054,6 +1054,30 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertIn("終演後30分以内", notice["ticketNotice"])
         self.assertEqual((rows, 0), enrich(rows))
 
+    def test_more_star_anniversary_counter_is_anchored_and_separate(self):
+        from apply_known_schedule_corrections import _reconcile_more_star_anniversary_counter_notice as fix
+        schedule = "https://morestar.asobisystem.com/live_information/detail/47281"
+        article = "https://morestar.asobisystem.com/news/detail/99495"
+        day, title = "2026-12-14", "MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」"
+        show = dict(id="show", group="MORE STAR", eventDate=day, title=title, url=schedule)
+        ungrouped = dict(show, id="raw", url=article, title="12月14日(月) " + title + " 当日券販売のお知らせ")
+        cd = dict(show, id="cd", url="https://morestar.asobisystem.com/news/detail/99477")
+        ppv = dict(show, id="ppv", url="https://www.showroom-live.com/premium_live/morestar_1stanniversary/E71612")
+        other = dict(show, id="other", eventDate="2026-12-15")
+        self.assertEqual(([other, ungrouped], 0), fix([other, ungrouped]))
+        rows, count = fix([show, cd, ppv, other, ungrouped])
+        self.assertEqual(1, count)
+        self.assertEqual([show, cd, ppv, other], rows[:-1])
+        row = rows[-1]
+        self.assertEqual((title, schedule, article), (row["eventTitle"], row["officialScheduleUrl"], row["url"]))
+        self.assertEqual(("notice-only", day + "T17:30"), (row["applicationDisplayMode"], row["applyStart"]))
+        self.assertNotIn("applyEnd", row)
+        self.assertIn("現金のみ", row["ticketType"])
+        self.assertIn("終演後の特典会に参加できません", row["ticketNotice"])
+        self.assertEqual((rows, 0), fix(rows))
+        closed = [show, dict(row, applicationStatus="sold_out")]
+        self.assertEqual((closed, 0), fix(closed))
+
     def test_fruits_bingo_shared_listing_uses_two_session_deadlines(self):
         from apply_known_schedule_corrections import _reconcile_fruits_christmas_bingo_deadlines as fix
         first, second = "2026-12-17", "2026-12-18"

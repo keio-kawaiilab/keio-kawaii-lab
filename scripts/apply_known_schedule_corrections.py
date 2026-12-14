@@ -3362,6 +3362,42 @@ def _add_more_star_anniversary_cd_lottery(events: list[dict]) -> tuple[list[dict
     return [r for r in events if r not in old] + [row], 1
 
 
+def _reconcile_more_star_anniversary_counter_notice(events: list[dict]) -> tuple[list[dict], int]:
+    """Anchor the date-prefixed counter announcement to the existing show."""
+    day, group = "2026-12-14", "MORE STAR"
+    schedule = "https://morestar.asobisystem.com/live_information/detail/47281"
+    article = "https://morestar.asobisystem.com/news/detail/99495"
+    x_notice = "https://x.com/MORE_STAR_/status/2132324707328467160"
+    ident = "more-star-anniversary-20261214-counter"
+    title = "MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」"
+    venue = "東京都 Zepp Shinjuku (TOKYO)"
+    same_day = [r for r in events if _day(r) == day and r.get("group") == group]
+    old = [r for r in same_day if r.get("id") == ident or r.get("url") == article]
+    if not any(r not in old and schedule in _urls(r)
+               and "MORE and MORE" in str(r.get("eventTitle") or r.get("title") or "")
+               for r in same_day):
+        return events, 0
+    if any(r.get("applicationStatus") in {"sold_out", "ended", "closed"} for r in old):
+        return events, 0
+    row = {
+        "id": ident, "group": group, "title": title, "eventTitle": title,
+        "eventDate": day, "venue": venue, "openTime": "17:00", "startTime": "18:00",
+        "schedule": [{"date": day, "venue": venue, "openTime": "17:00", "startTime": "18:00"}],
+        "url": article, "urls": [article, x_notice, schedule], "officialScheduleUrl": schedule,
+        "ticketType": "当日券（会場販売・4,500円／現金のみ）",
+        "ticketProvider": "official", "applicationStatus": "observed", "applicationDisplayMode": "notice-only",
+        "ticketNotice": ("17:30販売開始予定。正面入口付近、1人1枚。本人確認書類の原本が必要。"
+                         "当日券では終演後の特典会に参加できません。状況により抽選販売に変更あり。"),
+        "applyStart": day + "T17:30", "applicationStartVerified": True,
+        "applicationWindowVerified": True, "applicationWindowSource": article, "windowCompleteness": "start-only",
+        "sourceType": "official-ticket", "sourceChannel": "known-official-correction",
+        "primarySource": "official", "sourcePublishedAt": day, "eventScope": "kawaii-lab",
+    }
+    if old == [row]:
+        return events, 0
+    return [r for r in events if r not in old] + [row], 1
+
+
 def _reconcile_candy_tokyo_counter_notice(events: list[dict], *, day: str) -> tuple[list[dict], int]:
     """Attach only the date-matched, in-person announcement, never a web CTA."""
     facts = {
@@ -5945,6 +5981,7 @@ def apply_known_corrections(
     out, new_verified = _upsert_december4_verified_offers(out)
     out, sweet_tokyo_counter = _add_sweet_tokyo_cd_lottery(out)
     out, report["moreStarAnniversaryCdLotteryNoticed"] = _add_more_star_anniversary_cd_lottery(out)
+    out, report["moreStarAnniversaryCounterNoticed"] = _reconcile_more_star_anniversary_counter_notice(out)
     report["sweetTokyoCdLotteryNoticeAdded"] = sweet_tokyo_counter
     report["december4VerifiedOffersUpserted"] = new_verified
 
