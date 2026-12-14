@@ -8,10 +8,10 @@
   "officialNewsPagesPerSource": 15,
   "officialCandidateCounts": {
     "MORE STAR": 129,
+    "SWEET STEADY": 154,
+    "CANDY TUNE": 155,
     "KAWAII LAB. FC": 153,
     "CUTIE STREET": 156,
-    "CANDY TUNE": 155,
-    "SWEET STEADY": 154,
     "FRUITS ZIPPER": 156
   },
   "officialCollectorPendingReviewCount": 24,
@@ -256,18 +256,13 @@
   "sourceFailureCount": 0,
   "hardSourceFailureCount": 0,
   "suddenCandidateDrops": [],
-  "currentActivePlayguideRows": 148,
+  "currentActivePlayguideRows": 22,
   "activePlayguideRowsBySource": {
-    "eplus:CANDY TUNE": 2,
-    "eplus:FRUITS ZIPPER": 2,
-    "eplus:KAWAII LAB.合同": 2,
-    "eplus:SWEET STEADY": 2,
-    "lawson:CANDY TUNE": 28,
-    "lawson:CUTIE STREET": 27,
-    "lawson:FRUITS ZIPPER": 25,
-    "lawson:KAWAII LAB.合同": 1,
-    "lawson:MORE STAR": 25,
-    "lawson:SWEET STEADY": 25,
+    "eplus:KAWAII LAB.合同": 3,
+    "lawson:CANDY TUNE": 3,
+    "lawson:CUTIE STREET": 3,
+    "lawson:KAWAII LAB.合同": 3,
+    "lawson:MORE STAR": 1,
     "pia:CANDY TUNE": 1,
     "pia:FRUITS ZIPPER": 3,
     "pia:KAWAII LAB.合同": 1,
@@ -277,36 +272,18 @@
   "staleActivePiaRows": [
     {
       "provider": "pia",
-      "group": "CANDY TUNE",
-      "eventDate": "2026-12-16",
-      "ticketType": "一般発売（12/15締切分）",
-      "applyEnd": "2026-12-15T23:59",
-      "url": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2637488&rlsCd=002",
-      "sourceStale": true
-    },
-    {
-      "provider": "pia",
-      "group": "MORE STAR",
-      "eventDate": "2026-12-22",
-      "ticketType": "プレイガイド最速先行",
-      "applyEnd": "2026-12-14T23:59",
-      "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=47219",
-      "sourceStale": true
-    },
-    {
-      "provider": "pia",
-      "group": "KAWAII LAB.合同",
-      "eventDate": "2027-01-19",
-      "ticketType": "2次特別受付（1/19公演・先着）",
-      "applyEnd": "2026-12-20T23:59",
-      "url": "https://w.pia.jp/t/cc2027-soluna/",
+      "group": "FRUITS ZIPPER",
+      "eventDate": "2026-12-17",
+      "ticketType": "一般発売",
+      "applyEnd": "2026-12-16T23:59",
+      "url": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2639364&rlsCd=001",
       "sourceStale": true
     }
   ],
   "currentRowsMissingFromHistory": [],
   "currentRowsMissingFromHistoryCount": 0,
   "flowCoverage": {
-    "eligibleFuturePerformancesChecked": 42,
+    "eligibleFuturePerformancesChecked": 79,
     "noHistory": [
       {
         "group": "KAWAII LAB. MATES",
@@ -340,12 +317,6 @@
   "errors": [],
   "warnings": [
     "24 official ticket article(s) still require safe performance mapping",
-    "3 active Pia row(s) were retained after a scrape miss"
-  ],
-  "independentCollector": {
-    "officialExitCode": 0,
-    "piaExitCode": 0,
-    "playguideExitCode": 0,
-    "sourceAuditOutcome": "success"
-  }
+    "1 active Pia row(s) were retained after a scrape miss"
+  ]
 }
