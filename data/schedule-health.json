@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-14T15:58:11.389384+09:00",
-  "candidateUpdatedAt": "2026-12-14T15:58:11+09:00",
-  "previousEventCount": 237,
-  "candidateEventCount": 252,
-  "protectedPreviousCount": 209,
+  "generatedAt": "2026-12-14T16:48:00.556151+09:00",
+  "candidateUpdatedAt": "2026-12-14T16:48:00+09:00",
+  "previousEventCount": 253,
+  "candidateEventCount": 253,
+  "protectedPreviousCount": 214,
   "errorCount": 0,
   "warningCount": 24,
   "errors": [],
@@ -34,7 +34,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売"
   ],
-  "candidateSha256": "fa1db239d2f9d1f7ee1715e52641d6e3ba7ed53f6ec46eea5b5c2e41528ca5e3",
+  "candidateSha256": "9520a17024eb7141f06f83a613a276b703cfcdd137e4904ee16dad35c65d6f8b",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -73,7 +73,6 @@
     "url:https://fruitszipper.asobisystem.com/news/detail/93365",
     "url:https://fruitszipper.asobisystem.com/news/detail/98611",
     "url:https://hearts-as-one.jp/",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/92964",
     "url:https://kawaiilab.asobisystem.com/news/detail/95344",
@@ -95,7 +94,6 @@
     "url:https://morestar.asobisystem.com/live_information/detail/48348",
     "url:https://morestar.asobisystem.com/news/detail/93746",
     "url:https://morestar.asobisystem.com/news/detail/97020",
-    "url:https://morestar.asobisystem.com/news/detail/99477",
     "url:https://red-hot.ne.jp/play/detail.php?pid=py28763",
     "url:https://red-hot.ne.jp/play/detail.php?pid=py29027",
     "url:https://sukisuki-shop.com/goods/6500000005941",
@@ -164,7 +162,6 @@
     "url:https://fruitszipper.asobisystem.com/live_information/detail/48487",
     "url:https://fruitszipper.asobisystem.com/news/detail/93365",
     "url:https://fruitszipper.asobisystem.com/news/detail/98611",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/92964",
     "url:https://kawaiilab.asobisystem.com/news/detail/95344",
@@ -186,7 +183,6 @@
     "url:https://morestar.asobisystem.com/live_information/detail/48348",
     "url:https://morestar.asobisystem.com/news/detail/93746",
     "url:https://morestar.asobisystem.com/news/detail/97020",
-    "url:https://morestar.asobisystem.com/news/detail/99477",
     "url:https://sweetsteady.asobisystem.com/feature/c096a1bd2a9d62d9f69bffa83187e511?_normalbrowse_=1",
     "url:https://sweetsteady.asobisystem.com/feature/sweetsteady_japanhalltour2026",
     "url:https://sweetsteady.asobisystem.com/live_information/detail/43909",
@@ -211,7 +207,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/99145",
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
   ],
-  "reconciledBaseDateMessageCount": 2,
+  "reconciledBaseDateMessageCount": 0,
   "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 24,
   "legacyProtectedErrors": [
@@ -336,7 +332,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 61,
+  "quarantineCount": 60,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -634,11 +630,6 @@
       "restoredPreviousRows": 3
     },
     {
-      "error": "protected future/active official FC offer disappeared: CUTIE STREET / 2026.11.20 2027年1月29日(金) 「CUTIE STREET 桜庭遥花 生誕祭 2027」開催決定！CUTIE STREET OFFICIAL FANCLUB会員先行開始！ / FC先行",
-      "action": "last-chance restored implicated previous row",
-      "restoredPreviousRows": 1
-    },
-    {
       "error": "protected future/active official FC offer disappeared: SWEET STEADY / 2026.10.16 2027年3月4日(木)「SWEET STEADY 3rd ANNIVERSARY LIVE」@日本武道館 開催決定！FC先行スタート！ / FC先行",
       "action": "last-chance restored implicated previous row",
       "restoredPreviousRows": 1
@@ -723,6 +714,12 @@
       },
       {
         "group": "CUTIE STREET",
+        "date": "2027-04-17",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48559",
+        "representedBy": "4f521219162140cb"
+      },
+      {
+        "group": "CUTIE STREET",
         "date": "2027-05-09",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/48080",
         "representedBy": "0d0464decae0798b"
@@ -732,12 +729,6 @@
         "date": "2027-05-22",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/48081",
         "representedBy": "0d0464decae0798b"
-      },
-      {
-        "group": "CUTIE STREET",
-        "date": "2027-04-17",
-        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48559",
-        "representedBy": "4f521219162140cb"
       }
     ],
     "duplicateOfficialResaleWindowsRemoved": 0
