@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-15T00:20:57.606051+09:00",
-  "candidateUpdatedAt": "2026-12-15T00:20:57+09:00",
-  "previousEventCount": 184,
-  "candidateEventCount": 181,
-  "protectedPreviousCount": 146,
+  "generatedAt": "2026-12-15T00:58:43.478256+09:00",
+  "candidateUpdatedAt": "2026-12-15T00:58:43+09:00",
+  "previousEventCount": 182,
+  "candidateEventCount": 183,
+  "protectedPreviousCount": 144,
   "errorCount": 0,
-  "warningCount": 42,
+  "warningCount": 41,
   "errors": [],
   "warnings": [
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -25,7 +25,6 @@
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
-    "quarantined one event/source update and kept the previous known-good data: deadline moved earlier for eplus:https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175:days:2027-01-19: 2027-01-15T18:00 -> 2026-12-20T23:59 (manual review required)",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -52,7 +51,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "1791f1e645dcbe3fba79f6cbcf1e30a4b819b0ded79014f9121c12fcd893c8c6",
+  "candidateSha256": "b124b8a18dae6679c62afa5ab98b948c93793583be08ad03148559e3efbace15",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -340,7 +339,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 17,
+  "quarantineCount": 16,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -421,11 +420,6 @@
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
       "action": "restored previous row",
       "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for eplus:https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175:days:2027-01-19: 2027-01-15T18:00 -> 2026-12-20T23:59 (manual review required)",
-      "action": "restored previous rows for eplus:https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175:days:2027-01-19",
-      "restoredPreviousRows": 4
     }
   ],
   "rowFailuresCanBlockRelease": false,
