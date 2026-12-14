@@ -66,6 +66,20 @@ class OfficialScheduleTests(unittest.TestCase):
         self.assertEqual(1, len(rows))
         self.assertEqual("external", rows[0].event_scope)
 
+    def test_same_day_irc_and_agestock_with_tgc_suffix_are_distinct(self):
+        day = "2027-03-07"
+        age = OfficialRow("CANDY TUNE", day, "EVENT", "AGESTOCK2027 supported by TGC CAMPUS",
+                          "https://candytune.asobisystem.com/live_information/detail/48449", "external")
+        irc = OfficialRow("CUTIE STREET", day, "EVENT", "IDOL RUNWAY COLLECTION 2027 Supported by TGC",
+                          "https://cutiestreet.asobisystem.com/live_information/detail/48719", "external")
+        self.assertEqual("AGESTOCK", event_key(age.title))
+        self.assertEqual("IDOL-RUNWAY", event_key(irc.title))
+        self.assertEqual("TOKYO-GIRLS-COLLECTION", event_key("マイナビ TGC 2027"))
+        self.assertEqual([[age], [irc]], collapse_missing([age, irc]))
+        payload, report = merge({"events": []}, [age, irc], DummySession())
+        self.assertEqual(2, report["addedEvents"])
+        self.assertNotEqual(age.represented_by, irc.represented_by)
+
     def test_kawaiilab_fc_free_live_list_row_is_hosted_for_line(self):
         html = (
             '<a href="/live_information/detail/46742">'

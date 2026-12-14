@@ -987,6 +987,48 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual("2026-12-21T23:59", later["applyEnd"])
         self.assertEqual(0, enrich([solo, first, later]))
 
+    def test_irc_2027_has_own_performance_distinct_from_evening_agestock(self):
+        from apply_known_schedule_corrections import _upsert_irc_2027_spring as fix
+        day = "2027-03-07"
+        shadow = dict(id="cutie-calendar", group="CUTIE STREET", eventDate=day,
+                      url="https://cutiestreet.asobisystem.com/live_information/detail/48719",
+                      title="IDOL RUNWAY COLLECTION 2027", openTime="12:00", startTime="11:00")
+        age = dict(id="agestock", group="CANDY TUNE", eventDate=day, title="AGESTOCK2027", startTime="18:00")
+        rows, changed = fix([age, shadow], include_missing=False)
+        self.assertEqual(1, changed)
+        self.assertEqual(age, rows[0])
+        irc = rows[1]
+        self.assertEqual(("11:00", "12:00", "external"), (irc["openTime"], irc["startTime"], irc["eventScope"]))
+        self.assertEqual(["FRUITS ZIPPER", "CUTIE STREET"], irc["participants"])
+        rounds = irc["offers"]
+        self.assertEqual(8, len(rounds))
+        self.assertEqual("2026-12-31T23:59", rounds[0]["applyEnd"])
+        self.assertIn("yoake-space.jp/ja/presale-tickets-irc2027ss", rounds[0]["url"])
+        self.assertNotIn("applyEnd", rounds[3])
+        self.assertIn("入金済み", rounds[4]["ticketType"])
+        self.assertEqual((rows, 0), fix(rows, include_missing=True))
+        seller = dict(shadow, id="pia", applyStart=rounds[2]["applyStart"],
+                      url="https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=1")
+        newer, _ = fix([*rows, seller], include_missing=True)
+        self.assertEqual(2, len(newer))
+        self.assertEqual(seller["url"], newer[-1]["offers"][2]["url"])
+        self.assertEqual((newer, 0), fix(newer, include_missing=True))
+
+    def test_repairs_published_agestock_irc_crosslink(self):
+        day = "2027-03-07"
+        age_url = "https://candytune.asobisystem.com/live_information/detail/48449"
+        irc_url = "https://cutiestreet.asobisystem.com/live_information/detail/48719"
+        wrong = dict(id="age", group="KAWAII LAB.合同", eventDate=day, title="AGESTOCK2027 supported by TGC CAMPUS",
+                     participants=["CANDY TUNE", "CUTIE STREET"], url=age_url, urls=[age_url, irc_url],
+                     officialScheduleUrl=irc_url)
+        rows, _ = apply_known_corrections([wrong], include_missing_verified=True)
+        age, irc = [r for r in rows if r.get("eventDate") == day]
+        self.assertEqual(("CANDY TUNE", "18:00", age_url), (age["group"], age["startTime"], age["officialScheduleUrl"]))
+        self.assertEqual(["CANDY TUNE"], age["participants"])
+        self.assertNotIn(irc_url, age["urls"])
+        self.assertEqual(1, len(age["offers"]))
+        self.assertIn(irc_url, irc["urls"])
+
     def test_okinawa_piafest_maps_day_one_only_and_keeps_another_round(self):
         from apply_known_schedule_corrections import _upsert_piafes_okinawa_day_one as fix
         shadow = dict(group="FRUITS ZIPPER", eventDate="2027-04-17",
@@ -1134,7 +1176,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         different = {**official, "id": "other-artist", "group": "MORE STAR"}
         self.assertIn(event, apply_known_corrections([event, different], include_missing_verified=True)[0])
         corrected, _ = apply_known_corrections([*rows, official], include_missing_verified=True)
-        actual, = [r for r in corrected if r.get("eventDate") == event["eventDate"]]
+        actual, = [r for r in corrected if r.get("eventDate") == event["eventDate"] and r.get("group") == "CANDY TUNE"]
         self.assertEqual(official["id"], actual["id"])
         self.assertEqual([offer], actual["offers"])
         artist = {**event, "id": "artist", "url": "https://candytune.asobisystem.com/live_information/detail/48449",

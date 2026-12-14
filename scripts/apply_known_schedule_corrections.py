@@ -5979,6 +5979,18 @@ def apply_known_corrections(
                  "NFKC", str(row.get("eventTitle") or row.get("title") or ""))).upper())
         for row in out
     )
+    # The previous schedule key used the shared TGC sponsor suffix and had
+    # attached the IRC entry and its artist to the evening AGESTOCK event.
+    irc_artist = "https://cutiestreet.asobisystem.com/live_information/detail/48719"
+    age_schedule = "https://candytune.asobisystem.com/live_information/detail/48449"
+    for row in out:
+        if _day(row) != age_date or row.get("url") != age_schedule or irc_artist not in _urls(row):
+            continue
+        row["group"] = "CANDY TUNE"
+        row["participants"] = ["CANDY TUNE"]
+        row["urls"] = [u for u in _urls(row) if u != irc_artist]
+        if row.get("officialScheduleUrl") == irc_artist:
+            row["officialScheduleUrl"] = age_schedule
     report["candyAgestock2027Added"] = 0
     if age_other:
         out = [row for row in out if row.get("id") != age_id]
@@ -6226,10 +6238,90 @@ def apply_known_corrections(
         out, include_missing=include_missing_verified
     )
 
+    out, report["irc2027SpringReconciled"] = _upsert_irc_2027_spring(out, include_missing=include_missing_verified)
+
     out, removed, removed_ids = _dedupe_ticket_rows(out)
     report["semanticTicketDuplicatesRemoved"] = removed
     report["semanticTicketDuplicateIds"] = removed_ids
     return out, report
+
+
+def _upsert_irc_2027_spring(events: list[dict], *, include_missing: bool) -> tuple[list[dict], int]:
+    """Organizer's 12:00 IRC and 18:00 AGESTOCK are separate shows."""
+    day, ident = "2027-03-07", "known-irc-2027-spring-20270307"
+    official = "https://idolrunwaycollection.jp/"
+    ticket_page = official + "#tickets"
+    feed = official + "assets/data/tickets.json"
+    cutie = "https://cutiestreet.asobisystem.com/live_information/detail/48719"
+    release = "https://prtimes.jp/main/html/rd/p/000000048.000135510.html"
+    app = "https://yoake-space.jp/ja/presale-tickets-irc2027ss"
+    title = "第5回 IDOL RUNWAY COLLECTION 2027 SPRING/SUMMER Supported by TGC"
+    venue = "東京都 国立代々木競技場 第一体育館"
+    specs = [
+        ("yoake-presale", "YOAKE SPACE会員先行（抽選）", "2026-12-14T17:00", "2026-12-31T23:59"),
+        ("ichihaya-presale", "いち早プレリザーブ先行（抽選）", "2027-01-08T18:00", "2027-01-13T23:59"),
+        ("pia-presale", "ぴあ先行（抽選）", "2027-01-10T18:00", "2027-01-20T23:59"),
+        ("general-sale", "一般発売（先着・売切れ次第終了）", "2027-01-30T10:00", None),
+        ("upgrade-gold", "アップグレード抽選（一般指定席入金済み・Gold会員対象）", "2027-01-19T18:00", "2027-01-25T23:59"),
+        ("upgrade-silver", "アップグレード抽選（一般指定席入金済み・Silver会員以上）", "2027-01-26T18:00", "2027-02-02T23:59"),
+        ("upgrade-bronze", "アップグレード抽選（一般指定席入金済み・Bronze会員以上）", "2027-02-03T18:00", "2027-02-09T23:59"),
+        ("upgrade-regular", "アップグレード抽選（一般指定席入金済み・Regular会員以上）", "2027-02-10T18:00", "2027-02-16T23:59"),
+    ]
+    def same_show(row):
+        if _day(row) != day or any(d != day for d in (row.get("eventDates") or [])):
+            return False
+        name = re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(row.get("eventTitle") or row.get("title") or ""))).lower()
+        return row.get("id") == ident or cutie in _urls(row) or "idolrunwaycollection2027" in name
+
+    old = [r for r in events if same_show(r)]
+    if not old and not include_missing:
+        return events, 0
+    prior = []
+    for r in old:
+        prior.extend(o for o in (r.get("offers") or []) if isinstance(o, dict))
+        if not r.get("offers") and r.get("applyStart"):
+            prior.append(r)
+    known_starts = {start for _, _, start, _ in specs}
+    offers = []
+    for key, label, start, end in specs:
+        entry_id = ident + "-" + key
+        preexisting = [o for o in prior if o.get("sourceRowId") == entry_id or o.get("applyStart") == start]
+        # The organizer has not yet linked future rounds. Keep a later verified
+        # seller URL instead of reverting it to the organizer's ticket section.
+        seller = next((u for o in preexisting for u in _urls(o) if re.match(
+            r"^https://(?:t|w|va)\.pia\.jp/(?!$)", u)), None)
+        url = (app if key == "yoake-presale" else seller or ticket_page)
+        status = next((o.get("applicationStatus") for o in preexisting
+                       if o.get("applicationStatus") in {"sold_out", "ended", "closed"}), None)
+        result = next((o for o in preexisting if o.get("resultDate")), {})
+        offers.append({
+            "sourceRowId": entry_id, "provider": "pia", "ticketProvider": "pia",
+            "ticketType": label, "url": url, "urls": list(dict.fromkeys([url, ticket_page, *([seller] if seller else [])])),
+            "sourceType": "official", "primarySource": "official", "sourceChannel": "known-official-correction",
+            "sourcePublishedAt": "2026-12-14", "applyStart": start,
+            "applicationStartVerified": True, "applicationWindowSource": feed,
+            **({"applyEnd": end, "applicationWindowVerified": True, "deadlineVerified": True, "deadlineSource": feed} if end else {}),
+            **({"applicationStatus": status} if status else {}),
+            **({k: result[k] for k in ("resultDate", "resultDateSource") if k in result}),
+        })
+    known_ids = {o["sourceRowId"] for o in offers}
+    for o in prior:
+        if o.get("sourceRowId") not in known_ids and o.get("applyStart") not in known_starts and o not in offers:
+            offers.append(o)
+    row = {
+        "id": ident, "group": "KAWAII LAB.合同", "participants": ["FRUITS ZIPPER", "CUTIE STREET"],
+        "title": title, "eventTitle": title, "eventDate": day, "eventDates": [day], "eventCount": 1,
+        "venue": venue, "openTime": "11:00", "startTime": "12:00",
+        "schedule": [{"date": day, "venue": venue, "openTime": "11:00", "startTime": "12:00"}],
+        "eventScope": "external", "eventScopeSourceUrl": official,
+        "sourceType": "official-schedule", "primarySource": "official", "sourceChannel": "known-official-correction",
+        "sourcePublishedAt": "2026-12-14", "ticketType": "現在受付なし",
+        "url": official, "urls": [official, cutie, release], "entityType": "performance",
+        "performanceEntityVersion": 1, "applicationDisplayMode": "offers", "offers": offers,
+    }
+    if old == [row]:
+        return events, 0
+    return [r for r in events if r not in old] + [row], 1
 
 
 def _upsert_piafes_okinawa_day_one(events: list[dict], *, include_missing: bool) -> tuple[list[dict], int]:

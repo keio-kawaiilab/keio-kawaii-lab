@@ -111,11 +111,12 @@ def event_key(title: object) -> str:
         (r"KAWAII LAB\.?\s*COLLECTION", "KAWAII-LAB-COLLECTION"),
         (r"ROCK IN JAPAN", "ROCK-IN-JAPAN"),
         (r"TOMAKOMAI MIRAI FEST", "TOMAKOMAI-MIRAI-FEST"),
-        (r"東京ガールズコレクション|\bTGC\b", "TOKYO-GIRLS-COLLECTION"),
+        # Series names take precedence over a shared TGC sponsor suffix.
         (r"IDOL RUNWAY", "IDOL-RUNWAY"),
         (r"HIROSHIMA CONTI", "HIROSHIMA-CONTINEW"),
         (r"MOTOGP", "MOTOGP"),
         (r"AGESTOCK", "AGESTOCK"),
+        (r"東京ガールズコレクション|\bTGC\b", "TOKYO-GIRLS-COLLECTION"),
         (r"災害支援基金コンサート", "DISASTER-RELIEF-CONCERT"),
         (r"KAWAII KON|HONOLULU|HAWAII", "HAWAII"),
     )
