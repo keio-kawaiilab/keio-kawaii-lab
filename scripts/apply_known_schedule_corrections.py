@@ -3591,6 +3591,8 @@ def _reconcile_candy_fukuyama_birthday_offers(events: list[dict]) -> tuple[list[
     organizer = "https://red-hot.ne.jp/play/detail.php?pid=py28763"
     pia_event = "https://t.pia.jp/pia/event/event.do?eventCd=2637488"
     direct = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2637488&rlsCd=001"
+    current = direct.rsplit("=", 1)[0] + "=002"
+    official_notice = "https://x.com/CANDY_TUNE_/status/2132347350823899275"
     central = "https://kawaiilab.asobisystem.com/news/detail/92964"
     official = "https://candytune.asobisystem.com"
     schedule = official + "/live_information/detail/45890"
@@ -3602,10 +3604,11 @@ def _reconcile_candy_fukuyama_birthday_offers(events: list[dict]) -> tuple[list[
         ("upgrade", "アップグレード抽選", official + "/news/detail/95730",
          "2026-11-10T18:00", "2026-11-16T23:59", None),
         ("pia-general", "一般発売", direct, "2026-11-15T10:00", "2026-12-10T23:59", None),
+        ("pia-general-002", "一般発売（12/15締切分）", current, "2026-11-15T10:00", "2026-12-15T23:59", None),
     )
     matching = [row for row in events if row.get("group") == group and _day(row) == day
                 and "福山梨乃" in str(row.get("eventTitle") or row.get("title") or "")]
-    if not any({organizer, schedule, direct}.intersection(_urls(row)) for row in matching):
+    if not any({organizer, schedule, direct, current}.intersection(_urls(row)) for row in matching):
         return events, 0
     out = list(events)
     changes = 0
@@ -3613,6 +3616,8 @@ def _reconcile_candy_fukuyama_birthday_offers(events: list[dict]) -> tuple[list[
         ident = "candy-fukuyama-20261216-" + suffix
         is_pia = suffix.startswith("pia-")
         old = [row for row in matching if row.get("id") == ident or (
+            suffix == "pia-general-002" and str(row.get("url") or "").removesuffix("&lotRlsCd=") == url
+        ) or (
             row.get("applyStart") == begin
             and (row.get("url") == url or (suffix == "pia-general" and row.get("url") == organizer
                  and row.get("ticketType") == "一般発売" and row.get("ticketProvider") == "pia"))
@@ -3622,6 +3627,8 @@ def _reconcile_candy_fukuyama_birthday_offers(events: list[dict]) -> tuple[list[
         # Do not propagate alternate FC or upgrade article links mixed into
         # the old aggregate across rounds. Keep each offer's own evidence.
         urls = [url, organizer, pia_event, schedule] if suffix == "pia-general" else [url, schedule]
+        if suffix == "pia-general-002":
+            urls = [url, official_notice, organizer, pia_event, schedule]
         row = {
             "id": ident, "group": group, "title": title, "eventTitle": title,
             "eventDate": day, "eventDates": [day], "eventCount": 1, "venue": venue,

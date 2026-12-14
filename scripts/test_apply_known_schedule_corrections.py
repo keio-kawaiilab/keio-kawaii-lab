@@ -3822,7 +3822,7 @@ class December4VerifiedOffersTest(unittest.TestCase):
                     "ticketProvider": "pia", "ticketType": "一般発売", "applyStart": "2026-11-15T10:00"}
         other = dict(promoter, id="other", eventDate="2026-12-17")
         rows, n = reconcile([promoter, other])
-        self.assertEqual(5, n)
+        self.assertEqual(6, n)
         self.assertNotIn(promoter, rows)
         self.assertIn(other, rows)
         offers = {r["ticketType"]: r for r in rows if r is not other}
@@ -3831,7 +3831,18 @@ class December4VerifiedOffersTest(unittest.TestCase):
         self.assertEqual("2026-11-16T23:59", offers["アップグレード抽選"]["applyEnd"])
         self.assertEqual("2026-10-22T23:59", offers["KAWAII LAB. FC先行"]["applyEnd"])
         self.assertEqual("2026-10-14T23:59", offers["FC先行"]["applyEnd"])
+        current = offers["一般発売（12/15締切分）"]
+        self.assertEqual("2026-12-15T23:59", current["applyEnd"])
+        self.assertTrue(offers["一般発売"]["url"].endswith("rlsCd=001"))
+        self.assertTrue(current["url"].endswith("rlsCd=002"))
+        self.assertIn("2132347350823899275", " ".join(current["urls"]))
         self.assertEqual((rows, 0), reconcile(rows))
+        closed_002 = dict(current, id="collected", url=current["url"] + "&lotRlsCd=",
+                          applicationStatus="sold_out", applyStart=None)
+        closed, _ = reconcile([*rows, closed_002])
+        final_002, = [r for r in closed if r.get("url") == current["url"]]
+        self.assertEqual("sold_out", final_002["applicationStatus"])
+        self.assertEqual((closed, 0), reconcile(closed))
 
 
     def test_korea_keeps_one_occurrence_and_distinct_seller_windows(self):
