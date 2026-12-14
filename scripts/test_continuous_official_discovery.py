@@ -93,6 +93,33 @@ class ContinuousDiscoveryTests(unittest.TestCase):
             self.assertEqual("2026-12-21T23:59", row["applyEnd"])
             self.assertEqual(candidate.url, row["url"])
 
+    def test_three_city_more_star_tour_uses_quoted_title_and_separate_occurrences(self):
+        url = "https://morestar.asobisystem.com/news/detail/98312"
+        header = "「MORE STAR 1st TOUR 2027」 開催決定！FC先行開始！"
+        candidate = discovery.parser.Candidate("MORE STAR", header, url)
+        response = unittest.mock.Mock()
+        response.text = f"""<div class="section--detail"><h1>{header}</h1>
+        <p>2026.12.14</p><p>日程：2027年6月22日(火)<br>時間：OPEN 17:30 / START 18:30<br>会場：愛知県 DIAMOND HALL</p>
+        <p>日程：2027年6月29日(火)<br>時間：OPEN 17:30 / START 18:30<br>会場：大阪府 なんばHatch</p>
+        <p>日程：2027年7月7日(水)<br>時間：OPEN 16:30 / START 18:00<br>会場：東京都 豊洲PIT</p>
+        <p>＜MORE STAR OFFICIAL FANCLUB有料会員限定最速先行受付＞<br>
+        受付期間：2026年12月14日(月)19:00～2026年12月22日(火)23:59</p></div>"""
+        with patch.object(discovery, "datetime") as clock, patch.object(
+            discovery.requests.Session, "get", return_value=response,
+        ):
+            clock.now.return_value = datetime(2026, 12, 14, 19)
+            rows, review, status = discovery.read_candidate(candidate, {"events": []}, {})
+        self.assertEqual(("parsed", None), (status, review))
+        self.assertEqual([
+            ("2027-06-22", "愛知県 DIAMOND HALL", "17:30", "18:30"),
+            ("2027-06-29", "大阪府 なんばHatch", "17:30", "18:30"),
+            ("2027-07-07", "東京都 豊洲PIT", "16:30", "18:00"),
+        ], [(r["eventDate"], r["venue"], r["openTime"], r["startTime"]) for r in rows])
+        for r in rows:
+            self.assertEqual("MORE STAR 1st TOUR 2027", r["title"])
+            self.assertEqual(("MORE STAR 1st TOUR 2027", "2026-12-14T19:00", "2026-12-22T23:59", url),
+                (r["eventTitle"], r["applyStart"], r["applyEnd"], r["url"]))
+
     def test_quoted_title_without_venue_announcement_keeps_subtitle(self):
         self.assertIn(
             "〜新章〜",

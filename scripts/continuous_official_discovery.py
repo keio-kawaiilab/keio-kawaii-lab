@@ -354,11 +354,11 @@ def paired_resale_rows(candidate, text):
 
 def _stable_performance_title(title, group):
     """Remove ticket-announcement boilerplate while preserving the show name."""
-    # Fanplus captions often quote the event, then append @venue and a
-    # ticket announcement. Keep quotes inside real event names; only split
-    # this explicit leading quote + venue + announcement pattern.
+    # Fanplus captions may follow a complete quoted title with a venue
+    # or with a bare announcement. Only strip these explicit suffix patterns:
+    # lines with a real subtitle between the quote and announcement stay intact.
     quoted = re.match(
-        r"^「([^」]+)」\s*[@＠]\s*\S.{0,100}?\s*(?:開催決定|公演決定|開催のお知らせ)",
+        r"^「([^」]+)」\s*(?:[@＠]\s*\S.{0,100}?\s*)?(?:開催決定|公演決定|開催のお知らせ)",
         title,
     )
     if quoted:
@@ -842,6 +842,8 @@ def verified_unlabeled_window_rows(candidate, title, text, existing):
     if candidate.group == "KAWAII LAB. FC" and "FC" in ticket_type:
         ticket_type = "KAWAII LAB. FC先行"
     today = datetime.now(parser.JST).date().isoformat()
+    stable_title = _stable_performance_title(title, group)
+    bare_announcement = re.match(r"^「[^」]+」\s*(?:開催決定|公演決定|開催のお知らせ)", title)
     rows = []
     for day, venue, opened, performance_start in occurrences:
         if day < today:
@@ -852,8 +854,8 @@ def verified_unlabeled_window_rows(candidate, title, text, existing):
         rows.append({
             "id": parser.event_id(group, candidate.url, day, window[0], ticket_type)
                   + hashlib.sha1(str(performance_start or opened or day).encode()).hexdigest()[:6],
-            "group": group, "title": title,
-            "eventTitle": _stable_performance_title(title, group),
+            "group": group, "title": stable_title if bare_announcement else title,
+            "eventTitle": stable_title,
             "ticketType": ticket_type, "applyStart": window[0], "applyEnd": window[1],
             "eventDate": day, "venue": venue,
             "openTime": opened, "startTime": performance_start,
