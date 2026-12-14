@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-14T09:58:51.637055+09:00",
-  "candidateUpdatedAt": "2026-12-14T09:58:51+09:00",
-  "previousEventCount": 256,
+  "generatedAt": "2026-12-14T10:58:26.041725+09:00",
+  "candidateUpdatedAt": "2026-12-14T10:58:25+09:00",
+  "previousEventCount": 250,
   "candidateEventCount": 249,
-  "protectedPreviousCount": 217,
+  "protectedPreviousCount": 211,
   "errorCount": 0,
-  "warningCount": 25,
+  "warningCount": 24,
   "errors": [],
   "warnings": [
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -32,10 +32,9 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
-    "Pia shared bundle performance rows were rebucketed; official schedule coverage remains authoritative: future performance dates disappeared for url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028: 2027-01-31, 2027-02-13, 2027-02-14, 2027-02-20, 2027-02-21, 2027-03-20, 2027-03-21, 2027-04-03"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売"
   ],
-  "candidateSha256": "1e35858d4017130123a15d04a39aa061ce3cba50366088b8a4dd8fc30e797f17",
+  "candidateSha256": "9b773c460eb1e57467b0f5391f4fd1d2c5192813d7886db7ec3907adc0c1f74a",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -116,11 +115,10 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/93737",
     "url:https://sweetsteady.asobisystem.com/news/detail/96141",
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
-    "url:https://sweetsteady.asobisystem.com/news/detail/98310",
     "url:https://sweetsteady.asobisystem.com/news/detail/99145",
     "url:https://t.pia.jp/",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
-    "url:https://t.pia.jp/pia/event/event.do?eventCd=2640601",
+    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://w.pia.jp/t/charityconcert2027/",
     "url:https://w.pia.jp/t/sweetsteady-winter2026/",
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
@@ -200,12 +198,11 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/93737",
     "url:https://sweetsteady.asobisystem.com/news/detail/96141",
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
-    "url:https://sweetsteady.asobisystem.com/news/detail/98310",
     "url:https://sweetsteady.asobisystem.com/news/detail/99145",
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 1,
+  "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 24,
   "legacyProtectedErrors": [
     {
@@ -329,7 +326,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 59,
+  "quarantineCount": 60,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -404,6 +401,11 @@
     {
       "error": "active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
       "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "deadline moved earlier for id:a51b898777084469: 2026-12-16T23:59 -> 2026-12-11T12:00 (manual review required)",
+      "action": "restored previous rows for id:a51b898777084469",
       "restoredPreviousRows": 1
     },
     {
@@ -644,12 +646,12 @@
         "date": "2026-12-17",
         "url": "https://fruitszipper.asobisystem.com/live_information/detail/46190",
         "candidateIds": [
-          "a51b898777084469",
           "noel-annual",
           "noel-central",
           "noel-group",
           "noel-pia",
-          "noel-upgrade"
+          "noel-upgrade",
+          "a51b898777084469"
         ]
       },
       {
@@ -682,15 +684,15 @@
     "unresolved": [
       {
         "group": "FRUITS ZIPPER",
-        "date": "2027-04-17",
-        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48551",
-        "representedBy": "4f521219162140cb"
-      },
-      {
-        "group": "FRUITS ZIPPER",
         "date": "2027-01-19",
         "url": "https://fruitszipper.asobisystem.com/live_information/detail/46305",
         "representedBy": "8aade57487be9a36"
+      },
+      {
+        "group": "FRUITS ZIPPER",
+        "date": "2027-04-17",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48551",
+        "representedBy": "4f521219162140cb"
       },
       {
         "group": "CANDY TUNE",
