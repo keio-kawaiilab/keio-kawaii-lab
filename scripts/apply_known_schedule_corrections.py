@@ -3364,12 +3364,17 @@ def _add_more_star_anniversary_cd_lottery(events: list[dict]) -> tuple[list[dict
     return [r for r in events if r not in old] + [row], 1
 
 
-def _reconcile_more_star_anniversary_counter_notice(events: list[dict]) -> tuple[list[dict], int]:
+def _reconcile_more_star_anniversary_counter_notice(events: list[dict], *, as_of: str | None = None) -> tuple[list[dict], int]:
     """Anchor the date-prefixed counter announcement to the existing show."""
     day, group = "2026-12-14", "MORE STAR"
     schedule = "https://morestar.asobisystem.com/live_information/detail/47281"
     article = "https://morestar.asobisystem.com/news/detail/99495"
     x_notice = "https://x.com/MORE_STAR_/status/2132324707328467160"
+    completion = "https://x.com/MORE_STAR_/status/2132435382574969185"
+    checked = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
+    # The artist published a post-show sold-out statement for admission as a
+    # whole, not an inventory timestamp or the result of the door allocation.
+    completed = checked[:19] >= "2026-12-14T20:19:49"
     ident = "more-star-anniversary-20261214-counter"
     title = "MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」"
     venue = "東京都 Zepp Shinjuku (TOKYO)"
@@ -3379,7 +3384,7 @@ def _reconcile_more_star_anniversary_counter_notice(events: list[dict]) -> tuple
                and "MORE and MORE" in str(r.get("eventTitle") or r.get("title") or "")
                for r in same_day):
         return events, 0
-    if any(r.get("applicationStatus") in {"sold_out", "ended", "closed"} for r in old):
+    if not completed and any(r.get("applicationStatus") in {"sold_out", "ended", "closed"} for r in old):
         return events, 0
     row = {
         "id": ident, "group": group, "title": title, "eventTitle": title,
@@ -3395,6 +3400,13 @@ def _reconcile_more_star_anniversary_counter_notice(events: list[dict]) -> tuple
         "sourceType": "official-ticket", "sourceChannel": "known-official-correction",
         "primarySource": "official", "sourcePublishedAt": day, "eventScope": "kawaii-lab",
     }
+    if completed:
+        row.update(
+            applicationStatus="ended", applicationCloseSource=completion,
+            ticketNotice=("会場入場券の販売は終了。公式が公演チケットの完売を発表しました。"
+                          "当日券は17:30から会場で販売と案内されました。"),
+        )
+        row["urls"].append(completion)
     if old == [row]:
         return events, 0
     return [r for r in events if r not in old] + [row], 1

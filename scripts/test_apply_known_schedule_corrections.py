@@ -1058,7 +1058,9 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual((rows, 0), enrich(rows))
 
     def test_more_star_anniversary_counter_is_anchored_and_separate(self):
-        from apply_known_schedule_corrections import _reconcile_more_star_anniversary_counter_notice as fix
+        from apply_known_schedule_corrections import _reconcile_more_star_anniversary_counter_notice as reconcile
+        def fix(events):
+            return reconcile(events, as_of="2026-12-14T17:45:00")
         schedule = "https://morestar.asobisystem.com/live_information/detail/47281"
         article = "https://morestar.asobisystem.com/news/detail/99495"
         day, title = "2026-12-14", "MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」"
@@ -1080,6 +1082,16 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual((rows, 0), fix(rows))
         closed = [show, dict(row, applicationStatus="sold_out")]
         self.assertEqual((closed, 0), fix(closed))
+        finished = "2026-12-14T20:19:49"
+        finalized, n = reconcile([*rows[:-1], ungrouped], as_of=finished)
+        self.assertEqual(1, n)
+        self.assertEqual(rows[:-1], finalized[:-1])
+        ended = finalized[-1]
+        self.assertEqual("ended", ended["applicationStatus"])
+        self.assertIn("公演チケットの完売", ended["ticketNotice"])
+        self.assertIn("2132435382574969185", ended["applicationCloseSource"])
+        self.assertNotIn("applyEnd", ended)
+        self.assertEqual((finalized, 0), reconcile(finalized, as_of=finished))
 
     def test_fruits_bingo_shared_listing_uses_two_session_deadlines(self):
         from apply_known_schedule_corrections import _reconcile_fruits_christmas_bingo_deadlines as fix
