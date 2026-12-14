@@ -599,6 +599,61 @@ def review_is_already_represented(candidate, review, existing):
     return False
 
 
+def yearless_joint_presale_is_represented(candidate, text, review, existing):
+    """Match a cross-year schedule notice to an independently verified offer.
+
+    A dated SCHEDULE detail can have no publication date, causing the parser
+    to assign the performance year to a yearless December presale. Do not
+    synthesize an offer: recognize only the exact source, date, participant,
+    and timestamp pair already verified by the official ticket seller.
+    """
+    if "/live_information/detail/" not in candidate.url:
+        return False
+    day = re.search(r"(?m)^公演日\s*\n(20\d{2})[./-](\d{2})[./-](\d{2})$", text)
+    if not day:
+        return False
+    date_iso = "-".join(day.groups())
+    year = int(day[1])
+    presale_lines = [line for line in text.splitlines() if "先行期間" in line]
+    if len(presale_lines) != 1:
+        return False
+    period = re.fullmatch(
+        r"【?オフィシャル先行期間:\s*(12月\d{1,2}日\([月火水木金土日]\)\s*\d{1,2}:\d{2})"
+        r"\s*[~〜～]\s*(12月\d{1,2}日\([月火水木金土日]\)\s*\d{1,2}:\d{2})】?",
+        presale_lines[0].strip(),
+    )
+    if not period or review.get("windows"):
+        return False
+    dates = []
+    for value, field in zip(period.groups(), ("applyStart", "applyEnd")):
+        match = parser.DATE_ANY_RE.fullmatch(value)
+        actual = review.get(field)
+        if not match or not actual or int(match[4]) > 23 or actual != parser.date_match_to_iso(match, year):
+            return False
+        corrected = parser.date_match_to_iso(match, year - 1)
+        if not corrected or actual[:10] <= date_iso:
+            return False
+        weekday = "月火水木金土日"[date.fromisoformat(corrected[:10]).weekday()]
+        if f"({weekday})" not in value:
+            return False
+        dates.append(corrected)
+    if not dates[0] < dates[1] or dates[1][:10] >= date_iso:
+        return False
+    return any(
+        event.get("group") == "KAWAII LAB.合同"
+        and candidate.group in (event.get("participants") or [])
+        and event.get("eventDate") == date_iso
+        and any(isinstance(offer, dict)
+                and offer.get("applicationWindowVerified") is True
+                and offer.get("applicationWindowSource") == offer.get("url")
+                and urlparse(offer.get("url") or "").hostname == "t.pia.jp"
+                and "先行" in str(offer.get("ticketType") or "")
+                and [offer.get("applyStart"), offer.get("applyEnd")] == dates
+                for offer in (event.get("offers") or []))
+        for event in _future_url_matches(candidate.url, existing)
+    )
+
+
 def source_notice_is_already_represented(candidate, title, existing):
     """Clear a date-less review when its exact official notice is published.
 
@@ -1173,7 +1228,8 @@ def read_candidate(candidate, existing, headers):
         elif end_only_ticket_window_is_expired(text, today):
             return [], None, "past"
     if not rows and review:
-        if review_is_already_represented(candidate, review, existing):
+        if (review_is_already_represented(candidate, review, existing)
+                or yearless_joint_presale_is_represented(candidate, text, review, existing)):
             return [], None, "represented"
         if source_notice_is_already_represented(candidate, title, existing):
             return [], None, "represented"

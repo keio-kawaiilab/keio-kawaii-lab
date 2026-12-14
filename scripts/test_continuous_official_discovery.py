@@ -478,6 +478,36 @@ class ContinuousDiscoveryTests(unittest.TestCase):
         review = {"applyStart": "2099-10-23T21:00", "applyEnd": "2099-10-27T23:59"}
         self.assertTrue(discovery.review_is_already_represented(candidate, review, existing))
 
+    def test_yearless_oki_presale_requires_exact_verified_joint_offer(self):
+        url = "https://fruitszipper.asobisystem.com/live_information/detail/48551"
+        candidate = discovery.parser.Candidate(
+            "FRUITS ZIPPER", "ぴあふぇす in OKINAWA 2027", url,
+        )
+        text = ("公演日\n2027.04.17\n2027年4月17日(土)・18日(日)\n"
+                "FRUITS ZIPPERは1日目に出演します。\n"
+                "【オフィシャル先行期間:12月10日(木)18:00~12月21日(月)23:59】")
+        review = {"applyStart": "2027-12-10T18:00", "applyEnd": "2027-12-21T23:59"}
+        seller = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=56544"
+        offer = {"url": seller, "applicationWindowSource": seller, "applicationWindowVerified": True,
+                 "ticketType": "最速先行（抽選）",
+                 "applyStart": "2026-12-10T18:00", "applyEnd": "2026-12-21T23:59"}
+        row = {"group": "KAWAII LAB.合同", "participants": ["FRUITS ZIPPER", "CUTIE STREET"],
+               "eventDate": "2027-04-17", "urls": [url], "offers": [offer]}
+        def represented(article=text, event=row):
+            return discovery.yearless_joint_presale_is_represented(candidate, article, review, {"events": [event]})
+        from datetime import timezone
+        with patch.object(discovery, "datetime") as clock:
+            clock.now.return_value = datetime(2026, 12, 15, tzinfo=timezone.utc)
+            self.assertTrue(represented())
+            self.assertFalse(represented(event={**row, "eventDate": "2027-04-18"}))
+            self.assertFalse(represented(event={**row, "participants": ["CUTIE STREET"]}))
+            self.assertFalse(represented(event={**row, "urls": []}))
+            self.assertFalse(represented(event={**row, "offers": [{**offer, "applyEnd": "2026-12-22T23:59"}]}))
+            self.assertFalse(represented(event={**row, "offers": [{**offer, "applicationWindowVerified": False}]}))
+            self.assertFalse(represented(article=text.replace("10日(木)", "10日(金)")))
+            self.assertFalse(represented(article=text.replace("12月10日", "2027年12月10日")))
+            self.assertFalse(represented(article=text + "\n第2次先行期間:12月22日〜12月25日"))
+
     def test_exact_multi_performance_upgrade_notice_is_already_represented(self):
         url = "https://sweetsteady.asobisystem.com/news/detail/93491"
         candidate = discovery.parser.Candidate(
