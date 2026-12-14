@@ -1052,6 +1052,9 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertIn("14:30販売開始予定", notice["ticketNotice"])
         self.assertIn("先行販売は公演券不要", notice["ticketNotice"])
         self.assertIn("終演後30分以内", notice["ticketNotice"])
+        self.assertIn("サマーゴー！！ / WITH KAWAII論", notice["ticketNotice"])
+        self.assertIn("『5EVER KAWAII♡』は対象外", notice["ticketNotice"])
+        self.assertIn("https://x.com/MORE_STAR_/status/2132381573987352899", notice["urls"])
         self.assertEqual((rows, 0), enrich(rows))
 
     def test_more_star_anniversary_counter_is_anchored_and_separate(self):

@@ -3333,6 +3333,7 @@ def _add_more_star_anniversary_cd_lottery(events: list[dict]) -> tuple[list[dict
     day, group = "2026-12-14", "MORE STAR"
     schedule = "https://morestar.asobisystem.com/live_information/detail/47281"
     article = "https://morestar.asobisystem.com/news/detail/99477"
+    correction = "https://x.com/MORE_STAR_/status/2132381573987352899"
     ident = "more-star-anniversary-20261214-venue-cd-lottery"
     title = "MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」"
     venue = "東京都 Zepp Shinjuku (TOKYO)"
@@ -3347,11 +3348,12 @@ def _add_more_star_anniversary_cd_lottery(events: list[dict]) -> tuple[list[dict
         "id": ident, "group": group, "title": title, "eventTitle": title,
         "eventDate": day, "venue": venue, "openTime": "17:00", "startTime": "18:00",
         "schedule": [{"date": day, "venue": venue, "openTime": "17:00", "startTime": "18:00"}],
-        "url": article, "urls": [article, schedule], "officialScheduleUrl": schedule,
+        "url": article, "urls": [article, correction, schedule], "officialScheduleUrl": schedule,
         "ticketType": "会場CD予約・特別抽選会",
         "ticketProvider": "official", "applicationStatus": "observed",
         "applicationDisplayMode": "notice-only",
         "ticketNotice": ("12/14(月) 14:30販売開始予定（先行販売は公演券不要）。"
+                         "対象はMORE STARの1stシングル『サマーゴー！！ / WITH KAWAII論』のみ。TEAM KAWAII LAB.『5EVER KAWAII♡』は対象外。"
                          "対象CD1枚につき抽選参加券1枚、1会計30枚まで。"
                          "終演後、販売列が途切れ次第終了。S賞・A賞の引換は終演後30分以内。"),
         "sourceType": "official-ticket", "sourceChannel": "known-official-correction",
