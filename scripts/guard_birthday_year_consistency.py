@@ -47,6 +47,24 @@ def event_days(event: dict) -> list[date]:
     return list(dict.fromkeys(parsed))
 
 
+def verified_archive_sale(event: dict, performance_day: date) -> bool:
+    """An exact-source verified delivery after the show is not venue admission."""
+    seller = str(event.get("url") or "")
+    if not (event.get("sourceChannel") == "known-official-correction"
+            and event.get("applicationWindowVerified") is True
+            and event.get("deadlineVerified") is True
+            and event.get("applicationWindowSource") == seller
+            and event.get("deadlineSource") == seller
+            and re.fullmatch(r"https://www[.]mellow-fan[.]com/ppv/[A-Za-z0-9_-]+", seller)
+            and str(event.get("ticketType") or "").startswith("PPV視聴券")):
+        return False
+    purchase, archive = (str(event.get(k) or "") for k in ("applyEnd", "archiveViewEnd"))
+    minute = r"20\d{2}-\d{2}-\d{2}T\d{2}:\d{2}"
+    return bool(re.fullmatch(minute, purchase) and re.fullmatch(minute, archive)
+                and parse_day(purchase) and parse_day(archive)
+                and parse_day(purchase) > performance_day and purchase <= archive)
+
+
 def birthday_year_problem(event: dict) -> str | None:
     title = event_title(event)
     if not BIRTHDAY_RE.search(title):
@@ -71,6 +89,8 @@ def birthday_year_problem(event: dict) -> str | None:
         for field in ("applyStart", "applyEnd"):
             application_day = parse_day(event.get(field))
             if application_day and application_day > last_day:
+                if field == "applyEnd" and verified_archive_sale(event, last_day):
+                    continue
                 return f"{field}-is-after-performance-date"
 
     return None

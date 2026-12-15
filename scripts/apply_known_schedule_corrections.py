@@ -4125,7 +4125,9 @@ FUKUYAMA_BIRTHDAY_PPV = "https://www.mellow-fan.com/ppv/fukuyamarino2026"
 FUKUYAMA_BIRTHDAY_LINEUP = "https://x.com/CANDY_TUNE_/status/2132773912391963103"
 
 
-def _attach_fukuyama_birthday_ppv(events: list[dict], *, as_of: str | None = None) -> int:
+def _attach_fukuyama_birthday_ppv(
+    events: list[dict], *, as_of: str | None = None, allow_missing_anchor: bool = True,
+) -> int:
     # The seller's public product data specifies JST hours for both plans.
     # Keep the replay available after the venue row falls out of collection.
     checked_at = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
@@ -4139,7 +4141,7 @@ def _attach_fukuyama_birthday_ppv(events: list[dict], *, as_of: str | None = Non
         announcement="https://x.com/KAWAIILAB_OR/status/2132747500138459255",
         seller=FUKUYAMA_BIRTHDAY_PPV,
         buy_start="2026-12-15T17:00", buy_end="2027-01-03T20:00", view_end="2027-01-03T23:59",
-        allow_missing_anchor=True,
+        allow_missing_anchor=allow_missing_anchor,
     )
 
 
@@ -4147,6 +4149,7 @@ def _attach_fukuyama_birthday_lineup_notice(events: list[dict]) -> int:
     day = "2026-12-16"
     title = "CANDY TUNE 福山梨乃 生誕祭 2026"
     if not any(row.get("group") == "CANDY TUNE" and _day(row) == day
+               and row.get("url") != FUKUYAMA_BIRTHDAY_PPV
                and "福山梨乃" in str(row.get("eventTitle") or row.get("title") or "")
                and (FUKUYAMA_BIRTHDAY_SCHEDULE in _urls(row)
                     or row.get("officialScheduleUrl") == FUKUYAMA_BIRTHDAY_SCHEDULE)
@@ -6391,6 +6394,9 @@ def apply_known_corrections(
     out, fukuyama_offers = _reconcile_candy_fukuyama_birthday_offers(out)
     report["candyFukuyamaBirthdayOffersReconciled"] = fukuyama_offers
     report["fukuyamaBirthdayLineupNoticed"] = _attach_fukuyama_birthday_lineup_notice(out)
+    report["fukuyamaBirthdayPpvAdded"] = _attach_fukuyama_birthday_ppv(
+        out, allow_missing_anchor=include_missing_verified,
+    )
     out, report["hayaseBirthdayCdLotteryNoticed"] = _add_hayase_birthday_cd_lottery(out)
     report["cutieKoreaTicketOffersAttached"] = _attach_cutie_korea_ticket_offers(out)
 
@@ -6934,7 +6940,6 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     report["shiraishiBirthdayPpvAdded"] += _attach_shiraishi_birthday_ppv(events, allow_missing_anchor=True)
     report["sanoBirthdayPpvAdded"] = _attach_sano_birthday_ppv(events)
     report["murakawaBirthdayPpvAdded"] = _attach_murakawa_birthday_ppv(events)
-    report["fukuyamaBirthdayPpvAdded"] = _attach_fukuyama_birthday_ppv(events)
     report["candyCircusFinalPpvAdded"] = _attach_candy_circus_final_ppv(events)
     report["moreStarAnniversaryPpvAdded"] = _attach_more_star_anniversary_ppv(events)
     report["shiraishiOnlineBenefitViewingAttached"] = _attach_shiraishi_online_benefit_viewing(events)
