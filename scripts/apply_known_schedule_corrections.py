@@ -10,6 +10,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from typing import Iterable
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 DATA_PATH = Path("data/live-events.json")
 
@@ -32,6 +33,10 @@ CUTIE_ASIA_TOUR_NEWS = "https://cutiestreet.asobisystem.com/news/detail/98036"
 CUTIE_GENERATIONS_DAY = "2027-03-17"
 CUTIE_GENERATIONS_NEWS = "https://cutiestreet.asobisystem.com/news/detail/95754"
 CUTIE_GENERATIONS_SCHEDULE = "https://cutiestreet.asobisystem.com/live_information/detail/47809"
+CUTIE_GENERATIONS_PROMOTER = "https://www.ldh-liveschedule.jp/sys/tour/47684/"
+CUTIE_GENERATIONS_TICKETBOOK = "https://e-ticketbook.com/gene27-offwego/2611-tb/"
+CUTIE_GENERATIONS_TICKETBOOK_DAY = "https://e-ticketbook.com/event/detail/30366/2611016-002/"
+CUTIE_GENERATIONS_LAWSON_KEYS = "20261207000002356035,20261207000002356034"
 CUTIE_ASIA_TOUR_PERFORMANCES = {
     "2027-04-24": "神奈川県 ぴあアリーナMM",
     "2027-05-09": "台湾 Zepp New Taipei",
@@ -2950,6 +2955,23 @@ def _collapse_cutie_generations_two_man(
     """Collapse matching rows and optionally upsert the verified performance."""
     title = "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda"
 
+    def lawson_round(url: str) -> str | None:
+        parts = urlsplit(url)
+        if parts.hostname not in {"l-tike.com", "img.l-tike.com"} or parts.path.rstrip("/") != "/order":
+            return None
+        query = parse_qs(parts.query)
+        if (query.get("gLcode") != ["92313"]
+                or set(",".join(query.get("gPfKey", [])).split(",")) != set(CUTIE_GENERATIONS_LAWSON_KEYS.split(","))):
+            return None
+        round_no = (query.get("gScheduleNo") or [""])[0]
+        return round_no if round_no in {"1", "2"} else None
+
+    def is_bundle_row(event: dict) -> bool:
+        # The seller lists multiple guests. The parser took the first date
+        # (Saucy Dog) even though the CUTIE STREET appearance is on March 17.
+        # Treat these exact package links as offers, never as performances.
+        return event.get("group") == "CUTIE STREET" and bool(lawson_round(str(event.get("url") or "")))
+
     def is_match(event: dict) -> bool:
         if event.get("group") != "CUTIE STREET" or _day(event) != CUTIE_GENERATIONS_DAY:
             return False
@@ -2963,7 +2985,7 @@ def _collapse_cutie_generations_two_man(
 
     matches = [deepcopy(event) for event in events if is_match(event)]
 
-    all_urls = [CUTIE_GENERATIONS_NEWS, CUTIE_GENERATIONS_SCHEDULE]
+    all_urls = [CUTIE_GENERATIONS_NEWS, CUTIE_GENERATIONS_SCHEDULE, CUTIE_GENERATIONS_PROMOTER]
     for event in matches:
         for value in _urls(event):
             if value not in all_urls:
@@ -3024,14 +3046,39 @@ def _collapse_cutie_generations_two_man(
         "discoverySourceUrl": CUTIE_GENERATIONS_NEWS,
     }
 
+    rounds = []
+    for number, label in (("1", "ローチケ LEncore先行"), ("2", "ローチケ プレリク先行")):
+        url = "https://l-tike.com/order/?" + urlencode({
+            "gLcode": "92313", "gPfKey": CUTIE_GENERATIONS_LAWSON_KEYS, "gEntryMthd": "03",
+            "gScheduleNo": number, "gCarrierCd": "08",
+            "gPfName": "ＧＥＮＥＲＡＴＩＯＮＳ　ｆｒｏｍ　ＥＸＩＬＥ　ＴＲＩＢＥ", "gBaseVenueCd": "33026",
+        })
+        rounds.append((f"lawson-{number}", "lawson", label, url, [url, CUTIE_GENERATIONS_PROMOTER]))
+    rounds.append(("ticketbook", "ticketbook", "ticketbook先行（抽選）", CUTIE_GENERATIONS_TICKETBOOK,
+                   [CUTIE_GENERATIONS_TICKETBOOK, CUTIE_GENERATIONS_TICKETBOOK_DAY, CUTIE_GENERATIONS_PROMOTER]))
+    for key, provider, label, url, links in rounds:
+        canonical["offers"].append({
+            "sourceRowId": "known-cutie-generations-20270317-" + key,
+            "sourceGroup": "CUTIE STREET", "provider": provider, "ticketProvider": provider,
+            "ticketType": label, "url": url, "urls": links,
+            "applyStart": "2026-12-16T15:00", "applyEnd": "2026-12-20T23:00",
+            "applicationWindowVerified": True, "applicationWindowSource": url,
+            "deadlineVerified": True, "deadlineSource": url,
+            "resultDate": "2026-12-25", "resultDateSource": url, "resultDeliveryNotice": "15:00頃",
+            "applicationStatus": "open", "sourceType": provider, "primarySource": provider,
+            "sourceChannel": "known-official-correction",
+        })
+
     if not matches:
         if upsert_missing:
-            return [*events, canonical], 1
+            return [*[event for event in events if not is_bundle_row(event)], canonical], 1
         return events, 0
 
     result: list[dict] = []
     inserted = False
     for event in events:
+        if is_bundle_row(event):
+            continue
         if is_match(event):
             if not inserted:
                 result.append(canonical)

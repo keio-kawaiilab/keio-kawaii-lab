@@ -20,6 +20,8 @@ from apply_known_schedule_corrections import (
     CUTIE_FUKUOKA_TOUR,
     CUTIE_GENERATIONS_NEWS,
     CUTIE_GENERATIONS_SCHEDULE,
+    CUTIE_GENERATIONS_PROMOTER,
+    CUTIE_GENERATIONS_TICKETBOOK,
     DISASTER_RELIEF_NEWS,
     DISASTER_RELIEF_PIA,
     MORE_STAR_7TH_FC,
@@ -961,7 +963,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         event = matches[0]
         self.assertEqual("17:30", event["openTime"])
         self.assertEqual("18:30", event["startTime"])
-        self.assertEqual({CUTIE_GENERATIONS_NEWS, CUTIE_GENERATIONS_SCHEDULE}, set(event["urls"]))
+        self.assertEqual({CUTIE_GENERATIONS_NEWS, CUTIE_GENERATIONS_SCHEDULE, CUTIE_GENERATIONS_PROMOTER}, set(event["urls"]))
         self.assertEqual("2026-11-30T15:00", event["offers"][0]["applyStart"])
         self.assertEqual("2026-12-06T23:00", event["offers"][0]["applyEnd"])
         self.assertEqual(1, report["cutieGenerationsRowsCollapsed"])
@@ -969,6 +971,27 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         again, second_report = apply_known_corrections(corrected)
         self.assertEqual(corrected, again)
         self.assertEqual(0, second_report["cutieGenerationsRowsCollapsed"])
+
+    def test_cutie_generations_tour_bundle_rows_are_offers_not_march_16_events(self):
+        base = "https://l-tike.com/order/?gLcode=92313&gPfKey=20261207000002356035%2C20261207000002356034&gScheduleNo="
+        def row(n, url):
+            return {"id": n, "group": "CUTIE STREET", "title": "GENERATIONS from EXILE TRIBE",
+                    "eventDate": "2027-03-16", "venue": "東京都 Zepp Haneda", "url": url}
+        shadow1, shadow2 = row("shadow1", base + "1"), row("shadow2", base + "2")
+        unrelated = row("outside", base.replace("92313", "99999") + "2")
+        correct, _ = apply_known_corrections([shadow1, shadow2, unrelated], include_missing_verified=True)
+        self.assertFalse({"shadow1", "shadow2"} & {e["id"] for e in correct})
+        self.assertIn(unrelated, correct)
+        public, _ = build_public_events(correct)
+        e = next(e for e in public if e["id"] == "known-cutie-generations-two-man-20270317")
+        self.assertEqual("2027-03-17", e["eventDate"])
+        self.assertEqual(4, len(e["offers"]))
+        new = {o["ticketType"]: o for o in e["offers"] if o["applyStart"] == "2026-12-16T15:00"}
+        self.assertEqual({"ローチケ LEncore先行", "ローチケ プレリク先行", "ticketbook先行（抽選）"}, set(new))
+        self.assertTrue(all(o["applyEnd"] == "2026-12-20T23:00" for o in new.values()))
+        self.assertTrue(all(o["resultDate"] == "2026-12-25" for o in new.values()))
+        self.assertEqual(CUTIE_GENERATIONS_TICKETBOOK, new["ticketbook先行（抽選）"]["url"])
+        self.assertEqual(correct, apply_known_corrections(correct, include_missing_verified=True)[0])
 
     def test_cutie_generations_two_man_is_upserted_when_collectors_miss_it(self):
         unrelated = {
@@ -986,7 +1009,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         event = matches[0]
         self.assertEqual("17:30", event["openTime"])
         self.assertEqual("18:30", event["startTime"])
-        self.assertEqual({CUTIE_GENERATIONS_NEWS, CUTIE_GENERATIONS_SCHEDULE}, set(event["urls"]))
+        self.assertEqual({CUTIE_GENERATIONS_NEWS, CUTIE_GENERATIONS_SCHEDULE, CUTIE_GENERATIONS_PROMOTER}, set(event["urls"]))
         self.assertEqual("2026-11-30T15:00", event["offers"][0]["applyStart"])
         self.assertEqual("2026-12-06T23:00", event["offers"][0]["applyEnd"])
         self.assertEqual(1, report["cutieGenerationsRowsCollapsed"])
