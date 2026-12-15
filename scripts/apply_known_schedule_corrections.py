@@ -6239,11 +6239,91 @@ def apply_known_corrections(
     )
 
     out, report["irc2027SpringReconciled"] = _upsert_irc_2027_spring(out, include_missing=include_missing_verified)
+    out, report["central27SweetDayOneReconciled"] = _upsert_central27_sweet_day_one(
+        out, include_missing=include_missing_verified
+    )
 
     out, removed, removed_ids = _dedupe_ticket_rows(out)
     report["semanticTicketDuplicatesRemoved"] = removed
     report["semanticTicketDuplicateIds"] = removed_ids
     return out, report
+
+
+def _upsert_central27_sweet_day_one(events: list[dict], *, include_missing: bool) -> tuple[list[dict], int]:
+    """Map pass sales to the organizer-confirmed Sweet Steady day, not the whole festival."""
+    day, ident = "2027-04-03", "known-central27-sweet-steady-20270403"
+    news = "https://central-fest.com/s/cnt2027/news/detail/10003"
+    ticket_info = "https://central-fest.com/s/cnt2027/page/tickets"
+    lineup = "https://central-fest.com/s/cnt2027/page/artists"
+    artist = "https://x.com/SWEET_STEADY/status/2132641803312734548"
+    prefix = "https://eplus.jp/sf/detail/4265910005-P0030010P02100"
+    sponsor = "https://central-fest.com/s/cnt2027/news/detail/c27n1208"
+    title = "CENTRAL MUSIC & ENTERTAINMENT FESTIVAL 2027 Curated by THE FIRST TAKE"
+    venue = "神奈川県 横浜・みなとみらい（SWEET STEADYの出演ステージ未発表）"
+    begin, end = "2026-12-15T10:00", "2027-01-11T23:59"
+    specs = [
+        ("eplus-day", "eplus", "オフィシャル先行（抽選・4/3 1DAY PASS）", prefix + "1?P1=0175"),
+        ("eplus-pass", "eplus", "オフィシャル先行（抽選・大人2日通し券）", prefix + "3?P1=0175"),
+        ("member", "official", "NURO・So-net会員限定 特典付き先行（抽選）", sponsor),
+    ]
+
+    def same_show(row):
+        if _day(row) != day or any(d != day for d in (row.get("eventDates") or [])):
+            return False
+        if row.get("id") == ident:
+            return True
+        name = re.sub(r"[^a-z0-9]", "", unicodedata.normalize(
+            "NFKC", str(row.get("eventTitle") or row.get("title") or "")).lower())
+        return row.get("group") == "SWEET STEADY" and (
+            name.startswith(("centralmusicentertainmentfestival2027", "central27"))
+            or any(u in _urls(row) for u in (news, artist, specs[0][3], specs[1][3])))
+
+    old = [r for r in events if same_show(r)]
+    if not old and not include_missing:
+        return events, 0
+    prior = [o for r in old for o in (r.get("offers") or ([r] if r.get("applyStart") else []))
+             if isinstance(o, dict)]
+    offers = []
+    used = set()
+    for key, provider, label, url in specs:
+        ref = ident + "-" + key
+        matches = [i for i, o in enumerate(prior) if o.get("sourceRowId") == ref
+                   or any(u.split("?")[0].rstrip("/") == url.split("?")[0].rstrip("/") for u in _urls(o))]
+        used.update(matches)
+        status = next((prior[i]["applicationStatus"] for i in matches
+                       if prior[i].get("applicationStatus") in {"sold_out", "ended", "closed"}), None)
+        offer = {"sourceRowId": ref, "provider": provider, "ticketProvider": provider, "ticketType": label,
+                 "url": url, "urls": [url, ticket_info, news], "applyStart": begin, "applyEnd": end,
+                 "sourceType": provider, "primarySource": provider, "sourceChannel": "known-official-correction",
+                 "sourcePublishedAt": "2026-12-15", "applicationStartVerified": True,
+                 "applicationWindowVerified": True, "applicationWindowSource": url,
+                 "deadlineVerified": True, "deadlineSource": url}
+        if status:
+            offer["applicationStatus"] = status
+        for i in matches:
+            for field in ("resultDate", "resultDateSource", "paymentEnd"):
+                if prior[i].get(field) and not offer.get(field):
+                    offer[field] = prior[i][field]
+        offers.append(offer)
+    for i, offer in enumerate(prior):
+        if i not in used and offer not in offers:
+            offers.append(offer)
+    row = {
+        "id": ident, "group": "SWEET STEADY", "title": title, "eventTitle": title,
+        "eventDate": day, "eventDates": [day], "eventCount": 1, "venue": venue,
+        # These are festival opening/start times, not an artist set time.
+        "openTime": "11:00", "startTime": "12:30",
+        "schedule": [{"date": day, "venue": venue, "openTime": "11:00", "startTime": "12:30"}],
+        "eventScope": "external", "eventScopeSourceUrl": news,
+        "sourceType": "official-schedule", "primarySource": "official", "sourceChannel": "known-official-correction",
+        "sourcePublishedAt": "2026-12-15", "ticketType": "現在受付なし",
+        "url": news, "urls": [news, lineup, ticket_info, artist],
+        "entityType": "performance", "performanceEntityVersion": 1, "applicationDisplayMode": "offers",
+        "offers": offers,
+    }
+    if old == [row]:
+        return events, 0
+    return [r for r in events if r not in old] + [row], 1
 
 
 def _upsert_irc_2027_spring(events: list[dict], *, include_missing: bool) -> tuple[list[dict], int]:

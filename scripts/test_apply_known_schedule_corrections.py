@@ -1029,6 +1029,35 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(1, len(age["offers"]))
         self.assertIn(irc_url, irc["urls"])
 
+    def test_central27_only_sweet_day_one_and_keeps_distinct_passes(self):
+        from apply_known_schedule_corrections import _upsert_central27_sweet_day_one as fix
+
+        self.assertEqual(fix([], include_missing=False), ([], 0))
+        rows, count = fix([], include_missing=True)
+        self.assertEqual(count, 1)
+        row, = rows
+        self.assertEqual(row["eventDates"], ["2027-04-03"])
+        self.assertEqual(row["eventScope"], "external")
+        self.assertIn("出演ステージ未発表", row["venue"])
+        self.assertEqual(row["group"], "SWEET STEADY")
+        self.assertEqual(len(row["offers"]), 3)
+        self.assertEqual({o["applyEnd"] for o in row["offers"]}, {"2027-01-11T23:59"})
+        self.assertEqual({o["applyStart"] for o in row["offers"]}, {"2026-12-15T10:00"})
+        self.assertTrue(row["offers"][0]["url"].split("?")[0].endswith("P021001"))
+        self.assertTrue(row["offers"][1]["url"].split("?")[0].endswith("P021003"))
+        self.assertIn("c27n1208", row["offers"][2]["url"])
+        self.assertEqual(fix(rows, include_missing=True), (rows, 0))
+        unrelated = dict(row, id="other-show", group="CANDY TUNE", offers=[])
+        day_two = dict(row, id="day-two", eventDate="2027-04-04", eventDates=["2027-04-04"])
+        later = dict(row["offers"][0], sourceRowId="later", url="https://eplus.jp/other-round", urls=[])
+        row["offers"][0]["applicationStatus"] = "sold_out"
+        row["offers"].append(later)
+        result, _ = fix([row, unrelated, day_two], include_missing=True)
+        self.assertIn(unrelated, result)
+        self.assertIn(day_two, result)
+        self.assertIn(later, result[-1]["offers"])
+        self.assertEqual(result[-1]["offers"][0]["applicationStatus"], "sold_out")
+
     def test_okinawa_piafest_maps_day_one_only_and_keeps_another_round(self):
         from apply_known_schedule_corrections import _upsert_piafes_okinawa_day_one as fix
         shadow = dict(group="FRUITS ZIPPER", eventDate="2027-04-17",
