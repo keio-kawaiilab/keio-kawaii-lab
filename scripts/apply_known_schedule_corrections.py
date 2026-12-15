@@ -605,6 +605,28 @@ def _kawacolle_shizuoka_offers() -> list[dict]:
             "sourceChannel": "known-official-correction",
             **({"sourcePublishedAt": "2026-11-17"} if source_group != "KAWAII LAB. upgrade" else {}),
         })
+    # The organizer has announced a separate FC-only round. Its public
+    # ticket section is the source; there is not yet a direct application URL.
+    second_upgrade = KAWACOLLE_SHIZUOKA_ORGANIZER + "#sec_ticket"
+    offers.append({
+        "sourceRowId": "known-kawacolle-shizuoka-20270110-upgrade-round-2",
+        "sourceGroup": "KAWAII LAB.合同",
+        "provider": "official",
+        "ticketType": "アップグレード抽選 第2弾（KAWAII LAB. FC先行購入者・未取得者限定）",
+        "url": second_upgrade,
+        "urls": [second_upgrade],
+        "applyStart": "2026-12-18T18:00",
+        "applyEnd": "2026-12-20T23:59",
+        "resultDate": "2026-12-23T15:00",
+        "applicationWindowVerified": True,
+        "deadlineVerified": True,
+        "applicationWindowSource": second_upgrade,
+        "deadlineSource": second_upgrade,
+        "resultDateSource": second_upgrade,
+        "sourceType": "official-organizer",
+        "primarySource": "official",
+        "sourceChannel": "known-official-correction",
+    })
     # The organizer links this exact ticket board sale; seller event 17186 /
     # round 21434 independently confirms Jan 10, venue, and both timestamps.
     offers.append({

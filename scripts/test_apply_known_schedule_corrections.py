@@ -1341,18 +1341,28 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual("12:00", event["openTime"])
         self.assertEqual("14:00", event["startTime"])
         self.assertEqual(7, len(event["participants"]))
-        self.assertEqual(10, len(event["offers"]))
+        self.assertEqual(11, len(event["offers"]))
         self.assertEqual("現在受付なし", event["ticketType"])
         self.assertEqual("none", event["applicationStatus"])
         self.assertEqual("2026-11-17T18:00", event["offers"][0]["applyStart"])
-        self.assertEqual("2026-12-06T23:59", event["offers"][-3]["applyEnd"])
-        upgrade = event["offers"][-2]
+        self.assertEqual("2026-12-06T23:59", event["offers"][-4]["applyEnd"])
+        upgrade = event["offers"][-3]
         self.assertIn("先行購入者限定", upgrade["ticketType"])
         self.assertEqual("2026-12-05T18:00", upgrade["applyStart"])
         self.assertEqual("2026-12-11T23:59", upgrade["applyEnd"])
         self.assertEqual("2026-12-16T18:00", upgrade["resultDate"])
         self.assertEqual("https://kawaiilab.asobisystem.com/news/detail/98314", upgrade["url"])
         self.assertEqual("https://tgc.girlswalker.com/kawacolle/", upgrade["applicationWindowSource"])
+        second = event["offers"][-2]
+        self.assertNotEqual(second["sourceRowId"], upgrade["sourceRowId"])
+        self.assertIn("第2弾", second["ticketType"])
+        self.assertIn("未取得者限定", second["ticketType"])
+        self.assertEqual(("2026-12-18T18:00", "2026-12-20T23:59", "2026-12-23T15:00"),
+                         (second["applyStart"], second["applyEnd"], second["resultDate"]))
+        self.assertEqual("https://tgc.girlswalker.com/kawacolle/#sec_ticket", second["url"])
+        public, = [e for e in build_public_events(corrected)[0] if e.get("eventDate") == "2027-01-10"]
+        self.assertEqual(1, sum(o["url"] == second["url"] and o["applyEnd"] == second["applyEnd"]
+                                for o in public["offers"]))
         general = event["offers"][-1]
         self.assertEqual("2026-12-09T18:00", general["applyStart"])
         self.assertEqual("2027-01-09T23:59", general["applyEnd"])
