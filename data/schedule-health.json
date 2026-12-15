@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-15T21:34:26.406630+09:00",
-  "candidateUpdatedAt": "2026-12-15T21:34:26+09:00",
-  "previousEventCount": 248,
-  "candidateEventCount": 251,
-  "protectedPreviousCount": 209,
+  "generatedAt": "2026-12-15T22:29:55.747546+09:00",
+  "candidateUpdatedAt": "2026-12-15T22:29:55+09:00",
+  "previousEventCount": 252,
+  "candidateEventCount": 252,
+  "protectedPreviousCount": 213,
   "errorCount": 0,
   "warningCount": 25,
   "errors": [],
@@ -35,7 +35,7 @@
     "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / 一般発売",
     "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "6840620d145013df94f2f89e49570c023603056b2969a46e1b349e15262415e4",
+  "candidateSha256": "56f6ba2bc33a22a569d0701bb8ffa8d5d237d143ca8829e191d143e1afa672aa",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -120,6 +120,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/98308",
     "url:https://sweetsteady.asobisystem.com/news/detail/98310",
     "url:https://sweetsteady.asobisystem.com/news/detail/99145",
+    "url:https://t.pia.jp/",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://t.pia.jp/pia/event/event.do?eventCd=2637488",
@@ -326,7 +327,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 64,
+  "quarantineCount": 65,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -396,6 +397,11 @@
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
       "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "deadline moved earlier for id:a51b898777084469: 2026-12-16T23:59 -> 2026-12-11T12:00 (manual review required)",
+      "action": "restored previous rows for id:a51b898777084469",
       "restoredPreviousRows": 1
     },
     {
