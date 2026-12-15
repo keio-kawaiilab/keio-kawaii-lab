@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-15T16:06:17.429161+09:00",
-  "candidateUpdatedAt": "2026-12-15T16:06:17+09:00",
+  "generatedAt": "2026-12-15T16:21:56.479838+09:00",
+  "candidateUpdatedAt": "2026-12-15T16:21:56+09:00",
   "previousEventCount": 245,
   "candidateEventCount": 244,
   "protectedPreviousCount": 206,
@@ -35,7 +35,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "34ac5a012d52c7f5cdf788e3d06c6637d06ce378cf160a311ae8043f030abf89",
+  "candidateSha256": "8a1886d033e0e9b672cceaad60a759cb90b4e7b36bbb7722a304d5f9970320c3",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -329,7 +329,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 13,
+  "quarantineCount": 12,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
@@ -372,11 +372,6 @@
       "restoredPreviousRows": 1
     },
     {
-      "error": "deadline moved earlier for id:a51b898777084469: 2026-12-16T23:59 -> 2026-12-11T12:00 (manual review required)",
-      "action": "restored previous rows for id:a51b898777084469",
-      "restoredPreviousRows": 1
-    },
-    {
       "error": "protected future/active item disappeared: SWEET STEADY / 2026.10.16 2027年3月4日(木)「SWEET STEADY 3rd ANNIVERSARY LIVE」@日本武道館 開催決定！FC先行スタート！ / FC先行",
       "action": "restored disappeared previous row",
       "restoredPreviousRows": 1
@@ -414,12 +409,12 @@
         "date": "2026-12-17",
         "url": "https://fruitszipper.asobisystem.com/live_information/detail/46190",
         "candidateIds": [
+          "a51b898777084469",
           "noel-annual",
           "noel-central",
           "noel-group",
           "noel-pia",
-          "noel-upgrade",
-          "a51b898777084469"
+          "noel-upgrade"
         ]
       }
     ],
