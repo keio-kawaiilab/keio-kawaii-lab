@@ -475,6 +475,78 @@ def _reconcile_record_awards_audience(events: list[dict]) -> tuple[list[dict], i
     return [row for row in events if row not in matches] + [result], 1
 
 
+def _reconcile_candy_external_admission(events: list[dict]) -> tuple[list[dict], int]:
+    """Attach admission from the actual host, not the artist's appearance notice."""
+    group = "CANDY TUNE"
+    specs = (
+        (
+            "known-candy-nhk-takasaki-20270124", "2027-01-24", "NHKのど自慢（群馬県高崎市）",
+            "群馬県 群馬音楽センター", "11:00", "11:50",
+            "https://www.event.nhk.or.jp/e-portal/detail.html?id=4756",
+            "https://www.event.nhk.or.jp/e-portal/detail.html?id=4759",
+            "https://www.city.takasaki.gunma.jp/page/98221.html",
+            "https://x.com/CANDY_TUNE_/status/2132694639740162244",
+            "NHK 番組観覧（無料・抽選）", None, "2026-12-15T23:59",
+        ),
+        (
+            "known-candy-bleague-day2-20270116", "2027-01-16",
+            "りそなグループ B.LEAGUE ALL-STAR GAME WEEKEND 2027 IN AICHI-NAGOYA DAY2",
+            "愛知県 IGアリーナ", "12:30", "14:00",
+            "https://www.bleague.jp/news_detail/id=660278",
+            "https://ticket.bleague.jp/events/special-events/E8tmWIF81VV0CB7lsatD",
+            "https://www.bleague.jp/all-stargame2027/ticket/",
+            "https://candytune.asobisystem.com/live_information/detail/48756",
+            "B.LEAGUEチケット 一般販売（DAY2）", "2026-12-02T19:15", None,
+        ),
+    )
+    out = list(events)
+    changed = 0
+    for ident, day, title, venue, doors, starts, host, apply, terms, artist, label, begin, end in specs:
+        identity_sources = {host, terms, artist, apply}
+        old = [r for r in out if _day(r) == day and r.get("group") == group
+               and not any(date != day for date in (r.get("eventDates") or []))
+               and (r.get("id") == ident or bool(identity_sources.intersection(_urls(r))))]
+        ref = ident + "-admission"
+        offer = {
+            "sourceRowId": ref, "sourceGroup": group, "ticketType": label,
+            "provider": "official", "url": apply, "urls": [apply, terms],
+            "sourceType": "official-ticket", "primarySource": "official",
+            "sourceChannel": "known-official-correction",
+            "applicationWindowVerified": True, "applicationWindowSource": terms,
+        }
+        if begin:
+            offer.update(applyStart=begin, applicationStartVerified=True, windowCompleteness="start-only")
+        if end:
+            offer.update(applyEnd=end, deadlineVerified=True, deadlineSource=terms, windowCompleteness="end-only")
+        offers = [offer]
+        for r in old:
+            for entry in (r.get("offers") or ([r] if r.get("applyStart") or r.get("applyEnd") else [])):
+                if not isinstance(entry, dict) or not entry.get("url"):
+                    continue
+                if entry.get("sourceRowId") == ref or entry.get("url") == apply:
+                    for field in ("applicationStatus", "resultDate", "resultDateSource", "paymentEnd"):
+                        if entry.get(field) and (field != "applicationStatus" or
+                                                entry[field] in {"sold_out", "ended", "closed"}):
+                            offer.setdefault(field, entry[field])
+                elif entry not in offers:
+                    offers.append(deepcopy(entry))
+        row = {
+            "id": ident, "group": group, "title": title, "eventTitle": title,
+            "eventDate": day, "eventDates": [day], "eventCount": 1, "venue": venue,
+            "openTime": doors, "startTime": starts,
+            "schedule": [{"date": day, "venue": venue, "openTime": doors, "startTime": starts}],
+            "eventScope": "external", "eventScopeSourceUrl": host, "sourceType": "official-schedule",
+            "primarySource": "official", "sourceChannel": "known-official-correction",
+            "url": host, "urls": [host, artist, terms, apply], "performanceFactSources": [host, terms],
+            "entityType": "performance", "performanceEntityVersion": 1,
+            "ticketType": "現在受付なし", "applicationDisplayMode": "offers", "offers": offers,
+        }
+        if old != [row]:
+            out = [r for r in out if r not in old] + [row]
+            changed += 1
+    return (out, changed) if changed else (events, 0)
+
+
 def _is_kawacolle_shizuoka(event: dict) -> bool:
     """Identify only the verified 2027-01-10 joint Shizuoka performance."""
     if _day(event) != KAWACOLLE_SHIZUOKA_DAY:
@@ -6701,6 +6773,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     events, report["december9PiaAdmissionsUpserted"] = _upsert_december9_pia_admissions(events)
     report["sakuraiSecondSoloFactsEnriched"] = _enrich_sakurai_solo_time_and_notice(events)
     events, report["recordAwardsAudienceReconciled"] = _reconcile_record_awards_audience(events)
+    events, report["candyExternalAdmissionReconciled"] = _reconcile_candy_external_admission(events)
     report["shiraishiBirthdayPpvAdded"] += _attach_shiraishi_birthday_ppv(events, allow_missing_anchor=True)
     report["sanoBirthdayPpvAdded"] = _attach_sano_birthday_ppv(events)
     report["murakawaBirthdayPpvAdded"] = _attach_murakawa_birthday_ppv(events)

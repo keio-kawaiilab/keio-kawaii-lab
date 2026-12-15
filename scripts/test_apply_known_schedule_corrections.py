@@ -1029,6 +1029,26 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(1, len(age["offers"]))
         self.assertIn(irc_url, irc["urls"])
 
+    def test_candy_host_admission_preserves_days_and_nonoverlapping_windows(self):
+        from apply_known_schedule_corrections import _reconcile_candy_external_admission as fix
+        candy = "https://candytune.asobisystem.com/live_information/detail/48756"
+        old = {"id": "artist-day2", "group": "CANDY TUNE", "eventDate": "2027-01-16", "url": candy}
+        other = dict(old, id="different-day", eventDate="2027-01-17")
+        rows, changed = fix([old, other])
+        self.assertEqual(changed, 2)
+        self.assertEqual(len(rows), 3)
+        self.assertIn(other, rows)
+        nhk = next(r for r in rows if r["eventDate"] == "2027-01-24")
+        ball = next(r for r in rows if r["eventDate"] == "2027-01-16")
+        self.assertEqual((nhk["openTime"], nhk["startTime"]), ("11:00", "11:50"))
+        self.assertEqual((ball["openTime"], ball["startTime"]), ("12:30", "14:00"))
+        self.assertEqual(nhk["offers"][0]["applyEnd"], "2026-12-15T23:59")
+        self.assertNotIn("applyStart", nhk["offers"][0])
+        self.assertTrue(nhk["offers"][0]["url"].endswith("id=4759"))
+        self.assertEqual(ball["offers"][0]["applyStart"], "2026-12-02T19:15")
+        self.assertNotIn("applyEnd", ball["offers"][0])
+        self.assertEqual(fix(rows), (rows, 0))
+
     def test_central27_only_sweet_day_one_and_keeps_distinct_passes(self):
         from apply_known_schedule_corrections import _upsert_central27_sweet_day_one as fix
 
