@@ -6767,6 +6767,58 @@ def _attach_shiraishi_online_benefit_viewing(events: list[dict], now: datetime |
     return changed
 
 
+def _attach_dec15_online_benefit_viewing(events: list[dict], now: datetime | None = None) -> int:
+    """Two verified public streams, independent of their SUKISUKI sales."""
+    day, since, until = "2026-12-15", "2026-12-15T15:00", "2026-12-22T15:00"
+    jst = ZoneInfo("Asia/Tokyo")
+    clock = now.astimezone(jst) if now is not None else None
+    cutoff = datetime.fromisoformat(until).replace(tzinfo=jst)
+    specs = (
+        ("special-2a22a8b4080de09e", "SWEET STEADY", "SWEET STEADY クリスマス オンライン特典会",
+         "クリスマス", (5944, 5945, 5946), "kq76OEUHOvw",
+         "https://x.com/SWEET_STEADY/status/2132656895852970304"),
+        ("special-3fda0894703d7b63", "CUTIE STREET", "古澤里紗 生誕 オンライン特典会",
+         "古澤里紗", (5987, 5988), "J8CzHtImBoE",
+         "https://x.com/sukisuki_info/status/2130195673098191167"),
+    )
+    changed = 0
+    for ident, group, title, marker, goods, vid, announcement in specs:
+        sources = [f"https://sukisuki-shop.com/goods/650000000{n}" for n in goods]
+        viewing = f"https://www.youtube.com/watch?v={vid}"
+        # Both products explicitly say the official stream is watchable for
+        # one week after its 15:00 start, not one week after the sale opens.
+        archive = dict(url=viewing, since=since, until=until, source=sources[-1], announcement=announcement)
+        possible = [r for r in events if r.get("group") == group and _day(r) == day and (
+            r.get("id") == ident or (
+                r.get("entityType") == "special-event" and r.get("eventCategory") == "online-benefit"
+                and r.get("startTime") == "15:00" and marker in str(r.get("title") or "")
+            )
+        )]
+        for row in possible:
+            if not set(sources).intersection(_urls(row)):
+                continue
+            if row.get("publicViewingArchive") != archive and (clock is None or clock <= cutoff):
+                row["publicViewingArchive"] = archive
+                changed += 1
+        # Once an ended sale ages out of the collector, preserve viewing
+        # until the seller's cutoff using a schedule-only row. Do not restore
+        # sale offers or compete with any possibly matching current event.
+        if not possible and clock is not None and day < clock.date().isoformat() and clock <= cutoff:
+            venue = f"オンライン（{group} YouTube）"
+            events.append(dict(
+                id=ident, group=group, title=title, eventDate=day, eventDates=[day], eventCount=1,
+                eventEndDate=day, startTime="15:00", venue=venue, venues=[venue],
+                schedule=[dict(date=day, venue=venue, startTime="15:00")],
+                entityType="special-event", specialEventEntityVersion=1, eventCategory="online-benefit",
+                eventScope="kawaii-lab", sourceType="sukisuki", primarySource="sukisuki",
+                sourceCandidates=["sukisuki"], ticketType="現在受付なし", applicationStatus="none",
+                applicationDisplayMode="schedule-only", url=sources[0], urls=sources,
+                offers=[], publicViewingArchive=archive,
+            ))
+            changed += 1
+    return changed
+
+
 def apply_payload(payload: dict) -> tuple[dict, dict]:
     out = deepcopy(payload)
     events, report = apply_known_corrections(
@@ -6784,6 +6836,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     report["candyCircusFinalPpvAdded"] = _attach_candy_circus_final_ppv(events)
     report["moreStarAnniversaryPpvAdded"] = _attach_more_star_anniversary_ppv(events)
     report["shiraishiOnlineBenefitViewingAttached"] = _attach_shiraishi_online_benefit_viewing(events)
+    report["dec15OnlineBenefitViewingAttached"] = _attach_dec15_online_benefit_viewing(events)
     out["events"] = events
     return out, report
 

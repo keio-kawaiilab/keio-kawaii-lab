@@ -11,7 +11,8 @@ import dedupe_official_x_series as official_x_dedupe
 import dedupe_verified_free_live as verified_free_live
 import sanitize_live_events as sanitizer
 from apply_known_schedule_corrections import (
-    _attach_shiraishi_online_benefit_viewing, _enrich_sakurai_solo_time_and_notice, apply_known_corrections,
+    _attach_dec15_online_benefit_viewing, _attach_shiraishi_online_benefit_viewing,
+    _enrich_sakurai_solo_time_and_notice, apply_known_corrections,
 )
 from expand_special_event_entities import expand_payload
 from enforce_physical_event_invariant import enforce_payload
@@ -804,6 +805,9 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
     # Restore the independently verified viewer URL on the event only.
     known_correction_report["shiraishiOnlineBenefitViewingAttached"] = (
         _attach_shiraishi_online_benefit_viewing(out["events"], now)
+    )
+    known_correction_report["dec15OnlineBenefitViewingAttached"] = (
+        _attach_dec15_online_benefit_viewing(out["events"], now)
     )
 
     # All publishers cross this boundary, including article-only refreshes.

@@ -2427,6 +2427,33 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual("https://www.youtube.com/watch?v=kSJ8T57HBVE", late["url"])
         self.assertIn("佐野愛花／板倉可奈／増田彩乃", late["title"])
 
+    def test_dec15_online_benefit_viewing_has_no_sale_and_survives_collector_drop(self):
+        from datetime import datetime
+        from copy import deepcopy
+        from apply_known_schedule_corrections import _attach_dec15_online_benefit_viewing as attach
+
+        day = "2026-12-15"
+        sweet, risa = ("https://sukisuki-shop.com/goods/650000000" + n for n in ("5946", "5988"))
+        facts = dict(eventDate=day, startTime="15:00", entityType="special-event", eventCategory="online-benefit")
+        one = dict(facts, group="SWEET STEADY", title="クリスマス オンライン特典会",
+                   url=sweet, offers=[dict(url=sweet, applyEnd=day+"T15:00")])
+        two = dict(facts, group="CUTIE STREET", title="古澤里紗 生誕 オンライン特典会",
+                   url=risa, offers=[dict(url=risa, applyEnd=day+"T15:00")])
+        other = dict(deepcopy(two), eventDate="2026-12-16")
+        original_offers = [deepcopy(event["offers"]) for event in (one, two)]
+        self.assertEqual(2, attach([one, two, other]))
+        self.assertEqual(original_offers, [event["offers"] for event in (one, two)])
+        self.assertNotIn("publicViewingArchive", other)
+        self.assertTrue(one["publicViewingArchive"]["url"].endswith("kq76OEUHOvw"))
+        self.assertTrue(two["publicViewingArchive"]["url"].endswith("J8CzHtImBoE"))
+        self.assertEqual("2026-12-22T15:00", one["publicViewingArchive"]["until"])
+        self.assertEqual(0, attach([one, two]))
+        recovered = []
+        self.assertEqual(2, attach(recovered, datetime.fromisoformat("2026-12-16T10:00+09:00")))
+        self.assertTrue(all(r["applicationDisplayMode"] == "schedule-only" and r["offers"] == []
+                            for r in recovered))
+        self.assertEqual(0, attach([], datetime.fromisoformat("2026-12-22T15:01+09:00")))
+
     def test_shiraishi_benefit_viewing_is_not_a_ticket_offer(self):
         from copy import deepcopy
         from apply_known_schedule_corrections import _attach_shiraishi_online_benefit_viewing as attach
