@@ -4070,6 +4070,55 @@ def _attach_sano_birthday_ppv(events: list[dict], *, as_of: str | None = None) -
     )
 
 
+FUKUYAMA_BIRTHDAY_SCHEDULE = "https://candytune.asobisystem.com/live_information/detail/45890"
+FUKUYAMA_BIRTHDAY_PPV = "https://www.mellow-fan.com/ppv/fukuyamarino2026"
+FUKUYAMA_BIRTHDAY_LINEUP = "https://x.com/CANDY_TUNE_/status/2132773912391963103"
+
+
+def _attach_fukuyama_birthday_ppv(events: list[dict], *, as_of: str | None = None) -> int:
+    # The seller's public product data specifies JST hours for both plans.
+    # Keep the replay available after the venue row falls out of collection.
+    checked_at = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
+    if checked_at[:16] > "2027-01-03T20:00":
+        return 0
+    return _attach_verified_ppv(
+        events, ident="candy-fukuyama-birthday-20261216-ppv", group="CANDY TUNE", day="2026-12-16",
+        title="CANDY TUNE 福山梨乃 生誕祭 2026", title_marker="福山梨乃",
+        venue="東京都 SGCホール有明", opened="17:30", starts="19:00",
+        artist_schedule=FUKUYAMA_BIRTHDAY_SCHEDULE,
+        announcement="https://x.com/KAWAIILAB_OR/status/2132747500138459255",
+        seller=FUKUYAMA_BIRTHDAY_PPV,
+        buy_start="2026-12-15T17:00", buy_end="2027-01-03T20:00", view_end="2027-01-03T23:59",
+        allow_missing_anchor=True,
+    )
+
+
+def _attach_fukuyama_birthday_lineup_notice(events: list[dict]) -> int:
+    day = "2026-12-16"
+    title = "CANDY TUNE 福山梨乃 生誕祭 2026"
+    if not any(row.get("group") == "CANDY TUNE" and _day(row) == day
+               and "福山梨乃" in str(row.get("eventTitle") or row.get("title") or "")
+               and (FUKUYAMA_BIRTHDAY_SCHEDULE in _urls(row)
+                    or row.get("officialScheduleUrl") == FUKUYAMA_BIRTHDAY_SCHEDULE)
+               for row in events):
+        return 0
+    ident = "candy-fukuyama-birthday-20261216-lineup"
+    notice = dict(
+        id=ident, group="CANDY TUNE", eventDate=day, title=title, eventTitle=title,
+        venue="東京都 SGCホール有明", openTime="17:30", startTime="19:00",
+        eventScope="kawaii-lab", ticketProvider="official", ticketType="出演変更のお知らせ",
+        url=FUKUYAMA_BIRTHDAY_LINEUP, urls=[FUKUYAMA_BIRTHDAY_LINEUP],
+        sourceType="official", primarySource="official", applicationDisplayMode="notice-only",
+        applicationStatus="observed", ticketNotice="村川緋杏は12/16の福山梨乃 生誕祭 2026への出演を見合わせます。",
+    )
+    found = [row for row in events if row.get("id") == ident]
+    if found == [notice]:
+        return 0
+    events[:] = [row for row in events if row.get("id") != ident]
+    events.append(notice)
+    return 1
+
+
 def _attach_murakawa_birthday_ppv(events: list[dict], *, as_of: str | None = None) -> int:
     # The venue show falls out of the upcoming collector before the archive sale ends.
     # The exact official occurrence and independent seller page are both verified.
@@ -6833,6 +6882,8 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     report["shiraishiBirthdayPpvAdded"] += _attach_shiraishi_birthday_ppv(events, allow_missing_anchor=True)
     report["sanoBirthdayPpvAdded"] = _attach_sano_birthday_ppv(events)
     report["murakawaBirthdayPpvAdded"] = _attach_murakawa_birthday_ppv(events)
+    report["fukuyamaBirthdayPpvAdded"] = _attach_fukuyama_birthday_ppv(events)
+    report["fukuyamaBirthdayLineupNoticed"] = _attach_fukuyama_birthday_lineup_notice(events)
     report["candyCircusFinalPpvAdded"] = _attach_candy_circus_final_ppv(events)
     report["moreStarAnniversaryPpvAdded"] = _attach_more_star_anniversary_ppv(events)
     report["shiraishiOnlineBenefitViewingAttached"] = _attach_shiraishi_online_benefit_viewing(events)

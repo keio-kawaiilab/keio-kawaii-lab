@@ -620,6 +620,38 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([], current_offer_rows(event, parse_moment("2026-12-13T20:01")))
         self.assertEqual(0, enrich([], as_of="2026-12-13T20:01"))
 
+    def test_fukuyama_ppv_and_lineup_preserve_the_venue_sale_and_distinct_cutoffs(self):
+        from apply_known_schedule_corrections import (
+            FUKUYAMA_BIRTHDAY_LINEUP, FUKUYAMA_BIRTHDAY_PPV, FUKUYAMA_BIRTHDAY_SCHEDULE,
+            _attach_fukuyama_birthday_lineup_notice as lineup, _attach_fukuyama_birthday_ppv as ppv,
+        )
+        from build_schedule_snapshot import current_offer_rows, parse_moment
+
+        venue = dict(id="fukuyama-pia", group="CANDY TUNE", title="CANDY TUNE 福山梨乃 生誕祭 2026",
+                     eventScope="kawaii-lab", eventDate="2026-12-16", startTime="19:00",
+                     venue="東京都 SGCホール有明", sourceType="pia", ticketType="一般発売",
+                     url="https://t.pia.jp/pia/ticketInformation.do?eventCd=2637488&rlsCd=002",
+                     urls=[FUKUYAMA_BIRTHDAY_SCHEDULE], applyEnd="2026-12-15T23:59")
+        self.assertEqual(0, lineup([dict(venue, eventDate="2026-12-20")]))
+        rows = [venue]
+        for expected in (1, 0):
+            self.assertEqual(expected, ppv(rows, as_of="2026-12-15T18:00"))
+            self.assertEqual(expected, lineup(rows))
+        event, = build_public_events(rows)[0]
+        offers = {o["url"]: o for o in event["offers"]}
+        self.assertEqual("2026-12-15T23:59", offers[venue["url"]]["applyEnd"])
+        video = offers[FUKUYAMA_BIRTHDAY_PPV]
+        self.assertEqual(("2026-12-15T17:00", "2027-01-03T20:00", "2027-01-03T23:59"),
+                         (video["applyStart"], video["applyEnd"], video["archiveViewEnd"]))
+        self.assertEqual("notice-only", offers[FUKUYAMA_BIRTHDAY_LINEUP]["applicationDisplayMode"])
+        self.assertIn("村川緋杏", offers[FUKUYAMA_BIRTHDAY_LINEUP]["ticketNotice"])
+        self.assertEqual([FUKUYAMA_BIRTHDAY_PPV], [
+            item["url"] for item, _ in current_offer_rows(event, parse_moment("2027-01-03T19:59"))
+        ])
+        self.assertEqual([], current_offer_rows(event, parse_moment("2027-01-03T20:01")))
+        self.assertEqual(1, ppv([], as_of="2027-01-03T19:59"))
+        self.assertEqual(0, ppv([], as_of="2027-01-03T20:01"))
+
     def test_countdown_japan_keeps_stage_times_distinct_from_festival_and_resale(self):
         from apply_known_schedule_corrections import _attach_countdown_japan_2627_resale as enrich
         from build_schedule_snapshot import build_card
