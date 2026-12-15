@@ -165,15 +165,31 @@ class SukisukiParserTests(unittest.TestCase):
         cutie_christmas = "https://sukisuki-shop.com/goods/6500000005951"
         furusawa_birthday = "https://sukisuki-shop.com/goods/6500000005987"
         arai_second = "https://sukisuki-shop.com/goods/6500000006011"
+        sano_birthday = "https://sukisuki-shop.com/goods/6500000006322"
         listed = "https://sukisuki-shop.com/goods/6500000005934"
-        self.assertEqual([announced, christmas, fruits_christmas, cutie_christmas, furusawa_birthday, arai_second, listed],
+        self.assertEqual([announced, christmas, fruits_christmas, cutie_christmas, furusawa_birthday, arai_second, sano_birthday, listed],
                          s.announced_goods_urls([listed], date(2026, 12, 5)))
-        self.assertEqual([announced, christmas, fruits_christmas, cutie_christmas, furusawa_birthday, arai_second, listed],
+        self.assertEqual([announced, christmas, fruits_christmas, cutie_christmas, furusawa_birthday, arai_second, sano_birthday, listed],
                          s.announced_goods_urls([christmas, announced, listed], date(2026, 12, 10)))
-        self.assertEqual([christmas, fruits_christmas, cutie_christmas, furusawa_birthday, arai_second, listed],
+        self.assertEqual([christmas, fruits_christmas, cutie_christmas, furusawa_birthday, arai_second, sano_birthday, listed],
                          s.announced_goods_urls([listed], date(2026, 12, 15)))
-        self.assertEqual([fruits_christmas, arai_second, listed], s.announced_goods_urls([listed], date(2026, 12, 18)))
-        self.assertEqual([listed], s.announced_goods_urls([listed], date(2026, 12, 19)))
+        self.assertEqual([fruits_christmas, arai_second, sano_birthday, listed], s.announced_goods_urls([listed], date(2026, 12, 18)))
+        self.assertEqual([sano_birthday, listed], s.announced_goods_urls([listed], date(2026, 12, 19)))
+        self.assertEqual([listed], s.announced_goods_urls([listed], date(2026, 12, 23)))
+
+    def test_unindexed_sano_birthday_uses_exact_product_and_labeled_times(self):
+        url = "https://sukisuki-shop.com/goods/6500000006322"
+        today = date(2026, 12, 15)
+        self.assertEqual(1, s.announced_goods_urls([url], today).count(url))
+        self.assertNotIn(url, s.announced_goods_urls([], date(2026, 12, 23)))
+        html = """<h1>【抽選販売】2026年12月22日 佐野愛花 生誕 オンライン特典会</h1>
+        <p>CUTIE STREET</p><p>抽選申込期間 2026年12月15日 16:00〜2026年12月16日 23:59</p>
+        <p>当落発表日 2026年12月17日 中</p><p>入金期限 当落発表〜2026年12月19日 23:59</p>
+        <p>配信予定日 2026年12月22日 15:30</p>"""
+        row = s.parse_goods(FakeSession({url: html}), url, today)
+        self.assertEqual((row["group"], row["eventDate"], row["startTime"]), ("CUTIE STREET", "2026-12-22", "15:30"))
+        self.assertEqual([row[k] for k in ("applyStart", "applyEnd", "resultDate", "paymentEnd")],
+                         ["2026-12-15T16:00", "2026-12-16T23:59", "2026-12-17", "2026-12-19T23:59"])
 
     def test_unindexed_arai_second_round_keeps_separate_result_and_payment(self):
         url = "https://sukisuki-shop.com/goods/6500000006011"
