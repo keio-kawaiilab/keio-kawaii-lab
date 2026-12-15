@@ -19,6 +19,7 @@ from bs4 import BeautifulSoup
 
 import update_live_events as parser
 import update_live_events_v2 as retention
+from apply_known_schedule_corrections import MERRY_KAWAII_RETAIL_ARTICLES
 
 WORKERS = 24
 TRANSIENT_ARTICLE_HTTP = {502, 503, 504}
@@ -1124,6 +1125,8 @@ def read_candidate(candidate, existing, headers):
     # directly (e.g. MORE STAR Christmas 85449 and Shizuoka 96508).
     if candidate.url in {FRUITS_ROLLING_TICKET_SUMMARY, MORE_STAR_ROLLING_TICKET_SUMMARY}:
         return [], None, "index-only"
+    if candidate.url in MERRY_KAWAII_RETAIL_ARTICLES:
+        return [], None, "irrelevant"
     non_sale_title_hints = (
         *parser.IGNORE_TITLE_HINTS,
         "払い戻し", "連動企画", "デジタル整理券", "AUDITION", "ご注意とお願い",

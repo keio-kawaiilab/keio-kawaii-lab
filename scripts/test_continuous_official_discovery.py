@@ -11,6 +11,39 @@ from resolve_source_priority import resolve
 
 
 class ContinuousDiscoveryTests(unittest.TestCase):
+    def test_merry_kawaii_shop_notice_cannot_become_fukuyama_admission(self):
+        from apply_known_schedule_corrections import apply_payload
+        url = "https://candytune.asobisystem.com/news/detail/99683"
+        title = "【12/16(水)〜】『Merry KAWAII X'mas』KAWAII GOODS STORE 先行販売＆当日販売整理券のご案内"
+        candidate = discovery.parser.Candidate("CANDY TUNE", title, url)
+        response = unittest.mock.Mock()
+        response.text = (
+            f'<div class="section--detail"><h1>{title}</h1>'
+            '<p>2026.12.15</p><p>会場：MIYASHITA PARK</p>'
+            '<p>受付期間：12月18日〜12月21日</p></div>'
+        )
+        show = {
+            "id": "birth", "group": "CANDY TUNE", "title": "CANDY TUNE 福山梨乃 生誕祭 2026",
+            "eventDate": "2026-12-16", "startTime": "19:00", "venue": "SGCホール有明",
+            "url": "https://candytune.asobisystem.com/live_information/detail/45890",
+        }
+        wrong = {**show, "id": "false-retail", "title": title, "url": url,
+                 "applyStart": "2026-12-18", "applyEnd": "2026-12-21", "ticketType": "チケット受付"}
+        with patch.object(discovery.requests.Session, "get", return_value=response):
+            self.assertEqual(([], None, "irrelevant"), discovery.read_candidate(
+                candidate, {"events": [show]}, {},
+            ))
+        corrected, report = apply_payload({"events": [show, wrong], "pendingReview": [wrong]})
+        self.assertEqual(1, report["misclassifiedMerryKawaiiRetailRowsRemoved"])
+        self.assertEqual([], corrected["pendingReview"])
+        rows, _ = build_public_events(corrected["events"])
+        birthday = [r for r in rows if "福山梨乃 生誕祭" in r["title"] and r["eventDate"] == "2026-12-16"]
+        self.assertEqual(1, len(birthday))
+        urls = {o["url"] for o in birthday[0]["offers"]}
+        self.assertNotIn(url, urls)
+        self.assertIn("https://t.pia.jp/pia/ticketInformation.do?eventCd=2637488&rlsCd=002", urls)
+        self.assertIn("https://www.mellow-fan.com/ppv/fukuyamarino2026", urls)
+
     def test_central_release_itinerary_uses_exclusive_per_date_lineups_without_sales(self):
         candidate = discovery.parser.Candidate("KAWAII LAB. FC", "5EVER KAWAII", discovery.FIVEVER_RELEASE_ARTICLE)
         response = unittest.mock.Mock()

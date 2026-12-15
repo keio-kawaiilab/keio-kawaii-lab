@@ -13,6 +13,15 @@ from typing import Iterable
 
 DATA_PATH = Path("data/live-events.json")
 
+# These official articles sell or reserve merchandise at MIYASHITA PARK,
+# not admission to a show. Their leading date was mistaken for the nearby
+# Fukuyama birthday show, and its venue and time were inherited from that row.
+MERRY_KAWAII_RETAIL_ARTICLES = frozenset({
+    "https://candytune.asobisystem.com/news/detail/99683",
+    "https://fruitszipper.asobisystem.com/news/detail/99688",
+    "https://kawaiilab.asobisystem.com/news/detail/99661",
+})
+
 CUTIE_HAKATA_DAY = "2026-09-27"
 CUTIE_HAKATA_OFFICIAL = "https://cutiestreet.asobisystem.com/news/detail/89828"
 CUTIE_HAKATA_GOODS = "https://cutiestreet.asobisystem.com/news/detail/90299"
@@ -4614,6 +4623,7 @@ def apply_known_corrections(
         "moreStarSeventhFixed": 0,
         "moreStarDreamyOnlineTitleFixed": 0,
         "pollutedFruitsTicketSummaryRemoved": 0,
+        "misclassifiedMerryKawaiiRetailRowsRemoved": 0,
         "kawacolleShizuokaRowsCollapsed": 0,
         "candyKyushuLawsonSalesUpserted": 0,
         "moreStarSeventhFcOfferAdded": 0,
@@ -4647,6 +4657,11 @@ def apply_known_corrections(
     }
 
     for event in source:
+        # Check the offer's own source, not supporting links on real offers.
+        if any(event.get(field) in MERRY_KAWAII_RETAIL_ARTICLES
+               for field in ("url", "applicationWindowSource")):
+            report["misclassifiedMerryKawaiiRetailRowsRemoved"] += 1
+            continue
         if _is_invalid_disaster_relief_day2_target_row(event):
             report["disasterReliefConcertWrongDayRowsRemoved"] += 1
             continue
@@ -6945,6 +6960,11 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     report["shiraishiOnlineBenefitViewingAttached"] = _attach_shiraishi_online_benefit_viewing(events)
     report["dec15OnlineBenefitViewingAttached"] = _attach_dec15_online_benefit_viewing(events)
     out["events"] = events
+    if isinstance(out.get("pendingReview"), list):
+        out["pendingReview"] = [
+            item for item in out["pendingReview"]
+            if not isinstance(item, dict) or item.get("url") not in MERRY_KAWAII_RETAIL_ARTICLES
+        ]
     return out, report
 
 
