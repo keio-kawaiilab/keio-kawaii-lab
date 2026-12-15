@@ -143,6 +143,16 @@ class SpecialEventEntityTests(unittest.TestCase):
             self.assertEqual("12:30", stream["startTime"])
             self.assertEqual({lottery["url"]: lottery["applyEnd"], bingo["url"]: bingo["applyEnd"]},
                              {o["url"]: o["applyEnd"] for o in stream["offers"]})
+        official = "https://cutiestreet.asobisystem.com/live_information/detail/48776"
+        shadow = dict(base, id="f02e3739ea8d6585", venue="東京都 CUTIE STREET YouTube", startTime=None,
+                      eventCategory="online-benefit", url=official, applicationDisplayMode="schedule-only")
+        canonical = dict(first["events"][0], url=official,
+                         urls=[official, *first["events"][0]["urls"]])
+        latest, _ = normalize_payload({"events": [shadow, canonical], "publicEvents": [canonical, shadow]})
+        self.assertEqual([canonical], latest["events"])
+        self.assertEqual([canonical], latest["publicEvents"])
+        no_sale, _ = normalize_payload({"events": [shadow]})
+        self.assertEqual([shadow], no_sale["events"])
         repeated, _ = normalize_payload(first)
         self.assertEqual(first["events"], repeated["events"])
 

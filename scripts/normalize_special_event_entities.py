@@ -808,6 +808,24 @@ def normalize_events(events: list[dict]) -> tuple[list[dict], dict]:
         make_entity(component) if len(component) > 1 else component[0]
         for component in online_components
     ]
+    # Official index reconciliation may reinsert a time-less copy of this
+    # exact stream after the goods rows have already been consolidated.
+    official_cutie = "https://cutiestreet.asobisystem.com/live_information/detail/48776"
+    cutie_goods = {"https://sukisuki-shop.com/goods/6500000005951",
+                   "https://sukisuki-shop.com/goods/6500000005952"}
+    linked = next((event for event in online_entities if event.get("group") == "CUTIE STREET"
+                   and event.get("eventDate") == "2026-12-17" and event.get("startTime") == "12:30"
+                   and official_cutie in all_urls(event)
+                   and any(o.get("url") in cutie_goods for o in event.get("offers") or []
+                           if isinstance(o, dict))), None)
+    if linked:
+        online_entities = [event for event in online_entities
+                           if not (event is not linked and event.get("group") == "CUTIE STREET"
+                                   and event.get("eventDate") == "2026-12-17"
+                                   and not event.get("startTime")
+                                   and event.get("url") == official_cutie
+                                   and event.get("applicationDisplayMode") == "schedule-only"
+                                   and not event.get("offers"))]
     internal_schedule_rows_collapsed = sum(
         max(0, len(merge_schedules(component)) - len(entity.get("schedule") or []))
         for component, entity in zip(all_components, entities)
