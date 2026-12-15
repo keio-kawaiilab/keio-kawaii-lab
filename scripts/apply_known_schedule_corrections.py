@@ -530,8 +530,12 @@ def _reconcile_candy_external_admission(events: list[dict]) -> tuple[list[dict],
                             offer.setdefault(field, entry[field])
                 elif entry not in offers:
                     offers.append(deepcopy(entry))
+        # The official index restores its original source row if its
+        # representedBy ID goes missing, even when the replacement has the
+        # same URL. Preserve that exact artist-schedule identity for DAY2.
+        event_id = "0bdecace01391a7b" if ident == "known-candy-bleague-day2-20270116" else ident
         row = {
-            "id": ident, "group": group, "title": title, "eventTitle": title,
+            "id": event_id, "group": group, "title": title, "eventTitle": title,
             "eventDate": day, "eventDates": [day], "eventCount": 1, "venue": venue,
             "openTime": doors, "startTime": starts,
             "schedule": [{"date": day, "venue": venue, "openTime": doors, "startTime": starts}],

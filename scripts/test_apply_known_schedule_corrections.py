@@ -1042,6 +1042,15 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         ball = next(r for r in rows if r["eventDate"] == "2027-01-16")
         self.assertEqual((nhk["openTime"], nhk["startTime"]), ("11:00", "11:50"))
         self.assertEqual((ball["openTime"], ball["startTime"]), ("12:30", "14:00"))
+        from reconcile_official_schedule_index import reconcile
+        index = {"entries": [{"group": "CANDY TUNE", "date": "2027-01-16",
+                              "url": candy, "representedBy": "0bdecace01391a7b",
+                              "eventScope": "external"}]}
+        candidate = {"events": rows}
+        reconcile(candidate, index, source_data={"events": [dict(old, id="0bdecace01391a7b",
+                                                                 eventScope="external")]})
+        self.assertEqual([r for r in candidate["events"] if r["eventDate"] == "2027-01-16"], [ball])
+        self.assertEqual(index["entries"][0]["representedBy"], ball["id"])
         self.assertEqual(nhk["offers"][0]["applyEnd"], "2026-12-15T23:59")
         self.assertNotIn("applyStart", nhk["offers"][0])
         self.assertTrue(nhk["offers"][0]["url"].endswith("id=4759"))
