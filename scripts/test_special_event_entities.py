@@ -126,6 +126,26 @@ class SpecialEventEntityTests(unittest.TestCase):
         again, _ = normalize_payload(normalized)
         self.assertEqual(normalized["events"], again["events"])
 
+    def test_verified_cutie_stream_keeps_recovered_lottery_and_bingo_on_one_card(self):
+        base = dict(group="CUTIE STREET", title="CUTIE STREETクリスマスオンライン特典会",
+                    eventDate="2026-12-17", startTime="12:30", sourceType="sukisuki")
+        lottery = dict(base, id="8910d8d157ee9fa3", venue="YouTube",
+                       ticketType="抽選販売", applyEnd="2026-12-07T23:59",
+                       url="https://sukisuki-shop.com/goods/6500000005951")
+        bingo = dict(base, id="c1d3b45bc525d3d6", venue="オンライン（SUKISUKI）",
+                     eventCategory="online-benefit", ticketType="ビンゴ先着",
+                     applyEnd="2026-12-17T13:30",
+                     url="https://sukisuki-shop.com/goods/6500000005952")
+        first, _ = normalize_payload({"events": [lottery, bingo], "publicEvents": [bingo, lottery]})
+        for key in ("events", "publicEvents"):
+            stream, = first[key]
+            self.assertEqual("online-benefit", stream["eventCategory"])
+            self.assertEqual("12:30", stream["startTime"])
+            self.assertEqual({lottery["url"]: lottery["applyEnd"], bingo["url"]: bingo["applyEnd"]},
+                             {o["url"]: o["applyEnd"] for o in stream["offers"]})
+        repeated, _ = normalize_payload(first)
+        self.assertEqual(first["events"], repeated["events"])
+
     def test_online_streams_with_different_start_times_remain_separate(self):
         rows = [
             {

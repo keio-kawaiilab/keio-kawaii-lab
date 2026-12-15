@@ -755,6 +755,24 @@ def make_entity(items: list[dict]) -> dict:
     return entity
 
 
+def reconcile_cutie_christmas_online_source(event: dict) -> dict:
+    """Two verified product pages, one Dec 17 stream, distinct sale windows."""
+    title = "CUTIE STREET クリスマス オンライン特典会"
+    day, venue = "2026-12-17", "オンライン（SUKISUKI）"
+    if (event.get("group") != "CUTIE STREET" or event.get("eventDate") != day
+            or event.get("entityType") == "special-event"):
+        return event
+    products = {"https://sukisuki-shop.com/goods/6500000005951",
+                "https://sukisuki-shop.com/goods/6500000005952"}
+    if not products.intersection(all_urls(event)):
+        return event
+    # Collection/restoration can leave an obsolete venue or a physical
+    # category even though both exact seller products identify this stream.
+    return {**event, "title": title, "eventTitle": title, "displayTitle": title,
+            "eventCategory": "online-benefit", "venue": venue, "startTime": "12:30",
+            "schedule": [{"date": day, "venue": venue, "startTime": "12:30"}]}
+
+
 def normalize_events(events: list[dict]) -> tuple[list[dict], dict]:
     ordinary = []
     releases = []
@@ -764,7 +782,9 @@ def normalize_events(events: list[dict]) -> tuple[list[dict], dict]:
     expanded_events = [
         occurrence
         for raw in events
-        for occurrence in explode_schedule_only_benefit_series(copy.deepcopy(raw))
+        for occurrence in explode_schedule_only_benefit_series(
+            reconcile_cutie_christmas_online_source(copy.deepcopy(raw))
+        )
     ]
     for event in expanded_events:
         cat = event_category(event)

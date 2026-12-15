@@ -3389,6 +3389,34 @@ def _upsert_december4_verified_offers(events: list[dict]) -> tuple[list[dict], i
     return out, count
 
 
+def _add_hayase_birthday_cd_lottery(events: list[dict]) -> tuple[list[dict], int]:
+    day, group = "2026-12-17", "FRUITS ZIPPER"
+    title = "FRUITS ZIPPER 早瀬ノエル 生誕祭 2026"
+    venue = "SGCホール有明"
+    schedule = "https://fruitszipper.asobisystem.com/live_information/detail/46190"
+    article = "https://fruitszipper.asobisystem.com/news/detail/99689"
+    ident = "fruits-hayase-20261217-venue-cd-lottery"
+    matching = [r for r in events if r.get("group") == group and _day(r) == day]
+    old = [r for r in matching if r.get("id") == ident or r.get("url") == article]
+    if not any(r not in old and schedule in _urls(r) and "早瀬ノエル" in str(r.get("title"))
+               and r.get("startTime") == "19:00" for r in matching):
+        return events, 0
+    notice = dict(
+        id=ident, group=group, title=title, eventTitle=title, eventDate=day, venue=venue,
+        openTime="17:30", startTime="19:00", officialScheduleUrl=schedule,
+        url=article, urls=[article, schedule], eventScope="kawaii-lab", ticketProvider="official",
+        ticketType="会場CD購入・特別抽選会", applicationDisplayMode="notice-only", applicationStatus="observed",
+        ticketNotice=("先行販売13:30〜17:00予定（公演券不要）。対象CD税込1,200円ごとに抽選券1枚、"
+                      "1会計30枚まで。景品はなくなり次第、販売は終演後に列が途切れ次第終了。"
+                      "A賞の引換は終演後30分以内。"),
+        sourceType="official-ticket", sourceChannel="known-official-correction",
+        primarySource="official", sourcePublishedAt="2026-12-15",
+    )
+    if old == [notice]:
+        return events, 0
+    return [r for r in events if r not in old] + [notice], 1
+
+
 def _add_sweet_tokyo_cd_lottery(events: list[dict]) -> tuple[list[dict], int]:
     """Attach the Tokyo CD lottery and keep it separate from merchandise."""
     day, group = "2026-12-18", "SWEET STEADY"
@@ -6362,6 +6390,8 @@ def apply_known_corrections(
     report["moreStarShowroomTimeFilled"] = _fill_more_star_showroom_time(out)
     out, fukuyama_offers = _reconcile_candy_fukuyama_birthday_offers(out)
     report["candyFukuyamaBirthdayOffersReconciled"] = fukuyama_offers
+    report["fukuyamaBirthdayLineupNoticed"] = _attach_fukuyama_birthday_lineup_notice(out)
+    out, report["hayaseBirthdayCdLotteryNoticed"] = _add_hayase_birthday_cd_lottery(out)
     report["cutieKoreaTicketOffersAttached"] = _attach_cutie_korea_ticket_offers(out)
 
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
@@ -6905,7 +6935,6 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     report["sanoBirthdayPpvAdded"] = _attach_sano_birthday_ppv(events)
     report["murakawaBirthdayPpvAdded"] = _attach_murakawa_birthday_ppv(events)
     report["fukuyamaBirthdayPpvAdded"] = _attach_fukuyama_birthday_ppv(events)
-    report["fukuyamaBirthdayLineupNoticed"] = _attach_fukuyama_birthday_lineup_notice(events)
     report["candyCircusFinalPpvAdded"] = _attach_candy_circus_final_ppv(events)
     report["moreStarAnniversaryPpvAdded"] = _attach_more_star_anniversary_ppv(events)
     report["shiraishiOnlineBenefitViewingAttached"] = _attach_shiraishi_online_benefit_viewing(events)

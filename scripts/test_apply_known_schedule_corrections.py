@@ -620,6 +620,22 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([], current_offer_rows(event, parse_moment("2026-12-13T20:01")))
         self.assertEqual(0, enrich([], as_of="2026-12-13T20:01"))
 
+    def test_regular_correction_keeps_birthday_notices_without_new_sale_links(self):
+        venue = dict(id="hayase", group="FRUITS ZIPPER", title="FRUITS ZIPPER 早瀬ノエル 生誕祭 2026",
+                     eventDate="2026-12-17", venue="SGCホール有明", startTime="19:00",
+                     url="https://fruitszipper.asobisystem.com/live_information/detail/46190")
+        candy = dict(id="candy", group="CANDY TUNE", title="CANDY TUNE 福山梨乃 生誕祭 2026",
+                     eventDate="2026-12-16", venue="東京都 SGCホール有明", startTime="19:00",
+                     url="https://candytune.asobisystem.com/live_information/detail/45890")
+        result, _ = apply_known_corrections([venue, candy])
+        notices = {r["group"]: r for r in result if r.get("applicationDisplayMode") == "notice-only"}
+        self.assertIn("13:30〜17:00", notices["FRUITS ZIPPER"]["ticketNotice"])
+        self.assertIn("村川緋杏", notices["CANDY TUNE"]["ticketNotice"])
+        self.assertNotIn("applyEnd", notices["FRUITS ZIPPER"])
+        self.assertNotIn("applyEnd", notices["CANDY TUNE"])
+        repeated, _ = apply_known_corrections(result)
+        self.assertEqual(2, sum(r.get("applicationDisplayMode") == "notice-only" for r in repeated))
+
     def test_fukuyama_ppv_and_lineup_preserve_the_venue_sale_and_distinct_cutoffs(self):
         from apply_known_schedule_corrections import (
             FUKUYAMA_BIRTHDAY_LINEUP, FUKUYAMA_BIRTHDAY_PPV, FUKUYAMA_BIRTHDAY_SCHEDULE,
