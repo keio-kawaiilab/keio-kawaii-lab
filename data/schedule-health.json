@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-15T16:53:43.309412+09:00",
-  "candidateUpdatedAt": "2026-12-15T16:53:43+09:00",
-  "previousEventCount": 245,
-  "candidateEventCount": 247,
-  "protectedPreviousCount": 206,
+  "generatedAt": "2026-12-15T16:59:26.783041+09:00",
+  "candidateUpdatedAt": "2026-12-15T16:59:26+09:00",
+  "previousEventCount": 247,
+  "candidateEventCount": 246,
+  "protectedPreviousCount": 208,
   "errorCount": 0,
   "warningCount": 26,
   "errors": [],
@@ -36,7 +36,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）"
   ],
-  "candidateSha256": "600588fb4e2c85e4652d7d670504ec5b50b2c62ff067539e229ae487b97984d7",
+  "candidateSha256": "b3078a6d26964acec8924095f2c95825411b9adcdbe9a576e7906ae901b5421a",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -344,26 +344,12 @@
     "reassignedCount": 0,
     "hydratedCount": 0,
     "restoredFromSourceSnapshotCount": 0,
-    "ambiguousCount": 1,
+    "ambiguousCount": 0,
     "unresolvedCount": 2,
     "reassigned": [],
     "hydrated": [],
     "restoredFromSourceSnapshot": [],
-    "ambiguous": [
-      {
-        "group": "CANDY TUNE",
-        "date": "2026-12-16",
-        "url": "https://candytune.asobisystem.com/live_information/detail/45890",
-        "candidateIds": [
-          "candy-fukuyama-20261216-central-fc",
-          "candy-fukuyama-20261216-group-fc",
-          "candy-fukuyama-20261216-pia-general",
-          "candy-fukuyama-20261216-pia-general-002",
-          "candy-fukuyama-20261216-pia-presale",
-          "candy-fukuyama-20261216-upgrade"
-        ]
-      }
-    ],
+    "ambiguous": [],
     "unresolved": [
       {
         "group": "CUTIE STREET",
