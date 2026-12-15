@@ -32,6 +32,8 @@ OFFICIALLY_ANNOUNCED_GOODS = {
     "https://sukisuki-shop.com/goods/6500000005951": "2026-12-17",
     # https://x.com/CUTIE_STREET_/status/2130195676999147944
     "https://sukisuki-shop.com/goods/6500000005987": "2026-12-15",
+    # https://x.com/MORE_STAR_/status/2132717437376397700 — second lottery, not 6010.
+    "https://sukisuki-shop.com/goods/6500000006011": "2026-12-18",
 }
 GROUPS = (
     "FRUITS ZIPPER",
