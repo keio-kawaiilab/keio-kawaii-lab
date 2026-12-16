@@ -4378,6 +4378,41 @@ def _attach_candy_circus_final_ppv(events: list[dict], *, as_of: str | None = No
     )
 
 
+def _attach_fifth_tour_kobe_lineup_notice(events: list[dict]) -> int:
+    """The official announcement applies to Kobe Day 1, not the entire tour."""
+    day = "2027-03-20"
+    ident = "fivever-kobe-day1-lineup-notice"
+    dated = "https://kawaiilab.asobisystem.com/live_information/detail/46243"
+    tour = "https://kawaiilab.asobisystem.com/news/detail/92410"
+    promoter = "https://kyodo-osaka.co.jp/search/detail/14087"
+    title = "KAWAII LAB. 5th ANNIVERSARY TOUR"
+    anchor = next((r for r in events if _day(r) == day
+                   and "GLION ARENA KOBE" in str(r.get("venue") or "").upper()
+                   and title.upper() in str(r.get("eventTitle") or r.get("title") or "").upper()
+                   and (dated in _urls(r) or tour in _urls(r))
+                   and r.get("id") != ident), None)
+    if anchor is None:
+        return 0
+    notice = dict(
+        id=ident, group="KAWAII LAB.合同", title=title, eventTitle=title, eventDate=day,
+        venue="兵庫県 GLION ARENA KOBE", startTime="17:00", openTime="15:00",
+        eventScope="kawaii-lab", sourceType="official", primarySource="official",
+        ticketProvider="official", ticketType="出演についてのお知らせ",
+        url=dated, urls=[dated, promoter], applicationDisplayMode="notice-only",
+        applicationStatus="observed",
+        ticketNotice="3/20の兵庫公演のみ、CUTIE STREETは真鍋凪咲を除く7名で出演予定。",
+        ticketNoticeSecondaryUrl=promoter,
+    )
+    index = next((i for i, r in enumerate(events) if r.get("id") == ident), len(events))
+    if index == len(events):
+        events.append(notice)
+    elif events[index] != notice:
+        events[index] = notice
+    else:
+        return 0
+    return 1
+
+
 def _attach_christmas_session_lineup_notice(events: list[dict]) -> int:
     """An artist-confirmed lineup change, not a new ticket offer or cancellation."""
     return _upsert_christmas_session_on_site_notice(
@@ -6582,6 +6617,7 @@ def apply_known_corrections(
     out, report["christmasSessionDay2CounterNoticed"] = _attach_christmas_session_day2_counter(out)
     report["christmasSessionDay2PpvAdded"] = _attach_christmas_session_day2_ppv(out)
     report["christmasSessionLineupNoticed"] = _attach_christmas_session_lineup_notice(out)
+    report["fifthTourKobeLineupNoticed"] = _attach_fifth_tour_kobe_lineup_notice(out)
     report["christmasSessionCdLotteryNoticed"] = _attach_christmas_session_cd_lottery(out)
     report["otoiMayamaLiveViewingNoticed"] = _upsert_otoi_mayama_live_viewing(
         out, allow_missing=include_missing_verified

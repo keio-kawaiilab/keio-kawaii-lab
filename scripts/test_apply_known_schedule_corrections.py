@@ -1311,6 +1311,25 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertTrue(all(r["applyStart"] == "2026-12-10T20:00" and len(r["eventDates"]) == 1 for r in rows[1:]))
         self.assertEqual((rows,0), fix(rows))
 
+    def test_fifth_tour_kobe_lineup_notice_is_only_day_one(self):
+        from apply_known_schedule_corrections import _attach_fifth_tour_kobe_lineup_notice as add
+        first = dict(id="first", group="KAWAII LAB.合同", title="KAWAII LAB. 5th ANNIVERSARY TOUR",
+                     eventDate="2027-03-20", venue="兵庫県 GLION ARENA KOBE",
+                     url="https://kawaiilab.asobisystem.com/live_information/detail/46243")
+        second = dict(first, id="second", eventDate="2027-03-21")
+        self.assertEqual(0, add([second]))
+        self.assertEqual(0, add([dict(first, url="https://example.org/")]))
+        self.assertEqual(0, add([dict(first, venue="東京都 別会場")]))
+        rows = [first, second]
+        self.assertEqual(1, add(rows))
+        self.assertEqual([first, second], rows[:2])
+        self.assertEqual("2027-03-20", rows[2]["eventDate"])
+        self.assertEqual("notice-only", rows[2]["applicationDisplayMode"])
+        self.assertIn("真鍋凪咲を除く7名", rows[2]["ticketNotice"])
+        self.assertNotIn("applyStart", rows[2])
+        self.assertNotIn("applyEnd", rows[2])
+        self.assertEqual(0, add(rows))
+
     def test_fruits_christmas_stream_change_is_member_and_day_specific(self):
         from apply_known_schedule_corrections import _attach_fruits_christmas_day2_stream_change as fix
         first, second = "2026-12-17", "2026-12-18"
