@@ -6,7 +6,7 @@ from copy import deepcopy
 from typing import Any
 from urllib.parse import urlparse
 
-from schedule_scope import HOSTED, infer_event_scope
+from schedule_scope import HOSTED, infer_event_scope, is_verified_more_star_first_tour
 from apply_known_schedule_corrections import repair_candy_oita_eplus_link
 
 
@@ -937,6 +937,8 @@ def build_public_events(events: list[dict[str, Any]]) -> tuple[list[dict[str, An
         _reconcile_verified_christmas_session(event)
         _reconcile_verified_fc_free_live(event)
         _reconcile_verified_fifth_anniversary(event)
+        if is_verified_more_star_first_tour(event):
+            event["eventScope"] = HOSTED
         archive = event.get("publicViewingArchive")
         if (event.get("entityType") == "special-event"
                 and event.get("applicationDisplayMode") == "schedule-only"

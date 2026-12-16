@@ -5,6 +5,24 @@ from schedule_scope import EXTERNAL, HOSTED, infer_event_scope, special_event_ca
 
 
 class ScheduleScopeTests(unittest.TestCase):
+    def test_more_star_first_tour_requires_group_title_and_exact_official_source(self):
+        from schedule_scope import apply_event_scope
+
+        row = {
+            "group": "MORE STAR",
+            "title": "MORE STAR 1st TOUR 2027〈大阪公演〉",
+            "eventScope": EXTERNAL,
+            "officialScheduleUrl": "https://morestar.asobisystem.com/live_information/detail/48832",
+        }
+        self.assertEqual(HOSTED, infer_event_scope(row))
+        self.assertEqual(HOSTED, apply_event_scope(row)["eventScope"])
+        for changes in (
+            {"group": "KAWAII LAB.合同"},
+            {"title": "外部フェス"},
+            {"officialScheduleUrl": "https://morestar.asobisystem.com/live_information/detail/48834"},
+        ):
+            self.assertEqual(EXTERNAL, infer_event_scope({**row, **changes}))
+
     def test_official_special_title_category(self):
         self.assertEqual("large-benefit", special_event_category("発売記念リリースイベント 大特典会"))
         self.assertEqual("large-benefit", special_event_category("MORE STAR 大特典@パシフィコ横浜展示ホールD"))

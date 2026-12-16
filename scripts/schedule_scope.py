@@ -49,11 +49,29 @@ def special_event_category(title: object) -> str | None:
     return None
 
 
+MORE_STAR_FIRST_TOUR_TITLE_RE = re.compile(r"(?<![A-Z0-9])MORE STAR 1ST TOUR 2027(?![0-9])", re.I)
+MORE_STAR_FIRST_TOUR_SOURCES = {
+    "https://morestar.asobisystem.com/news/detail/98312",
+    *(f"https://morestar.asobisystem.com/live_information/detail/{id_}"
+      for id_ in (48831, 48832, 48833)),
+}
+
+
+def is_verified_more_star_first_tour(event: dict) -> bool:
+    if event.get("group") != "MORE STAR" or not MORE_STAR_FIRST_TOUR_TITLE_RE.search(normalized_text(event)):
+        return False
+    urls = (event.get("url"), event.get("officialScheduleUrl"),
+            event.get("applicationWindowSource"), *(event.get("urls") or []))
+    return any(str(url or "").split("?", 1)[0].split("#", 1)[0].rstrip("/")
+               in MORE_STAR_FIRST_TOUR_SOURCES for url in urls)
+
+
 def infer_event_scope(event: dict) -> str:
     """Classify conservatively: unknown appearances stay out of the default view."""
     # The official KAWAII LAB. 5th tour is hosted, even when stale data says external.
     text = normalized_text(event)
-    if FIFTH_TOUR_RE.search(text) or LAB_FC_FREE_LIVE_RE.search(text):
+    if (FIFTH_TOUR_RE.search(text) or LAB_FC_FREE_LIVE_RE.search(text)
+            or is_verified_more_star_first_tour(event)):
         return HOSTED
 
     explicit = str(event.get("eventScope") or "").strip().lower()
@@ -80,6 +98,7 @@ def apply_event_scope(event: dict, *, overwrite: bool = False) -> dict:
     out = dict(event)
     if (overwrite or str(out.get("eventScope") or "").lower() not in VALID_SCOPES
             or FIFTH_TOUR_RE.search(normalized_text(out))
-            or LAB_FC_FREE_LIVE_RE.search(normalized_text(out))):
+            or LAB_FC_FREE_LIVE_RE.search(normalized_text(out))
+            or is_verified_more_star_first_tour(out)):
         out["eventScope"] = infer_event_scope({key: value for key, value in out.items() if key != "eventScope"})
     return out
