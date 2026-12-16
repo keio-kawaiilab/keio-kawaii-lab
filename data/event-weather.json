@@ -1,7 +1,7 @@
 {
   "date": "2026-12-16",
   "horizonDays": 7,
-  "generatedAt": "2026-12-16T16:21+09:00",
+  "generatedAt": "2026-12-16T18:19+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -27,30 +27,18 @@
       "areaName": "東京地方",
       "precision": "mesh5km",
       "label": "くもり",
-      "max": 10.0,
-      "min": 10.0,
+      "max": null,
+      "min": null,
       "pop": "10",
       "popLabel": "18〜00時",
-      "issuedAt": "2026-12-16T11:00:00+09:00",
-      "meshTime": "18:00",
+      "issuedAt": "2026-12-16T17:00:00+09:00",
+      "meshTime": "21:00",
       "meshTempBand": "5〜9℃",
       "coordinates": {
         "lat": 35.630138,
         "lon": 139.787827
       },
       "meshTimeline": [
-        {
-          "time": "15:00",
-          "label": "くもり",
-          "validAt": "2026-12-16T15:00+09:00",
-          "temp": 9
-        },
-        {
-          "time": "18:00",
-          "label": "くもり",
-          "validAt": "2026-12-16T18:00+09:00",
-          "temp": 9
-        },
         {
           "time": "21:00",
           "label": "くもり",
@@ -61,7 +49,14 @@
           "time": "24:00",
           "label": "くもり",
           "validAt": "2026-12-17T00:00+09:00",
-          "temp": 8
+          "temp": 9
+        }
+      ],
+      "hourlyRain": [
+        {
+          "time": "18:00",
+          "rain": false,
+          "validAt": "2026-12-16T18:00+09:00"
         }
       ]
     },
@@ -82,11 +77,11 @@
       "areaName": "東京地方",
       "precision": "mesh5km",
       "label": "雨",
-      "max": 7.0,
+      "max": 8.0,
       "min": 5.0,
       "pop": "10",
       "popLabel": "18〜00時",
-      "issuedAt": "2026-12-16T11:00:00+09:00",
+      "issuedAt": "2026-12-16T17:00:00+09:00",
       "meshTime": "18:00",
       "meshTempBand": "5〜9℃",
       "coordinates": {
@@ -122,19 +117,19 @@
           "time": "18:00",
           "label": "雨",
           "validAt": "2026-12-17T18:00+09:00",
-          "temp": 8
+          "temp": 9
         },
         {
           "time": "21:00",
           "label": "くもり",
           "validAt": "2026-12-17T21:00+09:00",
-          "temp": 8
+          "temp": 9
         },
         {
           "time": "24:00",
           "label": "晴れ",
           "validAt": "2026-12-18T00:00+09:00",
-          "temp": 8
+          "temp": 9
         }
       ]
     },
@@ -153,7 +148,7 @@
       "min": null,
       "pop": null,
       "popLabel": "",
-      "issuedAt": "2026-12-16T11:00:00+09:00",
+      "issuedAt": "2026-12-16T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -180,19 +175,16 @@
       "min": null,
       "pop": null,
       "popLabel": "",
-      "issuedAt": "2026-12-16T11:00:00+09:00",
+      "issuedAt": "2026-12-16T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
     },
     {
       "date": "2026-12-22",
-      "venue": "東京都 ヒューリックホール東京",
+      "venue": "ヒューリックホール東京",
       "venueKey": "ヒューリックホール東京",
       "eventIds": [
-        "0e37c233a0daefa0",
-        "2db082cda22141a5",
-        "b2ec837d96a0ba87",
         "d4afc1ac7d6ec758",
         "known-more-star-8th-20261222-pia-presale",
         "known-more-star-8th-kawaii-lab-fc-20261222"
@@ -205,21 +197,21 @@
       "min": 4.0,
       "pop": "40",
       "popLabel": "1日",
-      "issuedAt": "2026-12-16T11:00:00+09:00",
+      "issuedAt": "2026-12-16T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
     }
   ],
   "stats": {
-    "occurrencesInRange": 37,
-    "uniqueVenueDates": 7,
+    "occurrencesInRange": 34,
+    "uniqueVenueDates": 8,
     "weatherEntries": 5,
     "meshEntries": 2,
-    "failures": 2,
+    "failures": 3,
     "meshTimelineEntries": 2,
-    "meshExactTempSlots": 11,
-    "hourlyRainEntries": 0
+    "meshExactTempSlots": 9,
+    "hourlyRainEntries": 1
   },
   "failures": [
     {
@@ -229,6 +221,11 @@
     },
     {
       "date": "2026-12-18",
+      "venue": "オンライン（SUKISUKI）",
+      "reason": "都道府県を解決できません"
+    },
+    {
+      "date": "2026-12-20",
       "venue": "オンライン（SUKISUKI）",
       "reason": "都道府県を解決できません"
     }
