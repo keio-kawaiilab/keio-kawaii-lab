@@ -1,22 +1,14 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-16T17:03:20.972347+09:00",
-  "candidateUpdatedAt": "2026-12-16T17:03:20+09:00",
-  "previousEventCount": 251,
-  "candidateEventCount": 235,
-  "protectedPreviousCount": 210,
+  "generatedAt": "2026-12-16T17:08:55.846935+09:00",
+  "candidateUpdatedAt": "2026-12-16T17:08:55+09:00",
+  "previousEventCount": 235,
+  "candidateEventCount": 258,
+  "protectedPreviousCount": 208,
   "errorCount": 0,
-  "warningCount": 33,
+  "warningCount": 25,
   "errors": [],
   "warnings": [
-    "quarantined one event/source update and kept the previous known-good data: missing title: FRUITS ZIPPER / ? / FC先行",
-    "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-    "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
-    "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
-    "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
-    "quarantined one event/source update and kept the previous known-good data: missing title: MORE STAR / ? / FC先行",
-    "quarantined one event/source update and kept the previous known-good data: missing title: CANDY TUNE / ? / FC先行",
-    "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for sukisuki:6500000005941: 2026-12-18",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
@@ -40,10 +32,10 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
-    "deadline extended for eplus:https://eplus.jp/sf/detail/4639060001-P0030001P021001:days:2027-01-19: 2026-12-20T23:59 -> 2027-01-15T18:00",
-    "deadline extended for eplus:https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175:days:2027-01-19: 2026-12-20T23:59 -> 2027-01-15T18:00"
+    "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / 一般発売",
+    "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "dae0901af61bf9a9551ac26c8026b1dab2b738565f73e2b13d21f3b639d2873a",
+  "candidateSha256": "37e818f5fc31ab959ffff72d61afd370bb836763e1b8063993f04ecf8a6a407b",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -71,6 +63,7 @@
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46322",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46323",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46962",
+    "url:https://cutiestreet.asobisystem.com/news/detail/96701",
     "url:https://cutiestreet.asobisystem.com/news/detail/98036",
     "url:https://fruitszipper.asobisystem.com/feature/ea34d6e27308eecd081c73e9e195b698?_normalbrowse_=1",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46190",
@@ -136,7 +129,8 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/98308",
     "url:https://sweetsteady.asobisystem.com/news/detail/98310",
     "url:https://sweetsteady.asobisystem.com/news/detail/99145",
-    "url:https://t.pia.jp/",
+    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
+    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://t.pia.jp/pia/event/event.do?eventCd=2637488",
     "url:https://w.pia.jp/t/charityconcert2027/",
     "url:https://w.pia.jp/t/sweetsteady-winter2026/",
@@ -168,6 +162,7 @@
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46322",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46323",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46962",
+    "url:https://cutiestreet.asobisystem.com/news/detail/96701",
     "url:https://cutiestreet.asobisystem.com/news/detail/98036",
     "url:https://fruitszipper.asobisystem.com/feature/ea34d6e27308eecd081c73e9e195b698?_normalbrowse_=1",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46190",
@@ -232,7 +227,7 @@
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770",
     "url:https://x.com/FRUITS_ZIPPER/status/2133086959363097088"
   ],
-  "reconciledBaseDateMessageCount": 0,
+  "reconciledBaseDateMessageCount": 2,
   "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 23,
   "legacyProtectedErrors": [
@@ -352,12 +347,17 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 8,
+  "quarantineCount": 62,
   "quarantineActions": [
     {
-      "error": "missing title: FRUITS ZIPPER / ? / FC先行",
+      "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
       "action": "restored previous row",
-      "restoredPreviousRows": 17
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 2027年1月19日(火)・20日(水)災害支援基金コンサート出演決定!! / チケット受付",
+      "action": "withheld new/ambiguous row",
+      "restoredPreviousRows": 1
     },
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
@@ -380,19 +380,284 @@
       "restoredPreviousRows": 1
     },
     {
-      "error": "missing title: MORE STAR / ? / FC先行",
-      "action": "restored previous row",
-      "restoredPreviousRows": 3
-    },
-    {
-      "error": "missing title: CANDY TUNE / ? / FC先行",
-      "action": "restored previous row",
-      "restoredPreviousRows": 2
-    },
-    {
       "error": "future performance dates disappeared for sukisuki:6500000005941: 2026-12-18",
       "action": "restored previous rows for sukisuki:6500000005941",
       "restoredPreviousRows": 3
+    },
+    {
+      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/live_information/detail/48733 [CANDY TUNE]: 2027-01-30",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/live_information/detail/48733",
+      "restoredPreviousRows": 2
+    },
+    {
+      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/live_information/detail/48736 [CANDY TUNE]: 2027-01-31",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/live_information/detail/48736",
+      "restoredPreviousRows": 2
+    },
+    {
+      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/live_information/detail/48737 [CANDY TUNE]: 2027-02-13",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/live_information/detail/48737",
+      "restoredPreviousRows": 2
+    },
+    {
+      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/live_information/detail/48738 [CANDY TUNE]: 2027-02-14",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/live_information/detail/48738",
+      "restoredPreviousRows": 2
+    },
+    {
+      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/live_information/detail/48739 [CANDY TUNE]: 2027-02-20",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/live_information/detail/48739",
+      "restoredPreviousRows": 3
+    },
+    {
+      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/live_information/detail/48740 [CANDY TUNE]: 2027-02-21",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/live_information/detail/48740",
+      "restoredPreviousRows": 3
+    },
+    {
+      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/live_information/detail/48741 [CANDY TUNE]: 2027-03-20",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/live_information/detail/48741",
+      "restoredPreviousRows": 2
+    },
+    {
+      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/live_information/detail/48742 [CANDY TUNE]: 2027-03-21",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/live_information/detail/48742",
+      "restoredPreviousRows": 2
+    },
+    {
+      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/live_information/detail/48743 [CANDY TUNE]: 2027-04-03",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/live_information/detail/48743",
+      "restoredPreviousRows": 2
+    },
+    {
+      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/live_information/detail/48744 [CANDY TUNE]: 2027-04-04",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/live_information/detail/48744",
+      "restoredPreviousRows": 2
+    },
+    {
+      "error": "future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46247 [CUTIE STREET]: 2027-01-30",
+      "action": "restored previous rows for url:https://cutiestreet.asobisystem.com/live_information/detail/46247",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46315 [CUTIE STREET]: 2027-01-31",
+      "action": "restored previous rows for url:https://cutiestreet.asobisystem.com/live_information/detail/46315",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46316 [CUTIE STREET]: 2027-02-13",
+      "action": "restored previous rows for url:https://cutiestreet.asobisystem.com/live_information/detail/46316",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46317 [CUTIE STREET]: 2027-02-14",
+      "action": "restored previous rows for url:https://cutiestreet.asobisystem.com/live_information/detail/46317",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46318 [CUTIE STREET]: 2027-02-20",
+      "action": "restored previous rows for url:https://cutiestreet.asobisystem.com/live_information/detail/46318",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46319 [CUTIE STREET]: 2027-02-21",
+      "action": "restored previous rows for url:https://cutiestreet.asobisystem.com/live_information/detail/46319",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46320 [CUTIE STREET]: 2027-03-20",
+      "action": "restored previous rows for url:https://cutiestreet.asobisystem.com/live_information/detail/46320",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46321 [CUTIE STREET]: 2027-03-21",
+      "action": "restored previous rows for url:https://cutiestreet.asobisystem.com/live_information/detail/46321",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46322 [CUTIE STREET]: 2027-04-03",
+      "action": "restored previous rows for url:https://cutiestreet.asobisystem.com/live_information/detail/46322",
+      "restoredPreviousRows": 4
+    },
+    {
+      "error": "future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46323 [CUTIE STREET]: 2027-04-04",
+      "action": "restored previous rows for url:https://cutiestreet.asobisystem.com/live_information/detail/46323",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46295 [FRUITS ZIPPER]: 2027-01-30",
+      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/live_information/detail/46295",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46296 [FRUITS ZIPPER]: 2027-01-31",
+      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/live_information/detail/46296",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46297 [FRUITS ZIPPER]: 2027-02-13",
+      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/live_information/detail/46297",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46298 [FRUITS ZIPPER]: 2027-02-14",
+      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/live_information/detail/46298",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46299 [FRUITS ZIPPER]: 2027-02-20",
+      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/live_information/detail/46299",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46300 [FRUITS ZIPPER]: 2027-02-21",
+      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/live_information/detail/46300",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46301 [FRUITS ZIPPER]: 2027-03-20",
+      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/live_information/detail/46301",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46302 [FRUITS ZIPPER]: 2027-03-21",
+      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/live_information/detail/46302",
+      "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46303 [FRUITS ZIPPER]: 2027-04-04",
+      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/live_information/detail/46303",
+      "restoredPreviousRows": 4
+    },
+    {
+      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46304 [FRUITS ZIPPER]: 2027-04-03",
+      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/live_information/detail/46304",
+      "restoredPreviousRows": 4
+    },
+    {
+      "error": "future performance dates disappeared for url:https://kawaiilab.asobisystem.com/news/detail/92410 [CANDY TUNE]: 2027-01-30, 2027-01-31, 2027-02-13, 2027-02-14, 2027-02-20, 2027-02-21, 2027-03-20, 2027-03-21, 2027-04-03, 2027-04-04",
+      "action": "restored previous rows for url:https://kawaiilab.asobisystem.com/news/detail/92410",
+      "restoredPreviousRows": 51
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46449 [MORE STAR]: 2027-01-30",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46449",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46450 [MORE STAR]: 2027-02-13",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46450",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46451 [MORE STAR]: 2027-01-31",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46451",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46452 [MORE STAR]: 2027-02-20",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46452",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46454 [MORE STAR]: 2027-02-21",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46454",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46455 [MORE STAR]: 2027-03-20",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46455",
+      "restoredPreviousRows": 7
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46456 [MORE STAR]: 2027-03-21",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46456",
+      "restoredPreviousRows": 7
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46457 [MORE STAR]: 2027-04-03",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46457",
+      "restoredPreviousRows": 4
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46458 [MORE STAR]: 2027-04-04",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46458",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/live_information/detail/46459 [MORE STAR]: 2027-02-14",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/live_information/detail/46459",
+      "restoredPreviousRows": 7
+    },
+    {
+      "error": "future performance dates disappeared for url:https://sweetsteady.asobisystem.com/live_information/detail/47119 [SWEET STEADY]: 2027-01-30",
+      "action": "restored previous rows for url:https://sweetsteady.asobisystem.com/live_information/detail/47119",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://sweetsteady.asobisystem.com/live_information/detail/47120 [SWEET STEADY]: 2027-01-31",
+      "action": "restored previous rows for url:https://sweetsteady.asobisystem.com/live_information/detail/47120",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://sweetsteady.asobisystem.com/live_information/detail/47121 [SWEET STEADY]: 2027-02-13",
+      "action": "restored previous rows for url:https://sweetsteady.asobisystem.com/live_information/detail/47121",
+      "restoredPreviousRows": 6
+    },
+    {
+      "error": "future performance dates disappeared for url:https://sweetsteady.asobisystem.com/live_information/detail/47122 [SWEET STEADY]: 2027-02-14",
+      "action": "restored previous rows for url:https://sweetsteady.asobisystem.com/live_information/detail/47122",
+      "restoredPreviousRows": 7
+    },
+    {
+      "error": "future performance dates disappeared for url:https://sweetsteady.asobisystem.com/live_information/detail/47123 [SWEET STEADY]: 2027-02-20",
+      "action": "restored previous rows for url:https://sweetsteady.asobisystem.com/live_information/detail/47123",
+      "restoredPreviousRows": 7
+    },
+    {
+      "error": "future performance dates disappeared for url:https://sweetsteady.asobisystem.com/live_information/detail/47124 [SWEET STEADY]: 2027-02-21",
+      "action": "restored previous rows for url:https://sweetsteady.asobisystem.com/live_information/detail/47124",
+      "restoredPreviousRows": 7
+    },
+    {
+      "error": "future performance dates disappeared for url:https://sweetsteady.asobisystem.com/live_information/detail/47128 [SWEET STEADY]: 2027-04-04",
+      "action": "restored previous rows for url:https://sweetsteady.asobisystem.com/live_information/detail/47128",
+      "restoredPreviousRows": 7
+    },
+    {
+      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
+      "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
+      "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "protected future/active item disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
+      "action": "restored disappeared previous row",
+      "restoredPreviousRows": 3
+    },
+    {
+      "error": "protected future/active item disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
+      "action": "restored disappeared previous row",
+      "restoredPreviousRows": 3
+    },
+    {
+      "error": "protected future/active official FC offer disappeared: MORE STAR / 2026.11.25 2026年12月22日（火）「MORE STAR 単独ライブ 8th STAR 〜きらきらクリスマス会☆〜」開催決定！FC先行受付開始！ / FC先行",
+      "action": "last-chance restored implicated previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "protected future/active official FC offer disappeared: CUTIE STREET / 2026.11.20 2027年1月29日(金) 「CUTIE STREET 桜庭遥花 生誕祭 2027」開催決定！CUTIE STREET OFFICIAL FANCLUB会員先行開始！ / FC先行",
+      "action": "last-chance restored implicated previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "protected future/active official FC offer disappeared: SWEET STEADY / 2026.10.16 2027年3月4日(木)「SWEET STEADY 3rd ANNIVERSARY LIVE」@日本武道館 開催決定！FC先行スタート！ / FC先行",
+      "action": "last-chance restored implicated previous row",
+      "restoredPreviousRows": 1
     }
   ],
   "rowFailuresCanBlockRelease": false,
@@ -401,34 +666,31 @@
     "reassignedCount": 0,
     "hydratedCount": 0,
     "restoredFromSourceSnapshotCount": 0,
-    "ambiguousCount": 2,
-    "unresolvedCount": 2,
+    "ambiguousCount": 0,
+    "unresolvedCount": 5,
     "reassigned": [],
     "hydrated": [],
     "restoredFromSourceSnapshot": [],
-    "ambiguous": [
+    "ambiguous": [],
+    "unresolved": [
       {
-        "group": "CUTIE STREET",
-        "date": "2027-01-29",
-        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46962",
-        "candidateIds": [
-          "3ae17d8a9081eb87",
-          "ef6e6d0002dd90db",
-          "12b44211590b49ec"
-        ]
+        "group": "FRUITS ZIPPER",
+        "date": "2027-01-19",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46305",
+        "representedBy": "8aade57487be9a36"
       },
       {
-        "group": "MORE STAR",
-        "date": "2026-12-22",
-        "url": "https://morestar.asobisystem.com/live_information/detail/48348",
-        "candidateIds": [
-          "0e37c233a0daefa0",
-          "b2ec837d96a0ba87",
-          "d4afc1ac7d6ec758"
-        ]
-      }
-    ],
-    "unresolved": [
+        "group": "CANDY TUNE",
+        "date": "2027-01-19",
+        "url": "https://candytune.asobisystem.com/live_information/detail/46043",
+        "representedBy": "8aade57487be9a36"
+      },
+      {
+        "group": "SWEET STEADY",
+        "date": "2027-01-19",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/47118",
+        "representedBy": "8aade57487be9a36"
+      },
       {
         "group": "CUTIE STREET",
         "date": "2027-05-09",
