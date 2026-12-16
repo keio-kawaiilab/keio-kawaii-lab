@@ -13,6 +13,31 @@ from normalize_external_event_public_view import normalize_public_events
 
 
 class PerformanceEntitiesTest(unittest.TestCase):
+    def test_more_star_dated_tour_mirrors_keep_distinct_venues_and_reject_copied_window(self):
+        from performance_entities import _reconcile_verified_more_star_first_tour
+
+        root = "https://morestar.asobisystem.com/live_information/detail/"
+        facts = (
+            ("48831", "2027-06-22", "愛知県 DIAMOND HALL", "18:30"),
+            ("48832", "2027-06-29", "大阪府 なんばHatch", "18:30"),
+            ("48833", "2027-07-07", "東京都 豊洲PIT", "18:00"),
+        )
+        for number, date, venue, start in facts:
+            url = root + number
+            row = dict(group="MORE STAR", title="MORE STAR 1st TOUR 2027",
+                       eventDate="2027-06-22", venue="複数会場（全3公演）", url=url,
+                       officialScheduleUrl=root + "48833", urls=[url, root + "48833"],
+                       eventScope="external", ticketType="FC先行", applyStart="2027-12-22T23:59",
+                       applyEnd="2028-06-22", applicationWindowSource=url)
+            genuine = dict(row, applyStart="2027-03-01T18:00", applyEnd="2027-03-07T23:59")
+            _reconcile_verified_more_star_first_tour(row)
+            self.assertEqual((row["eventDate"], row["venue"], row["startTime"]), (date, venue, start))
+            self.assertEqual(row["officialScheduleUrl"], url)
+            self.assertEqual(row["applicationDisplayMode"], "schedule-only")
+            self.assertNotIn("applyEnd", row)
+            _reconcile_verified_more_star_first_tour(genuine)
+            self.assertEqual(genuine["applyEnd"], "2027-03-07T23:59")
+
     def test_schedule_only_public_archive_keeps_empty_canonical_offers(self):
         row = {
             "id": "special-archive-schedule-schedule",

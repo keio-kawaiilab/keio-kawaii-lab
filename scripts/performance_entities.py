@@ -861,6 +861,44 @@ def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]
     return base
 
 
+def _reconcile_verified_more_star_first_tour(event: dict[str, Any]) -> None:
+    if not is_verified_more_star_first_tour(event):
+        return
+    event["eventScope"] = HOSTED
+
+    # Individual SCHEDULE pages repeat the full tour announcement. Match the
+    # actual SCHEDULE URL, not linked URLs from the shared announcement body.
+    root = "https://morestar.asobisystem.com/live_information/detail/"
+    dated = {
+        root + "48831": ("2027-06-22", "愛知県 DIAMOND HALL", "17:30", "18:30"),
+        root + "48832": ("2027-06-29", "大阪府 なんばHatch", "17:30", "18:30"),
+        root + "48833": ("2027-07-07", "東京都 豊洲PIT", "16:30", "18:00"),
+    }
+    url = _text(event.get("url")).split("?", 1)[0].split("#", 1)[0].rstrip("/")
+    if url not in dated:
+        return
+    date, venue, opened, started = dated[url]
+    event.update(
+        title="MORE STAR 1st TOUR 2027", eventTitle="MORE STAR 1st TOUR 2027",
+        displayTitle="MORE STAR 1st TOUR 2027", eventDate=date, eventEndDate=date,
+        eventDates=[date], eventCount=1, venue=venue, openTime=opened, startTime=started,
+        schedule=[dict(date=date, venue=venue, openTime=opened, startTime=started)],
+        officialScheduleUrl=url,
+    )
+    # Drop the false window formed from the copied December deadline and a
+    # tour date. Do not remove any other or newly published application window.
+    if (event.get("applyStart") == "2027-12-22T23:59"
+            and event.get("applyEnd") == "2028-06-22"
+            and event.get("applicationWindowSource") == url
+            and event.get("ticketType") == "FC先行"):
+        for key in TICKET_FIELDS:
+            if key not in {"sourceType", "sourceChannel", "primarySource",
+                           "sourcePublishedAt", "sourceObservedAt"}:
+                event.pop(key, None)
+        event.update(ticketType="現在受付なし", applicationDisplayMode="schedule-only",
+                     applicationStatus="none")
+
+
 def _reconcile_verified_candy_fourth_anniversary(event: dict[str, Any]) -> None:
     """Link the two official SCHEDULE shells to the dated NEWS performances."""
     if event.get("group") != "CANDY TUNE":
@@ -937,8 +975,7 @@ def build_public_events(events: list[dict[str, Any]]) -> tuple[list[dict[str, An
         _reconcile_verified_christmas_session(event)
         _reconcile_verified_fc_free_live(event)
         _reconcile_verified_fifth_anniversary(event)
-        if is_verified_more_star_first_tour(event):
-            event["eventScope"] = HOSTED
+        _reconcile_verified_more_star_first_tour(event)
         archive = event.get("publicViewingArchive")
         if (event.get("entityType") == "special-event"
                 and event.get("applicationDisplayMode") == "schedule-only"
