@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-16T09:39:49.172251+09:00",
-  "candidateUpdatedAt": "2026-12-16T09:39:48+09:00",
-  "previousEventCount": 256,
+  "generatedAt": "2026-12-16T10:41:24.164524+09:00",
+  "candidateUpdatedAt": "2026-12-16T10:41:23+09:00",
+  "previousEventCount": 255,
   "candidateEventCount": 254,
-  "protectedPreviousCount": 215,
+  "protectedPreviousCount": 214,
   "errorCount": 0,
   "warningCount": 25,
   "errors": [],
@@ -35,7 +35,7 @@
     "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / 一般発売",
     "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "17e04a1a0af7a53e8f1baf406d451cb6c042a59f6141b074dc9fe030d2db0f70",
+  "candidateSha256": "acad9cd002c092a38688ed76149de8f6d45982adaec6fdb554c0c068349585cf",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/45890",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -55,7 +55,6 @@
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46322",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46323",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46962",
-    "url:https://cutiestreet.asobisystem.com/news/detail/96701",
     "url:https://cutiestreet.asobisystem.com/news/detail/98036",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46190",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46295",
@@ -139,7 +138,6 @@
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46322",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46323",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46962",
-    "url:https://cutiestreet.asobisystem.com/news/detail/96701",
     "url:https://cutiestreet.asobisystem.com/news/detail/98036",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46190",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46295",
@@ -317,7 +315,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 15,
+  "quarantineCount": 14,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
@@ -347,11 +345,6 @@
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
       "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:a51b898777084469: 2026-12-16T23:59 -> 2026-12-11T12:00 (manual review required)",
-      "action": "restored previous rows for id:a51b898777084469",
       "restoredPreviousRows": 1
     },
     {
