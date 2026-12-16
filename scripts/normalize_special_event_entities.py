@@ -219,6 +219,13 @@ def offer_from_event(event: dict) -> dict:
     for field in SALE_FIELDS:
         if event.get(field) not in (None, "", [], {}):
             offer[field] = copy.deepcopy(event[field])
+    if event.get("applicationDisplayMode") == "notice-only":
+        # Special-event entities must preserve notices without turning them into
+        # sales. These fields are consumed by the public notice renderer.
+        offer["applicationDisplayMode"] = "notice-only"
+        for field in ("ticketNotice", "ticketNoticeSecondaryUrl"):
+            if event.get(field):
+                offer[field] = copy.deepcopy(event[field])
     offer["ticketProvider"] = p
     return offer
 

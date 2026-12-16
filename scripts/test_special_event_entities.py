@@ -8,6 +8,28 @@ from normalize_special_event_entities import normalize_payload, validate
 
 
 class SpecialEventEntityTests(unittest.TestCase):
+    def test_online_benefit_notice_survives_offer_normalization_and_expansion(self):
+        from normalize_special_event_entities import offer_from_event
+
+        post = "https://x.com/FRUITS_ZIPPER/status/2133086959363097088"
+        primary = "https://sukisuki-shop.com/goods/6500000005941"
+        notice = dict(id="stream-notice", group="FRUITS ZIPPER",
+                      eventCategory="online-benefit", ticketProvider="official",
+                      ticketType="配信時間変更のお知らせ", url=post,
+                      applicationStatus="observed", applicationDisplayMode="notice-only",
+                      ticketNotice="櫻井優衣 12:00、鎮西寿々歌・早瀬ノエル 15:00",
+                      ticketNoticeSecondaryUrl=primary)
+        offer = offer_from_event(notice)
+        self.assertEqual("notice-only", offer["applicationDisplayMode"])
+        self.assertEqual(notice["ticketNotice"], offer["ticketNotice"])
+        self.assertEqual(primary, offer["ticketNoticeSecondaryUrl"])
+        self.assertNotIn("applyStart", offer)
+        self.assertNotIn("applyEnd", offer)
+        row = dict(id="canonical", entityType="special-event", specialEventEntityVersion=1,
+                   group="FRUITS ZIPPER", eventCategory="online-benefit", offers=[offer])
+        expanded, _ = expand_payload({"events": [row]})
+        self.assertEqual(offer, offer_from_event(expanded["events"][1]))
+
     def test_fivever_more_star_preserves_dated_official_sources_without_extra_cards(self):
         from audit_public_schedule_coverage import _public_match
 
