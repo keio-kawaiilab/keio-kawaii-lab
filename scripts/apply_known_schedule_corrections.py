@@ -4228,6 +4228,40 @@ def _attach_fukuyama_birthday_lineup_notice(events: list[dict]) -> int:
     return 1
 
 
+def _attach_fukuyama_birthday_cd_notice(events: list[dict]) -> int:
+    """An on-site CD draw is a notice, not an admission or application."""
+    day, group = "2026-12-16", "CANDY TUNE"
+    ident = "candy-fukuyama-birthday-20261216-venue-cd-lottery"
+    article = "https://candytune.asobisystem.com/news/detail/99724"
+    title = "CANDY TUNE 福山梨乃 生誕祭 2026"
+    old = [r for r in events if r.get("group") == group and _day(r) == day
+           and (r.get("id") == ident or str(r.get("url") or "").split("#", 1)[0].split("?", 1)[0] == article)]
+    if not any(r not in old and r.get("group") == group and _day(r) == day
+               and r.get("url") != FUKUYAMA_BIRTHDAY_PPV and r.get("startTime") == "19:00"
+               and "福山梨乃" in str(r.get("eventTitle") or r.get("title") or "")
+               and (FUKUYAMA_BIRTHDAY_SCHEDULE in _urls(r)
+                    or r.get("officialScheduleUrl") == FUKUYAMA_BIRTHDAY_SCHEDULE)
+               for r in events):
+        return 0
+    notice = dict(
+        id=ident, group=group, eventDate=day, title=title, eventTitle=title,
+        venue="東京都 SGCホール有明", openTime="17:30", startTime="19:00",
+        officialScheduleUrl=FUKUYAMA_BIRTHDAY_SCHEDULE, url=article,
+        urls=[article, FUKUYAMA_BIRTHDAY_SCHEDULE], eventScope="kawaii-lab",
+        ticketProvider="official", ticketType="会場CD予約・特別抽選会",
+        applicationDisplayMode="notice-only", applicationStatus="observed",
+        ticketNotice=("先行販売14:30〜17:00予定（公演券不要）。対象CD1枚につき抽選券1枚、"
+                      "1会計20枚まで。景品はなくなり次第、販売は終演後に列が途切れ次第終了。"
+                      "A・B賞は終演後、当日のみ引換。"),
+        sourceType="official-ticket", sourceChannel="known-official-correction",
+        primarySource="official", sourcePublishedAt=day,
+    )
+    if old == [notice]:
+        return 0
+    events[:] = [r for r in events if r not in old] + [notice]
+    return 1
+
+
 def _attach_murakawa_birthday_ppv(events: list[dict], *, as_of: str | None = None) -> int:
     # The venue show falls out of the upcoming collector before the archive sale ends.
     # The exact official occurrence and independent seller page are both verified.
@@ -6456,6 +6490,7 @@ def apply_known_corrections(
     out, fukuyama_offers = _reconcile_candy_fukuyama_birthday_offers(out)
     report["candyFukuyamaBirthdayOffersReconciled"] = fukuyama_offers
     report["fukuyamaBirthdayLineupNoticed"] = _attach_fukuyama_birthday_lineup_notice(out)
+    report["fukuyamaBirthdayCdLotteryNoticed"] = _attach_fukuyama_birthday_cd_notice(out)
     report["fukuyamaBirthdayPpvAdded"] = _attach_fukuyama_birthday_ppv(
         out, allow_missing_anchor=include_missing_verified,
     )

@@ -630,13 +630,13 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                      eventDate="2026-12-16", venue="東京都 SGCホール有明", startTime="19:00",
                      url="https://candytune.asobisystem.com/live_information/detail/45890")
         result, _ = apply_known_corrections([venue, candy])
-        notices = {r["group"]: r for r in result if r.get("applicationDisplayMode") == "notice-only"}
-        self.assertIn("13:30〜17:00", notices["FRUITS ZIPPER"]["ticketNotice"])
-        self.assertIn("村川緋杏", notices["CANDY TUNE"]["ticketNotice"])
-        self.assertNotIn("applyEnd", notices["FRUITS ZIPPER"])
-        self.assertNotIn("applyEnd", notices["CANDY TUNE"])
+        notices = {r["id"]: r for r in result if r.get("applicationDisplayMode") == "notice-only"}
+        self.assertIn("13:30〜17:00", notices["fruits-hayase-20261217-venue-cd-lottery"]["ticketNotice"])
+        self.assertIn("村川緋杏", notices["candy-fukuyama-birthday-20261216-lineup"]["ticketNotice"])
+        self.assertIn("14:30〜17:00", notices["candy-fukuyama-birthday-20261216-venue-cd-lottery"]["ticketNotice"])
+        self.assertTrue(all("applyEnd" not in r for r in notices.values()))
         repeated, _ = apply_known_corrections(result)
-        self.assertEqual(2, sum(r.get("applicationDisplayMode") == "notice-only" for r in repeated))
+        self.assertEqual(3, sum(r.get("applicationDisplayMode") == "notice-only" for r in repeated))
 
     def test_fukuyama_ppv_and_lineup_preserve_the_venue_sale_and_distinct_cutoffs(self):
         from apply_known_schedule_corrections import (
@@ -669,6 +669,29 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([], current_offer_rows(event, parse_moment("2027-01-03T20:01")))
         self.assertEqual(1, ppv([], as_of="2027-01-03T19:59"))
         self.assertEqual(0, ppv([], as_of="2027-01-03T20:01"))
+
+    def test_fukuyama_cd_lottery_is_anchored_idempotent_and_not_an_application(self):
+        from apply_known_schedule_corrections import (
+            FUKUYAMA_BIRTHDAY_SCHEDULE, _attach_fukuyama_birthday_cd_notice as notice,
+        )
+        article = "https://candytune.asobisystem.com/news/detail/99724"
+        venue = dict(group="CANDY TUNE", title="CANDY TUNE 福山梨乃 生誕祭 2026",
+                     eventDate="2026-12-16", startTime="19:00", venue="東京都 SGCホール有明",
+                     eventScope="kawaii-lab", url=FUKUYAMA_BIRTHDAY_SCHEDULE,
+                     ticketType="現在受付なし")
+        wrong = dict(venue, eventDate="2026-12-17")
+        malformed = dict(venue, url=article+"?ref=official", ticketType="一般発売",
+                         applyEnd="2026-12-16T17:00")
+        self.assertEqual(0, notice([wrong, malformed]))
+        rows = [venue, malformed]
+        self.assertEqual(1, notice(rows))
+        self.assertEqual(0, notice(rows))
+        event, = build_public_events(rows)[0]
+        offer, = [o for o in event["offers"] if o["url"] == article]
+        self.assertEqual("notice-only", offer["applicationDisplayMode"])
+        self.assertIn("14:30〜17:00予定（公演券不要）", offer["ticketNotice"])
+        self.assertNotIn("applyEnd", offer)
+        self.assertEqual("observed", offer["applicationStatus"])
 
     def test_countdown_japan_keeps_stage_times_distinct_from_festival_and_resale(self):
         from apply_known_schedule_corrections import _attach_countdown_japan_2627_resale as enrich
