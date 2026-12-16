@@ -2348,7 +2348,9 @@ def _merge_fruits_christmas_online_schedule_aliases(events: list[dict]) -> tuple
 
     canonical = [row for row in events if is_online(row) and row.get("url") == product
                  and set(official).issubset({str(part.get("date")) for part in row.get("schedule") or []
-                                           if isinstance(part, dict) and part.get("startTime") == "15:00"})]
+                                           if isinstance(part, dict) and (part.get("startTime") == "15:00"
+                                               or (part.get("date") == "2026-12-18"
+                                                   and part.get("startTime") == "12:00"))})]
     if len(canonical) != 1:
         # Keep the official schedule entries if the shared record is not available.
         return events, 0
@@ -2384,9 +2386,12 @@ def _reconcile_fruits_christmas_bingo_deadlines(events: list[dict]) -> tuple[lis
             continue
         base = next((r for r in relevant if r.get("id") == "fruits-xmas-bingo-" + day), relevant[0])
         venue = "オンライン（SUKISUKI）"
+        starts = "12:00" if day == "2026-12-18" and base.get("startTime") == "12:00" else "15:00"
         row = {**base, "id": "fruits-xmas-bingo-" + day, "eventDate": day, "eventEndDate": day,
-               "eventDates": [day], "eventCount": 1, "schedule": [{"date": day, "startTime": "15:00", "venue": venue}],
-               "venue": venue, "startTime": "15:00", "url": product, "urls": [product, source],
+               "eventDates": [day], "eventCount": 1, "schedule": [{"date": day, "startTime": starts, "venue": venue}],
+               "venue": venue, "startTime": starts, "url": product,
+               "urls": list(dict.fromkeys([product, source, *(base.get("urls") or [])]))
+                   if base.get("id") == "fruits-xmas-bingo-" + day else [product, source],
                "ticketType": "オンライン特典会・ビンゴ先着販売",
                "applyStart": "2026-12-10T20:00", "applyEnd": day + "T16:00",
                "applicationStartVerified": True, "applicationWindowVerified": True,
@@ -2400,6 +2405,51 @@ def _reconcile_fruits_christmas_bingo_deadlines(events: list[dict]) -> tuple[lis
     if found == canonical:
         return events, 0
     return [r for r in events if r not in found] + canonical, len(canonical)
+
+
+def _attach_fruits_christmas_day2_stream_change(events: list[dict]) -> tuple[list[dict], int]:
+    """Apply the artist's later Dec 18 notice without changing either sale window."""
+    day = "2026-12-18"
+    post = "https://x.com/FRUITS_ZIPPER/status/2133086959363097088"
+    artist = "https://fruitszipper.asobisystem.com/live_information/detail/48371"
+    products = {f"https://sukisuki-shop.com/goods/650000000{id_}" for id_ in (5940, 5941)}
+    ident = "fruits-xmas-20261218-stream-change"
+    out, changed, anchor = [], 0, None
+    for row in events:
+        current = row
+        if (row.get("group") == "FRUITS ZIPPER" and row.get("eventCategory") == "online-benefit"
+                and row.get("url") in products and artist in _urls(row)
+                and (_day(row) == day or any(p.get("date") == day
+                     for p in row.get("schedule") or [] if isinstance(p, dict)))):
+            current = {**row, "urls": list(dict.fromkeys([*(row.get("urls") or []), post]))}
+            if row.get("schedule"):
+                current["schedule"] = [
+                    {**p, "startTime": "12:00"} if isinstance(p, dict) and p.get("date") == day else p
+                    for p in row["schedule"]]
+            if _day(row) == day:
+                current["startTime"] = "12:00"
+            anchor = current
+        changed += current != row
+        out.append(current)
+    if anchor is not None:
+        title = "FRUITS ZIPPER クリスマス オンライン特典会"
+        notice = dict(
+            id=ident, group="FRUITS ZIPPER", title=title, eventTitle=title, eventDate=day,
+            venue="オンライン（SUKISUKI）", startTime="12:00",
+            eventCategory="online-benefit", eventScope="kawaii-lab",
+            ticketType="配信時間変更のお知らせ", ticketProvider="official",
+            sourceType="official", primarySource="official", url=post, urls=[post],
+            applicationDisplayMode="notice-only", applicationStatus="observed",
+            ticketNotice="12/18は櫻井優衣 12:00〜、鎮西寿々歌・早瀬ノエル 15:00〜（予定）。",
+        )
+        index = next((i for i, r in enumerate(out) if r.get("id") == ident), len(out))
+        if index == len(out):
+            out.append(notice)
+            changed += 1
+        elif out[index] != notice:
+            out[index] = notice
+            changed += 1
+    return out, changed
 
 
 def _attach_agestock_first_round_notice(events: list[dict]) -> int:
@@ -6540,6 +6590,7 @@ def apply_known_corrections(
     out, fruit_christmas_aliases = _merge_fruits_christmas_online_schedule_aliases(out)
     report["fruitsChristmasOnlineAliasesConsolidated"] = fruit_christmas_aliases
     out, report["fruitsChristmasBingoDeadlinesFixed"] = _reconcile_fruits_christmas_bingo_deadlines(out)
+    out, report["fruitsChristmasDay2StreamChange"] = _attach_fruits_christmas_day2_stream_change(out)
     report["candyAgestockFirstRoundAnnounced"] = _attach_agestock_first_round_notice(out)
     report["hawaii2027GeneralNoticed"], report["pontaSweetAudioNoticed"] = _attach_hawaii_2027_and_ponta_notices(out)
 

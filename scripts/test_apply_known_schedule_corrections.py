@@ -1311,6 +1311,31 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertTrue(all(r["applyStart"] == "2026-12-10T20:00" and len(r["eventDates"]) == 1 for r in rows[1:]))
         self.assertEqual((rows,0), fix(rows))
 
+    def test_fruits_christmas_stream_change_is_member_and_day_specific(self):
+        from apply_known_schedule_corrections import _attach_fruits_christmas_day2_stream_change as fix
+        first, second = "2026-12-17", "2026-12-18"
+        product = "https://sukisuki-shop.com/goods/650000000594"
+        artist = "https://fruitszipper.asobisystem.com/live_information/detail/48371"
+        day1 = dict(group="FRUITS ZIPPER", eventCategory="online-benefit", eventDate=first,
+                    url=product+"1", startTime="15:00", applyEnd=first+"T16:00")
+        day2 = dict(day1, eventDate=second, urls=[product+"1", artist],
+                    applyEnd=second+"T16:00", schedule=[dict(date=second, startTime="15:00")])
+        lottery = dict(day2, eventDate=first, url=product+"0", urls=[product+"0", artist],
+                       applyEnd="2026-12-06T23:59",
+                       schedule=[dict(date=d, startTime="15:00") for d in (first, second)])
+        unrelated = dict(day2, url=product+"2")
+        rows, n = fix([day1, day2, lottery, unrelated])
+        self.assertEqual(3, n)
+        self.assertEqual([day1, unrelated], [rows[0], rows[3]])
+        self.assertEqual(("12:00", second+"T16:00"), (rows[1]["startTime"], rows[1]["applyEnd"]))
+        self.assertEqual(["15:00", "12:00"], [p["startTime"] for p in rows[2]["schedule"]])
+        self.assertEqual(lottery["applyEnd"], rows[2]["applyEnd"])
+        self.assertEqual("notice-only", rows[4]["applicationDisplayMode"])
+        self.assertNotIn("applyEnd", rows[4])
+        self.assertIn("櫻井優衣 12:00", rows[4]["ticketNotice"])
+        self.assertIn("鎮西寿々歌・早瀬ノエル 15:00", rows[4]["ticketNotice"])
+        self.assertEqual((rows, 0), fix(rows))
+
     def test_candy_agestock2027_uses_external_schedule_with_verified_pia_round(self):
         rows, report = apply_known_corrections([], include_missing_verified=True)
         event = next(r for r in rows if r.get("id") == "known-candy-tune-agestock2027-20270307")
