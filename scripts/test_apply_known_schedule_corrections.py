@@ -2598,14 +2598,27 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(1, _reconcile_tgc_spring_runway([event, unrelated]))
         self.assertEqual(before, unrelated)
         self.assertEqual(0, _reconcile_tgc_spring_runway([event]))
-        self.assertEqual("マイナビ TGC 2027 S/S（モデル出演：立花琴未・櫻井優衣・鎮西寿々歌）", event["displayTitle"])
-        self.assertEqual(["CANDY TUNE", "FRUITS ZIPPER"], event["participants"])
+        self.assertEqual("マイナビ TGC 2027 S/S（カワラボ5組スペシャルライブ／モデル出演：立花琴未・櫻井優衣・鎮西寿々歌）", event["displayTitle"])
+        self.assertEqual("KAWAII LAB.合同", event["group"])
+        self.assertEqual(["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "MORE STAR"], event["participants"])
+        self.assertIn("https://tgc.girlswalker.com/27ss/artist/", event["performanceFactSources"])
         self.assertIn("https://tgc.girlswalker.com/27ss/model/", event["performanceFactSources"])
         self.assertEqual("external", event["eventScope"])
         public, _ = build_public_events([event])
         self.assertEqual(1, len(public))
         entity = public[0]
         offers = entity["offers"]
+        official = dict(id="official-cutie-tgc", group="CUTIE STREET", sourceType="official-schedule",
+                        title="第44回 マイナビ 東京ガールズコレクション 2027 SPRING / SUMMER",
+                        eventDate="2027-03-06", venue="国立代々木競技場 第一体育館", startTime="14:00",
+                        url="https://cutiestreet.asobisystem.com/live_information/detail/99999",
+                        urls=["https://tgc.girlswalker.com/27ss/"])
+        distinct = dict(official, id="separate-artist-time", startTime="16:00")
+        rows = [event, official, distinct]
+        self.assertEqual(1, _reconcile_tgc_spring_runway(rows))
+        self.assertEqual([event, distinct], rows)
+        self.assertIn(official["url"], event["performanceFactSources"])
+        self.assertEqual(0, _reconcile_tgc_spring_runway(rows))
         self.assertEqual(11, len(offers))
         active = dict((o["ticketType"], state) for o, state in current_offer_rows(entity, parse_moment("2026-12-09T22:00")))
         self.assertEqual(5, len(active))

@@ -297,11 +297,14 @@ def _add_tgc_shizuoka_second_upgrades(events: list[dict]) -> int:
 
 
 def _reconcile_tgc_spring_runway(events: list[dict]) -> int:
-    """Keep the exact March 6 runway occurrence and the organizer's rounds."""
+    """Unify the March 6 five-group stage and runway roles on one external card."""
     anchor = "https://candytune.asobisystem.com/live_information/detail/47659"
     organizer = "https://tgc.girlswalker.com/27ss/"
     details = organizer + "ticket/"
     models = organizer + "model/"
+    artists = organizer + "artist/"
+    lineup = "https://x.com/CUTIE_STREET_/status/2133049481436278814"
+    groups = ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "MORE STAR"]
     card = "https://www.aeon.co.jp/campaign/lp/tgc/ticket_presale/"
     dticket = "https://dticket.docomo.ne.jp/event/venue/270306TGCT01"
     tickebo = "https://ticket.tickebo.jp/sn/tgc27ss-ip"
@@ -320,18 +323,19 @@ def _reconcile_tgc_spring_runway(events: list[dict]) -> int:
     ]
     changed = 0
     for row in events:
-        if not (_day(row) == "2027-03-06" and row.get("group") == "CANDY TUNE"
+        if not (_day(row) == "2027-03-06" and row.get("group") in {"CANDY TUNE", "KAWAII LAB.合同"}
                 and "TGC 2027 S/S" in str(row.get("eventTitle") or row.get("title") or "")
                 and anchor in _urls(row)):
             continue
         before = deepcopy(row)
         row.update(
+            group="KAWAII LAB.合同",
             eventTitle="マイナビ TGC 2027 S/S",
-            displayTitle="マイナビ TGC 2027 S/S（モデル出演：立花琴未・櫻井優衣・鎮西寿々歌）",
-            participants=list(dict.fromkeys([*(row.get("participants") or []), "CANDY TUNE", "FRUITS ZIPPER"])),
+            displayTitle="マイナビ TGC 2027 S/S（カワラボ5組スペシャルライブ／モデル出演：立花琴未・櫻井優衣・鎮西寿々歌）",
+            participants=groups,
             eventScope="external",
-            urls=list(dict.fromkeys([*_urls(row), organizer, models, details])),
-            performanceFactSources=list(dict.fromkeys([organizer, models, anchor, *(row.get("performanceFactSources") or [])])),
+            urls=list(dict.fromkeys([*_urls(row), organizer, models, artists, details, lineup])),
+            performanceFactSources=list(dict.fromkeys([organizer, models, artists, lineup, anchor, *(row.get("performanceFactSources") or [])])),
         )
         existing = list(row.get("offers") or [])
         signatures = {(o.get("url"), o.get("applyStart"), o.get("applyEnd"), o.get("ticketType"))
@@ -358,6 +362,31 @@ def _reconcile_tgc_spring_runway(events: list[dict]) -> int:
             existing.append(offer)
         row.update(offers=existing, applicationDisplayMode="offers", applicationStatus="offers")
         changed += row != before
+    # A later group schedule can repeat this exact festival, but is not a
+    # second performance. Preserve its source; do not swallow independent sales.
+    canonical = next((r for r in events if _day(r) == "2027-03-06"
+                      and r.get("group") == "KAWAII LAB.合同"
+                      and anchor in _urls(r) and artists in _urls(r)), None)
+    if canonical is not None:
+        twins = []
+        for r in events:
+            if r is canonical or _day(r) != "2027-03-06" or r.get("group") not in [*groups, "KAWAII LAB.合同"]:
+                continue
+            title = unicodedata.normalize("NFKC", str(r.get("eventTitle") or r.get("title") or ""))
+            if not ("マイナビ" in title and re.search(r"(?:TGC|東京ガールズコレクション)\s*2027\s*(?:S\s*/\s*S|SPRING\s*/\s*SUMMER)", title, re.I)
+                    and "代々木競技場" in str(r.get("venue") or "")
+                    and any(u in _urls(r) for u in (organizer, artists, models))
+                    and r.get("sourceType") == "official-schedule" and not r.get("offers")
+                    and not r.get("applyStart") and not r.get("applyEnd")
+                    and r.get("startTime") in {None, "", "14:00"}):
+                continue
+            twins.append(r)
+        if twins:
+            urls = [u for r in twins for u in _urls(r)]
+            canonical["urls"] = list(dict.fromkeys([*_urls(canonical), *urls]))
+            canonical["performanceFactSources"] = list(dict.fromkeys([*canonical["performanceFactSources"], *urls]))
+            events[:] = [r for r in events if not any(r is twin for twin in twins)]
+            changed += len(twins)
     return changed
 
 
