@@ -13,6 +13,36 @@ from normalize_external_event_public_view import normalize_public_events
 
 
 class PerformanceEntitiesTest(unittest.TestCase):
+    def test_schedule_only_public_archive_keeps_empty_canonical_offers(self):
+        row = {
+            "id": "special-archive-schedule-schedule",
+            "group": "SWEET STEADY",
+            "title": "クリスマス オンライン特典会",
+            "eventDate": "2026-12-15",
+            "entityType": "special-event",
+            "applicationDisplayMode": "schedule-only",
+            "_expandedSpecialEntity": True,
+            "publicViewingArchive": {
+                "url": "https://www.youtube.com/watch?v=kq76OEUHOvw",
+                "source": "https://sukisuki-shop.com/goods/6500000005946",
+                "announcement": "https://x.com/SWEET_STEADY/status/2132656895852970304",
+                "since": "2026-12-15T15:00",
+                "until": "2026-12-22T15:00",
+            },
+        }
+        incomplete = dict(row, id="incomplete", publicViewingArchive={"url": "https://example.com"})
+        ordinary = {key: value for key, value in row.items() if key != "publicViewingArchive"}
+        ordinary["id"] = "ordinary"
+        ordinary["eventDate"] = "2026-12-20"
+        events, _ = build_public_events([row, incomplete, ordinary])
+        by_id = {event["id"]: event for event in events}
+        self.assertEqual(by_id[row["id"]]["offers"], [])
+        self.assertEqual(by_id[row["id"]]["publicViewingArchive"], row["publicViewingArchive"])
+        self.assertEqual(by_id[row["id"]]["applicationDisplayMode"], "schedule-only")
+        self.assertNotIn("offers", row)
+        self.assertNotIn("offers", by_id["incomplete"])
+        self.assertNotIn("offers", by_id["ordinary"])
+
     def test_candy_fourth_news_and_official_schedule_are_one_card_per_day(self):
         news = "https://candytune.asobisystem.com/news/detail/98744"
         root = "https://candytune.asobisystem.com/live_information/detail/"

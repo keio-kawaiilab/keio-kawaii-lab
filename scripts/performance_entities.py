@@ -937,6 +937,16 @@ def build_public_events(events: list[dict[str, Any]]) -> tuple[list[dict[str, An
         _reconcile_verified_christmas_session(event)
         _reconcile_verified_fc_free_live(event)
         _reconcile_verified_fifth_anniversary(event)
+        archive = event.get("publicViewingArchive")
+        if (event.get("entityType") == "special-event"
+                and event.get("applicationDisplayMode") == "schedule-only"
+                and "offers" not in event
+                and isinstance(archive, dict)
+                and all(archive.get(key) for key in ("url", "source", "announcement", "since", "until"))):
+            # Expanded schedule-only rows lose the offers key after sales end.
+            # Keep the public occurrence canonical so the browser can show its
+            # verified viewing window without turning it into a ticket offer.
+            event["offers"] = []
 
     # A vendor sometimes publishes only the artist name, which is too sparse
     # for the generic scope classifier and is conservatively marked external.
