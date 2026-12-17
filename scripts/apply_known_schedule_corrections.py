@@ -2366,6 +2366,18 @@ def _merge_fruits_christmas_online_schedule_aliases(events: list[dict]) -> tuple
             if not any(row is alias for alias in aliases)], len(aliases)
 
 
+# The seller's member-specific terms extend Dec 17 only. The start
+# notices are published separately by the artist; they do not change the sales.
+FRUITS_CHRISTMAS_BINGO_DEADLINES = {
+    "2026-12-17": "2026-12-17T17:00",
+    "2026-12-18": "2026-12-18T16:00",
+}
+FRUITS_CHRISTMAS_STREAM_CHANGES = {
+    "2026-12-17": ("16:00", "https://x.com/FRUITS_ZIPPER/status/2133441895464632379"),
+    "2026-12-18": ("12:00", "https://x.com/FRUITS_ZIPPER/status/2133086959363097088"),
+}
+
+
 def _reconcile_fruits_christmas_bingo_deadlines(events: list[dict]) -> tuple[list[dict], int]:
     """SUKISUKI 5941 uses one listing but separate session deadlines."""
     product = "https://sukisuki-shop.com/goods/6500000005941"
@@ -2373,9 +2385,6 @@ def _reconcile_fruits_christmas_bingo_deadlines(events: list[dict]) -> tuple[lis
         "2026-12-17": "https://fruitszipper.asobisystem.com/live_information/detail/48370",
         "2026-12-18": "https://fruitszipper.asobisystem.com/live_information/detail/48371",
     }
-    # The seller's member-specific terms extend Dec 17 only; the
-    # listing-wide window still ends Dec 18 at 16:00.
-    deadlines = {"2026-12-17": "2026-12-17T17:00", "2026-12-18": "2026-12-18T16:00"}
     found = [r for r in events if r.get("group") == "FRUITS ZIPPER"
              and r.get("eventCategory") == "online-benefit" and str(r.get("url") or "").split("?")[0] == product
              and any(day in schedule_sources for day in [_day(r), *(r.get("eventDates") or [])])]
@@ -2389,15 +2398,15 @@ def _reconcile_fruits_christmas_bingo_deadlines(events: list[dict]) -> tuple[lis
             continue
         base = next((r for r in relevant if r.get("id") == "fruits-xmas-bingo-" + day), relevant[0])
         venue = "オンライン（SUKISUKI）"
-        rescheduled_starts = {"2026-12-17": "16:00", "2026-12-18": "12:00"}
-        starts = rescheduled_starts[day] if base.get("startTime") == rescheduled_starts[day] else "15:00"
+        rescheduled_start, _ = FRUITS_CHRISTMAS_STREAM_CHANGES[day]
+        starts = rescheduled_start if base.get("startTime") == rescheduled_start else "15:00"
         row = {**base, "id": "fruits-xmas-bingo-" + day, "eventDate": day, "eventEndDate": day,
                "eventDates": [day], "eventCount": 1, "schedule": [{"date": day, "startTime": starts, "venue": venue}],
                "venue": venue, "startTime": starts, "url": product,
                "urls": list(dict.fromkeys([product, source, *(base.get("urls") or [])]))
                    if base.get("id") == "fruits-xmas-bingo-" + day else [product, source],
                "ticketType": "オンライン特典会・ビンゴ先着販売",
-               "applyStart": "2026-12-10T20:00", "applyEnd": deadlines[day],
+               "applyStart": "2026-12-10T20:00", "applyEnd": FRUITS_CHRISTMAS_BINGO_DEADLINES[day],
                "applicationStartVerified": True, "applicationWindowVerified": True,
                "applicationWindowSource": product, "deadlineVerified": True, "deadlineSource": product}
         if row.get("applicationStatus") in {"closed", "ended", "sold_out"} and len(relevant) > 0:
@@ -2456,18 +2465,20 @@ def _attach_fruits_christmas_stream_change(
 
 
 def _attach_fruits_christmas_day1_stream_change(events: list[dict]) -> tuple[list[dict], int]:
+    day = "2026-12-17"
+    start, post = FRUITS_CHRISTMAS_STREAM_CHANGES[day]
     return _attach_fruits_christmas_stream_change(
-        events, day="2026-12-17", start="16:00",
-        post="https://x.com/FRUITS_ZIPPER/status/2133441895464632379",
+        events, day=day, start=start, post=post,
         artist="https://fruitszipper.asobisystem.com/live_information/detail/48370",
         notice_text="12/17の配信開始は15:00から16:00に変更されました。",
     )
 
 
 def _attach_fruits_christmas_day2_stream_change(events: list[dict]) -> tuple[list[dict], int]:
+    day = "2026-12-18"
+    start, post = FRUITS_CHRISTMAS_STREAM_CHANGES[day]
     return _attach_fruits_christmas_stream_change(
-        events, day="2026-12-18", start="12:00",
-        post="https://x.com/FRUITS_ZIPPER/status/2133086959363097088",
+        events, day=day, start=start, post=post,
         artist="https://fruitszipper.asobisystem.com/live_information/detail/48371",
         notice_text="12/18は櫻井優衣 12:00〜、鎮西寿々歌・早瀬ノエル 15:00〜（予定）。",
     )

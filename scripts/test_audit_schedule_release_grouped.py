@@ -55,6 +55,19 @@ class GroupedReleaseAuditTests(unittest.TestCase):
         self.assertTrue(audit_grouped(payload([row]), payload(split[:1]), now)[0])
         incorrect = [{**split[0], "applyEnd": day1+"T15:00"}, split[1]]
         self.assertTrue(audit_grouped(payload([row]), payload(incorrect), now)[0])
+        from apply_known_schedule_corrections import (
+            _attach_fruits_christmas_day1_stream_change as delay_first,
+            _attach_fruits_christmas_day2_stream_change as delay_second,
+        )
+        moved, _ = delay_first(split)
+        moved, _ = delay_second(moved)
+        self.assertEqual(["16:00", "12:00"], [r["startTime"] for r in moved[:2]])
+        self.assertEqual([day1+"T17:00", day2+"T16:00"], [r["applyEnd"] for r in moved[:2]])
+        self.assertEqual([], audit_grouped(payload([row]), payload(moved[:2]), now)[0])
+        unverified = [{**moved[0], "urls": split[0]["urls"]}, moved[1]]
+        self.assertTrue(audit_grouped(payload([row]), payload(unverified), now)[0])
+        false_extension = [moved[0], {**moved[1], "applyEnd": day2+"T17:00"}]
+        self.assertTrue(audit_grouped(payload([row]), payload(false_extension), now)[0])
 
     def test_unchanged_shared_announcement_dates_do_not_false_fail(self):
         rows = [

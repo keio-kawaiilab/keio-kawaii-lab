@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
 
+from apply_known_schedule_corrections import FRUITS_CHRISTMAS_BINGO_DEADLINES, FRUITS_CHRISTMAS_STREAM_CHANGES
 from prepare_release_candidate import official_fc_offer_key
 
 from audit_schedule_release import (
@@ -286,7 +287,7 @@ def audit_official_fc_offer_removals(
 def _verified_fruits_bingo_split(previous: dict, candidate: dict) -> bool:
     """The seller publishes two cutoffs under the same merchandise ID."""
     product = "https://sukisuki-shop.com/goods/6500000005941"
-    expected = {"2026-12-17", "2026-12-18"}
+    expected = set(FRUITS_CHRISTMAS_BINGO_DEADLINES)
 
     def rows(payload):
         return [r for r in _events(payload) if r.get("group") == "FRUITS ZIPPER"
@@ -301,8 +302,13 @@ def _verified_fruits_bingo_split(previous: dict, candidate: dict) -> bool:
         if len(days) != 1:
             return False
         day, = days
-        if (day not in expected or row.get("url") != product or row.get("startTime") != "15:00"
-                or row.get("applyStart") != "2026-12-10T20:00" or row.get("applyEnd") != day + "T16:00"
+        if day not in expected:
+            return False
+        revised_time, revised_notice = FRUITS_CHRISTMAS_STREAM_CHANGES[day]
+        verified_time = revised_time if revised_notice in (row.get("urls") or []) else "15:00"
+        if (row.get("url") != product or row.get("startTime") != verified_time
+                or row.get("applyStart") != "2026-12-10T20:00"
+                or row.get("applyEnd") != FRUITS_CHRISTMAS_BINGO_DEADLINES[day]
                 or row.get("applicationWindowSource") != product or row.get("deadlineSource") != product
                 or row.get("applicationWindowVerified") is not True or row.get("deadlineVerified") is not True):
             return False
