@@ -1,12 +1,90 @@
 {
   "date": "2026-12-17",
   "horizonDays": 7,
-  "generatedAt": "2026-12-17T07:36+09:00",
+  "generatedAt": "2026-12-17T10:34+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
   },
   "entries": [
+    {
+      "date": "2026-12-17",
+      "venue": "SGC HALL ARIAKE",
+      "venueKey": "sgchallariake",
+      "eventIds": [
+        "e7356735a93b01db"
+      ],
+      "areaCode": "130010",
+      "areaName": "東京地方",
+      "precision": "mesh5km",
+      "label": "雨",
+      "max": 8.0,
+      "min": 8.0,
+      "pop": "10",
+      "popLabel": "18〜00時",
+      "issuedAt": "2026-12-17T05:00:00+09:00",
+      "meshTime": "18:00",
+      "meshTempBand": "5〜9℃",
+      "coordinates": {
+        "lat": 35.630138,
+        "lon": 139.787827
+      },
+      "meshTimeline": [
+        {
+          "time": "09:00",
+          "label": "雨",
+          "validAt": "2026-12-17T09:00+09:00",
+          "temp": 7
+        },
+        {
+          "time": "12:00",
+          "label": "雨",
+          "validAt": "2026-12-17T12:00+09:00",
+          "temp": 7
+        },
+        {
+          "time": "15:00",
+          "label": "雨",
+          "validAt": "2026-12-17T15:00+09:00",
+          "temp": 8
+        },
+        {
+          "time": "18:00",
+          "label": "雨",
+          "validAt": "2026-12-17T18:00+09:00",
+          "temp": 8
+        },
+        {
+          "time": "21:00",
+          "label": "くもり",
+          "validAt": "2026-12-17T21:00+09:00",
+          "temp": 10
+        },
+        {
+          "time": "24:00",
+          "label": "晴れ",
+          "validAt": "2026-12-18T00:00+09:00",
+          "temp": 9
+        }
+      ],
+      "hourlyRain": [
+        {
+          "time": "18:00",
+          "rain": false,
+          "validAt": "2026-12-17T18:00+09:00"
+        },
+        {
+          "time": "19:00",
+          "rain": false,
+          "validAt": "2026-12-17T19:00+09:00"
+        },
+        {
+          "time": "20:00",
+          "rain": false,
+          "validAt": "2026-12-17T20:00+09:00"
+        }
+      ]
+    },
     {
       "date": "2026-12-17",
       "venue": "SGCホール有明",
@@ -191,7 +269,6 @@
       "eventIds": [
         "0e37c233a0daefa0",
         "2db082cda22141a5",
-        "b2ec837d96a0ba87",
         "d4afc1ac7d6ec758",
         "known-more-star-8th-20261222-pia-presale",
         "known-more-star-8th-kawaii-lab-fc-20261222"
@@ -212,13 +289,13 @@
   ],
   "stats": {
     "occurrencesInRange": 26,
-    "uniqueVenueDates": 7,
-    "weatherEntries": 4,
-    "meshEntries": 2,
+    "uniqueVenueDates": 8,
+    "weatherEntries": 5,
+    "meshEntries": 3,
     "failures": 3,
-    "meshTimelineEntries": 2,
-    "meshExactTempSlots": 13,
-    "hourlyRainEntries": 1
+    "meshTimelineEntries": 3,
+    "meshExactTempSlots": 19,
+    "hourlyRainEntries": 2
   },
   "failures": [
     {
