@@ -96,6 +96,30 @@ class GeneralSalesTest(unittest.TestCase):
         apply_verified_general_sales(public, [row])
         self.assertEqual(event, once)
 
+    def test_expired_hayase_sale_reclaims_timeless_promoter_replay(self):
+        row = next(r for r in self.observations
+                   if r['id'] == 'verified-general-FRUITS-ZIPPER-2026-12-17-1900')
+        candidate = dict(provider='pia', url='https://red-hot.ne.jp/play/detail.php?pid=py28828',
+                         applyStart='2026-12-11T12:00', ticketType='一般発売',
+                         sourceChannel='promoter-general-sale', applicationStatus='observed',
+                         sourceObservedAt='2026-12-17T09:10:18+09:00')
+        cd = dict(provider='official', applicationDisplayMode='notice-only',
+                  url='https://fruitszipper.asobisystem.com/news/detail/99689')
+        event = dict(entityType='performance', group='FRUITS ZIPPER',
+                     eventDate='2026-12-17', startTime='19:00',
+                     title='FRUITS ZIPPER 早瀬ノエル 生誕祭 2026', offers=[candidate, cd])
+        nonmatching = dict(event, startTime='17:30', offers=[deepcopy(candidate)])
+        apply_verified_general_sales([event, nonmatching], [row])
+        self.assertEqual(event['offers'], [candidate, cd])
+        self.assertEqual(candidate['url'], row['offer']['url'])
+        self.assertEqual(candidate['applyEnd'], '2026-12-16T23:59')
+        self.assertEqual(candidate['applicationStatus'], 'ended')
+        self.assertTrue(candidate['deadlineVerified'])
+        self.assertNotIn('applyEnd', nonmatching['offers'][0])
+        once = deepcopy(event)
+        apply_verified_general_sales([event], [row])
+        self.assertEqual(event, once)
+
     def test_furusawa_birthday_general_sale_is_registered_once(self):
         public, _ = build_public_events(self.raw)
         apply_verified_general_sales(public, self.observations)
