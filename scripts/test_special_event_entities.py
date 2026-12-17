@@ -8,6 +8,24 @@ from normalize_special_event_entities import normalize_payload, validate
 
 
 class SpecialEventEntityTests(unittest.TestCase):
+    def test_schedule_only_online_archive_keeps_id_on_repeated_expansion(self):
+        archive = dict(url="https://www.youtube.com/watch?v=J8CzHtImBoE",
+                       until="2026-12-22T15:00")
+        row = dict(id="special-review", group="CUTIE STREET",
+                   title="古澤里紗 生誕 オンライン特典会", entityType="special-event",
+                   specialEventEntityVersion=1, eventCategory="online-benefit", offers=[],
+                   eventDate="2026-12-15", startTime="15:00", venue="オンライン（CUTIE STREET YouTube）",
+                   publicViewingArchive=archive)
+        first, _ = expand_payload({"events": [row]})
+        self.assertEqual("special-review-schedule", first["events"][0]["id"])
+        normalized, _ = normalize_payload(first)
+        second, _ = expand_payload(normalized)
+        self.assertEqual(first["events"][0]["id"], second["events"][0]["id"])
+        self.assertEqual(archive, second["events"][0]["publicViewingArchive"])
+        self.assertEqual("schedule-only", second["events"][0]["applicationDisplayMode"])
+        legacy = {**first["events"][0], "id": "special-review-schedule-schedule"}
+        self.assertEqual(legacy["id"], expand_payload({"events": [legacy]})[0]["events"][0]["id"])
+
     def test_online_benefit_notice_survives_offer_normalization_and_expansion(self):
         from normalize_special_event_entities import offer_from_event
 

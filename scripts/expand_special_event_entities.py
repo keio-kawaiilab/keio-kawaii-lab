@@ -28,7 +28,15 @@ def expand_entity(event: dict) -> list[dict]:
     parent = copy.deepcopy(event)
     offers = [dict(value) for value in parent.pop("offers", []) if isinstance(value, dict)]
     parent.pop("specialEventNormalization", None)
-    parent["id"] = str(event.get("id") or "special") + "-schedule"
+    event_id = str(event.get("id") or "special")
+    # A schedule-only online occurrence can pass through normalization without
+    # being re-identified. Keep its existing public ID on subsequent refreshes.
+    already_expanded = (
+        event.get("_expandedSpecialEntity") is True
+        and event.get("applicationDisplayMode") == "schedule-only"
+        and event_id.endswith("-schedule")
+    )
+    parent["id"] = event_id if already_expanded else event_id + "-schedule"
     parent["ticketType"] = "現在受付なし"
     parent["applicationStatus"] = "none"
     parent["applicationDisplayMode"] = "schedule-only"
