@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "horizonDays": 7,
-  "generatedAt": "2026-12-17T10:34+09:00",
+  "generatedAt": "2026-12-17T17:48+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -17,13 +17,13 @@
       "areaCode": "130010",
       "areaName": "東京地方",
       "precision": "mesh5km",
-      "label": "雨",
-      "max": 8.0,
-      "min": 8.0,
+      "label": "晴れ",
+      "max": null,
+      "min": null,
       "pop": "10",
       "popLabel": "18〜00時",
-      "issuedAt": "2026-12-17T05:00:00+09:00",
-      "meshTime": "18:00",
+      "issuedAt": "2026-12-17T17:00:00+09:00",
+      "meshTime": "21:00",
       "meshTempBand": "5〜9℃",
       "coordinates": {
         "lat": 35.630138,
@@ -31,57 +31,16 @@
       },
       "meshTimeline": [
         {
-          "time": "09:00",
-          "label": "雨",
-          "validAt": "2026-12-17T09:00+09:00",
-          "temp": 7
-        },
-        {
-          "time": "12:00",
-          "label": "雨",
-          "validAt": "2026-12-17T12:00+09:00",
-          "temp": 7
-        },
-        {
-          "time": "15:00",
-          "label": "雨",
-          "validAt": "2026-12-17T15:00+09:00",
-          "temp": 8
-        },
-        {
-          "time": "18:00",
-          "label": "雨",
-          "validAt": "2026-12-17T18:00+09:00",
-          "temp": 8
-        },
-        {
           "time": "21:00",
-          "label": "くもり",
+          "label": "晴れ",
           "validAt": "2026-12-17T21:00+09:00",
-          "temp": 10
+          "temp": 9
         },
         {
           "time": "24:00",
           "label": "晴れ",
           "validAt": "2026-12-18T00:00+09:00",
-          "temp": 9
-        }
-      ],
-      "hourlyRain": [
-        {
-          "time": "18:00",
-          "rain": false,
-          "validAt": "2026-12-17T18:00+09:00"
-        },
-        {
-          "time": "19:00",
-          "rain": false,
-          "validAt": "2026-12-17T19:00+09:00"
-        },
-        {
-          "time": "20:00",
-          "rain": false,
-          "validAt": "2026-12-17T20:00+09:00"
+          "temp": 8
         }
       ]
     },
@@ -90,6 +49,7 @@
       "venue": "SGCホール有明",
       "venueKey": "sgcホール有明",
       "eventIds": [
+        "fa486fc4440a42701cb3b9",
         "fruits-hayase-20261217-venue-cd-lottery",
         "noel-annual",
         "noel-central",
@@ -100,13 +60,13 @@
       "areaCode": "130010",
       "areaName": "東京地方",
       "precision": "mesh5km",
-      "label": "雨",
-      "max": 8.0,
-      "min": 8.0,
+      "label": "晴れ",
+      "max": null,
+      "min": null,
       "pop": "10",
       "popLabel": "18〜00時",
-      "issuedAt": "2026-12-17T05:00:00+09:00",
-      "meshTime": "18:00",
+      "issuedAt": "2026-12-17T17:00:00+09:00",
+      "meshTime": "21:00",
       "meshTempBand": "5〜9℃",
       "coordinates": {
         "lat": 35.630138,
@@ -114,57 +74,16 @@
       },
       "meshTimeline": [
         {
-          "time": "09:00",
-          "label": "雨",
-          "validAt": "2026-12-17T09:00+09:00",
-          "temp": 7
-        },
-        {
-          "time": "12:00",
-          "label": "雨",
-          "validAt": "2026-12-17T12:00+09:00",
-          "temp": 7
-        },
-        {
-          "time": "15:00",
-          "label": "雨",
-          "validAt": "2026-12-17T15:00+09:00",
-          "temp": 8
-        },
-        {
-          "time": "18:00",
-          "label": "雨",
-          "validAt": "2026-12-17T18:00+09:00",
-          "temp": 8
-        },
-        {
           "time": "21:00",
-          "label": "くもり",
+          "label": "晴れ",
           "validAt": "2026-12-17T21:00+09:00",
-          "temp": 10
+          "temp": 9
         },
         {
           "time": "24:00",
           "label": "晴れ",
           "validAt": "2026-12-18T00:00+09:00",
-          "temp": 9
-        }
-      ],
-      "hourlyRain": [
-        {
-          "time": "18:00",
-          "rain": false,
-          "validAt": "2026-12-17T18:00+09:00"
-        },
-        {
-          "time": "19:00",
-          "rain": false,
-          "validAt": "2026-12-17T19:00+09:00"
-        },
-        {
-          "time": "20:00",
-          "rain": false,
-          "validAt": "2026-12-17T20:00+09:00"
+          "temp": 8
         }
       ]
     },
@@ -178,12 +97,12 @@
       "areaCode": "130010",
       "areaName": "東京地方",
       "precision": "area",
-      "label": "晴れ",
+      "label": "晴れ 所により 昼前 まで 霧",
       "max": 16.0,
-      "min": 6.0,
+      "min": 5.0,
       "pop": "0",
       "popLabel": "当日最大",
-      "issuedAt": "2026-12-17T05:00:00+09:00",
+      "issuedAt": "2026-12-17T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -194,6 +113,7 @@
       "venueKey": "sgchallariake",
       "eventIds": [
         "dbf7e8201a6cac45",
+        "53c766cb4c34575e",
         "9ab127c38d75ea88",
         "fcca9a89c5bd50b0",
         "known-sweet-winter-presale-20261218",
@@ -207,10 +127,10 @@
       "precision": "mesh5km",
       "label": "晴れ",
       "max": 16.0,
-      "min": 6.0,
+      "min": 5.0,
       "pop": "0",
       "popLabel": "18〜00時",
-      "issuedAt": "2026-12-17T05:00:00+09:00",
+      "issuedAt": "2026-12-17T17:00:00+09:00",
       "meshTime": "18:00",
       "meshTempBand": "10〜14℃",
       "coordinates": {
@@ -222,13 +142,13 @@
           "time": "06:00",
           "label": "晴れ",
           "validAt": "2026-12-18T06:00+09:00",
-          "temp": 9
+          "temp": 7
         },
         {
           "time": "09:00",
           "label": "晴れ",
           "validAt": "2026-12-18T09:00+09:00",
-          "temp": 11
+          "temp": 10
         },
         {
           "time": "12:00",
@@ -240,7 +160,7 @@
           "time": "15:00",
           "label": "晴れ",
           "validAt": "2026-12-18T15:00+09:00",
-          "temp": 16
+          "temp": 15
         },
         {
           "time": "18:00",
@@ -252,7 +172,7 @@
           "time": "21:00",
           "label": "晴れ",
           "validAt": "2026-12-18T21:00+09:00",
-          "temp": 11
+          "temp": 12
         },
         {
           "time": "24:00",
@@ -268,10 +188,10 @@
       "venueKey": "ヒューリックホール東京",
       "eventIds": [
         "0e37c233a0daefa0",
-        "2db082cda22141a5",
+        "2dedf62251bc1c20",
+        "b2ec837d96a0ba87",
         "d4afc1ac7d6ec758",
-        "known-more-star-8th-20261222-pia-presale",
-        "known-more-star-8th-kawaii-lab-fc-20261222"
+        "known-more-star-8th-20261222-pia-presale"
       ],
       "areaCode": "130010",
       "areaName": "東京地方",
@@ -281,21 +201,21 @@
       "min": 4.0,
       "pop": "40",
       "popLabel": "1日",
-      "issuedAt": "2026-12-16T17:00:00+09:00",
+      "issuedAt": "2026-12-17T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
     }
   ],
   "stats": {
-    "occurrencesInRange": 26,
-    "uniqueVenueDates": 8,
+    "occurrencesInRange": 29,
+    "uniqueVenueDates": 9,
     "weatherEntries": 5,
     "meshEntries": 3,
-    "failures": 3,
+    "failures": 4,
     "meshTimelineEntries": 3,
-    "meshExactTempSlots": 19,
-    "hourlyRainEntries": 2
+    "meshExactTempSlots": 11,
+    "hourlyRainEntries": 0
   },
   "failures": [
     {
@@ -305,6 +225,11 @@
     },
     {
       "date": "2026-12-18",
+      "venue": "オンライン（SUKISUKI）",
+      "reason": "都道府県を解決できません"
+    },
+    {
+      "date": "2026-12-19",
       "venue": "オンライン（SUKISUKI）",
       "reason": "都道府県を解決できません"
     },
