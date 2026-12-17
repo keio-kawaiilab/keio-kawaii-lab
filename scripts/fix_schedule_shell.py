@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 import build_schedule_snapshot
 import guard_performance_runtime
+from apply_known_schedule_corrections import _attach_dec17_fruits_online_benefit_viewing
 from normalize_special_event_entities import normalize_payload, validate
 from strip_schedule_explanations_core import (
     ARCHIVE_OCCURRENCE_RENDERER,
@@ -116,6 +118,17 @@ def canonicalize_public_data() -> dict:
     payload = json.loads(DATA.read_text(encoding="utf-8"))
     normalized, normalization_report = normalize_payload(payload)
     corrected, occurrence_report = apply_known_occurrence_corrections(normalized)
+    # Legacy publisher passes can rebuild the same online event from its
+    # seller and schedule rows. Restore viewing on the canonical entity here,
+    # after normalization, before either JSON or the inline snapshot is built.
+    # The shell must not synthesize a missing performance after release audit.
+    viewing_rows = [row for row in corrected.get("events", [])
+                    if row.get("id") == "special-5afa12d09f25d3da"
+                    and row.get("group") == "FRUITS ZIPPER"
+                    and row.get("eventDate") == "2026-12-17"
+                    and row.get("startTime") == "16:00"]
+    if viewing_rows:
+        _attach_dec17_fruits_online_benefit_viewing(viewing_rows, datetime.now(timezone.utc))
     errors = validate(corrected)
     if errors:
         raise RuntimeError("canonical special-event normalization failed: " + "; ".join(errors))
