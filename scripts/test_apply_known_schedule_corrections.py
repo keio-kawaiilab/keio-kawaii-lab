@@ -1295,6 +1295,29 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertNotIn("applyEnd", ended)
         self.assertEqual((finalized, 0), reconcile(finalized, as_of=finished))
 
+    def test_fruits_first_stream_delay_only_changes_december_17(self):
+        from apply_known_schedule_corrections import _attach_fruits_christmas_day1_stream_change as fix
+        first, second = "2026-12-17", "2026-12-18"
+        site = "https://fruitszipper.asobisystem.com/live_information/detail/"
+        sku = "https://sukisuki-shop.com/goods/6500000005941"
+        today = dict(group="FRUITS ZIPPER", eventDate=first, eventCategory="online-benefit",
+                     url=sku, urls=[sku, site+"48370"], applyEnd=first+"T17:00",
+                     startTime="15:00", schedule=[dict(date=first,startTime="15:00")])
+        legacy = dict(today, url=sku.replace("5941","5940"), applyEnd="2026-12-07T23:59",
+                      schedule=[*today["schedule"], dict(date=second,startTime="12:00")])
+        tomorrow = dict(today, eventDate=second, startTime="12:00",
+                        schedule=[dict(date=second,startTime="12:00")], applyEnd=second+"T16:00")
+        rows, changed = fix([today, legacy, tomorrow])
+        self.assertEqual(3, changed)
+        self.assertEqual(["16:00","16:00","12:00"], [r["startTime"] for r in rows[:3]])
+        self.assertEqual(["16:00","12:00"], [r["startTime"] for r in rows[1]["schedule"]])
+        self.assertEqual([today["applyEnd"], legacy["applyEnd"], tomorrow["applyEnd"]],
+                         [r["applyEnd"] for r in rows[:3]])
+        self.assertEqual(tomorrow, rows[2])
+        self.assertEqual("notice-only", rows[3]["applicationDisplayMode"])
+        self.assertIn("2133441895464632379", rows[3]["url"])
+        self.assertEqual((rows,0), fix(rows))
+
     def test_fruits_bingo_shared_listing_uses_two_session_deadlines(self):
         from apply_known_schedule_corrections import _reconcile_fruits_christmas_bingo_deadlines as fix
         first, second = "2026-12-17", "2026-12-18"
