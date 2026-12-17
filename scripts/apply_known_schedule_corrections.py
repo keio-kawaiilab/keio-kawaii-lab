@@ -2373,6 +2373,9 @@ def _reconcile_fruits_christmas_bingo_deadlines(events: list[dict]) -> tuple[lis
         "2026-12-17": "https://fruitszipper.asobisystem.com/live_information/detail/48370",
         "2026-12-18": "https://fruitszipper.asobisystem.com/live_information/detail/48371",
     }
+    # The seller's member-specific terms extend Dec 17 only; the
+    # listing-wide window still ends Dec 18 at 16:00.
+    deadlines = {"2026-12-17": "2026-12-17T17:00", "2026-12-18": "2026-12-18T16:00"}
     found = [r for r in events if r.get("group") == "FRUITS ZIPPER"
              and r.get("eventCategory") == "online-benefit" and str(r.get("url") or "").split("?")[0] == product
              and any(day in schedule_sources for day in [_day(r), *(r.get("eventDates") or [])])]
@@ -2393,7 +2396,7 @@ def _reconcile_fruits_christmas_bingo_deadlines(events: list[dict]) -> tuple[lis
                "urls": list(dict.fromkeys([product, source, *(base.get("urls") or [])]))
                    if base.get("id") == "fruits-xmas-bingo-" + day else [product, source],
                "ticketType": "オンライン特典会・ビンゴ先着販売",
-               "applyStart": "2026-12-10T20:00", "applyEnd": day + "T16:00",
+               "applyStart": "2026-12-10T20:00", "applyEnd": deadlines[day],
                "applicationStartVerified": True, "applicationWindowVerified": True,
                "applicationWindowSource": product, "deadlineVerified": True, "deadlineSource": product}
         if row.get("applicationStatus") in {"closed", "ended", "sold_out"} and len(relevant) > 0:

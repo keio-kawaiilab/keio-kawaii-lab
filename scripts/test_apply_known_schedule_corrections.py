@@ -1307,7 +1307,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         rows, n = fix([base, old])
         self.assertEqual(2, n)
         self.assertEqual(old, rows[0])
-        self.assertEqual([first+"T16:00", second+"T16:00"], [r["applyEnd"] for r in rows[1:]])
+        self.assertEqual([first+"T17:00", second+"T16:00"], [r["applyEnd"] for r in rows[1:]])
         self.assertTrue(all(r["applyStart"] == "2026-12-10T20:00" and len(r["eventDates"]) == 1 for r in rows[1:]))
         self.assertEqual((rows,0), fix(rows))
 
