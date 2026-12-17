@@ -7087,31 +7087,26 @@ def _attach_shiraishi_online_benefit_viewing(events: list[dict], now: datetime |
     return changed
 
 
-def _attach_dec15_online_benefit_viewing(events: list[dict], now: datetime | None = None) -> int:
-    """Two verified public streams, independent of their SUKISUKI sales."""
-    day, since, until = "2026-12-15", "2026-12-15T15:00", "2026-12-22T15:00"
+def _attach_verified_online_benefit_viewing(
+    events: list[dict], now: datetime | None, *, since: str, until: str,
+    specs: tuple[tuple[str, str, str, str, tuple[int, ...], str, str], ...],
+) -> int:
+    """Attach verified viewing without changing any ticket window."""
+    day, start = since.split("T", 1)
     jst = ZoneInfo("Asia/Tokyo")
     clock = now.astimezone(jst) if now is not None else None
     cutoff = datetime.fromisoformat(until).replace(tzinfo=jst)
-    specs = (
-        ("special-2a22a8b4080de09e", "SWEET STEADY", "SWEET STEADY クリスマス オンライン特典会",
-         "クリスマス", (5944, 5945, 5946), "kq76OEUHOvw",
-         "https://x.com/SWEET_STEADY/status/2132656895852970304"),
-        ("special-3fda0894703d7b63", "CUTIE STREET", "古澤里紗 生誕 オンライン特典会",
-         "古澤里紗", (5987, 5988), "J8CzHtImBoE",
-         "https://x.com/sukisuki_info/status/2130195673098191167"),
-    )
     changed = 0
     for ident, group, title, marker, goods, vid, announcement in specs:
         sources = [f"https://sukisuki-shop.com/goods/650000000{n}" for n in goods]
         viewing = f"https://www.youtube.com/watch?v={vid}"
         # Both products explicitly say the official stream is watchable for
-        # one week after its 15:00 start, not one week after the sale opens.
+        # one week after its scheduled start, not one week after the sale opens.
         archive = dict(url=viewing, since=since, until=until, source=sources[-1], announcement=announcement)
         possible = [r for r in events if r.get("group") == group and _day(r) == day and (
             r.get("id") == ident or (
                 r.get("entityType") == "special-event" and r.get("eventCategory") == "online-benefit"
-                and r.get("startTime") == "15:00" and marker in str(r.get("title") or "")
+                and r.get("startTime") == start and marker in str(r.get("title") or "")
             )
         )]
         for row in possible:
@@ -7127,8 +7122,8 @@ def _attach_dec15_online_benefit_viewing(events: list[dict], now: datetime | Non
             venue = f"オンライン（{group} YouTube）"
             events.append(dict(
                 id=ident, group=group, title=title, eventDate=day, eventDates=[day], eventCount=1,
-                eventEndDate=day, startTime="15:00", venue=venue, venues=[venue],
-                schedule=[dict(date=day, venue=venue, startTime="15:00")],
+                eventEndDate=day, startTime=start, venue=venue, venues=[venue],
+                schedule=[dict(date=day, venue=venue, startTime=start)],
                 entityType="special-event", specialEventEntityVersion=1, eventCategory="online-benefit",
                 eventScope="kawaii-lab", sourceType="sukisuki", primarySource="sukisuki",
                 sourceCandidates=["sukisuki"], ticketType="現在受付なし", applicationStatus="none",
@@ -7137,6 +7132,31 @@ def _attach_dec15_online_benefit_viewing(events: list[dict], now: datetime | Non
             ))
             changed += 1
     return changed
+
+def _attach_dec15_online_benefit_viewing(events: list[dict], now: datetime | None = None) -> int:
+    specs = (
+        ("special-2a22a8b4080de09e", "SWEET STEADY", "SWEET STEADY クリスマス オンライン特典会",
+         "クリスマス", (5944, 5945, 5946), "kq76OEUHOvw",
+         "https://x.com/SWEET_STEADY/status/2132656895852970304"),
+        ("special-3fda0894703d7b63", "CUTIE STREET", "古澤里紗 生誕 オンライン特典会",
+         "古澤里紗", (5987, 5988), "J8CzHtImBoE",
+         "https://x.com/sukisuki_info/status/2130195673098191167"),
+    )
+    return _attach_verified_online_benefit_viewing(
+        events, now, since="2026-12-15T15:00", until="2026-12-22T15:00", specs=specs
+    )
+
+
+def _attach_dec17_cutie_online_benefit_viewing(events: list[dict], now: datetime | None = None) -> int:
+    # The official YouTube description and both SUKISUKI products specify a
+    # week of viewing from the verified 12:30 stream, not the 13:30 sale end.
+    return _attach_verified_online_benefit_viewing(
+        events, now, since="2026-12-17T12:30", until="2026-12-24T12:30",
+        specs=(("special-43c574a24df47a77", "CUTIE STREET",
+                "CUTIE STREET クリスマス オンライン特典会", "クリスマス",
+                (5951, 5952), "5b52m3axCUQ",
+                "https://x.com/CUTIE_STREET_/status/2133406637553758454"),),
+    )
 
 
 def apply_payload(payload: dict) -> tuple[dict, dict]:
@@ -7157,6 +7177,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     report["moreStarAnniversaryPpvAdded"] = _attach_more_star_anniversary_ppv(events)
     report["shiraishiOnlineBenefitViewingAttached"] = _attach_shiraishi_online_benefit_viewing(events)
     report["dec15OnlineBenefitViewingAttached"] = _attach_dec15_online_benefit_viewing(events)
+    report["dec17CutieOnlineBenefitViewingAttached"] = _attach_dec17_cutie_online_benefit_viewing(events)
     out["events"] = events
     if isinstance(out.get("pendingReview"), list):
         out["pendingReview"] = [

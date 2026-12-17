@@ -2602,6 +2602,28 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                             for r in recovered))
         self.assertEqual(0, attach([], datetime.fromisoformat("2026-12-22T15:01+09:00")))
 
+    def test_dec17_cutie_online_viewing_does_not_extend_bingo_sales(self):
+        from datetime import datetime
+        from apply_known_schedule_corrections import _attach_dec17_cutie_online_benefit_viewing as attach
+
+        product = "https://sukisuki-shop.com/goods/6500000005952"
+        offer = dict(url=product, applyEnd="2026-12-17T13:30")
+        event = dict(group="CUTIE STREET", eventDate="2026-12-17", startTime="12:30",
+                     entityType="special-event", eventCategory="online-benefit",
+                     title="CUTIE STREET クリスマス オンライン特典会", url=product, offers=[offer.copy()])
+        lookalike = dict(event, url="https://example.com/other")
+        self.assertEqual(1, attach([event, lookalike], datetime.fromisoformat("2026-12-17T13:00+09:00")))
+        self.assertEqual([offer], event["offers"])
+        self.assertNotIn("publicViewingArchive", lookalike)
+        archive = event["publicViewingArchive"]
+        self.assertTrue(archive["url"].endswith("5b52m3axCUQ"))
+        self.assertEqual("2026-12-24T12:30", archive["until"])
+        recovered = []
+        self.assertEqual(1, attach(recovered, datetime.fromisoformat("2026-12-18T10:00+09:00")))
+        self.assertEqual([], recovered[0]["offers"])
+        self.assertEqual(archive, recovered[0]["publicViewingArchive"])
+        self.assertEqual(0, attach([], datetime.fromisoformat("2026-12-24T12:31+09:00")))
+
     def test_shiraishi_benefit_viewing_is_not_a_ticket_offer(self):
         from copy import deepcopy
         from apply_known_schedule_corrections import _attach_shiraishi_online_benefit_viewing as attach
