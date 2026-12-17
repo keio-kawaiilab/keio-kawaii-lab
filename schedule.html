@@ -61,6 +61,23 @@ html,body{overscroll-behavior-y:none}.pull-refresh{position:fixed;z-index:120;to
 .mark.g-CANDY,.mark.g-SWEET,.mark.g-CUTIE,.mark.g-MORE{color:#18223b!important}
 .mark.g-LAB{color:#fff!important}
 .mark.g-LAB.online{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 5px,rgba(255,255,255,.12) 5px 11px)!important}
+
+/* One-day mobile labels keep the existing row heights and colours. */
+@media(max-width:620px){
+  .schedule-renewal .mark.compact-mark{
+    padding:0 1px;text-align:center;font-size:8px;line-height:10px;
+    letter-spacing:normal;text-overflow:clip;white-space:nowrap;
+  }
+  .schedule-renewal .mark.compact-mark > span{
+    display:block;line-height:10px;font-size:8px;font-weight:700;
+    width:max-content;position:relative;left:50%;white-space:nowrap;
+    transform:translateX(-50%) scaleX(var(--fit,1));text-overflow:clip;
+  }
+  .schedule-renewal .mark.compact-mark > span:first-child{font-weight:900}
+}
+@media(max-width:359px){
+  .schedule-renewal .mark.compact-mark{padding:0;letter-spacing:normal}
+}
 </style>
 <link rel="stylesheet" href="./schedule-renewal.css?v=20261207">
 </head>
@@ -246,7 +263,98 @@ function scrollPerformance(key){
 ['pointerdown','touchstart','wheel','keydown'].forEach(function(type){
   window.addEventListener(type,cancelPerformanceScroll,{capture:true,passive:true});
 });
-function button(week,item,base,step,kind){var e=item.event,b=document.createElement('button'),ek=eventKind(e);b.type='button';b.className='mark '+kind+' '+gc(e)+(online(e)?' online':'')+((ek==='benefit'||ek==='release')?' special-event':'')+(scopeOf(e)==='external'?' external-mark':'');if(kind==='performance')b.textContent=eventIcon(e)+' '+(item.prefecture?item.prefecture+'｜':'')+shortTitle(e);else if(kind==='band'){var r=item.band,loc=item.location||bandLocation(e);b.setAttribute('data-band-group',String(e.group||''));b.setAttribute('data-band-provider',providerId(e));b.setAttribute('data-band-ticket-type',String(e.ticketType||''));b.setAttribute('data-band-apply-start',String(e.applyStart||''));b.setAttribute('data-band-apply-end',String(e.applyEnd||''));b.innerHTML='<strong>'+esc((loc?loc+'｜':'')+shortTitle(e))+'</strong><span>'+esc(providerName(e)+'｜'+(item.ticketDisplay||e.ticketType||'申込')+'｜'+(r.openEnded?'終了日時未発表':fmt(e.applyEnd)+'まで'))+'</span>'}else b.textContent=item.icon+' '+shortTitle(e);b.title=title(e)+'｜'+(kind==='band'?providerName(e):'イベント詳細');b.style.left='calc('+(item.s/7*100)+'% + 2px)';b.style.width='calc('+((item.end-item.s+1)/7*100)+'% - 4px)';b.style.top=(base+item.lane*step)+'px';b.onclick=function(){scrollPerformance(item.performanceKey||performanceKeyForEvent(e))};week.appendChild(b);return b}
+// Only change the copy. Position, grouping and card navigation stay with button().
+var compactScreen=window.matchMedia && window.matchMedia('(max-width:620px)');
+var calendarAliases=Object.create(null), fitPending=false;
+// Measure after the week is attached. Only condense lines that would clip.
+function fitCalendarLabels(){
+  if(fitPending || !compactScreen || !compactScreen.matches)return;
+  fitPending=true;
+  requestAnimationFrame(function(){
+    fitPending=false;
+    var changes=[];
+    document.querySelectorAll('#calendar .compact-mark > span').forEach(function(line){
+      var available=line.parentElement.clientWidth-2, width=line.offsetWidth;
+      if(available>0 && width>0)changes.push([line,Math.min(1,available/width)]);
+    });
+    changes.forEach(function(pair){pair[0].style.setProperty('--fit',pair[1])});
+  });
+}
+function labelForEvent(e){
+  var raw=String(e.title||e.eventTitle||'').trim(), saved=calendarAliases[raw];
+  if(typeof saved==='string' && saved.trim())return saved.trim();
+  var t=shortTitle(e).replace(/^[『「の\s]+/,'').trim();
+  var birthday=t.match(/^([一-龥々ぁ-んァ-ヶ]{2,})\s*(?:生誕|BIRTHDAY)/i);
+  if(birthday)return birthday[1].slice(0,2)+'生誕';
+  if(/クリスマス|Christmas/i.test(t))return 'クリスマス';
+  var anniversary=t.match(/(\d+)(?:st|nd|rd|th)\s+ANNIVERSARY/i);
+  if(anniversary)return anniversary[1]+'周年';
+  var words=t.replace(/\s*第[0-9０-９]+部.*$/,'').trim();
+  if(/SWEETEST STORY/i.test(words))return 'STORY';
+  if(/JAPAN TOUR/i.test(words))return '全国ツアー';
+  var initials=words.match(/[A-Za-z]+/g);
+  if(initials && initials.length>=2 && words.length>8 && /^[A-Za-z\s]+$/.test(words)){
+    return initials.map(function(word){return word[0]}).join('').toUpperCase().slice(0,6);
+  }
+  return Array.from(words).slice(0,/^[\x20-\x7e]+$/.test(words)?7:5).join('')||'公演';
+}
+function compactSale(item){
+  var type=String(item.ticketDisplay||item.event.ticketType||'');
+  if(/PPV|視聴|配信/i.test(type))return '配信券';
+  if(/一般/.test(type))return '一般発売';
+  if(/年会費/.test(type))return '年会員先行';
+  if(/FC|ファンクラブ/i.test(type))return 'FC先行';
+  if(/プレリザーブ/.test(type))return 'ぴあ先行';
+  if(/先着/.test(type))return '先着受付';
+  if(/抽選/.test(type))return '抽選受付';
+  return /先行/.test(type)?'先行受付':'申込受付';
+}
+function compactMark(b,item,kind){
+  if(!compactScreen || !compactScreen.matches || item.s!==item.end)return;
+  var e=item.event, raw=String(e.title||e.eventTitle||''), info, part=raw.match(/第[0-9０-９]+部/);
+  if(kind==='milestone'){
+    info=item.icon+(item.icon==='🎫'?' 当落':' 入金〆');
+  }else if(kind==='band'){
+    info=compactSale(item);
+    if(part)info=part[0].slice(1)+' '+info.slice(0,2);
+  }else{
+    var abroad=String(e.venue||'').match(/韓国|台湾|香港|ハワイ/);
+    var place=item.prefecture||(abroad && abroad[0]);
+    var detail=part?part[0]:online(e)?(/サイン会/.test(raw)?'サイン会':'特典会'):place||(/Korea/i.test(raw)?'韓国':'公演');
+    info=eventIcon(e)+' '+detail;
+  }
+  var name=document.createElement('span'), sub=document.createElement('span');
+  name.textContent=labelForEvent(e);
+  sub.textContent=info;
+  b.classList.add('compact-mark');
+  b.setAttribute('aria-label',[e.group,raw||title(e),item.prefecture,info,kind==='band'?b.textContent:''].filter(Boolean).join('｜'));
+  b.textContent='';
+  b.appendChild(name);
+  b.appendChild(sub);
+  // Resolve aliases in place, even if a user has moved to a different week.
+  b.refreshAlias=function(){name.textContent=labelForEvent(e)};
+  fitCalendarLabels();
+}
+function loadCalendarAliases(){
+  if(!compactScreen || !compactScreen.matches || !window.fetch)return;
+  fetch('./data/calendar-aliases.json',{cache:'no-cache'}).then(function(r){
+    if(!r.ok)throw new Error('calendar aliases');
+    return r.json();
+  }).then(function(labels){
+    if(!labels||typeof labels!=='object'||Array.isArray(labels))return;
+    calendarAliases=Object.assign(Object.create(null),labels);
+    document.querySelectorAll('#calendar .compact-mark').forEach(function(b){b.refreshAlias()});
+    fitCalendarLabels();
+  }).catch(function(){ /* Unregistered events and offline snapshots use labelForEvent. */ });
+}
+if(compactScreen){
+  window.addEventListener('resize',fitCalendarLabels);
+  var refreshCalendarSize=function(){render();loadCalendarAliases()};
+  if(compactScreen.addEventListener)compactScreen.addEventListener('change',refreshCalendarSize);
+  else if(compactScreen.addListener)compactScreen.addListener(refreshCalendarSize);
+}
+loadCalendarAliases();
+function button(week,item,base,step,kind){var e=item.event,b=document.createElement('button'),ek=eventKind(e);b.type='button';b.className='mark '+kind+' '+gc(e)+(online(e)?' online':'')+((ek==='benefit'||ek==='release')?' special-event':'')+(scopeOf(e)==='external'?' external-mark':'');if(kind==='performance')b.textContent=eventIcon(e)+' '+(item.prefecture?item.prefecture+'｜':'')+shortTitle(e);else if(kind==='band'){var r=item.band,loc=item.location||bandLocation(e);b.setAttribute('data-band-group',String(e.group||''));b.setAttribute('data-band-provider',providerId(e));b.setAttribute('data-band-ticket-type',String(e.ticketType||''));b.setAttribute('data-band-apply-start',String(e.applyStart||''));b.setAttribute('data-band-apply-end',String(e.applyEnd||''));b.innerHTML='<strong>'+esc((loc?loc+'｜':'')+shortTitle(e))+'</strong><span>'+esc(providerName(e)+'｜'+(item.ticketDisplay||e.ticketType||'申込')+'｜'+(r.openEnded?'終了日時未発表':fmt(e.applyEnd)+'まで'))+'</span>'}else b.textContent=item.icon+' '+shortTitle(e);b.title=title(e)+'｜'+(kind==='band'?providerName(e):'イベント詳細');compactMark(b,item,kind);b.style.left='calc('+(item.s/7*100)+'% + 2px)';b.style.width='calc('+((item.end-item.s+1)/7*100)+'% - 4px)';b.style.top=(base+item.lane*step)+'px';b.onclick=function(){scrollPerformance(item.performanceKey||performanceKeyForEvent(e))};week.appendChild(b);return b}
 function render(){var cal=document.getElementById('calendar');cal.innerHTML='';var gs=d(start,-start.getDay()),ge=d(gs,34);document.getElementById('range').textContent=sd(start)+'〜'+sd(ge)+'（5週間）';document.getElementById('prev').disabled=gs<=d(initial,-initial.getDay());var vis=events.filter(function(e){return match(e,selected)&&scopeMatch(e)}),applicationBands=groupedApplicationBands(vis);for(var w=0;w<5;w++){var ws=d(gs,w*7),we=d(ws,6),week=document.createElement('div');week.className='week';for(var j=0;j<7;j++){var dt=d(ws,j),cell=document.createElement('div');cell.className='day'+(dt<start?' out':'')+(dt.getTime()===today.getTime()?' today':'');cell.textContent=dt<start?'':sd(dt);week.appendChild(cell)}var perf=[],bands=[],miles=[],perfSeen={};vis.forEach(function(e){occ(e).forEach(function(o){var dt=p(o.date);if(dt&&dt>=start&&dt>=ws&&dt<=we){var i=Math.round((dt-ws)/86400000),pk=performanceKey(e,o),ps=(playguide(e)?1:3)+(family(e)==='schedule'?2:0),oldp=perfSeen[pk];if(!oldp){var pe={event:e,s:i,end:i,score:ps,performanceKey:pk,prefecture:online(e)?'':prefecture(o.venue||e.venue||'')};perfSeen[pk]=pe;perf.push(pe)}else if(ps>oldp.score){oldp.event=e;oldp.score=ps;oldp.prefecture=online(e)?'':(prefecture(o.venue||e.venue||'')||oldp.prefecture)}}});[["resultDate","🎫"],["paymentEnd","💳"]].forEach(function(m){var dt=p(e[m[0]]);if(dt&&dt>=start&&dt>=ws&&dt<=we){var i=Math.round((dt-ws)/86400000);miles.push({event:e,s:i,end:i,icon:m[1],performanceKey:performanceKeyForEvent(e)})}})});applicationBands.forEach(function(item){var r=item.band;if(r.end>=ws&&r.start<=we){var aa=r.start<ws?ws:r.start,zz=r.end>we?we:r.end;bands.push({event:item.event,s:Math.round((aa-ws)/86400000),end:Math.round((zz-ws)/86400000),band:r,location:item.location,ticketDisplay:item.ticketDisplay,performanceKey:item.performanceKey})}});var pl=lane(perf),bl=lane(bands),ml=lane(miles),mobile=window.matchMedia&&window.matchMedia('(max-width:620px)').matches,pstep=mobile?26:29,bstep=mobile?38:44,pbase=31,bbase=pbase+pl*pstep+8,mbase=bbase+bl*bstep+8;var height=Math.max(105,mbase+ml*30+10);week.style.minHeight=height+'px';perf.forEach(function(x){button(week,x,pbase,pstep,'performance')});bands.forEach(function(x){button(week,x,bbase,bstep,'band')});miles.forEach(function(x){button(week,x,mbase,30,'milestone')});cal.appendChild(week)}renderCards(vis)}
 function startText(e){var r=effectiveBand(e),missingStart=!e.applyStart||(r&&r.synthetic);return missingStart?'日時未取得':fmt(e.applyStart)}
 function performanceDate(v){var x=p(v);if(!x)return fmt(v);return fmt(v)+'（'+'日月火水木金土'.charAt(x.getDay())+'）'}
