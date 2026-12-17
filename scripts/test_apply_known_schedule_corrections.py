@@ -2672,6 +2672,29 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(archive, recovered[0]["publicViewingArchive"])
         self.assertEqual(0, attach([], datetime.fromisoformat("2026-12-24T12:31+09:00")))
 
+    def test_fruits_dec17_viewing_does_not_leak_to_second_session_or_old_lottery(self):
+        from datetime import datetime
+        from apply_known_schedule_corrections import _attach_dec17_fruits_online_benefit_viewing as attach
+        product = "https://sukisuki-shop.com/goods/6500000005941"
+        offer = dict(url=product, applyEnd="2026-12-17T17:00")
+        day1 = dict(group="FRUITS ZIPPER", eventDate="2026-12-17", startTime="16:00",
+                    title="FRUITS ZIPPER クリスマス オンライン特典会", entityType="special-event",
+                    eventCategory="online-benefit", url=product, offers=[offer.copy()])
+        day2 = dict(day1, eventDate="2026-12-18", startTime="12:00",
+                    offers=[dict(offer,applyEnd="2026-12-18T16:00")])
+        wrong_goods = dict(day1, url=product.replace("5941","5940"))
+        self.assertEqual(1, attach([day1, day2, wrong_goods]))
+        self.assertEqual([offer], day1["offers"])
+        self.assertNotIn("publicViewingArchive", day2)
+        self.assertNotIn("publicViewingArchive", wrong_goods)
+        self.assertEqual("2026-12-24T16:00", day1["publicViewingArchive"]["until"])
+        self.assertTrue(day1["publicViewingArchive"]["url"].endswith("mgnc9XRN2gU"))
+        recovered = []
+        self.assertEqual(1, attach(recovered, datetime.fromisoformat("2026-12-18T16:00+09:00")))
+        self.assertEqual([], recovered[0]["offers"])
+        self.assertEqual(day1["publicViewingArchive"], recovered[0]["publicViewingArchive"])
+        self.assertEqual(0, attach([], datetime.fromisoformat("2026-12-24T16:01+09:00")))
+
     def test_shiraishi_benefit_viewing_is_not_a_ticket_offer(self):
         from copy import deepcopy
         from apply_known_schedule_corrections import _attach_shiraishi_online_benefit_viewing as attach

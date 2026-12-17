@@ -342,14 +342,14 @@ def install_archive_purchase_visibility(page: str) -> str:
     )
     prefix = "function hasArchivePurchase(e){"
     page = patch(page, prefix, public_view + prefix + "if(publicViewingArchiveUrl(e))return true;")
-    page = patch(
-        page, "models.map(function(m){var e=m.event,time=",
-        "models.map(function(m){var e=m.event,archiveView=publicViewingArchiveUrl(e),time=",
-    )
-    page = patch(
-        page, """(source?'<a class="src" href="'+esc(source)+'" target="_blank" rel="noopener">公式の詳細・注意事項を確認 →</a>':'')""",
-        """((source||archiveView)?'<a class="src" href="'+esc(archiveView||source)+'" target="_blank" rel="noopener">'+(archiveView?'アーカイブを視聴（配信から1週間） →':'公式の詳細・注意事項を確認 →')+'</a>':'')""",
-    )
+    archive_reader = "models.map(function(m){var e=m.event,archiveView=m.publicViewingUrl||publicViewingArchiveUrl(e),time="
+    archive_reader_prior = "models.map(function(m){var e=m.event,archiveView=publicViewingArchiveUrl(e),time="
+    page = patch(page, archive_reader_prior if archive_reader_prior in page else
+                 "models.map(function(m){var e=m.event,time=", archive_reader)
+    archive_link_prior = """((source||archiveView)?'<a class="src" href="'+esc(archiveView||source)+'" target="_blank" rel="noopener">'+(archiveView?'アーカイブを視聴（配信から1週間） →':'公式の詳細・注意事項を確認 →')+'</a>':'')"""
+    archive_link = archive_link_prior.replace("アーカイブを視聴", "公式配信を視聴")
+    previous_link = """(source?'<a class="src" href="'+esc(source)+'" target="_blank" rel="noopener">公式の詳細・注意事項を確認 →</a>':'')"""
+    page = patch(page, archive_link_prior if archive_link_prior in page else previous_link, archive_link)
     page = patch(
         page, "if(e.canonicalRuntimeRole)return !(last&&last<today);",
         "if(e.canonicalRuntimeRole)return !(last&&last<today)||hasArchivePurchase(e);",
@@ -357,6 +357,13 @@ def install_archive_purchase_visibility(page: str) -> str:
     page = patch(
         ensure_past_performances_hidden(page), CURRENT_OCCURRENCE_RENDERER, ARCHIVE_OCCURRENCE_RENDERER,
     )
+    # An older schedule row can seed the merged card before the verified
+    # canonical entity arrives. Keep the viewer link on the merged card
+    # without replacing its title, time, or independently sourced offers.
+    offer_start = "var u=providerUrl(e),band=effectiveBand(e),isOffer="
+    page = patch(page, offer_start,
+                 "var viewing=publicViewingArchiveUrl(e);"
+                 "if(viewing&&!m.publicViewingUrl)m.publicViewingUrl=viewing;" + offer_start)
     return page
 
 

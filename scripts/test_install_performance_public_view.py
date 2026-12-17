@@ -5,6 +5,17 @@ import install_performance_public_view as public_view
 
 
 class CurrentTicketOfferGuardTests(unittest.TestCase):
+    def test_verified_viewing_link_install_is_idempotent_on_merged_cards(self):
+        from pathlib import Path
+        from fix_schedule_shell import install_archive_purchase_visibility
+
+        page = (Path(__file__).resolve().parents[1] / "schedule.html").read_text(encoding="utf-8")
+        patched = install_archive_purchase_visibility(page)
+        self.assertEqual(patched, install_archive_purchase_visibility(patched))
+        self.assertEqual(1, patched.count("if(viewing&&!m.publicViewingUrl)m.publicViewingUrl=viewing;"))
+        self.assertEqual(1, patched.count("archiveView=m.publicViewingUrl||publicViewingArchiveUrl(e)"))
+        self.assertIn("公式配信を視聴（配信から1週間）", patched)
+
     def test_confirmed_counter_sale_is_detail_only(self):
         from apply_known_schedule_corrections import _reconcile_candy_tokyo_counter_notice
         from performance_entities import build_public_events

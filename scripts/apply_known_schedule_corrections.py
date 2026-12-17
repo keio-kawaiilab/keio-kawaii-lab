@@ -7253,6 +7253,17 @@ def _attach_dec17_cutie_online_benefit_viewing(events: list[dict], now: datetime
     )
 
 
+def _attach_dec17_fruits_online_benefit_viewing(events: list[dict], now: datetime | None = None) -> int:
+    # The same seller listing serves both days. Match the rescheduled first
+    # session only, and measure one week from the verified start, not sale end.
+    return _attach_verified_online_benefit_viewing(
+        events, now, since="2026-12-17T16:00", until="2026-12-24T16:00",
+        specs=(("special-5afa12d09f25d3da", "FRUITS ZIPPER",
+                "FRUITS ZIPPER クリスマス オンライン特典会", "クリスマス",
+                (5941,), "mgnc9XRN2gU", "https://www.youtube.com/watch?v=mgnc9XRN2gU"),),
+    )
+
+
 def apply_payload(payload: dict) -> tuple[dict, dict]:
     out = deepcopy(payload)
     events, report = apply_known_corrections(
@@ -7272,6 +7283,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     report["shiraishiOnlineBenefitViewingAttached"] = _attach_shiraishi_online_benefit_viewing(events)
     report["dec15OnlineBenefitViewingAttached"] = _attach_dec15_online_benefit_viewing(events)
     report["dec17CutieOnlineBenefitViewingAttached"] = _attach_dec17_cutie_online_benefit_viewing(events)
+    report["dec17FruitsOnlineBenefitViewingAttached"] = _attach_dec17_fruits_online_benefit_viewing(events)
     report["candyDecemberLineupNoticeAttached"] = _attach_candy_december_lineup_notice(events)
     out["events"] = events
     if isinstance(out.get("pendingReview"), list):
