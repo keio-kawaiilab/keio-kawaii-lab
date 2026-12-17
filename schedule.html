@@ -73,6 +73,15 @@ html,body{overscroll-behavior-y:none}.pull-refresh{position:fixed;z-index:120;to
     width:max-content;position:relative;left:50%;white-space:nowrap;
     transform:translateX(-50%) scaleX(var(--fit,1));text-overflow:clip;
   }
+  /* Keep online stripes clear of both lines. clientWidth excludes the rail. */
+  .schedule-renewal .mark.compact-mark.online{
+    --stripe-width:clamp(4px,calc(5vw - 14px),6px);
+    border-left:var(--stripe-width) solid transparent;
+    background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.97) 0 3px,rgba(24,34,59,.34) 3px 6px)!important;
+    background-origin:border-box!important;
+    background-size:var(--stripe-width) 100%!important;
+    background-repeat:no-repeat!important;
+  }
   .schedule-renewal .mark.compact-mark > span:first-child{font-weight:900}
 }
 @media(max-width:359px){
