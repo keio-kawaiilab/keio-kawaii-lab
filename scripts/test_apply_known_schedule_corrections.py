@@ -1295,6 +1295,31 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertNotIn("applyEnd", ended)
         self.assertEqual((finalized, 0), reconcile(finalized, as_of=finished))
 
+    def test_candy_december_lineup_notice_preserves_admission_and_verified_scope(self):
+        from apply_known_schedule_corrections import _attach_candy_december_lineup_notice as attach
+        product = "https://sukisuki-shop.com/goods/6500000005942"
+        joint = "https://candytune.asobisystem.com/live_information/detail/46912"
+        online = dict(group="CANDY TUNE", eventDate="2026-12-19", url=product,
+                      applyStart="2026-12-12T14:00", applyEnd="2026-12-13T23:59")
+        existing = dict(url="https://example.com/admit", applyEnd="2026-12-22T16:00")
+        cdj = dict(group="KAWAII LAB.合同", participants=["CANDY TUNE","FRUITS ZIPPER"],
+                   eventDate="2026-12-26", urls=[joint], offers=[existing])
+        other_day = dict(cdj, eventDate="2026-12-27", offers=[])
+        other_group = dict(cdj, group="FRUITS ZIPPER", participants=["FRUITS ZIPPER"], offers=[])
+        rows = [online, cdj, other_day, other_group]
+        self.assertEqual(2, attach(rows))
+        self.assertIn("除く6名", rows[4]["ticketNotice"])
+        self.assertEqual("notice-only", rows[4]["applicationDisplayMode"])
+        notice = cdj["offers"][1]
+        self.assertIn("当面", notice["ticketNotice"])
+        self.assertEqual("notice-only", notice["applicationDisplayMode"])
+        self.assertNotIn("applyEnd", notice)
+        self.assertEqual(existing, cdj["offers"][0])
+        self.assertEqual("2026-12-13T23:59", online["applyEnd"])
+        self.assertEqual([], other_day["offers"])
+        self.assertEqual([], other_group["offers"])
+        self.assertEqual(0, attach(rows))
+
     def test_fruits_first_stream_delay_only_changes_december_17(self):
         from apply_known_schedule_corrections import _attach_fruits_christmas_day1_stream_change as fix
         first, second = "2026-12-17", "2026-12-18"

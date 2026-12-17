@@ -4312,6 +4312,67 @@ def _attach_fukuyama_birthday_ppv(
     )
 
 
+def _attach_candy_december_lineup_notice(events: list[dict]) -> int:
+    """Attach the artist's dated announcement without declaring any cancellation."""
+    article = "https://candytune.asobisystem.com/news/detail/99838"
+    exact_online_listing = "https://sukisuki-shop.com/goods/6500000005942"
+    listings = {
+        "2026-12-19": exact_online_listing,
+        "2026-12-25": "https://candytune.asobisystem.com/news/detail/98740",
+        "2026-12-26": "https://candytune.asobisystem.com/live_information/detail/46912",
+        "2026-12-29": "https://candytune.asobisystem.com/live_information/detail/47738",
+    }
+    general = ("12/17の公式発表：CANDY TUNEの村川緋杏は12/18以降、当面の間出演を見合わせます。"
+               "個別公演の出演者は最新の公式案内をご確認ください。")
+    changed = 0
+    for event in list(events):
+        day = _day(event)
+        anchor = listings.get(day)
+        if not anchor or anchor not in _urls(event):
+            continue
+        if event.get("group") != "CANDY TUNE" and "CANDY TUNE" not in (event.get("participants") or []):
+            continue
+        ident = "candy-december-lineup-20261217-" + day
+        notice = dict(
+            sourceRowId=ident, sourceGroup="CANDY TUNE",
+            provider="official", ticketProvider="official", sourceType="official",
+            primarySource="official", ticketType="出演についてのお知らせ",
+            url=article, urls=[article], applicationStatus="observed",
+            applicationDisplayMode="notice-only",
+            ticketNotice=("12/19のオンライン特典会は村川緋杏を除く6名で実施予定です。"
+                          if anchor == exact_online_listing else general),
+        )
+        if anchor == exact_online_listing and not event.get("entityType"):
+            # Legacy online rows are expanded from separate source rows, not
+            # from nested offers. Give the notice the same verified session.
+            sibling = {
+                **notice, "id": ident, "group": "CANDY TUNE", "eventDate": day,
+                "title": event.get("title"), "eventTitle": event.get("eventTitle") or event.get("title"),
+                "eventCategory": "online-benefit", "eventScope": "kawaii-lab",
+                "startTime": event.get("startTime") or "17:00",
+                "venue": event.get("venue") or "オンライン（SUKISUKI）",
+            }
+            if sibling not in events:
+                events[:] = [row for row in events if row.get("id") != ident]
+                events.append(sibling)
+                changed += 1
+            continue
+        offers = event.get("offers") or []
+        kept = [offer for offer in offers if offer.get("sourceRowId") != ident]
+        updated = [*kept, notice]
+        modified = updated != offers
+        if modified:
+            event["offers"] = updated
+        if (anchor == exact_online_listing and event.get("entityType") == "special-event"
+                and any(offer.get("url") == anchor for offer in kept) and event.get("url") == article):
+            # The announcement is a detail link, not a substitute for the
+            # seller's event information on the main card.
+            event.update(url=anchor, primarySource="sukisuki", sourceType="sukisuki")
+            modified = True
+        changed += modified
+    return changed
+
+
 def _attach_fukuyama_birthday_lineup_notice(events: list[dict]) -> int:
     day = "2026-12-16"
     title = "CANDY TUNE 福山梨乃 生誕祭 2026"
@@ -7211,6 +7272,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     report["shiraishiOnlineBenefitViewingAttached"] = _attach_shiraishi_online_benefit_viewing(events)
     report["dec15OnlineBenefitViewingAttached"] = _attach_dec15_online_benefit_viewing(events)
     report["dec17CutieOnlineBenefitViewingAttached"] = _attach_dec17_cutie_online_benefit_viewing(events)
+    report["candyDecemberLineupNoticeAttached"] = _attach_candy_december_lineup_notice(events)
     out["events"] = events
     if isinstance(out.get("pendingReview"), list):
         out["pendingReview"] = [

@@ -11,6 +11,7 @@ import dedupe_official_x_series as official_x_dedupe
 import dedupe_verified_free_live as verified_free_live
 import sanitize_live_events as sanitizer
 from apply_known_schedule_corrections import (
+    _attach_candy_december_lineup_notice,
     _attach_dec15_online_benefit_viewing, _attach_dec17_cutie_online_benefit_viewing,
     _attach_shiraishi_online_benefit_viewing,
     _enrich_sakurai_solo_time_and_notice, apply_known_corrections,
@@ -745,6 +746,7 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
     events, duplicate_ids_removed_after_retention = dedupe_ids(events)
     events, official_x_report = official_x_dedupe.collapse(events)
     events, known_correction_report = apply_known_corrections(events)
+    _attach_candy_december_lineup_notice(events)
     events, verified_free_live_report = verified_free_live.collapse(events)
     events, redundant_schedule_shadows = drop_redundant_official_schedule_shadows(events)
     events, guard_rejected_rows_quarantined = quarantine_guard_rejected_rows(events)
@@ -812,6 +814,10 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
     )
     known_correction_report["dec17CutieOnlineBenefitViewingAttached"] = (
         _attach_dec17_cutie_online_benefit_viewing(out["events"], now)
+    )
+
+    known_correction_report["candyDecemberLineupNoticeAttached"] = (
+        _attach_candy_december_lineup_notice(out["events"])
     )
 
     # All publishers cross this boundary, including article-only refreshes.
