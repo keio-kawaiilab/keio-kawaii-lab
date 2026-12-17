@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-17T10:58:51.661343+09:00",
-  "candidateUpdatedAt": "2026-12-17T10:58:51+09:00",
-  "previousEventCount": 257,
-  "candidateEventCount": 250,
-  "protectedPreviousCount": 208,
+  "generatedAt": "2026-12-17T11:46:11.060919+09:00",
+  "candidateUpdatedAt": "2026-12-17T11:46:10+09:00",
+  "previousEventCount": 253,
+  "candidateEventCount": 254,
+  "protectedPreviousCount": 204,
   "errorCount": 0,
-  "warningCount": 24,
+  "warningCount": 26,
   "errors": [],
   "warnings": [
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -32,9 +32,11 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
+    "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / 一般発売",
+    "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "ffba0a24ad0ba4eba7774b33e7c2e2cc0660e9a2d3cc720780887d5a63f6efae",
+  "candidateSha256": "6f930fcf96b67ff477f0aa669536c84649b38a5a09d59041860880ef38c9b564",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48739",
@@ -53,7 +55,6 @@
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46322",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46323",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46962",
-    "url:https://cutiestreet.asobisystem.com/news/detail/96701",
     "url:https://cutiestreet.asobisystem.com/news/detail/98036",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46190",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46295",
@@ -69,6 +70,7 @@
     "url:https://fruitszipper.asobisystem.com/live_information/detail/48370",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/48371",
     "url:https://fruitszipper.asobisystem.com/news/detail/93365",
+    "url:https://fruitszipper.asobisystem.com/news/detail/99689",
     "url:https://hearts-as-one.jp/",
     "url:https://kawaiilab.asobisystem.com/live_information/detail/46243",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
@@ -137,7 +139,6 @@
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46322",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46323",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46962",
-    "url:https://cutiestreet.asobisystem.com/news/detail/96701",
     "url:https://cutiestreet.asobisystem.com/news/detail/98036",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46190",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46295",
@@ -153,6 +154,7 @@
     "url:https://fruitszipper.asobisystem.com/live_information/detail/48370",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/48371",
     "url:https://fruitszipper.asobisystem.com/news/detail/93365",
+    "url:https://fruitszipper.asobisystem.com/news/detail/99689",
     "url:https://kawaiilab.asobisystem.com/live_information/detail/46243",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/95344",
@@ -324,26 +326,16 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 13,
+  "quarantineCount": 12,
   "quarantineActions": [
     {
-      "error": "active Pia row has no sale-detail URL: FRUITS ZIPPER / FRUITS ZIPPER 早瀬ノエル 生誕祭 2026 / 一般発売",
+      "error": "active Pia row has no sale-detail URL: FRUITS ZIPPER / 本日、12月17日「FRUITS ZIPPER 早瀬ノエル 生誕祭 2026」公演で、当日券を販売いたします！ / 一般発売",
       "action": "restored previous row",
       "restoredPreviousRows": 1
     },
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
       "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 〜HAPPY EVER AFTER〜 / 一般発売",
-      "action": "withheld new/ambiguous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 〜 A Dream Fantasista 〜 / 一般発売",
-      "action": "withheld new/ambiguous row",
       "restoredPreviousRows": 1
     },
     {
@@ -369,6 +361,11 @@
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
       "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "future performance dates disappeared for pia:38202: 2027-01-31, 2027-02-13, 2027-02-14, 2027-02-20, 2027-02-21, 2027-03-20, 2027-03-21, 2027-04-03",
+      "action": "restored previous rows for pia:38202",
       "restoredPreviousRows": 1
     },
     {
@@ -410,6 +407,7 @@
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47116",
         "candidateIds": [
           "49c09ee458101255",
+          "e492698cb24c2b9f",
           "okuda-birthday-pia",
           "okuda-birthday-pia2"
         ]
@@ -420,6 +418,7 @@
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47117",
         "candidateIds": [
           "0537ab26ae27e19c",
+          "bdc6a120f10bb97a",
           "otoi-birthday-pia",
           "otoi-birthday-pia2"
         ]
