@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "horizonDays": 7,
-  "generatedAt": "2026-12-18T04:40+09:00",
+  "generatedAt": "2026-12-18T08:51+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -33,7 +33,6 @@
       "venueKey": "sgchallariake",
       "eventIds": [
         "dbf7e8201a6cac45",
-        "53c766cb4c34575e",
         "known-sweet-winter-presale-20261218",
         "known-sweet-winter-presale2-20261218",
         "known-sweet-winter-upgrade-20261218",
@@ -57,22 +56,16 @@
       },
       "meshTimeline": [
         {
-          "time": "06:00",
-          "label": "晴れ",
-          "validAt": "2026-12-18T06:00+09:00",
-          "temp": 7
-        },
-        {
           "time": "09:00",
           "label": "晴れ",
           "validAt": "2026-12-18T09:00+09:00",
-          "temp": 10
+          "temp": 9
         },
         {
           "time": "12:00",
           "label": "晴れ",
           "validAt": "2026-12-18T12:00+09:00",
-          "temp": 14
+          "temp": 13
         },
         {
           "time": "15:00",
@@ -88,7 +81,7 @@
         },
         {
           "time": "21:00",
-          "label": "晴れ",
+          "label": "くもり",
           "validAt": "2026-12-18T21:00+09:00",
           "temp": 12
         },
@@ -96,7 +89,7 @@
           "time": "24:00",
           "label": "晴れ",
           "validAt": "2026-12-19T00:00+09:00",
-          "temp": 10
+          "temp": 11
         }
       ],
       "hourlyRain": [
@@ -109,6 +102,11 @@
           "time": "19:00",
           "rain": false,
           "validAt": "2026-12-18T19:00+09:00"
+        },
+        {
+          "time": "20:00",
+          "rain": false,
+          "validAt": "2026-12-18T20:00+09:00"
         }
       ]
     },
@@ -118,10 +116,11 @@
       "venueKey": "ヒューリックホール東京",
       "eventIds": [
         "0e37c233a0daefa0",
-        "2dedf62251bc1c20",
+        "2db082cda22141a5",
         "b2ec837d96a0ba87",
         "d4afc1ac7d6ec758",
-        "known-more-star-8th-20261222-pia-presale"
+        "known-more-star-8th-20261222-pia-presale",
+        "known-more-star-8th-kawaii-lab-fc-20261222"
       ],
       "areaCode": "130010",
       "areaName": "東京地方",
@@ -144,7 +143,7 @@
     "meshEntries": 1,
     "failures": 4,
     "meshTimelineEntries": 1,
-    "meshExactTempSlots": 7,
+    "meshExactTempSlots": 6,
     "hourlyRainEntries": 1
   },
   "failures": [
