@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-17T16:19:08.518950+09:00",
-  "candidateUpdatedAt": "2026-12-17T16:19:08+09:00",
-  "previousEventCount": 234,
-  "candidateEventCount": 263,
-  "protectedPreviousCount": 208,
+  "generatedAt": "2026-12-17T16:34:36.840712+09:00",
+  "candidateUpdatedAt": "2026-12-17T16:34:36+09:00",
+  "previousEventCount": 264,
+  "candidateEventCount": 262,
+  "protectedPreviousCount": 216,
   "errorCount": 0,
   "warningCount": 26,
   "errors": [],
@@ -36,7 +36,7 @@
     "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / 一般発売",
     "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "1e0e931069d1550f7562d064224322f666f7bee1eb9da9c6dadcd618eb8a70ed",
+  "candidateSha256": "c55b2474392d250d8dad8fb816fbbea4f6592b3a6726d85091dc42cb0d1e8dd6",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48733",
@@ -84,7 +84,6 @@
     "url:https://fruitszipper.asobisystem.com/news/detail/99689",
     "url:https://hearts-as-one.jp/",
     "url:https://kawaiilab.asobisystem.com/live_information/detail/46243",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/95344",
     "url:https://kawaiilab.asobisystem.com/news/detail/95387",
@@ -183,7 +182,6 @@
     "url:https://fruitszipper.asobisystem.com/news/detail/98611",
     "url:https://fruitszipper.asobisystem.com/news/detail/99689",
     "url:https://kawaiilab.asobisystem.com/live_information/detail/46243",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92173",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/95344",
     "url:https://kawaiilab.asobisystem.com/news/detail/95387",
@@ -231,7 +229,7 @@
     "url:https://x.com/FRUITS_ZIPPER/status/2133086959363097088",
     "url:https://x.com/FRUITS_ZIPPER/status/2133441895464632379"
   ],
-  "reconciledBaseDateMessageCount": 2,
+  "reconciledBaseDateMessageCount": 0,
   "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 24,
   "legacyProtectedErrors": [
@@ -356,7 +354,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 62,
+  "quarantineCount": 61,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: FRUITS ZIPPER / 本日、12月17日「FRUITS ZIPPER 早瀬ノエル 生誕祭 2026」公演で、当日券を販売いたします！ / 一般発売",
@@ -655,11 +653,6 @@
     },
     {
       "error": "protected future/active official FC offer disappeared: MORE STAR / 2026.11.25 2026年12月22日（火）「MORE STAR 単独ライブ 8th STAR 〜きらきらクリスマス会☆〜」開催決定！FC先行受付開始！ / FC先行",
-      "action": "last-chance restored implicated previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: CUTIE STREET / 2026.11.20 2027年1月29日(金) 「CUTIE STREET 桜庭遥花 生誕祭 2027」開催決定！CUTIE STREET OFFICIAL FANCLUB会員先行開始！ / FC先行",
       "action": "last-chance restored implicated previous row",
       "restoredPreviousRows": 1
     },
