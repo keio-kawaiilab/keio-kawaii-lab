@@ -2687,13 +2687,13 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([offer], day1["offers"])
         self.assertNotIn("publicViewingArchive", day2)
         self.assertNotIn("publicViewingArchive", wrong_goods)
-        self.assertEqual("2026-12-24T16:00", day1["publicViewingArchive"]["until"])
+        self.assertEqual("2026-12-24T16:18", day1["publicViewingArchive"]["until"])
         self.assertTrue(day1["publicViewingArchive"]["url"].endswith("mgnc9XRN2gU"))
         recovered = []
         self.assertEqual(1, attach(recovered, datetime.fromisoformat("2026-12-18T16:00+09:00")))
         self.assertEqual([], recovered[0]["offers"])
         self.assertEqual(day1["publicViewingArchive"], recovered[0]["publicViewingArchive"])
-        self.assertEqual(0, attach([], datetime.fromisoformat("2026-12-24T16:01+09:00")))
+        self.assertEqual(0, attach([], datetime.fromisoformat("2026-12-24T16:19+09:00")))
 
     def test_shiraishi_benefit_viewing_is_not_a_ticket_offer(self):
         from copy import deepcopy

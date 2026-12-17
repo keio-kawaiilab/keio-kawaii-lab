@@ -7254,10 +7254,11 @@ def _attach_dec17_cutie_online_benefit_viewing(events: list[dict], now: datetime
 
 
 def _attach_dec17_fruits_online_benefit_viewing(events: list[dict], now: datetime | None = None) -> int:
-    # The same seller listing serves both days. Match the rescheduled first
-    # session only, and measure one week from the verified start, not sale end.
+    # The same seller listing serves both days. Match only the first session.
+    # The player was scheduled for 16:00 and actually went live at 16:18:44
+    # JST. Round the seller's one-week viewing period down to the minute.
     return _attach_verified_online_benefit_viewing(
-        events, now, since="2026-12-17T16:00", until="2026-12-24T16:00",
+        events, now, since="2026-12-17T16:00", until="2026-12-24T16:18",
         specs=(("special-5afa12d09f25d3da", "FRUITS ZIPPER",
                 "FRUITS ZIPPER クリスマス オンライン特典会", "クリスマス",
                 (5941,), "mgnc9XRN2gU", "https://www.youtube.com/watch?v=mgnc9XRN2gU"),),
