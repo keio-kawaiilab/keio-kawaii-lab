@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T13:08:25+09:00",
+  "checkedAt": "2026-12-17T13:10:39+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-17T09:37:55+09:00",
     "scannedPages": {
@@ -97,7 +97,6 @@
         "2b611de7ce6e0292",
         "fdbef6fe4dc52f4d"
       ],
-      "offers": [],
       "participants": [
         "CANDY TUNE",
         "SWEET STEADY",
@@ -116,7 +115,8 @@
       "eventEndDate": "2026-10-11",
       "venues": [
         "西日本総合展示場"
-      ]
+      ],
+      "offers": []
     },
     {
       "id": "known-kawaiilab-fc-free-live-20261106",
@@ -596,10 +596,7 @@
       "sourceType": "official-ticket",
       "primarySource": "official",
       "sourceChannel": "known-official-correction",
-      "sourcePublishedAt": "2026-12-02",
-      "sourceStale": true,
-      "sourceStaleSince": "2026-12-17T13:08:21+09:00",
-      "releaseRetentionReason": "missing-from-current-refresh"
+      "sourcePublishedAt": "2026-12-02"
     },
     {
       "id": "dbf7e8201a6cac45",
@@ -1250,10 +1247,7 @@
       "sourceType": "official-ticket",
       "primarySource": "official",
       "sourceChannel": "known-official-correction",
-      "sourcePublishedAt": "2026-12-08",
-      "sourceStale": true,
-      "sourceStaleSince": "2026-12-17T13:08:21+09:00",
-      "releaseRetentionReason": "missing-from-current-refresh"
+      "sourcePublishedAt": "2026-12-08"
     },
     {
       "id": "candy-tokyo-cd-lottery-20261209",
@@ -1345,6 +1339,82 @@
       "eventScope": "kawaii-lab"
     },
     {
+      "id": "known-cutie-signing-reschedule-2026-11-20",
+      "group": "CUTIE STREET",
+      "title": "CUTIE STREET オンラインサイン会 振替配信（11/20分・佐野愛花）",
+      "eventTitle": "CUTIE STREET オンラインサイン会 振替配信（11/20分・佐野愛花）",
+      "eventDate": "2026-12-10",
+      "eventEndDate": "2026-12-10",
+      "eventDates": [
+        "2026-12-10"
+      ],
+      "eventCount": 1,
+      "venue": "オンライン（CUTIE STREET YouTube）",
+      "startTime": "13:00",
+      "startTimeApproximate": true,
+      "schedule": [
+        {
+          "date": "2026-12-10",
+          "venue": "オンライン（CUTIE STREET YouTube）",
+          "startTime": "13:00"
+        }
+      ],
+      "eventCategory": "online-benefit",
+      "eventScope": "kawaii-lab",
+      "ticketType": "現在受付なし",
+      "applicationStatus": "none",
+      "applicationDisplayMode": "schedule-only",
+      "url": "https://www.youtube.com/watch?v=mU7SaeNgE04",
+      "urls": [
+        "https://www.youtube.com/watch?v=mU7SaeNgE04",
+        "https://x.com/CUTIE_STREET_/status/2130606638809936064"
+      ],
+      "rescheduleOriginalNotice": "https://cutiestreet.asobisystem.com/live_information/detail/47537",
+      "originalEventDate": "2026-11-20",
+      "sourceType": "official",
+      "primarySource": "official",
+      "sourceChannel": "known-official-correction",
+      "sourcePublishedAt": "2026-12-09"
+    },
+    {
+      "id": "known-cutie-signing-reschedule-2026-12-02",
+      "group": "CUTIE STREET",
+      "title": "CUTIE STREET オンラインサイン会 振替配信（12/2分・佐野愛花／板倉可奈／増田彩乃）",
+      "eventTitle": "CUTIE STREET オンラインサイン会 振替配信（12/2分・佐野愛花／板倉可奈／増田彩乃）",
+      "eventDate": "2026-12-10",
+      "eventEndDate": "2026-12-10",
+      "eventDates": [
+        "2026-12-10"
+      ],
+      "eventCount": 1,
+      "venue": "オンライン（CUTIE STREET YouTube）",
+      "startTime": "14:30",
+      "startTimeApproximate": true,
+      "schedule": [
+        {
+          "date": "2026-12-10",
+          "venue": "オンライン（CUTIE STREET YouTube）",
+          "startTime": "14:30"
+        }
+      ],
+      "eventCategory": "online-benefit",
+      "eventScope": "kawaii-lab",
+      "ticketType": "現在受付なし",
+      "applicationStatus": "none",
+      "applicationDisplayMode": "schedule-only",
+      "url": "https://www.youtube.com/watch?v=kSJ8T57HBVE",
+      "urls": [
+        "https://www.youtube.com/watch?v=kSJ8T57HBVE",
+        "https://x.com/CUTIE_STREET_/status/2130606638809936064"
+      ],
+      "rescheduleOriginalNotice": "https://cutiestreet.asobisystem.com/live_information/detail/47877",
+      "originalEventDate": "2026-12-02",
+      "sourceType": "official",
+      "primarySource": "official",
+      "sourceChannel": "known-official-correction",
+      "sourcePublishedAt": "2026-12-09"
+    },
+    {
       "id": "special-d9b3afe065e508fb",
       "group": "SWEET STEADY",
       "title": "白石まゆみ 生誕 オンライン特典会",
@@ -1362,12 +1432,10 @@
       "schedule": [
         {
           "date": "2026-12-10",
-          "startTime": "15:00",
-          "venue": "オンライン（SWEET STEADY YouTube）"
+          "venue": "オンライン（SWEET STEADY YouTube）",
+          "startTime": "15:00"
         }
       ],
-      "entityType": "special-event",
-      "specialEventEntityVersion": 1,
       "eventCategory": "online-benefit",
       "eventScope": "kawaii-lab",
       "sourceType": "sukisuki",
@@ -1376,8 +1444,7 @@
         "sukisuki"
       ],
       "ticketType": "現在受付なし",
-      "applicationStatus": "none",
-      "applicationDisplayMode": "schedule-only",
+      "applicationDisplayMode": "offers",
       "url": "https://www.youtube.com/watch?v=5AsLFJdaSeI",
       "urls": [
         "https://www.youtube.com/watch?v=5AsLFJdaSeI",
@@ -1385,6 +1452,19 @@
         "https://sukisuki-shop.com/goods/6500000005935",
         "https://sukisuki-shop.com/goods/6500000005936"
       ],
+      "publicViewingArchive": {
+        "url": "https://www.youtube.com/watch?v=5AsLFJdaSeI",
+        "since": "2026-12-10T15:00",
+        "until": "2026-12-17T15:00",
+        "source": "https://sukisuki-shop.com/goods/6500000005936",
+        "announcement": "https://x.com/SWEET_STEADY/status/2130961032755720692"
+      },
+      "applicationStatus": "none",
+      "deadlineVerified": true,
+      "applicationWindowSource": "https://sukisuki-shop.com/goods/6500000005934",
+      "deadlineSource": "https://sukisuki-shop.com/goods/6500000005934",
+      "entityType": "special-event",
+      "specialEventEntityVersion": 1,
       "sourceRowIds": [
         "5289861545252abb",
         "562483c7d9b4d2e2",
@@ -1393,73 +1473,63 @@
       "offers": [
         {
           "sourceRowId": "5289861545252abb",
+          "sourceGroup": "SWEET STEADY",
           "provider": "sukisuki",
-          "ticketProvider": "sukisuki",
-          "sourceType": "sukisuki",
-          "primarySource": "sukisuki",
-          "ticketType": "オンライン特典会・抽選販売",
           "url": "https://sukisuki-shop.com/goods/6500000005934",
           "urls": [
             "https://sukisuki-shop.com/goods/6500000005934"
           ],
+          "ticketProvider": "sukisuki",
+          "ticketType": "オンライン特典会・抽選販売",
           "applyStart": "2026-11-30T15:00",
           "applyEnd": "2026-12-01T23:59",
+          "resultDate": "2026-12-02",
+          "paymentEnd": "2026-12-04T23:59",
           "applicationStatus": "ended",
           "applicationWindowVerified": true,
-          "deadlineVerified": true,
           "applicationWindowSource": "https://sukisuki-shop.com/goods/6500000005934",
-          "deadlineSource": "https://sukisuki-shop.com/goods/6500000005934",
-          "resultDate": "2026-12-02",
-          "paymentEnd": "2026-12-04T23:59"
+          "deadlineVerified": true,
+          "deadlineSource": "https://sukisuki-shop.com/goods/6500000005934"
         },
         {
           "sourceRowId": "562483c7d9b4d2e2",
+          "sourceGroup": "SWEET STEADY",
           "provider": "sukisuki",
-          "ticketProvider": "sukisuki",
-          "sourceType": "sukisuki",
-          "primarySource": "sukisuki",
-          "ticketType": "オンライン特典会・2次抽選販売",
           "url": "https://sukisuki-shop.com/goods/6500000005935",
           "urls": [
             "https://sukisuki-shop.com/goods/6500000005935"
           ],
+          "ticketProvider": "sukisuki",
+          "ticketType": "オンライン特典会・2次抽選販売",
           "applyStart": "2026-12-05T15:00",
           "applyEnd": "2026-12-06T23:59",
+          "resultDate": "2026-12-07",
+          "paymentEnd": "2026-12-08T23:59",
           "applicationStatus": "ended",
           "applicationWindowVerified": true,
-          "deadlineVerified": true,
           "applicationWindowSource": "https://sukisuki-shop.com/goods/6500000005935",
-          "deadlineSource": "https://sukisuki-shop.com/goods/6500000005935",
-          "resultDate": "2026-12-07",
-          "paymentEnd": "2026-12-08T23:59"
+          "deadlineVerified": true,
+          "deadlineSource": "https://sukisuki-shop.com/goods/6500000005935"
         },
         {
           "sourceRowId": "5668bf3c05060279",
+          "sourceGroup": "SWEET STEADY",
           "provider": "sukisuki",
-          "ticketProvider": "sukisuki",
-          "sourceType": "sukisuki",
-          "primarySource": "sukisuki",
-          "ticketType": "オンライン特典会・先着販売",
           "url": "https://sukisuki-shop.com/goods/6500000005936",
           "urls": [
             "https://sukisuki-shop.com/goods/6500000005936"
           ],
+          "ticketProvider": "sukisuki",
+          "ticketType": "オンライン特典会・先着販売",
           "applyStart": "2026-12-09T15:00",
           "applyEnd": "2026-12-10T15:00",
           "applicationStatus": "ended",
           "applicationWindowVerified": true,
-          "deadlineVerified": true,
           "applicationWindowSource": "https://sukisuki-shop.com/goods/6500000005936",
+          "deadlineVerified": true,
           "deadlineSource": "https://sukisuki-shop.com/goods/6500000005936"
         }
-      ],
-      "publicViewingArchive": {
-        "url": "https://www.youtube.com/watch?v=5AsLFJdaSeI",
-        "since": "2026-12-10T15:00",
-        "until": "2026-12-17T15:00",
-        "source": "https://sukisuki-shop.com/goods/6500000005936",
-        "announcement": "https://x.com/SWEET_STEADY/status/2130961032755720692"
-      }
+      ]
     },
     {
       "id": "more-star-anniversary-20261214-showroom-ppv",
@@ -1498,13 +1568,10 @@
       "sourceType": "official-ticket",
       "primarySource": "official",
       "sourceChannel": "known-official-correction",
-      "sourcePublishedAt": "2026-12-08",
-      "sourceStale": true,
-      "sourceStaleSince": "2026-12-17T13:08:21+09:00",
-      "releaseRetentionReason": "missing-from-current-refresh"
+      "sourcePublishedAt": "2026-12-08"
     },
     {
-      "id": "special-3fda0894703d7b63",
+      "id": "special-3fda0894703d7b63-schedule",
       "group": "CUTIE STREET",
       "title": "古澤里紗 生誕 オンライン特典会",
       "eventDate": "2026-12-15",
@@ -1542,17 +1609,17 @@
         "https://sukisuki-shop.com/goods/6500000005987",
         "https://sukisuki-shop.com/goods/6500000005988"
       ],
-      "offers": [],
       "publicViewingArchive": {
         "url": "https://www.youtube.com/watch?v=J8CzHtImBoE",
         "since": "2026-12-15T15:00",
         "until": "2026-12-22T15:00",
         "source": "https://sukisuki-shop.com/goods/6500000005988",
         "announcement": "https://x.com/sukisuki_info/status/2130195673098191167"
-      }
+      },
+      "_expandedSpecialEntity": true
     },
     {
-      "id": "special-2a22a8b4080de09e",
+      "id": "special-2a22a8b4080de09e-schedule",
       "group": "SWEET STEADY",
       "title": "SWEET STEADY クリスマス オンライン特典会",
       "eventDate": "2026-12-15",
@@ -1591,14 +1658,14 @@
         "https://sukisuki-shop.com/goods/6500000005945",
         "https://sukisuki-shop.com/goods/6500000005946"
       ],
-      "offers": [],
       "publicViewingArchive": {
         "url": "https://www.youtube.com/watch?v=kq76OEUHOvw",
         "since": "2026-12-15T15:00",
         "until": "2026-12-22T15:00",
         "source": "https://sukisuki-shop.com/goods/6500000005946",
         "announcement": "https://x.com/SWEET_STEADY/status/2132656895852970304"
-      }
+      },
+      "_expandedSpecialEntity": true
     },
     {
       "id": "candy-fukuyama-birthday-20261216-ppv",
@@ -3006,7 +3073,7 @@
       "id": "known-more-star-8th-20261222-pia-presale",
       "group": "MORE STAR",
       "title": "MORE STAR 単独ライブ 8th STAR〜きらきらクリスマス会☆〜",
-      "eventTitle": "MORE STAR 単独ライブ 8th STAR 〜きらきらクリスマス会☆〜",
+      "eventTitle": "MORE STAR 単独ライブ 8th STAR〜きらきらクリスマス会☆〜",
       "eventDate": "2026-12-22",
       "eventDates": [
         "2026-12-22"
@@ -3042,11 +3109,7 @@
       "deadlineVerified": true,
       "deadlineSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=47219",
       "resultDate": "2026-12-16T18:00",
-      "resultDateSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=47219",
-      "sourceCandidates": [
-        "pia"
-      ],
-      "performanceMatchedToOfficial": true
+      "resultDateSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=47219"
     },
     {
       "id": "music-station-super-live-20261225-kawaiilab",
@@ -3637,10 +3700,7 @@
       ],
       "sourceType": "official",
       "primarySource": "official",
-      "sourceChannel": "known-official-correction",
-      "sourceCandidates": [
-        "official"
-      ]
+      "sourceChannel": "known-official-correction"
     },
     {
       "id": "354ec5df70ae8320",
@@ -3893,6 +3953,43 @@
       "resultDate": "2026-12-12T20:00",
       "resultDateSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46031",
       "resultDeliveryNotice": "20:00頃から順次"
+    },
+    {
+      "id": "bea24302c25554d8",
+      "group": "SWEET STEADY",
+      "title": "SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027",
+      "eventTitle": "SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027",
+      "displayTitle": "SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027",
+      "eventCategory": "solo-live",
+      "ticketType": "FC先行",
+      "applicationStatus": "none",
+      "applyStart": "2026-10-27T20:00",
+      "applyEnd": "2026-11-04T23:59",
+      "resultDate": null,
+      "paymentEnd": null,
+      "specialDetailsStatus": "ticket-details-found",
+      "applicationDisplayMode": "band",
+      "eventDate": "2027-01-07",
+      "venue": "SGCホール有明",
+      "url": "https://sweetsteady.asobisystem.com/news/detail/94087",
+      "urls": [
+        "https://sweetsteady.asobisystem.com/news/detail/94087"
+      ],
+      "discoverySourceUrl": "https://sweetsteady.asobisystem.com/news/detail/94087",
+      "sourceType": "auto",
+      "sourceChannel": "official-birthday-news",
+      "primarySource": "official",
+      "sourceCandidates": [
+        "official"
+      ],
+      "eventScope": "kawaii-lab",
+      "applicationWindowVerified": true,
+      "deadlineVerified": true,
+      "deadlineSource": "https://sweetsteady.asobisystem.com/news/detail/94087",
+      "applicationWindowSource": "https://sweetsteady.asobisystem.com/news/detail/94087",
+      "sourcePublishedAt": "2026-10-27",
+      "openTime": "17:30",
+      "startTime": "19:00"
     },
     {
       "id": "f285b349e1d1db11",
@@ -4359,9 +4456,6 @@
           "applicationStartVerified": true,
           "windowCompleteness": "start-only"
         }
-      ],
-      "sourceCandidates": [
-        "official"
       ]
     },
     {
@@ -4728,6 +4822,43 @@
       "resultDate": "2026-12-18T20:00",
       "resultDateSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46076",
       "resultDeliveryNotice": "20:00頃から順次"
+    },
+    {
+      "id": "55a25fd9b88802b6",
+      "group": "SWEET STEADY",
+      "title": "SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027",
+      "eventTitle": "SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027",
+      "displayTitle": "SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027",
+      "eventCategory": "solo-live",
+      "ticketType": "FC先行",
+      "applicationStatus": "none",
+      "applyStart": "2026-10-27T20:00",
+      "applyEnd": "2026-11-04T23:59",
+      "resultDate": null,
+      "paymentEnd": null,
+      "specialDetailsStatus": "ticket-details-found",
+      "applicationDisplayMode": "band",
+      "eventDate": "2027-01-18",
+      "venue": "SGCホール有明",
+      "url": "https://sweetsteady.asobisystem.com/news/detail/94088",
+      "urls": [
+        "https://sweetsteady.asobisystem.com/news/detail/94088"
+      ],
+      "discoverySourceUrl": "https://sweetsteady.asobisystem.com/news/detail/94088",
+      "sourceType": "auto",
+      "sourceChannel": "official-birthday-news",
+      "primarySource": "official",
+      "sourceCandidates": [
+        "official"
+      ],
+      "eventScope": "kawaii-lab",
+      "applicationWindowVerified": true,
+      "deadlineVerified": true,
+      "deadlineSource": "https://sweetsteady.asobisystem.com/news/detail/94088",
+      "applicationWindowSource": "https://sweetsteady.asobisystem.com/news/detail/94088",
+      "sourcePublishedAt": "2026-10-27",
+      "openTime": "17:30",
+      "startTime": "19:00"
     },
     {
       "id": "0345c01bda9df7ef",
@@ -5351,9 +5482,6 @@
           "deadlineSource": "https://www.city.takasaki.gunma.jp/page/98221.html",
           "windowCompleteness": "end-only"
         }
-      ],
-      "sourceCandidates": [
-        "official"
       ]
     },
     {
@@ -11753,8 +11881,8 @@
       "rowsCollapsed": 0,
       "releaseEventEntities": 3,
       "largeBenefitEntities": 4,
-      "onlineBenefitEntities": 16,
-      "onlineSaleRowsCollapsed": 0,
+      "onlineBenefitEntities": 18,
+      "onlineSaleRowsCollapsed": 11,
       "alreadyCanonicalRows": 7,
       "internalScheduleRowsCollapsed": 0,
       "duplicateEventIdCollisions": 0,
@@ -11769,7 +11897,7 @@
         "rowsCollapsed": 0,
         "releaseEventEntities": 3,
         "largeBenefitEntities": 4,
-        "onlineBenefitEntities": 18,
+        "onlineBenefitEntities": 16,
         "onlineSaleRowsCollapsed": 0,
         "alreadyCanonicalRows": 7,
         "internalScheduleRowsCollapsed": 0,
@@ -11837,12 +11965,12 @@
     "failures": []
   },
   "publicEventModelReport": {
-    "rawEventCount": 232,
-    "passthroughEventCount": 67,
+    "rawEventCount": 236,
+    "passthroughEventCount": 69,
     "performanceEntityCount": 42,
-    "sourceOccurrenceCount": 236,
-    "mergedSourceOccurrences": 194,
-    "offerCount": 123,
+    "sourceOccurrenceCount": 238,
+    "mergedSourceOccurrences": 196,
+    "offerCount": 125,
     "outOfScopeSoloEventCount": 1
   },
   "publicEventModelVersion": 1,
@@ -11863,58 +11991,14 @@
     "failures": []
   },
   "releasePreparation": {
-    "preparedAt": "2026-12-17T13:08:21+09:00",
-    "normalizedSpecialEvents": 9,
-    "duplicateIdsRemoved": 0,
-    "duplicateOfficialFcOffersRemoved": 2,
-    "duplicateOfficialFcOfferIdsRemoved": [
-      "known-more-star-8th-kawaii-lab-fc-20261222",
-      "b7ff617679edf847"
-    ],
+    "preparedAt": "2026-12-17T13:10:35+09:00",
+    "normalizedSpecialEvents": 7,
+    "duplicateIdsRemoved": 1,
+    "duplicateOfficialFcOffersRemoved": 0,
+    "duplicateOfficialFcOfferIdsRemoved": [],
     "duplicateOfficialResaleWindowsRemoved": 0,
-    "retainedPreviousRows": 5,
-    "retained": [
-      {
-        "id": "candy-murakawa-birthday-20261203-ppv",
-        "group": "CANDY TUNE",
-        "title": "CANDY TUNE 村川緋杏 生誕祭 2026",
-        "ticketType": "PPV視聴券（アーカイブ視聴は12/20 23:59まで）",
-        "provider": null,
-        "applyEnd": "2026-12-20T20:00"
-      },
-      {
-        "id": "sweet-shiraishi-birthday-20261208-ppv",
-        "group": "SWEET STEADY",
-        "title": "SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026 〜 The Girl I Dreamed Of 〜",
-        "ticketType": "PPV視聴券（アーカイブ視聴は12/27 23:59まで）",
-        "provider": null,
-        "applyEnd": "2026-12-27T20:00"
-      },
-      {
-        "id": "candy-circus-final-20261209-ppv",
-        "group": "CANDY TUNE",
-        "title": "CANDY TUNE JAPAN TOUR 2026 - AUTUMN - CANDY CIRCUS",
-        "ticketType": "PPV視聴券（アーカイブ視聴は12/31 23:59まで）",
-        "provider": null,
-        "applyEnd": "2026-12-31T20:00"
-      },
-      {
-        "id": "more-star-anniversary-20261214-showroom-ppv",
-        "group": "MORE STAR",
-        "title": "MORE STAR 1st ANNIVERSARY LIVE「MORE and MORE」",
-        "ticketType": "SHOWROOM配信券 ¥3,850（本編＋12/16 18:00振り返り、見逃しは1/3 23:59まで）",
-        "provider": null,
-        "applyEnd": "2027-01-03T19:59"
-      },
-      {
-        "id": "candy-fukuyama-birthday-20261216-ppv",
-        "group": "CANDY TUNE",
-        "title": "CANDY TUNE 福山梨乃 生誕祭 2026",
-        "ticketType": "PPV視聴券（アーカイブ視聴は1/3 23:59まで）",
-        "provider": null,
-        "applyEnd": "2027-01-03T20:00"
-      }
-    ],
+    "retainedPreviousRows": 0,
+    "retained": [],
     "withdrawnSukisukiPreviousRowIdsExcluded": [
       "f7f684ed37dae2a3",
       "a95a17de575d8f93",
@@ -11932,7 +12016,7 @@
     "invalidLawsonAdmissionBandPublicRowsRemoved": 0,
     "invalidLawsonAdmissionBandPublicRowIds": [],
     "expandedPreviousSpecialEntities": 14,
-    "expandedCandidateSpecialEntities": 10,
+    "expandedCandidateSpecialEntities": 14,
     "supersededStaleJointRowsRemoved": 0,
     "supersededStaleJointRowIds": [],
     "supersededLegacyReleaseSeriesRemoved": 2,
@@ -11952,31 +12036,31 @@
       "cutieHiroshimaPiaFixed": 0,
       "candyBirthdayFactsFilled": 0,
       "cutieUpgradeReceptionFixed": 0,
-      "titleDeclaredUpgradeReceptionFixed": 1,
+      "titleDeclaredUpgradeReceptionFixed": 0,
       "cutieSanoUpgradeReceptionFixed": 0,
       "cutieSanoScheduleTimeFixed": 0,
       "cutieSanoUpgradeOfferAdded": 0,
       "sweetShiraishiCentralFcFixed": 0,
       "piaResultNoticesAttached": 0,
       "sweetWinterUpgradeOffersFixed": 0,
-      "sweetWinterUpgradeOffersAdded": 3,
+      "sweetWinterUpgradeOffersAdded": 0,
       "sweetWinterTicketFactsFixed": 0,
-      "sweetWinterPresaleOffersAdded": 3,
-      "sweetWinterPresale2OffersAdded": 3,
+      "sweetWinterPresaleOffersAdded": 0,
+      "sweetWinterPresale2OffersAdded": 0,
       "sweetWinterIncompletePresaleRowsRemoved": 0,
       "candyOitaEplusLinkFixed": 0,
       "candyNiigataVenueFixed": 0,
       "candyTokyoGeneralSaleScheduleFixed": 0,
       "candyTokyoPresaleAdded": 0,
-      "sweetestStoryPerformancesAdded": 2,
+      "sweetestStoryPerformancesAdded": 0,
       "sweetestStoryDecemberOffersFixed": 0,
       "sweetestStoryDecemberDuplicatesRemoved": 0,
       "sweetestStoryDecemberPromoterOffersAdded": 0,
       "sweetestStoryDecemberWrongPartOffersRemoved": 0,
       "sweetestStoryDecemberSellerWindowsFixed": 0,
-      "fruitsJoyFanclubLiveAdded": 1,
-      "fruitsJoyFcOfferAdded": 1,
-      "kawaiilabFcFreeLiveAdded": 1,
+      "fruitsJoyFanclubLiveAdded": 0,
+      "fruitsJoyFcOfferAdded": 0,
+      "kawaiilabFcFreeLiveAdded": 0,
       "kawaiilabFcFreeLiveOffersUpdated": 0,
       "christmasPiaPresaleOffersAdded": 0,
       "staleChristmasRowsRemoved": 0,
@@ -11988,13 +12072,13 @@
       "moreStarDreamyOnlineTitleFixed": 0,
       "pollutedFruitsTicketSummaryRemoved": 0,
       "misclassifiedMerryKawaiiRetailRowsRemoved": 0,
-      "kawacolleShizuokaRowsCollapsed": 18,
+      "kawacolleShizuokaRowsCollapsed": 0,
       "candyKyushuLawsonSalesUpserted": 0,
       "moreStarSeventhFcOfferAdded": 0,
       "moreStarEighthFcOfferAdded": 0,
-      "candyOnlineRescheduleUpserted": 1,
-      "moreStarDreamyRescheduleUpserted": 1,
-      "disasterReliefConcertFixed": 2,
+      "candyOnlineRescheduleUpserted": 0,
+      "moreStarDreamyRescheduleUpserted": 0,
+      "disasterReliefConcertFixed": 1,
       "disasterReliefConcertRowsCollapsed": 0,
       "disasterReliefConcertWrongDayRowsRemoved": 0,
       "disasterReliefConcertGeneralSalesAdded": 0,
@@ -12013,11 +12097,11 @@
       "candyAichiSameDayOfferAdded": 0,
       "candyFukuokaSameDayOfferFixed": 0,
       "candyFukuokaSameDayOfferAdded": 0,
-      "candyTokyoGoodsReservationsUpserted": 2,
+      "candyTokyoGoodsReservationsUpserted": 0,
       "cutieFukuokaDoorExchangeOffersAdded": 0,
       "itakuraOfficialResaleFixed": 0,
       "cutieAsiaTourPerformancesAdded": 3,
-      "cutieGenerationsRowsCollapsed": 1,
+      "cutieGenerationsRowsCollapsed": 0,
       "fruitsSynergy20261101RowsCollapsed": 0,
       "disasterReliefPiaSecondSaleReconciled": 1,
       "sweetBudokanPrereserveAdded": 0,
@@ -12026,14 +12110,14 @@
       "tgcShizuokaMainCastReconciled": 0,
       "tgcShizuokaSecondUpgradesAdded": 0,
       "tgcSpringRunwayReconciled": 0,
-      "musicStationSuperLiveAudienceReconciled": 1,
+      "musicStationSuperLiveAudienceReconciled": 0,
       "sakuraiSecondSoloAdded": 0,
       "candyAgestock2027Added": 0,
       "christmasSessionGoodsUpserted": 0,
       "moreStarAnniversaryCdLotteryNoticed": 0,
       "moreStarAnniversaryCounterNoticed": 0,
-      "sweetTokyoCdLotteryNoticeAdded": 1,
-      "december4VerifiedOffersUpserted": 5,
+      "sweetTokyoCdLotteryNoticeAdded": 0,
+      "december4VerifiedOffersUpserted": 0,
       "moreStarFcTokyoPerformanceTimeFixed": 0,
       "moreStarFcTokyoMatchCounterOffersAdded": 0,
       "externalDecemberPromoterFactsFixed": 0,
@@ -12044,52 +12128,52 @@
       "candyTokyoPiaExchangeSalesAdded": 0,
       "candyTokyoDay1CounterNoticeReconciled": 0,
       "candyTokyoDay2CounterNoticeReconciled": 0,
-      "shiraishiBirthdayCounterSaleReconciled": 1,
+      "shiraishiBirthdayCounterSaleReconciled": 0,
       "decemberSoloLotteriesReconciled": 3,
       "moreStarAnniversaryPiaGeneralAdded": 0,
       "moreStarShowroomTimeFilled": 0,
       "candyFukuyamaBirthdayOffersReconciled": 0,
       "fukuyamaBirthdayLineupNoticed": 0,
       "fukuyamaBirthdayCdLotteryNoticed": 0,
-      "fukuyamaBirthdayPpvAdded": 1,
+      "fukuyamaBirthdayPpvAdded": 0,
       "hayaseBirthdayCdLotteryNoticed": 1,
       "cutieKoreaTicketOffersAttached": 0,
       "countdownJapan2627ResaleAdded": 0,
-      "shiraishiBirthdayPpvAdded": 1,
+      "shiraishiBirthdayPpvAdded": 0,
       "christmasSessionDay1CounterNoticed": 0,
       "christmasSessionDay2CounterNoticed": 0,
       "christmasSessionDay2PpvAdded": 0,
       "christmasSessionLineupNoticed": 0,
-      "fifthTourKobeLineupNoticed": 1,
+      "fifthTourKobeLineupNoticed": 0,
       "christmasSessionCdLotteryNoticed": 0,
-      "otoiMayamaLiveViewingNoticed": 1,
+      "otoiMayamaLiveViewingNoticed": 0,
       "fruitsChristmasOnlineAliasesConsolidated": 0,
       "fruitsChristmasBingoDeadlinesFixed": 2,
       "fruitsChristmasDay2StreamChange": 1,
       "candyAgestockFirstRoundAnnounced": 0,
       "hawaii2027GeneralNoticed": 0,
       "pontaSweetAudioNoticed": 0,
-      "piafesOkinawaDayOneReconciled": 1,
-      "irc2027SpringReconciled": 1,
-      "central27SweetDayOneReconciled": 1,
+      "piafesOkinawaDayOneReconciled": 0,
+      "irc2027SpringReconciled": 0,
+      "central27SweetDayOneReconciled": 0,
       "shiraishiOnlineBenefitViewingAttached": 1,
-      "dec15OnlineBenefitViewingAttached": 2,
+      "dec15OnlineBenefitViewingAttached": 0,
       "dec17CutieOnlineBenefitViewingAttached": 0,
-      "sakuraiSecondSoloFactsEnriched": 2
+      "sakuraiSecondSoloFactsEnriched": 0
     },
     "redundantOfficialScheduleShadowsRemoved": 0,
     "redundantOfficialScheduleShadowIds": [],
     "guardRejectedRowsQuarantined": 0,
     "physicalEventInvariant": {
       "semanticNormalization": {
-        "sourceSpecialRows": 9,
+        "sourceSpecialRows": 7,
         "canonicalSpecialEvents": 7,
-        "rowsCollapsed": 2,
+        "rowsCollapsed": 0,
         "releaseEventEntities": 3,
         "largeBenefitEntities": 4,
-        "onlineBenefitEntities": 13,
-        "onlineSaleRowsCollapsed": 8,
-        "alreadyCanonicalRows": 6,
+        "onlineBenefitEntities": 18,
+        "onlineSaleRowsCollapsed": 11,
+        "alreadyCanonicalRows": 7,
         "internalScheduleRowsCollapsed": 0,
         "duplicateEventIdCollisions": 0,
         "duplicateEventRowsCollapsed": 0,
@@ -12103,7 +12187,7 @@
           "rowsCollapsed": 0,
           "releaseEventEntities": 3,
           "largeBenefitEntities": 4,
-          "onlineBenefitEntities": 18,
+          "onlineBenefitEntities": 16,
           "onlineSaleRowsCollapsed": 0,
           "alreadyCanonicalRows": 7,
           "internalScheduleRowsCollapsed": 0,
@@ -12127,8 +12211,8 @@
     "redundantSpecialOffersRemoved": 0,
     "redundantSpecialOfferIds": [],
     "eventPayloadChanged": true,
-    "publicUpdatedAt": "2026-12-17T13:08:21+09:00",
-    "checkedAt": "2026-12-17T13:08:21+09:00"
+    "publicUpdatedAt": "2026-12-17T13:10:35+09:00",
+    "checkedAt": "2026-12-17T13:10:35+09:00"
   },
   "renderWarnings": [],
   "resaleDiagnostics": {
@@ -24112,7 +24196,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-17T13:08:25+09:00",
+  "updatedAt": "2026-12-17T13:10:39+09:00",
   "publicEvents": [
     {
       "id": "special-06f94c5ab6c32d1b",
@@ -24150,7 +24234,6 @@
         "2b611de7ce6e0292",
         "fdbef6fe4dc52f4d"
       ],
-      "offers": [],
       "participants": [
         "CANDY TUNE",
         "SWEET STEADY",
@@ -24169,7 +24252,8 @@
       "eventEndDate": "2026-10-11",
       "venues": [
         "西日本総合展示場"
-      ]
+      ],
+      "offers": []
     },
     {
       "id": "known-sweetest-story-20261115-part1",
@@ -24311,6 +24395,82 @@
       "eventScope": "kawaii-lab"
     },
     {
+      "id": "known-cutie-signing-reschedule-2026-11-20",
+      "group": "CUTIE STREET",
+      "title": "CUTIE STREET オンラインサイン会 振替配信（11/20分・佐野愛花）",
+      "eventTitle": "CUTIE STREET オンラインサイン会 振替配信（11/20分・佐野愛花）",
+      "eventDate": "2026-12-10",
+      "eventEndDate": "2026-12-10",
+      "eventDates": [
+        "2026-12-10"
+      ],
+      "eventCount": 1,
+      "venue": "オンライン（CUTIE STREET YouTube）",
+      "startTime": "13:00",
+      "startTimeApproximate": true,
+      "schedule": [
+        {
+          "date": "2026-12-10",
+          "venue": "オンライン（CUTIE STREET YouTube）",
+          "startTime": "13:00"
+        }
+      ],
+      "eventCategory": "online-benefit",
+      "eventScope": "kawaii-lab",
+      "ticketType": "現在受付なし",
+      "applicationStatus": "none",
+      "applicationDisplayMode": "schedule-only",
+      "url": "https://www.youtube.com/watch?v=mU7SaeNgE04",
+      "urls": [
+        "https://www.youtube.com/watch?v=mU7SaeNgE04",
+        "https://x.com/CUTIE_STREET_/status/2130606638809936064"
+      ],
+      "rescheduleOriginalNotice": "https://cutiestreet.asobisystem.com/live_information/detail/47537",
+      "originalEventDate": "2026-11-20",
+      "sourceType": "official",
+      "primarySource": "official",
+      "sourceChannel": "known-official-correction",
+      "sourcePublishedAt": "2026-12-09"
+    },
+    {
+      "id": "known-cutie-signing-reschedule-2026-12-02",
+      "group": "CUTIE STREET",
+      "title": "CUTIE STREET オンラインサイン会 振替配信（12/2分・佐野愛花／板倉可奈／増田彩乃）",
+      "eventTitle": "CUTIE STREET オンラインサイン会 振替配信（12/2分・佐野愛花／板倉可奈／増田彩乃）",
+      "eventDate": "2026-12-10",
+      "eventEndDate": "2026-12-10",
+      "eventDates": [
+        "2026-12-10"
+      ],
+      "eventCount": 1,
+      "venue": "オンライン（CUTIE STREET YouTube）",
+      "startTime": "14:30",
+      "startTimeApproximate": true,
+      "schedule": [
+        {
+          "date": "2026-12-10",
+          "venue": "オンライン（CUTIE STREET YouTube）",
+          "startTime": "14:30"
+        }
+      ],
+      "eventCategory": "online-benefit",
+      "eventScope": "kawaii-lab",
+      "ticketType": "現在受付なし",
+      "applicationStatus": "none",
+      "applicationDisplayMode": "schedule-only",
+      "url": "https://www.youtube.com/watch?v=kSJ8T57HBVE",
+      "urls": [
+        "https://www.youtube.com/watch?v=kSJ8T57HBVE",
+        "https://x.com/CUTIE_STREET_/status/2130606638809936064"
+      ],
+      "rescheduleOriginalNotice": "https://cutiestreet.asobisystem.com/live_information/detail/47877",
+      "originalEventDate": "2026-12-02",
+      "sourceType": "official",
+      "primarySource": "official",
+      "sourceChannel": "known-official-correction",
+      "sourcePublishedAt": "2026-12-09"
+    },
+    {
       "id": "special-d9b3afe065e508fb",
       "group": "SWEET STEADY",
       "title": "白石まゆみ 生誕 オンライン特典会",
@@ -24328,12 +24488,10 @@
       "schedule": [
         {
           "date": "2026-12-10",
-          "startTime": "15:00",
-          "venue": "オンライン（SWEET STEADY YouTube）"
+          "venue": "オンライン（SWEET STEADY YouTube）",
+          "startTime": "15:00"
         }
       ],
-      "entityType": "special-event",
-      "specialEventEntityVersion": 1,
       "eventCategory": "online-benefit",
       "eventScope": "kawaii-lab",
       "sourceType": "sukisuki",
@@ -24342,8 +24500,7 @@
         "sukisuki"
       ],
       "ticketType": "現在受付なし",
-      "applicationStatus": "none",
-      "applicationDisplayMode": "schedule-only",
+      "applicationDisplayMode": "offers",
       "url": "https://www.youtube.com/watch?v=5AsLFJdaSeI",
       "urls": [
         "https://www.youtube.com/watch?v=5AsLFJdaSeI",
@@ -24351,6 +24508,19 @@
         "https://sukisuki-shop.com/goods/6500000005935",
         "https://sukisuki-shop.com/goods/6500000005936"
       ],
+      "publicViewingArchive": {
+        "url": "https://www.youtube.com/watch?v=5AsLFJdaSeI",
+        "since": "2026-12-10T15:00",
+        "until": "2026-12-17T15:00",
+        "source": "https://sukisuki-shop.com/goods/6500000005936",
+        "announcement": "https://x.com/SWEET_STEADY/status/2130961032755720692"
+      },
+      "applicationStatus": "none",
+      "deadlineVerified": true,
+      "applicationWindowSource": "https://sukisuki-shop.com/goods/6500000005934",
+      "deadlineSource": "https://sukisuki-shop.com/goods/6500000005934",
+      "entityType": "special-event",
+      "specialEventEntityVersion": 1,
       "sourceRowIds": [
         "5289861545252abb",
         "562483c7d9b4d2e2",
@@ -24359,76 +24529,66 @@
       "offers": [
         {
           "sourceRowId": "5289861545252abb",
+          "sourceGroup": "SWEET STEADY",
           "provider": "sukisuki",
-          "ticketProvider": "sukisuki",
-          "sourceType": "sukisuki",
-          "primarySource": "sukisuki",
-          "ticketType": "オンライン特典会・抽選販売",
           "url": "https://sukisuki-shop.com/goods/6500000005934",
           "urls": [
             "https://sukisuki-shop.com/goods/6500000005934"
           ],
+          "ticketProvider": "sukisuki",
+          "ticketType": "オンライン特典会・抽選販売",
           "applyStart": "2026-11-30T15:00",
           "applyEnd": "2026-12-01T23:59",
+          "resultDate": "2026-12-02",
+          "paymentEnd": "2026-12-04T23:59",
           "applicationStatus": "ended",
           "applicationWindowVerified": true,
-          "deadlineVerified": true,
           "applicationWindowSource": "https://sukisuki-shop.com/goods/6500000005934",
-          "deadlineSource": "https://sukisuki-shop.com/goods/6500000005934",
-          "resultDate": "2026-12-02",
-          "paymentEnd": "2026-12-04T23:59"
+          "deadlineVerified": true,
+          "deadlineSource": "https://sukisuki-shop.com/goods/6500000005934"
         },
         {
           "sourceRowId": "562483c7d9b4d2e2",
+          "sourceGroup": "SWEET STEADY",
           "provider": "sukisuki",
-          "ticketProvider": "sukisuki",
-          "sourceType": "sukisuki",
-          "primarySource": "sukisuki",
-          "ticketType": "オンライン特典会・2次抽選販売",
           "url": "https://sukisuki-shop.com/goods/6500000005935",
           "urls": [
             "https://sukisuki-shop.com/goods/6500000005935"
           ],
+          "ticketProvider": "sukisuki",
+          "ticketType": "オンライン特典会・2次抽選販売",
           "applyStart": "2026-12-05T15:00",
           "applyEnd": "2026-12-06T23:59",
+          "resultDate": "2026-12-07",
+          "paymentEnd": "2026-12-08T23:59",
           "applicationStatus": "ended",
           "applicationWindowVerified": true,
-          "deadlineVerified": true,
           "applicationWindowSource": "https://sukisuki-shop.com/goods/6500000005935",
-          "deadlineSource": "https://sukisuki-shop.com/goods/6500000005935",
-          "resultDate": "2026-12-07",
-          "paymentEnd": "2026-12-08T23:59"
+          "deadlineVerified": true,
+          "deadlineSource": "https://sukisuki-shop.com/goods/6500000005935"
         },
         {
           "sourceRowId": "5668bf3c05060279",
+          "sourceGroup": "SWEET STEADY",
           "provider": "sukisuki",
-          "ticketProvider": "sukisuki",
-          "sourceType": "sukisuki",
-          "primarySource": "sukisuki",
-          "ticketType": "オンライン特典会・先着販売",
           "url": "https://sukisuki-shop.com/goods/6500000005936",
           "urls": [
             "https://sukisuki-shop.com/goods/6500000005936"
           ],
+          "ticketProvider": "sukisuki",
+          "ticketType": "オンライン特典会・先着販売",
           "applyStart": "2026-12-09T15:00",
           "applyEnd": "2026-12-10T15:00",
           "applicationStatus": "ended",
           "applicationWindowVerified": true,
-          "deadlineVerified": true,
           "applicationWindowSource": "https://sukisuki-shop.com/goods/6500000005936",
+          "deadlineVerified": true,
           "deadlineSource": "https://sukisuki-shop.com/goods/6500000005936"
         }
-      ],
-      "publicViewingArchive": {
-        "url": "https://www.youtube.com/watch?v=5AsLFJdaSeI",
-        "since": "2026-12-10T15:00",
-        "until": "2026-12-17T15:00",
-        "source": "https://sukisuki-shop.com/goods/6500000005936",
-        "announcement": "https://x.com/SWEET_STEADY/status/2130961032755720692"
-      }
+      ]
     },
     {
-      "id": "special-3fda0894703d7b63",
+      "id": "special-3fda0894703d7b63-schedule",
       "group": "CUTIE STREET",
       "title": "古澤里紗 生誕 オンライン特典会",
       "eventDate": "2026-12-15",
@@ -24466,17 +24626,18 @@
         "https://sukisuki-shop.com/goods/6500000005987",
         "https://sukisuki-shop.com/goods/6500000005988"
       ],
-      "offers": [],
       "publicViewingArchive": {
         "url": "https://www.youtube.com/watch?v=J8CzHtImBoE",
         "since": "2026-12-15T15:00",
         "until": "2026-12-22T15:00",
         "source": "https://sukisuki-shop.com/goods/6500000005988",
         "announcement": "https://x.com/sukisuki_info/status/2130195673098191167"
-      }
+      },
+      "_expandedSpecialEntity": true,
+      "offers": []
     },
     {
-      "id": "special-2a22a8b4080de09e",
+      "id": "special-2a22a8b4080de09e-schedule",
       "group": "SWEET STEADY",
       "title": "SWEET STEADY クリスマス オンライン特典会",
       "eventDate": "2026-12-15",
@@ -24515,14 +24676,15 @@
         "https://sukisuki-shop.com/goods/6500000005945",
         "https://sukisuki-shop.com/goods/6500000005946"
       ],
-      "offers": [],
       "publicViewingArchive": {
         "url": "https://www.youtube.com/watch?v=kq76OEUHOvw",
         "since": "2026-12-15T15:00",
         "until": "2026-12-22T15:00",
         "source": "https://sukisuki-shop.com/goods/6500000005946",
         "announcement": "https://x.com/SWEET_STEADY/status/2132656895852970304"
-      }
+      },
+      "_expandedSpecialEntity": true,
+      "offers": []
     },
     {
       "id": "02b9980443559372",
@@ -25516,10 +25678,7 @@
       ],
       "sourceType": "official",
       "primarySource": "official",
-      "sourceChannel": "known-official-correction",
-      "sourceCandidates": [
-        "official"
-      ]
+      "sourceChannel": "known-official-correction"
     },
     {
       "id": "f285b349e1d1db11",
@@ -25735,9 +25894,6 @@
           "applicationStartVerified": true,
           "windowCompleteness": "start-only"
         }
-      ],
-      "sourceCandidates": [
-        "official"
       ]
     },
     {
@@ -26285,9 +26441,6 @@
           "deadlineSource": "https://www.city.takasaki.gunma.jp/page/98221.html",
           "windowCompleteness": "end-only"
         }
-      ],
-      "sourceCandidates": [
-        "official"
       ]
     },
     {
@@ -28106,9 +28259,6 @@
       "primarySource": "official",
       "sourceChannel": "known-official-correction",
       "sourcePublishedAt": "2026-12-02",
-      "sourceStale": true,
-      "sourceStaleSince": "2026-12-17T13:08:21+09:00",
-      "releaseRetentionReason": "missing-from-current-refresh",
       "entityType": "performance",
       "performanceEntityVersion": 1,
       "performanceKey": "CANDY TUNE|2026-12-03|time|19:00|sgcホール有明",
@@ -31685,9 +31835,6 @@
       "primarySource": "official",
       "sourceChannel": "known-official-correction",
       "sourcePublishedAt": "2026-12-08",
-      "sourceStale": true,
-      "sourceStaleSince": "2026-12-17T13:08:21+09:00",
-      "releaseRetentionReason": "missing-from-current-refresh",
       "entityType": "performance",
       "performanceEntityVersion": 1,
       "performanceKey": "MORE STAR|2026-12-14|time|18:00|zeppshinjukutokyo",
@@ -33049,7 +33196,8 @@
         "https://red-hot.ne.jp/play/detail.php?pid=py28907",
         "https://t.pia.jp/",
         "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=42817",
-        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46031"
+        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46031",
+        "https://sweetsteady.asobisystem.com/news/detail/94087"
       ],
       "sourceType": "official-schedule",
       "primarySource": "official",
@@ -33079,7 +33227,8 @@
         "ba57240fa5c7de0a",
         "e492698cb24c2b9f",
         "okuda-birthday-pia",
-        "okuda-birthday-pia2"
+        "okuda-birthday-pia2",
+        "bea24302c25554d8"
       ],
       "offers": [
         {
@@ -33187,6 +33336,27 @@
           "sourceType": "pia",
           "sourceChannel": "known-official-correction",
           "primarySource": "pia"
+        },
+        {
+          "sourceRowId": "bea24302c25554d8",
+          "provider": "official",
+          "url": "https://sweetsteady.asobisystem.com/news/detail/94087",
+          "urls": [
+            "https://sweetsteady.asobisystem.com/news/detail/94087"
+          ],
+          "ticketType": "FC先行",
+          "applyStart": "2026-10-27T20:00",
+          "applyEnd": "2026-11-04T23:59",
+          "applicationStatus": "none",
+          "applicationWindowVerified": true,
+          "deadlineVerified": true,
+          "applicationDisplayMode": "band",
+          "applicationWindowSource": "https://sweetsteady.asobisystem.com/news/detail/94087",
+          "deadlineSource": "https://sweetsteady.asobisystem.com/news/detail/94087",
+          "sourceType": "auto",
+          "sourceChannel": "official-birthday-news",
+          "primarySource": "official",
+          "sourcePublishedAt": "2026-10-27"
         }
       ],
       "eventEndDate": "2027-01-07",
@@ -33217,7 +33387,8 @@
         "https://red-hot.ne.jp/play/detail.php?pid=py28908",
         "https://t.pia.jp/",
         "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=42825",
-        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46076"
+        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46076",
+        "https://sweetsteady.asobisystem.com/news/detail/94088"
       ],
       "sourceType": "official-schedule",
       "primarySource": "official",
@@ -33247,7 +33418,8 @@
         "7b6e89311af23af0",
         "bdc6a120f10bb97a",
         "otoi-birthday-pia",
-        "otoi-birthday-pia2"
+        "otoi-birthday-pia2",
+        "55a25fd9b88802b6"
       ],
       "offers": [
         {
@@ -33355,6 +33527,27 @@
           "sourceType": "pia",
           "sourceChannel": "known-official-correction",
           "primarySource": "pia"
+        },
+        {
+          "sourceRowId": "55a25fd9b88802b6",
+          "provider": "official",
+          "url": "https://sweetsteady.asobisystem.com/news/detail/94088",
+          "urls": [
+            "https://sweetsteady.asobisystem.com/news/detail/94088"
+          ],
+          "ticketType": "FC先行",
+          "applyStart": "2026-10-27T20:00",
+          "applyEnd": "2026-11-04T23:59",
+          "applicationStatus": "none",
+          "applicationWindowVerified": true,
+          "deadlineVerified": true,
+          "applicationDisplayMode": "band",
+          "applicationWindowSource": "https://sweetsteady.asobisystem.com/news/detail/94088",
+          "deadlineSource": "https://sweetsteady.asobisystem.com/news/detail/94088",
+          "sourceType": "auto",
+          "sourceChannel": "official-birthday-news",
+          "primarySource": "official",
+          "sourcePublishedAt": "2026-10-27"
         }
       ],
       "eventEndDate": "2027-01-18",
@@ -33610,7 +33803,7 @@
     "rowsCollapsed": 0,
     "releaseEventEntities": 3,
     "largeBenefitEntities": 4,
-    "onlineBenefitEntities": 16,
+    "onlineBenefitEntities": 18,
     "onlineSaleRowsCollapsed": 0,
     "alreadyCanonicalRows": 7,
     "internalScheduleRowsCollapsed": 0,
@@ -33626,7 +33819,7 @@
       "rowsCollapsed": 0,
       "releaseEventEntities": 3,
       "largeBenefitEntities": 4,
-      "onlineBenefitEntities": 18,
+      "onlineBenefitEntities": 16,
       "onlineSaleRowsCollapsed": 0,
       "alreadyCanonicalRows": 7,
       "internalScheduleRowsCollapsed": 0,
