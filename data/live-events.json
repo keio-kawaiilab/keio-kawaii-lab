@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T15:21:36+09:00",
+  "checkedAt": "2026-12-17T15:57:39+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-17T09:37:55+09:00",
     "scannedPages": {
@@ -148,7 +148,6 @@
       ],
       "url": "https://kawaiilab.asobisystem.com/news/detail/93695",
       "urls": [
-        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://candytune.asobisystem.com/news/detail/93706",
         "https://candytune.asobisystem.com/feature/6eb8e3c96d6f97adcc18f9bebd263edc?_normalbrowse_=1",
         "https://sweetsteady.asobisystem.com/news/detail/93708",
@@ -157,6 +156,7 @@
         "https://cutiestreet.asobisystem.com/feature/b0da2ae3d091956d61d96b98551c772a?_normalbrowse_=1",
         "https://morestar.asobisystem.com/news/detail/93710",
         "https://morestar.asobisystem.com/feature/4887f2d087c4dd1ed6a0f466e46d1b56?_normalbrowse_=1",
+        "https://kawaiilab.asobisystem.com/news/detail/93695",
         "https://kawaiilab.asobisystem.com/feature/952c3d505aa47ae5719a9a05de62fff8?_normalbrowse_=1"
       ],
       "ticketType": "現在受付なし",
@@ -3473,29 +3473,84 @@
       "officialScheduleUrl": "https://sweetsteady.asobisystem.com/live_information/detail/43909"
     },
     {
-      "id": "a95a17de575d8f93",
+      "sourceRowId": "candy-december-lineup-20261217-2026-12-19",
+      "sourceGroup": "CANDY TUNE",
+      "provider": "official",
+      "sourceType": "official",
+      "primarySource": "official",
+      "ticketType": "現在受付なし",
+      "url": "https://candytune.asobisystem.com/news/detail/99838",
+      "urls": [
+        "https://sukisuki-shop.com/goods/6500000005942",
+        "https://candytune.asobisystem.com/news/detail/99838"
+      ],
+      "applicationStatus": "none",
+      "applicationDisplayMode": "offers",
+      "ticketNotice": "12/19のオンライン特典会は村川緋杏を除く6名で実施予定です。",
+      "id": "special-5f1021af5e951a9d",
       "group": "CANDY TUNE",
-      "title": "CANDY TUNE クリスマス オンライン特典会",
-      "ticketType": "オンライン特典会・抽選販売",
-      "applyStart": "2026-12-12T14:00",
-      "applyEnd": "2026-12-13T23:59",
-      "resultDate": "2026-12-14",
-      "paymentEnd": "2026-12-16T23:59",
       "eventDate": "2026-12-19",
+      "title": "CANDY TUNE クリスマス オンライン特典会",
+      "eventTitle": "CANDY TUNE クリスマス オンライン特典会",
+      "eventCategory": "online-benefit",
+      "eventScope": "kawaii-lab",
       "startTime": "17:00",
       "venue": "オンライン（SUKISUKI）",
-      "url": "https://sukisuki-shop.com/goods/6500000005942",
-      "urls": [
-        "https://sukisuki-shop.com/goods/6500000005942"
+      "entityType": "special-event",
+      "specialEventEntityVersion": 1,
+      "sourceRowIds": [
+        "a95a17de575d8f93",
+        "candy-december-lineup-20261217-2026-12-19"
       ],
-      "sourceType": "sukisuki",
-      "eventCategory": "online-benefit",
-      "sourcePublishedAt": null,
-      "primarySource": "sukisuki",
+      "offers": [
+        {
+          "sourceRowId": "a95a17de575d8f93",
+          "sourceGroup": "CANDY TUNE",
+          "provider": "sukisuki",
+          "url": "https://sukisuki-shop.com/goods/6500000005942",
+          "urls": [
+            "https://sukisuki-shop.com/goods/6500000005942"
+          ],
+          "ticketType": "オンライン特典会・抽選販売",
+          "applyStart": "2026-12-12T14:00",
+          "applyEnd": "2026-12-13T23:59",
+          "resultDate": "2026-12-14",
+          "paymentEnd": "2026-12-16T23:59",
+          "ticketProvider": "sukisuki"
+        },
+        {
+          "sourceRowId": "candy-december-lineup-20261217-2026-12-19",
+          "sourceGroup": "CANDY TUNE",
+          "provider": "official",
+          "url": "https://candytune.asobisystem.com/news/detail/99838",
+          "urls": [
+            "https://candytune.asobisystem.com/news/detail/99838"
+          ],
+          "ticketProvider": "official",
+          "ticketType": "出演についてのお知らせ",
+          "applicationStatus": "observed",
+          "applicationDisplayMode": "notice-only",
+          "ticketNotice": "12/19のオンライン特典会は村川緋杏を除く6名で実施予定です。"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2026-12-19",
+          "venue": "オンライン（SUKISUKI）",
+          "startTime": "17:00"
+        }
+      ],
+      "eventCount": 1,
+      "eventDates": [
+        "2026-12-19"
+      ],
+      "eventEndDate": "2026-12-19",
+      "venues": [
+        "オンライン（SUKISUKI）"
+      ],
       "sourceCandidates": [
         "sukisuki"
-      ],
-      "eventScope": "kawaii-lab"
+      ]
     },
     {
       "id": "1c29e5781d8fc257",
@@ -4047,6 +4102,22 @@
           "primarySource": "official",
           "sourceChannel": "known-official-correction",
           "sourcePublishedAt": "2026-12-08"
+        },
+        {
+          "sourceRowId": "candy-december-lineup-20261217-2026-12-25",
+          "sourceGroup": "CANDY TUNE",
+          "provider": "official",
+          "ticketProvider": "official",
+          "sourceType": "official",
+          "primarySource": "official",
+          "ticketType": "出演についてのお知らせ",
+          "url": "https://candytune.asobisystem.com/news/detail/99838",
+          "urls": [
+            "https://candytune.asobisystem.com/news/detail/99838"
+          ],
+          "applicationStatus": "observed",
+          "applicationDisplayMode": "notice-only",
+          "ticketNotice": "12/17の公式発表：CANDY TUNEの村川緋杏は12/18以降、当面の間出演を見合わせます。個別公演の出演者は最新の公式案内をご確認ください。"
         }
       ],
       "sourceType": "official",
@@ -4102,6 +4173,22 @@
           "primarySource": "official",
           "sourceChannel": "known-official-correction",
           "sourcePublishedAt": "2026-11-06"
+        },
+        {
+          "sourceRowId": "candy-december-lineup-20261217-2026-12-26",
+          "sourceGroup": "CANDY TUNE",
+          "provider": "official",
+          "ticketProvider": "official",
+          "sourceType": "official",
+          "primarySource": "official",
+          "ticketType": "出演についてのお知らせ",
+          "url": "https://candytune.asobisystem.com/news/detail/99838",
+          "urls": [
+            "https://candytune.asobisystem.com/news/detail/99838"
+          ],
+          "applicationStatus": "observed",
+          "applicationDisplayMode": "notice-only",
+          "ticketNotice": "12/17の公式発表：CANDY TUNEの村川緋杏は12/18以降、当面の間出演を見合わせます。個別公演の出演者は最新の公式案内をご確認ください。"
         }
       ],
       "applicationDisplayMode": "offers",
@@ -4405,6 +4492,22 @@
           "applicationWindowSource": "https://www.huistenbosch.co.jp/event/countdown/2026-2027/",
           "sourceType": "official",
           "primarySource": "official"
+        },
+        {
+          "sourceRowId": "candy-december-lineup-20261217-2026-12-29",
+          "sourceGroup": "CANDY TUNE",
+          "provider": "official",
+          "ticketProvider": "official",
+          "sourceType": "official",
+          "primarySource": "official",
+          "ticketType": "出演についてのお知らせ",
+          "url": "https://candytune.asobisystem.com/news/detail/99838",
+          "urls": [
+            "https://candytune.asobisystem.com/news/detail/99838"
+          ],
+          "applicationStatus": "observed",
+          "applicationDisplayMode": "notice-only",
+          "ticketNotice": "12/17の公式発表：CANDY TUNEの村川緋杏は12/18以降、当面の間出演を見合わせます。個別公演の出演者は最新の公式案内をご確認ください。"
         }
       ]
     },
@@ -24973,7 +25076,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-17T15:21:36+09:00",
+  "updatedAt": "2026-12-17T15:57:39+09:00",
   "publicEvents": [
     {
       "id": "special-06f94c5ab6c32d1b",
@@ -25837,29 +25940,84 @@
       ]
     },
     {
-      "id": "a95a17de575d8f93",
+      "sourceRowId": "candy-december-lineup-20261217-2026-12-19",
+      "sourceGroup": "CANDY TUNE",
+      "provider": "official",
+      "sourceType": "official",
+      "primarySource": "official",
+      "ticketType": "現在受付なし",
+      "url": "https://candytune.asobisystem.com/news/detail/99838",
+      "urls": [
+        "https://sukisuki-shop.com/goods/6500000005942",
+        "https://candytune.asobisystem.com/news/detail/99838"
+      ],
+      "applicationStatus": "none",
+      "applicationDisplayMode": "offers",
+      "ticketNotice": "12/19のオンライン特典会は村川緋杏を除く6名で実施予定です。",
+      "id": "special-5f1021af5e951a9d",
       "group": "CANDY TUNE",
-      "title": "CANDY TUNE クリスマス オンライン特典会",
-      "ticketType": "オンライン特典会・抽選販売",
-      "applyStart": "2026-12-12T14:00",
-      "applyEnd": "2026-12-13T23:59",
-      "resultDate": "2026-12-14",
-      "paymentEnd": "2026-12-16T23:59",
       "eventDate": "2026-12-19",
+      "title": "CANDY TUNE クリスマス オンライン特典会",
+      "eventTitle": "CANDY TUNE クリスマス オンライン特典会",
+      "eventCategory": "online-benefit",
+      "eventScope": "kawaii-lab",
       "startTime": "17:00",
       "venue": "オンライン（SUKISUKI）",
-      "url": "https://sukisuki-shop.com/goods/6500000005942",
-      "urls": [
-        "https://sukisuki-shop.com/goods/6500000005942"
+      "entityType": "special-event",
+      "specialEventEntityVersion": 1,
+      "sourceRowIds": [
+        "a95a17de575d8f93",
+        "candy-december-lineup-20261217-2026-12-19"
       ],
-      "sourceType": "sukisuki",
-      "eventCategory": "online-benefit",
-      "sourcePublishedAt": null,
-      "primarySource": "sukisuki",
+      "offers": [
+        {
+          "sourceRowId": "a95a17de575d8f93",
+          "sourceGroup": "CANDY TUNE",
+          "provider": "sukisuki",
+          "url": "https://sukisuki-shop.com/goods/6500000005942",
+          "urls": [
+            "https://sukisuki-shop.com/goods/6500000005942"
+          ],
+          "ticketType": "オンライン特典会・抽選販売",
+          "applyStart": "2026-12-12T14:00",
+          "applyEnd": "2026-12-13T23:59",
+          "resultDate": "2026-12-14",
+          "paymentEnd": "2026-12-16T23:59",
+          "ticketProvider": "sukisuki"
+        },
+        {
+          "sourceRowId": "candy-december-lineup-20261217-2026-12-19",
+          "sourceGroup": "CANDY TUNE",
+          "provider": "official",
+          "url": "https://candytune.asobisystem.com/news/detail/99838",
+          "urls": [
+            "https://candytune.asobisystem.com/news/detail/99838"
+          ],
+          "ticketProvider": "official",
+          "ticketType": "出演についてのお知らせ",
+          "applicationStatus": "observed",
+          "applicationDisplayMode": "notice-only",
+          "ticketNotice": "12/19のオンライン特典会は村川緋杏を除く6名で実施予定です。"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2026-12-19",
+          "venue": "オンライン（SUKISUKI）",
+          "startTime": "17:00"
+        }
+      ],
+      "eventCount": 1,
+      "eventDates": [
+        "2026-12-19"
+      ],
+      "eventEndDate": "2026-12-19",
+      "venues": [
+        "オンライン（SUKISUKI）"
+      ],
       "sourceCandidates": [
         "sukisuki"
-      ],
-      "eventScope": "kawaii-lab"
+      ]
     },
     {
       "id": "1c29e5781d8fc257",
@@ -26185,6 +26343,22 @@
           "primarySource": "official",
           "sourceChannel": "known-official-correction",
           "sourcePublishedAt": "2026-12-08"
+        },
+        {
+          "sourceRowId": "candy-december-lineup-20261217-2026-12-25",
+          "sourceGroup": "CANDY TUNE",
+          "provider": "official",
+          "ticketProvider": "official",
+          "sourceType": "official",
+          "primarySource": "official",
+          "ticketType": "出演についてのお知らせ",
+          "url": "https://candytune.asobisystem.com/news/detail/99838",
+          "urls": [
+            "https://candytune.asobisystem.com/news/detail/99838"
+          ],
+          "applicationStatus": "observed",
+          "applicationDisplayMode": "notice-only",
+          "ticketNotice": "12/17の公式発表：CANDY TUNEの村川緋杏は12/18以降、当面の間出演を見合わせます。個別公演の出演者は最新の公式案内をご確認ください。"
         }
       ],
       "sourceType": "official",
@@ -26240,6 +26414,22 @@
           "primarySource": "official",
           "sourceChannel": "known-official-correction",
           "sourcePublishedAt": "2026-11-06"
+        },
+        {
+          "sourceRowId": "candy-december-lineup-20261217-2026-12-26",
+          "sourceGroup": "CANDY TUNE",
+          "provider": "official",
+          "ticketProvider": "official",
+          "sourceType": "official",
+          "primarySource": "official",
+          "ticketType": "出演についてのお知らせ",
+          "url": "https://candytune.asobisystem.com/news/detail/99838",
+          "urls": [
+            "https://candytune.asobisystem.com/news/detail/99838"
+          ],
+          "applicationStatus": "observed",
+          "applicationDisplayMode": "notice-only",
+          "ticketNotice": "12/17の公式発表：CANDY TUNEの村川緋杏は12/18以降、当面の間出演を見合わせます。個別公演の出演者は最新の公式案内をご確認ください。"
         }
       ],
       "applicationDisplayMode": "offers",
@@ -26366,6 +26556,22 @@
           "applicationWindowSource": "https://www.huistenbosch.co.jp/event/countdown/2026-2027/",
           "sourceType": "official",
           "primarySource": "official"
+        },
+        {
+          "sourceRowId": "candy-december-lineup-20261217-2026-12-29",
+          "sourceGroup": "CANDY TUNE",
+          "provider": "official",
+          "ticketProvider": "official",
+          "sourceType": "official",
+          "primarySource": "official",
+          "ticketType": "出演についてのお知らせ",
+          "url": "https://candytune.asobisystem.com/news/detail/99838",
+          "urls": [
+            "https://candytune.asobisystem.com/news/detail/99838"
+          ],
+          "applicationStatus": "observed",
+          "applicationDisplayMode": "notice-only",
+          "ticketNotice": "12/17の公式発表：CANDY TUNEの村川緋杏は12/18以降、当面の間出演を見合わせます。個別公演の出演者は最新の公式案内をご確認ください。"
         }
       ]
     },
@@ -34652,7 +34858,7 @@
       "rowsCollapsed": 0,
       "releaseEventEntities": 3,
       "largeBenefitEntities": 4,
-      "onlineBenefitEntities": 15,
+      "onlineBenefitEntities": 19,
       "onlineSaleRowsCollapsed": 0,
       "alreadyCanonicalRows": 7,
       "internalScheduleRowsCollapsed": 0,
