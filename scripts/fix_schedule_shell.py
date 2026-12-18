@@ -9,6 +9,7 @@ from pathlib import Path
 import build_schedule_snapshot
 import guard_performance_runtime
 from apply_known_schedule_corrections import (
+    _attach_arai_online_benefit_viewing,
     _attach_dec17_fruits_online_benefit_viewing, _attach_dec18_fruits_online_benefit_viewing,
     _attach_dec15_online_benefit_viewing,
 )
@@ -127,6 +128,7 @@ def canonicalize_public_data() -> dict:
     # The shell must not synthesize a missing performance after release audit.
     viewing_keys = {
         ("special-5afa12d09f25d3da", "FRUITS ZIPPER", "2026-12-17", "16:00"),
+        ("special-e2d229e2134b641b", "MORE STAR", "2026-12-18", "18:00"),
         ("special-2892ad0c6577ac6f", "FRUITS ZIPPER", "2026-12-18", "12:00"),
         ("special-2a22a8b4080de09e", "SWEET STEADY", "2026-12-15", "15:00"),
         ("special-2a22a8b4080de09e-schedule", "SWEET STEADY", "2026-12-15", "15:00"),
@@ -139,6 +141,8 @@ def canonicalize_public_data() -> dict:
         if row.get("group") == "SWEET STEADY":
             if clock.isoformat()[:16] <= "2026-12-22T14:59":
                 _attach_dec15_online_benefit_viewing([row])
+        elif row.get("group") == "MORE STAR":
+            _attach_arai_online_benefit_viewing([row], clock)
         elif row.get("eventDate") == "2026-12-17":
             _attach_dec17_fruits_online_benefit_viewing([row], clock)
         else:

@@ -7339,6 +7339,17 @@ def _attach_dec18_fruits_online_benefit_viewing(events: list[dict], now: datetim
     )
 
 
+def _attach_arai_online_benefit_viewing(events: list[dict], now: datetime | None = None) -> int:
+    # The artist's scheduled player announces an exact archive cutoff.
+    video = "ElRbRDSs9uQ"
+    return _attach_verified_online_benefit_viewing(
+        events, now, since="2026-12-18T18:00", until="2026-12-25T23:59",
+        specs=(("special-e2d229e2134b641b", "MORE STAR",
+                "新井心菜 生誕 オンライン特典会", "新井心菜",
+                (6010, 6011), video, f"https://www.youtube.com/watch?v={video}"),),
+    )
+
+
 def apply_payload(payload: dict) -> tuple[dict, dict]:
     out = deepcopy(payload)
     events, report = apply_known_corrections(
@@ -7364,6 +7375,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     report["dec17FruitsOnlineBenefitViewingAttached"] = _attach_dec17_fruits_online_benefit_viewing(events)
     report["candyDecemberLineupNoticeAttached"] = _attach_candy_december_lineup_notice(events)
     report["dec18FruitsOnlineBenefitViewingAttached"] = _attach_dec18_fruits_online_benefit_viewing(events)
+    report["araiOnlineBenefitViewingAttached"] = _attach_arai_online_benefit_viewing(events)
     out["events"] = events
     if isinstance(out.get("pendingReview"), list):
         out["pendingReview"] = [

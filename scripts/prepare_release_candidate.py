@@ -13,6 +13,7 @@ import sanitize_live_events as sanitizer
 from apply_known_schedule_corrections import (
     _attach_candy_december_lineup_notice,
     _attach_dec15_online_benefit_viewing, _attach_dec17_cutie_online_benefit_viewing,
+    _attach_arai_online_benefit_viewing,
     _attach_dec17_fruits_online_benefit_viewing, _attach_dec18_fruits_online_benefit_viewing,
     _attach_shiraishi_online_benefit_viewing,
     _enrich_sakurai_solo_time_and_notice, apply_known_corrections,
@@ -823,6 +824,7 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
     known_correction_report["dec18FruitsOnlineBenefitViewingAttached"] = (
         _attach_dec18_fruits_online_benefit_viewing(out["events"], now)
     )
+    known_correction_report["araiOnlineBenefitViewingAttached"] = _attach_arai_online_benefit_viewing(out["events"], now)
     known_correction_report["candyDecemberLineupNoticeAttached"] = (
         _attach_candy_december_lineup_notice(out["events"])
     )
