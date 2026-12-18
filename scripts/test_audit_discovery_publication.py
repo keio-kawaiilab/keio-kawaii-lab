@@ -70,6 +70,28 @@ class DiscoveryPublicationTest(unittest.TestCase):
         for edits in ({"eventDate": "2026-12-19"}, {"startTime": "19:00"}, {"group": "CANDY TUNE"}):
             self.assertEqual([expected], missing(offer, **edits))
 
+    def test_kawacolle_second_upgrade_requires_both_fc_and_organizer_provenance(self):
+        fc = "https://kawaiilab.asobisystem.com/news/detail/99565"
+        organizer = "https://tgc.girlswalker.com/kawacolle/#sec_ticket"
+        expected = dict(group="KAWAII LAB.合同", eventDate="2027-01-10", startTime="14:00",
+                        url=fc, ticketType="アップグレード抽選",
+                        applyStart="2026-12-18T18:00", applyEnd="2026-12-20T23:59")
+        offer = dict(url=organizer, applicationWindowSource=organizer, deadlineSource=organizer,
+                     applicationWindowVerified=True, deadlineVerified=True,
+                     ticketType="アップグレード抽選 第2弾（KAWAII LAB. FC先行購入者・未取得者限定）",
+                     applyStart=expected["applyStart"], applyEnd=expected["applyEnd"])
+        entity = dict(group=expected["group"], eventDate=expected["eventDate"], startTime="14:00", urls=[fc])
+        state = {"observations": [{"expectedOffers": [expected]}]}
+        def missing(candidate, **edits):
+            row = dict(entity, offers=[candidate], **edits)
+            return audit(state, {"publicEvents": [row]}, today=date(2026, 12, 18))["missingOffers"]
+        self.assertEqual([], missing(offer))
+        self.assertEqual([expected], missing(offer, urls=[]))
+        self.assertEqual([expected], missing(offer, startTime="15:00"))
+        for edits in ({"deadlineVerified": False}, {"applyEnd": "2026-12-21T23:59"},
+                      {"applicationWindowSource": fc}, {"url": fc}, {"ticketType": "一般発売"}):
+            self.assertEqual([expected], missing(dict(offer, **edits)))
+
     def test_tokyo_counter_time_is_verified_after_the_official_correction(self):
         article = "https://candytune.asobisystem.com/news/detail/98831"
         expected = {"group": "CANDY TUNE", "eventDate": "2026-12-08",

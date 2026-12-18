@@ -180,6 +180,21 @@ def _same_ticket_kind(expected, offer, entity):
             and "17:00整列" in str(offer.get("ticketNotice") or "")):
         return True
 
+    # This FC article and the organizer's ticket section publish the same
+    # second-round upgrade. Verify provenance on both sides, not just dates.
+    organizer = "https://tgc.girlswalker.com/kawacolle/#sec_ticket"
+    if (expected.get("ticketType") == "アップグレード抽選"
+            and expected_url == "https://kawaiilab.asobisystem.com/news/detail/99565"
+            and expected_url in [entity.get("url"), *(entity.get("urls") or [])]
+            and expected.get("group") == entity.get("group") == "KAWAII LAB.合同"
+            and expected.get("eventDate") == "2027-01-10" and expected.get("startTime") == "14:00"
+            and expected.get("applyStart") == "2026-12-18T18:00"
+            and expected.get("applyEnd") == "2026-12-20T23:59"
+            and offer.get("ticketType") == "アップグレード抽選 第2弾（KAWAII LAB. FC先行購入者・未取得者限定）"
+            and offer.get("url") == offer.get("applicationWindowSource") == offer.get("deadlineSource") == organizer
+            and offer.get("applicationWindowVerified") is True and offer.get("deadlineVerified") is True):
+        return True
+
     # Joint-show upgrades retain an eligibility qualifier in the public label.
     # Require the same primary official notice and a verified application
     # window; audit() separately checks the occurrence and both endpoints.
