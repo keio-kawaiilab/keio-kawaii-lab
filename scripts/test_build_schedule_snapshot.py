@@ -8,6 +8,30 @@ import fix_schedule_shell as shell
 
 class ScheduleSnapshotTests(unittest.TestCase):
 
+    def test_official_lineup_notice_is_not_a_reception_in_static_snapshot(self):
+        sale = "https://sukisuki-shop.com/goods/6500000005943"
+        notice = "https://candytune.asobisystem.com/news/detail/99838"
+        event = dict(group="CANDY TUNE", title="クリスマス オンライン特典会",
+                     eventDate="2026-12-19", ticketType="現在受付なし", offers=[
+            dict(url=sale, ticketType="先着販売", applyStart="2026-12-17T17:00",
+                 applyEnd="2026-12-19T18:00", applicationStatus="open"),
+            dict(url=notice, ticketType="出演についてのお知らせ", applicationStatus="observed",
+                 applicationDisplayMode="notice-only", ticketNotice="出演は6名です。"),
+        ])
+        now = datetime.fromisoformat("2026-12-19T17:59:00+09:00")
+        card = b.build_card(event, now=now)
+        self.assertIn("受付中（1件）", card)
+        self.assertEqual(1, card.count('data-action-mode="apply"'))
+        self.assertIn(f'data-action-mode="apply" href="{sale}"', card)
+        self.assertIn(f'data-action-mode="detail" href="{notice}"', card)
+        self.assertIn("出演は6名です。", card)
+        closed = b.build_card(event, now=datetime.fromisoformat("2026-12-19T18:01:00+09:00"))
+        self.assertNotIn('data-action-mode="apply"', closed)
+        self.assertNotIn("受付中", closed)
+        self.assertIn("現在受付なし", closed)
+        self.assertIn(f'data-action-mode="detail" href="{notice}"', closed)
+
+
     def test_production_design_is_idempotent_and_preserves_content(self):
         original = '<html><head><style>body{color:black}</style></head><body><main><small>慶應義塾大学登録学生団体｜LIVE & TICKET</small><div id="calendar"></div><script id="snapshot-data" type="application/json">{"events":[]}</script><script>var original = true;</script></main></body></html>'
         updated = b.ensure_renewal_design(original)

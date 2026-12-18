@@ -363,6 +363,9 @@ def current_offer_rows(event: dict, now=None) -> list[tuple[dict, str]]:
         offers = [offer for offer in offers if has_archive_purchase(offer, now)]
     for raw in offers:
         offer = dict(raw)
+        # A notice can accompany a sale but has no independent enrollment.
+        if offer.get("applicationDisplayMode") == "notice-only":
+            continue
         if str(offer.get("applicationStatus") or "").lower() in {"sold_out", "ended", "closed"}:
             continue
         start = parse_moment(offer.get("applyStart"))
@@ -402,6 +405,15 @@ def offer_options_html(rows: list[tuple[dict, str]]) -> str:
         )
         status_class = "scheduled" if state == "受付予定" else "open"
         url = str(offer.get("url") or next((value for value in offer.get("urls") or [] if value), ""))
+        if offer.get("applicationDisplayMode") == "notice-only":
+            detail = offer.get("ticketNotice") or "詳細は公式案内をご確認ください。"
+            link = (f'<a class="ticket-link detail-only" data-action-mode="detail" href="{esc(url)}" '
+                    'target="_blank" rel="noopener">公式案内を確認 →</a>') if url else ""
+            parts.append(
+                '<div class="ticket-option" data-ticket-notice="true"><span class="ticket-copy">'
+                f'<b>{esc(offer.get("ticketType") or "公式案内")}</b><small>{esc(detail)}</small></span>{link}</div>'
+            )
+            continue
         link = (
             f'<a class="ticket-link" data-action-mode="apply" href="{esc(url)}" target="_blank" rel="noopener">申込先 →</a>'
             if url else '<span class="ticket-link" aria-disabled="true">リンク未取得</span>'
@@ -542,8 +554,10 @@ def build_card(event: dict, now=None) -> str:
             detail.append('</div>')
         detail.append('</section>')
         parts.extend(detail)
-    if offer_rows:
-        parts.append(offer_options_html(offer_rows))
+    notice_rows = [(offer, "") for offer in event.get("offers") or []
+                   if isinstance(offer, dict) and offer.get("applicationDisplayMode") == "notice-only"]
+    if offer_rows or notice_rows:
+        parts.append(offer_options_html(offer_rows + notice_rows))
     archive_url = public_viewing_archive_url(event, now or datetime.now(JST))
     if archive_url:
         parts.append(f'<a class="src" href="{esc(archive_url)}" target="_blank" rel="noopener">アーカイブを視聴（配信から1週間） →</a>')
