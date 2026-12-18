@@ -52,6 +52,24 @@ class DiscoveryPublicationTest(unittest.TestCase):
                 self.assertEqual([expected], audit(state, {"publicEvents": [wrong]}, today=today)["missingOffers"])
         self.assertEqual([expected], audit(state, {"publicEvents": []}, today=today)["missingOffers"])
 
+    def test_snow_sparkle_queue_notice_requires_exact_article_without_online_sale(self):
+        url = "https://sweetsteady.asobisystem.com/news/detail/99907"
+        expected = dict(group="SWEET STEADY", eventDate="2026-12-18", startTime="18:30",
+                        ticketType="当日券", url=url, applyStart=None, applyEnd=None)
+        offer = dict(url=url, ticketType="会場当日券（注釈付き指定席）", applicationStatus="observed",
+                     applicationDisplayMode="notice-only", ticketNotice="17:00整列開始。")
+        entity = {k: expected[k] for k in ("group", "eventDate", "startTime")}
+        state = {"observations": [{"expectedOffers": [expected]}]}
+        def missing(candidate, **edits):
+            event = dict(entity, offers=[candidate], **edits)
+            return audit(state, {"publicEvents": [event]}, today=date(2026, 12, 18))["missingOffers"]
+        self.assertEqual([], missing(offer))
+        for edits in ({"applicationDisplayMode": "application"}, {"url": url + "0"},
+                      {"ticketNotice": ""}, {"applyStart": "2026-12-18T17:00"}):
+            self.assertEqual([expected], missing(dict(offer, **edits)))
+        for edits in ({"eventDate": "2026-12-19"}, {"startTime": "19:00"}, {"group": "CANDY TUNE"}):
+            self.assertEqual([expected], missing(offer, **edits))
+
     def test_tokyo_counter_time_is_verified_after_the_official_correction(self):
         article = "https://candytune.asobisystem.com/news/detail/98831"
         expected = {"group": "CANDY TUNE", "eventDate": "2026-12-08",

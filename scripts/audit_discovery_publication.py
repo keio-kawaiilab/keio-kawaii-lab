@@ -167,6 +167,19 @@ def _same_ticket_kind(expected, offer, entity):
             and offer.get("applicationWindowVerified") is True):
         return True
 
+    # This article gives a queue time, not an application window. The exact
+    # first-party notice must be visible without creating an online offer.
+    if (expected_url == "https://sweetsteady.asobisystem.com/news/detail/99907"
+            and expected.get("group") == "SWEET STEADY" and expected.get("eventDate") == "2026-12-18"
+            and expected.get("startTime") == "18:30" and expected.get("ticketType") == "当日券"
+            and not expected.get("applyStart") and not expected.get("applyEnd")
+            and offer.get("url") == expected_url
+            and offer.get("ticketType") == "会場当日券（注釈付き指定席）"
+            and offer.get("applicationDisplayMode") == "notice-only"
+            and offer.get("applicationStatus") == "observed"
+            and "17:00整列" in str(offer.get("ticketNotice") or "")):
+        return True
+
     # Joint-show upgrades retain an eligibility qualifier in the public label.
     # Require the same primary official notice and a verified application
     # window; audit() separately checks the occurrence and both endpoints.
