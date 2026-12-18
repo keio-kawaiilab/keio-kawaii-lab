@@ -173,10 +173,14 @@ class PiaParserTests(unittest.TestCase):
         self.assertEqual(1, changes)
         self.assertEqual((rows, 0), _reconcile_december_solo_lotteries(rows))
         self.assertIn(unrelated, rows)
-        self.assertEqual(["アップグレード抽選", "FC先行", "プレリザーブ", "プレリザーブ2次"],
+        self.assertEqual(["アップグレード抽選", "FC先行", "プレリザーブ", "プレリザーブ2次", "一般発売"],
                          [r["ticketType"] for r in rows if r != unrelated])
         self.assertTrue(all(r["title"] == p.OKUDA_BIRTHDAY_TITLE for r in rows if r != unrelated))
         self.assertNotIn("applicationStatus", next(r for r in rows if r.get("id") == "okuda-birthday-pia2"))
+        general, = [r for r in rows if r.get("ticketType") == "一般発売"]
+        self.assertEqual("2026-12-19T10:00", general["applyStart"])
+        self.assertIsNone(general["applyEnd"])
+        self.assertTrue(general["applicationStartVerified"])
 
     def test_december_lotteries_preserve_independent_membership_rounds(self):
         from apply_known_schedule_corrections import _reconcile_december_solo_lotteries
