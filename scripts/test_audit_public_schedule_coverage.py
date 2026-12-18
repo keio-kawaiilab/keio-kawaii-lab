@@ -59,6 +59,24 @@ class PublicScheduleCoverageTests(unittest.TestCase):
             for error in audit(data, index, page([]))
         ))
 
+    def test_ended_online_benefit_is_required_in_model_but_not_in_calendar(self):
+        from datetime import datetime
+
+        data, index, event = self.fixture()
+        event.update(group="FRUITS ZIPPER", participants=["FRUITS ZIPPER"],
+                     title="FRUITS ZIPPER クリスマス オンライン特典会", eventCategory="online-benefit",
+                     eventDate="2026-12-18", eventDates=["2026-12-18"], startTime="12:00")
+        index["entries"][0].update(group="FRUITS ZIPPER", date="2026-12-18")
+        before = datetime.fromisoformat("2026-12-18T17:36:37+09:00")
+        after = datetime.fromisoformat("2026-12-18T17:36:38+09:00")
+        self.assertTrue(audit(data, index, page([]), now=before))
+        self.assertEqual([], audit(data, index, page([]), now=after))
+        other = dict(event, sourceRowIds=[], urls=[])
+        errors = audit({"publicEvents": [other]}, index, page([]), now=after)
+        self.assertTrue(any("missing from publicEvents" in error for error in errors))
+        event.update(title="FRUITS ZIPPER コンサート", eventCategory="live")
+        self.assertTrue(audit(data, index, page([]), now=after))
+
     def test_missing_from_public_model_blocks(self):
         data, index, event = self.fixture()
         data["publicEvents"] = []

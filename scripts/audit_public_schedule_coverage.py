@@ -5,9 +5,11 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from build_schedule_snapshot import JST, online_benefit_ended
 from schedule_scope import HOSTED, infer_event_scope
 
 
@@ -123,7 +125,18 @@ def _static_card_counts(page: str) -> dict[str, int]:
     return counts
 
 
-def audit(data: dict[str, Any], index: dict[str, Any], page: str) -> list[str]:
+def _display_ended(event: dict[str, Any], entry: dict[str, Any], now: datetime) -> bool:
+    """Exempt only the matched occurrence from the UI check, never from the model."""
+    day = _text(entry.get("date"))
+    times = [_text(row.get("startTime") or event.get("startTime"))
+             for row in event.get("schedule") or []
+             if isinstance(row, dict) and _text(row.get("date"))[:10] == day]
+    return all(online_benefit_ended(event, day, start, now)
+               for start in (times or [_text(event.get("startTime"))]))
+
+
+def audit(data: dict[str, Any], index: dict[str, Any], page: str, *, now: datetime | None = None) -> list[str]:
+    now = now or datetime.now(JST)
     errors: list[str] = []
     public_events = [
         event for event in data.get("publicEvents") or []
@@ -159,6 +172,9 @@ def audit(data: dict[str, Any], index: dict[str, Any], page: str) -> list[str]:
         model_matches = [event for event in public_events if _public_match(event, entry)]
         if not model_matches:
             errors.append(f"hosted official row missing from publicEvents: {label}")
+            continue
+
+        if all(_display_ended(event, entry, now) for event in model_matches):
             continue
 
         snapshot_matches = [event for event in snapshot_events if _public_match(event, entry)]
