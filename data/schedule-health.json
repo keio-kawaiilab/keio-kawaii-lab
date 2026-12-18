@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-18T19:00:57.911296+09:00",
-  "candidateUpdatedAt": "2026-12-18T19:00:57+09:00",
-  "previousEventCount": 255,
+  "generatedAt": "2026-12-18T19:17:03.963567+09:00",
+  "candidateUpdatedAt": "2026-12-18T19:17:03+09:00",
+  "previousEventCount": 260,
   "candidateEventCount": 259,
-  "protectedPreviousCount": 198,
+  "protectedPreviousCount": 203,
   "errorCount": 0,
   "warningCount": 25,
   "errors": [],
@@ -35,7 +35,7 @@
     "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / 一般発売",
     "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "a308b8ab7c28cadb749112e060b0456e3b81080cbf9574026e40158f46968579",
+  "candidateSha256": "de6045770767d89c4ce7ab42de03f0bda6f93d35cdd872b01c83314094ac25b5",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48733",
@@ -125,7 +125,9 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
     "url:https://sweetsteady.asobisystem.com/news/detail/98308",
     "url:https://sweetsteady.asobisystem.com/news/detail/98310",
+    "url:https://t.pia.jp/",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
+    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://w.pia.jp/t/charityconcert2027/",
     "url:https://w.pia.jp/t/sweetsteady-winter2026/",
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770",
@@ -337,7 +339,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 61,
+  "quarantineCount": 60,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / 一般発売",
@@ -361,11 +363,6 @@
     },
     {
       "error": "active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "result date is before application deadline: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / プレリザーブ",
       "action": "restored previous row",
       "restoredPreviousRows": 1
     },
