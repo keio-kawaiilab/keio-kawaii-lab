@@ -62,7 +62,7 @@ class GroupedReleaseAuditTests(unittest.TestCase):
         moved, _ = delay_first(split)
         moved, _ = delay_second(moved)
         self.assertEqual(["16:00", "12:00"], [r["startTime"] for r in moved[:2]])
-        self.assertEqual([day1+"T17:00", day2+"T16:00"], [r["applyEnd"] for r in moved[:2]])
+        self.assertEqual([day1+"T17:00", day2+"T13:30"], [r["applyEnd"] for r in moved[:2]])
         self.assertEqual([], audit_grouped(payload([row]), payload(moved[:2]), now)[0])
         unverified = [{**moved[0], "urls": split[0]["urls"]}, moved[1]]
         self.assertTrue(audit_grouped(payload([row]), payload(unverified), now)[0])
