@@ -4529,6 +4529,25 @@ def _attach_candy_circus_final_ppv(events: list[dict], *, as_of: str | None = No
     )
 
 
+def _attach_sweet_snow_sparkle_tokyo_ppv(events: list[dict], *, as_of: str | None = None,
+                                        allow_missing_anchor: bool = False) -> int:
+    # Preserve the seller-confirmed Tokyo finale after the venue ticket ages out.
+    checked_at = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
+    if checked_at[:16] > "2027-01-10T20:00":
+        return 0
+    return _attach_verified_ppv(
+        events, ident="sweet-snow-sparkle-tokyo-20261218-ppv", group="SWEET STEADY", day="2026-12-18",
+        title="SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle",
+        title_marker="Snow Sparkle", venue="東京都 SGC HALL ARIAKE", opened="17:00", starts="18:30",
+        artist_schedule="https://sweetsteady.asobisystem.com/live_information/detail/43909",
+        announcement="https://x.com/KAWAIILAB_OR/status/2133472269909545121",
+        seller="https://www.mellow-fan.com/ppv/Snow_Sparkle",
+        buy_start="2026-12-17T17:00", buy_end="2027-01-10T20:00", view_end="2027-01-10T23:59",
+        ticket_label="PPV視聴券（通常3,500円・対象サブスク会員Web 3,000円／アーカイブ視聴は1/10 23:59まで）",
+        allow_missing_anchor=allow_missing_anchor,
+    )
+
+
 def _attach_fifth_tour_kobe_lineup_notice(events: list[dict]) -> int:
     """The official announcement applies to Kobe Day 1, not the entire tour."""
     day = "2027-03-20"
@@ -7367,6 +7386,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     )
     report["sanoBirthdayPpvAdded"] = _attach_sano_birthday_ppv(events)
     report["murakawaBirthdayPpvAdded"] = _attach_murakawa_birthday_ppv(events)
+    report["sweetSnowSparkleTokyoPpvAdded"] = _attach_sweet_snow_sparkle_tokyo_ppv(events, allow_missing_anchor=True)
     report["candyCircusFinalPpvAdded"] = _attach_candy_circus_final_ppv(events)
     report["moreStarAnniversaryPpvAdded"] = _attach_more_star_anniversary_ppv(events)
     report["shiraishiOnlineBenefitViewingAttached"] = _attach_shiraishi_online_benefit_viewing(events)

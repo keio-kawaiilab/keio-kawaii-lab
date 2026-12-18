@@ -2768,6 +2768,23 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([], retained[0]["offers"])
         self.assertEqual(0, attach([], datetime.fromisoformat("2026-12-26T00:00+09:00")))
 
+    def test_snow_sparkle_ppv_is_only_tokyo_and_keeps_separate_purchase_and_viewing_cutoffs(self):
+        from apply_known_schedule_corrections import _attach_sweet_snow_sparkle_tokyo_ppv as attach
+        seller = "https://www.mellow-fan.com/ppv/Snow_Sparkle"
+        day = "2026-12-18"
+        other = dict(group="SWEET STEADY", title="Snow Sparkle", eventDate="2026-12-06")
+        counter = dict(group="SWEET STEADY", title="Snow Sparkle", eventDate=day, ticketType="会場当日券")
+        events = [other.copy(), counter.copy()]
+        self.assertEqual(0, attach(events, as_of="2026-12-18T18:00"))
+        self.assertEqual(1, attach(events, as_of="2026-12-18T18:00", allow_missing_anchor=True))
+        self.assertEqual([other, counter], events[:2])
+        offer = events[2]
+        self.assertEqual((seller, day, "18:30"), (offer["url"], offer["eventDate"], offer["startTime"]))
+        self.assertEqual(("2026-12-17T17:00", "2027-01-10T20:00", "2027-01-10T23:59"),
+                         (offer["applyStart"], offer["applyEnd"], offer["archiveViewEnd"]))
+        self.assertEqual(0, attach(events, as_of="2027-01-10T20:00"))
+        self.assertEqual(0, attach([], as_of="2027-01-10T20:01"))
+
     def test_shiraishi_benefit_viewing_is_not_a_ticket_offer(self):
         from copy import deepcopy
         from apply_known_schedule_corrections import _attach_shiraishi_online_benefit_viewing as attach
