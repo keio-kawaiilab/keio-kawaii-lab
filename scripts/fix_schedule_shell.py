@@ -8,7 +8,10 @@ from pathlib import Path
 
 import build_schedule_snapshot
 import guard_performance_runtime
-from apply_known_schedule_corrections import _attach_dec17_fruits_online_benefit_viewing
+from apply_known_schedule_corrections import (
+    _attach_dec17_fruits_online_benefit_viewing, _attach_dec18_fruits_online_benefit_viewing,
+    _attach_dec15_online_benefit_viewing,
+)
 from normalize_special_event_entities import normalize_payload, validate
 from strip_schedule_explanations_core import (
     ARCHIVE_OCCURRENCE_RENDERER,
@@ -122,13 +125,24 @@ def canonicalize_public_data() -> dict:
     # seller and schedule rows. Restore viewing on the canonical entity here,
     # after normalization, before either JSON or the inline snapshot is built.
     # The shell must not synthesize a missing performance after release audit.
-    viewing_rows = [row for row in corrected.get("events", [])
-                    if row.get("id") == "special-5afa12d09f25d3da"
-                    and row.get("group") == "FRUITS ZIPPER"
-                    and row.get("eventDate") == "2026-12-17"
-                    and row.get("startTime") == "16:00"]
-    if viewing_rows:
-        _attach_dec17_fruits_online_benefit_viewing(viewing_rows, datetime.now(timezone.utc))
+    viewing_keys = {
+        ("special-5afa12d09f25d3da", "FRUITS ZIPPER", "2026-12-17", "16:00"),
+        ("special-2892ad0c6577ac6f", "FRUITS ZIPPER", "2026-12-18", "12:00"),
+        ("special-2a22a8b4080de09e", "SWEET STEADY", "2026-12-15", "15:00"),
+        ("special-2a22a8b4080de09e-schedule", "SWEET STEADY", "2026-12-15", "15:00"),
+    }
+    for row in corrected.get("events", []):
+        if tuple(row.get(k) for k in ("id", "group", "eventDate", "startTime")) not in viewing_keys:
+            continue
+        clock = datetime.now(timezone.utc)
+        # No clock for the two-spec helper: it must not synthesize the other event.
+        if row.get("group") == "SWEET STEADY":
+            if clock.isoformat()[:16] <= "2026-12-22T14:59":
+                _attach_dec15_online_benefit_viewing([row])
+        elif row.get("eventDate") == "2026-12-17":
+            _attach_dec17_fruits_online_benefit_viewing([row], clock)
+        else:
+            _attach_dec18_fruits_online_benefit_viewing([row], clock)
     errors = validate(corrected)
     if errors:
         raise RuntimeError("canonical special-event normalization failed: " + "; ".join(errors))

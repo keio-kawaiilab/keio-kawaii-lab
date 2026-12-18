@@ -2677,13 +2677,15 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertNotIn("publicViewingArchive", other)
         self.assertTrue(one["publicViewingArchive"]["url"].endswith("kq76OEUHOvw"))
         self.assertTrue(two["publicViewingArchive"]["url"].endswith("J8CzHtImBoE"))
-        self.assertEqual("2026-12-22T15:00", one["publicViewingArchive"]["until"])
+        self.assertEqual("2026-12-22T23:59", one["publicViewingArchive"]["until"])
+        self.assertEqual("2026-12-22T15:00", two["publicViewingArchive"]["until"])
         self.assertEqual(0, attach([one, two]))
         recovered = []
         self.assertEqual(2, attach(recovered, datetime.fromisoformat("2026-12-16T10:00+09:00")))
         self.assertTrue(all(r["applicationDisplayMode"] == "schedule-only" and r["offers"] == []
                             for r in recovered))
-        self.assertEqual(0, attach([], datetime.fromisoformat("2026-12-22T15:01+09:00")))
+        self.assertEqual(1, attach([], datetime.fromisoformat("2026-12-22T15:01+09:00")))
+        self.assertEqual(0, attach([], datetime.fromisoformat("2026-12-23T00:00+09:00")))
 
     def test_dec17_cutie_online_viewing_does_not_extend_bingo_sales(self):
         from datetime import datetime
@@ -2722,13 +2724,29 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([offer], day1["offers"])
         self.assertNotIn("publicViewingArchive", day2)
         self.assertNotIn("publicViewingArchive", wrong_goods)
-        self.assertEqual("2026-12-24T16:18", day1["publicViewingArchive"]["until"])
+        self.assertEqual("2026-12-24T23:59", day1["publicViewingArchive"]["until"])
         self.assertTrue(day1["publicViewingArchive"]["url"].endswith("mgnc9XRN2gU"))
         recovered = []
         self.assertEqual(1, attach(recovered, datetime.fromisoformat("2026-12-18T16:00+09:00")))
         self.assertEqual([], recovered[0]["offers"])
         self.assertEqual(day1["publicViewingArchive"], recovered[0]["publicViewingArchive"])
-        self.assertEqual(0, attach([], datetime.fromisoformat("2026-12-24T16:19+09:00")))
+        self.assertEqual(0, attach([], datetime.fromisoformat("2026-12-25T00:00+09:00")))
+
+    def test_fruits_dec18_exact_viewing_does_not_reopen_ticket_sale(self):
+        from datetime import datetime
+        from apply_known_schedule_corrections import _attach_dec18_fruits_online_benefit_viewing as attach
+        goods = "https://sukisuki-shop.com/goods/6500000005941"
+        offer = dict(url=goods, applyEnd="2026-12-18T13:30")
+        day2 = dict(group="FRUITS ZIPPER", eventDate="2026-12-18", startTime="12:00",
+                    title="FRUITS ZIPPER クリスマス オンライン特典会", entityType="special-event",
+                    eventCategory="online-benefit", url=goods, offers=[offer.copy()])
+        day1 = dict(day2, eventDate="2026-12-17", startTime="16:00")
+        self.assertEqual(1, attach([day1, day2]))
+        self.assertEqual([offer], day2["offers"])
+        self.assertNotIn("publicViewingArchive", day1)
+        self.assertEqual("2026-12-25T23:59", day2["publicViewingArchive"]["until"])
+        self.assertTrue(day2["publicViewingArchive"]["url"].endswith("p4HeNyRVGIo"))
+        self.assertEqual(0, attach([], datetime.fromisoformat("2026-12-26T00:00+09:00")))
 
     def test_shiraishi_benefit_viewing_is_not_a_ticket_offer(self):
         from copy import deepcopy

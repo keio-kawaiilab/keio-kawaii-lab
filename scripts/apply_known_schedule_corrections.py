@@ -7298,7 +7298,9 @@ def _attach_dec15_online_benefit_viewing(events: list[dict], now: datetime | Non
          "https://x.com/sukisuki_info/status/2130195673098191167"),
     )
     return _attach_verified_online_benefit_viewing(
-        events, now, since="2026-12-15T15:00", until="2026-12-22T15:00", specs=specs
+        events, now, since="2026-12-15T15:00", until="2026-12-22T23:59", specs=specs[:1]
+    ) + _attach_verified_online_benefit_viewing(
+        events, now, since="2026-12-15T15:00", until="2026-12-22T15:00", specs=specs[1:]
     )
 
 
@@ -7316,13 +7318,24 @@ def _attach_dec17_cutie_online_benefit_viewing(events: list[dict], now: datetime
 
 def _attach_dec17_fruits_online_benefit_viewing(events: list[dict], now: datetime | None = None) -> int:
     # The same seller listing serves both days. Match only the first session.
-    # The player was scheduled for 16:00 and actually went live at 16:18:44
-    # JST. Round the seller's one-week viewing period down to the minute.
+    # Use the exact cutoff in the official Day1 video description.
     return _attach_verified_online_benefit_viewing(
-        events, now, since="2026-12-17T16:00", until="2026-12-24T16:18",
+        events, now, since="2026-12-17T16:00", until="2026-12-24T23:59",
         specs=(("special-5afa12d09f25d3da", "FRUITS ZIPPER",
                 "FRUITS ZIPPER クリスマス オンライン特典会", "クリスマス",
                 (5941,), "mgnc9XRN2gU", "https://www.youtube.com/watch?v=mgnc9XRN2gU"),),
+    )
+
+
+def _attach_dec18_fruits_online_benefit_viewing(events: list[dict], now: datetime | None = None) -> int:
+    # The official Day2 video gives an exact viewing deadline; it is unrelated
+    # to the shared seller listing's earlier ticket deadline.
+    video = "p4HeNyRVGIo"
+    return _attach_verified_online_benefit_viewing(
+        events, now, since="2026-12-18T12:00", until="2026-12-25T23:59",
+        specs=(("special-2892ad0c6577ac6f", "FRUITS ZIPPER",
+                "FRUITS ZIPPER クリスマス オンライン特典会", "クリスマス",
+                (5941,), video, f"https://www.youtube.com/watch?v={video}"),),
     )
 
 
@@ -7350,6 +7363,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     report["dec17CutieOnlineBenefitViewingAttached"] = _attach_dec17_cutie_online_benefit_viewing(events)
     report["dec17FruitsOnlineBenefitViewingAttached"] = _attach_dec17_fruits_online_benefit_viewing(events)
     report["candyDecemberLineupNoticeAttached"] = _attach_candy_december_lineup_notice(events)
+    report["dec18FruitsOnlineBenefitViewingAttached"] = _attach_dec18_fruits_online_benefit_viewing(events)
     out["events"] = events
     if isinstance(out.get("pendingReview"), list):
         out["pendingReview"] = [
