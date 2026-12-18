@@ -164,9 +164,10 @@ def _public_display_events(payload: dict[str, Any]) -> tuple[list[dict[str, Any]
     now = datetime.now(JST)
     today = now.date()
     visible = [
-        event
+        display
         for event in public_events
-        if build_schedule_snapshot.visible_event(event, today, now)
+        if (display := build_schedule_snapshot.upcoming_online_benefit(event, now)) is not None
+        and build_schedule_snapshot.visible_event(display, today, now)
     ]
     visible.sort(
         key=lambda event: min(
