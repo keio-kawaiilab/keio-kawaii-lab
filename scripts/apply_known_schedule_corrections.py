@@ -4738,7 +4738,7 @@ def _attach_christmas_session_day2_counter(events: list[dict], *, as_of: str | N
     return [r for r in events if r not in duplicates] + [row], 1
 
 
-def _attach_christmas_session_day2_ppv(events: list[dict], *, as_of: str | None = None) -> int:
+def _attach_christmas_session_day2_ppv(events: list[dict], *, as_of: str | None = None, allow_missing_anchor: bool = False) -> int:
     # Artist posts link directly to the seller. The opening paragraph mentions
     # both venue dates, but the verified checkout is for Day2 only.
     checked_at = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
@@ -4747,7 +4747,8 @@ def _attach_christmas_session_day2_ppv(events: list[dict], *, as_of: str | None 
     day2_source = "https://kawaiilab.asobisystem.com/live_information/detail/44572"
     admission = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2631397&rlsCd=001"
     ident = "kawaiilab-christmas-session-20261213-ppv"
-    if not any(
+    # The venue row may age out while this verified archive is still on sale.
+    if not allow_missing_anchor and not any(
         row.get("group") == "KAWAII LAB.合同" and _day(row) == "2026-12-13"
         and (
             row.get("id") == ident
@@ -7277,6 +7278,9 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     events, report["recordAwardsAudienceReconciled"] = _reconcile_record_awards_audience(events)
     events, report["candyExternalAdmissionReconciled"] = _reconcile_candy_external_admission(events)
     report["shiraishiBirthdayPpvAdded"] += _attach_shiraishi_birthday_ppv(events, allow_missing_anchor=True)
+    report["christmasSessionDay2PpvAdded"] += _attach_christmas_session_day2_ppv(
+        events, allow_missing_anchor=True,
+    )
     report["sanoBirthdayPpvAdded"] = _attach_sano_birthday_ppv(events)
     report["murakawaBirthdayPpvAdded"] = _attach_murakawa_birthday_ppv(events)
     report["candyCircusFinalPpvAdded"] = _attach_candy_circus_final_ppv(events)

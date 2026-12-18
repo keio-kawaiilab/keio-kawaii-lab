@@ -514,6 +514,24 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([], current_offer_rows(second, after))
         self.assertEqual(0, enrich([], as_of="2026-12-31T20:01"))
 
+    def test_christmas_session_ppv_survives_venue_row_aging_out(self):
+        from apply_known_schedule_corrections import _attach_christmas_session_day2_ppv as enrich
+        from build_schedule_snapshot import current_offer_rows, parse_moment, visible_event
+
+        rows = []
+        self.assertEqual(1, enrich(rows, as_of="2026-12-18T15:00", allow_missing_anchor=True))
+        self.assertEqual(0, enrich(rows, as_of="2026-12-18T15:00", allow_missing_anchor=True))
+        event, = build_public_events(rows)[0]
+        self.assertEqual("2026-12-13", event["eventDate"])
+        offer, = event["offers"]
+        self.assertEqual("https://www.mellow-fan.com/ppv/Christmas_SESSION26", offer["url"])
+        self.assertEqual("2026-12-31T20:00", offer["applyEnd"])
+        self.assertEqual("2026-12-31T23:59", offer["archiveViewEnd"])
+        before, after = map(parse_moment, ("2026-12-31T19:59", "2026-12-31T20:01"))
+        self.assertTrue(visible_event(event, before.date(), before))
+        self.assertEqual([], current_offer_rows(event, after))
+        self.assertEqual(0, enrich([], as_of="2026-12-31T20:01", allow_missing_anchor=True))
+
     def test_more_star_showroom_bundle_is_one_offer_with_separate_archive_cutoff(self):
         from apply_known_schedule_corrections import _attach_more_star_anniversary_ppv as enrich
         from performance_entities import build_public_events
