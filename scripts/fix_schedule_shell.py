@@ -398,6 +398,35 @@ def install_archive_purchase_visibility(page: str) -> str:
     return page
 
 
+def install_online_benefit_visibility(page: str) -> str:
+    """Share the online-benefit rules between live data and the embedded fallback."""
+    names = json.dumps(build_schedule_snapshot.ONLINE_BENEFIT_TITLE, ensure_ascii=False)
+    ends = json.dumps(build_schedule_snapshot.ONLINE_BENEFIT_ENDS, ensure_ascii=False)
+    helpers = (
+        "function isOnlineBenefit(e){return e.eventCategory==='online-benefit'||new RegExp("
+        + names + ").test(String(e.eventTitle||e.title||''))}"
+        "function onlineBenefitEnded(e,o){if(!isOnlineBenefit(e))return false;"
+        "var day=o.date,start=String(o.startTime||''),next=moment(day,true);"
+        "if(next&&now>next)return true;"
+        "var match=" + ends + ".find(function(x){return x[0]===e.group&&x[1]===day&&"
+        "String(e.eventTitle||e.title||'').indexOf(x[2])>=0});"
+        "var end=match&&match[3];if(!end){"
+        "var rows=(Array.isArray(e.schedule)?e.schedule:[]).filter(function(x){return x&&"
+        "String(x.date||'').slice(0,10)===day&&String(x.startTime||e.startTime||'')===start});"
+        "var time=rows.length===1&&rows[0].endTime;"
+        "if(!time&&new Set(rawOccurrences(e).map(function(x){return x.date})).size===1)time=e.endTime;"
+        r"if(/^[0-2][0-9]:[0-5][0-9](?::[0-5][0-9])?$/.test(String(time||''))"
+        "&&(!start||String(time).slice(0,5)>start.slice(0,5)))end=day+'T'+time;}"
+        "var cutoff=end&&moment(end,false);var seconds=String(end||\x27\x27).match(/T[0-9]{2}:[0-9]{2}:([0-9]{2})$/);"
+        "return !!(cutoff&&now.getTime()>=cutoff.getTime()+(seconds?+seconds[1]*1000:0))}"
+        "function occ(e){return rawOccurrences(e).filter(function(o){return !onlineBenefitEnded(e,o)})}"
+    )
+    patch = guard_performance_runtime.replace_once
+    page = patch(page, "function occ(e){var r=[];", helpers + "function rawOccurrences(e){var r=[];")
+    return patch(page, "function currentEnough(e){var last=", "function currentEnough(e){"
+                 "if(isOnlineBenefit(e)&&rawOccurrences(e).length&&!occ(e).length)return false;var last=")
+
+
 def main() -> int:
     # This is the final release boundary. Collectors/audits may temporarily work
     # with one row per source, but no source row may change physical performance
@@ -421,6 +450,7 @@ def main() -> int:
     page = install_jst_ticket_moments(page)
     page = guard_performance_runtime.transform(page)
     page = install_archive_purchase_visibility(page)
+    page = install_online_benefit_visibility(page)
 
     required = (
         "function performanceTitleKey(e)",

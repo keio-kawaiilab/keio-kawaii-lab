@@ -68,6 +68,27 @@ class ScheduleSnapshotTests(unittest.TestCase):
         card = b.build_card(event, datetime(2026, 12, 2, 18, 0, tzinfo=b.JST))
         self.assertIn("<b>配信日時</b>2026/12/7 ／ 開始 18:00", card)
 
+    def test_online_benefit_schedule_hides_ended_stream_not_upcoming_or_paid_ppv(self):
+        now = datetime.fromisoformat("2026-12-18T21:16:00+09:00")
+        row = dict(group="MORE STAR", eventCategory="online-benefit", eventDate="2026-12-18",
+                   startTime="18:00", title="新井心菜 生誕 オンライン特典会",
+                   publicViewingArchive={"until": "2026-12-25T23:59"})
+        self.assertIsNone(b.upcoming_online_benefit(row, now))
+        self.assertEqual(row, b.upcoming_online_benefit(
+            row, datetime.fromisoformat("2026-12-18T21:02:57+09:00")))
+        self.assertIsNone(b.upcoming_online_benefit(
+            dict(row, eventDate="2026-12-17", title="オンラインサイン会"), now))
+        upcoming = dict(row, eventDate="2026-12-19")
+        self.assertEqual(upcoming, b.upcoming_online_benefit(upcoming, now))
+        unverified = dict(row, title="別のオンライン特典会", startTime="20:00")
+        self.assertEqual(unverified, b.upcoming_online_benefit(unverified, now))
+        self.assertIsNone(b.upcoming_online_benefit(dict(unverified, endTime="21:00"), now))
+        mixed = dict(unverified, schedule=[{"date": "2026-12-18", "startTime": "20:00", "endTime": "21:00"},
+                                           {"date": "2026-12-19", "startTime": "18:00"}])
+        self.assertEqual(["2026-12-19"], b.event_dates(b.upcoming_online_benefit(mixed, now)))
+        ppv = dict(title="ツアーファイナル PPV", eventDate="2026-12-13")
+        self.assertEqual(ppv, b.upcoming_online_benefit(ppv, now))
+
     def test_snapshot_keeps_only_paid_archive_purchase_after_performance(self):
         archive = {
             "ticketType": "PPV視聴券", "url": "https://example.com/ppv",

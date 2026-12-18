@@ -264,6 +264,73 @@ def public_viewing_archive_url(event: dict, now) -> str:
                    re.fullmatch(r"https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}", url)) else ""
 
 
+# End timestamps from the official players' liveBroadcastDetails.endTimestamp.
+# Keep these narrowly scoped to exact artist/date/title; do not infer end
+# times from ticket, payment or archive deadlines.
+ONLINE_BENEFIT_ENDS = (
+    ("FRUITS ZIPPER", "2026-12-18", "クリスマス", "2026-12-18T17:36:38"),
+    ("MORE STAR", "2026-12-18", "新井心菜", "2026-12-18T21:02:58"),
+)
+ONLINE_BENEFIT_TITLE = "オンライン[ 　]*(?:特典会|サイン会|サイン配信)|オン特"
+
+
+def is_online_benefit(event: dict) -> bool:
+    return event.get("eventCategory") == "online-benefit" or bool(re.search(
+        ONLINE_BENEFIT_TITLE, str(event.get("eventTitle") or event.get("title") or "")
+    ))
+
+
+def online_benefit_ended(event: dict, day: str, start: str, now) -> bool:
+    if not is_online_benefit(event):
+        return False
+    next_day = parse_day(day)
+    if next_day and next_day < now.astimezone(JST).date():
+        return True
+    name = str(event.get("eventTitle") or event.get("title") or "")
+    end = next((value for group, date, marker, value in ONLINE_BENEFIT_ENDS
+                if group == event.get("group") and day == date and marker in name), "")
+    if not end:
+        rows = [row for row in event.get("schedule") or [] if isinstance(row, dict)
+                and str(row.get("date") or "")[:10] == day
+                and str(row.get("startTime") or event.get("startTime") or "") == start]
+        clock = rows[0].get("endTime") if len(rows) == 1 else None
+        if not clock and len(event_dates(event)) == 1:
+            clock = event.get("endTime")
+        if re.fullmatch(r"[0-2][0-9]:[0-5][0-9](?::[0-5][0-9])?", str(clock or "")) and (
+            not start or str(clock)[:5] > start[:5]
+        ):
+            end = day + "T" + str(clock)
+    if not end:
+        return False
+    try:
+        return now >= datetime.fromisoformat(end).replace(tzinfo=JST)
+    except ValueError:
+        return False
+
+
+def upcoming_online_benefit(event: dict, now):
+    """Trim only the display copy; keep source and ticket history intact."""
+    if not is_online_benefit(event):
+        return event
+    days = event_dates(event)
+    if not days:
+        return event
+    rows = [row for row in event.get("schedule") or [] if isinstance(row, dict) and row.get("date")]
+    if not rows:
+        rows = [{"date": day} for day in days]
+    kept = [row for row in rows if not online_benefit_ended(
+        event, str(row["date"])[:10], str(row.get("startTime") or event.get("startTime") or ""), now
+    )]
+    if not kept:
+        return None
+    if len(kept) == len(rows):
+        return event
+    kept_days = list(dict.fromkeys(str(row["date"])[:10] for row in kept))
+    return dict(event, schedule=kept, eventDate=kept_days[0], eventDates=kept_days,
+                eventEndDate=kept_days[-1], eventCount=len(kept),
+                startTime=kept[0].get("startTime") or event.get("startTime"))
+
+
 def visible_event(event: dict, today, now=None) -> bool:
     # The Pia+FC suppression is a raw-row guard. A canonical performance can
     # aggregate official/FC and playguide provenance into one physical show;
@@ -577,7 +644,8 @@ def main() -> int:
     # MATES-only events are intentionally outside its editorial scope.
     events = [dict(x) for x in payload.get("events", [])
               if isinstance(x, dict) and x.get("group") != "KAWAII LAB. MATES"]
-    visible = [event for event in events if visible_event(event, today, now)]
+    visible = [display for event in events if (display := upcoming_online_benefit(event, now)) is not None
+               and visible_event(display, today, now)]
     visible.sort(key=lambda event: min([parse_day(x) for x in event_dates(event) if parse_day(x)] or [today]))
     default_visible = [event for event in visible if infer_event_scope(event) == HOSTED]
 
