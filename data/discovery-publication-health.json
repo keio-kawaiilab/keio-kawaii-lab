@@ -1,9 +1,17 @@
 {
-  "checkedAt": "2026-12-18T09:43:13+09:00",
+  "checkedAt": "2026-12-18T11:13:12+09:00",
   "status": "degraded",
   "representedOffers": 8,
   "archivedEndedOffers": 95,
   "missingOffers": [],
-  "sourceFailures": [],
+  "sourceFailures": [
+    {
+      "group": "SWEET STEADY",
+      "url": "https://sweetsteady.asobisystem.com/news/detail/99907",
+      "title": "2026.12.18 12/18(金)『 SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle』東京公演 当日券販売のお知らせ",
+      "stage": "article",
+      "error": "sequence item 3: expected str instance, NoneType found"
+    }
+  ],
   "pendingArticles": 24
 }
