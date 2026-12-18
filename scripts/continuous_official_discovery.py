@@ -1254,7 +1254,7 @@ def read_candidate(candidate, existing, headers):
         elif urlparse(candidate.url).netloc == urlparse(retention.CENTRAL_FC_BASE).netloc and retention.FC_HINT_RE.search(title):
             row["ticketType"] = "KAWAII LAB. FC先行"
             row["sourceChannel"] = "kawaii-lab-fc"
-        row["id"] = parser.event_id(group, candidate.url, row["eventDate"], row.get("applyStart", ""), row["ticketType"])
+        row["id"] = parser.event_id(group, candidate.url, row["eventDate"], row.get("applyStart") or "", row["ticketType"])
         if row.get("startTime"):
             row["id"] += hashlib.sha1(row["startTime"].encode()).hexdigest()[:6]
     # Additional explicit sale sections must be parsed even if an older FC

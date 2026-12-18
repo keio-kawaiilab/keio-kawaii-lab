@@ -323,6 +323,28 @@ class ContinuousDiscoveryTests(unittest.TestCase):
         self.assertIsNone(row["applyStart"])
         self.assertFalse(row["applicationStartVerified"])
 
+    def test_read_candidate_accepts_counter_lineup_without_confirmed_sale_time(self):
+        title = "12/18(金) Snow Sparkle 東京公演 当日券販売のお知らせ"
+        url = "https://sweetsteady.asobisystem.com/news/detail/99907"
+        response = unittest.mock.Mock()
+        response.text = (
+            f'<div class="section--detail"><h1>{title}</h1><p>2026.12.18</p>'
+            '<p>2026年12月18日(金) 開場：17:00／開演：18:30<br>会場：SGC HALL ARIAKE<br>'
+            '＜受付開始時間＞<br>17:00よりご購入希望の方の整列を開始し、先着順で販売いたします。<br>'
+            '＜販売場所＞<br>会場の正面入り口付近に当日券販売窓口を設置いたします。</p></div>'
+        )
+        candidate = discovery.parser.Candidate("SWEET STEADY", title, url)
+        with patch.object(discovery.requests.Session, "get", return_value=response), patch.object(
+            discovery, "title_is_past_event", return_value=False,
+        ):
+            rows, review, status = discovery.read_candidate(candidate, {"events": []}, {})
+        self.assertEqual("parsed", status)
+        self.assertIsNone(review)
+        row, = [r for r in rows if r.get("applicationDisplayMode") == "notice-only"]
+        self.assertIn("17:00整列開始", row["ticketNotice"])
+        self.assertIsNone(row["applyStart"])
+        self.assertIsNone(row["applyEnd"])
+
     def test_same_day_counter_sale_rejects_multiple_performances(self):
         candidate = discovery.parser.Candidate("CANDY TUNE", "当日券", "https://example.com")
         text = "2026年10月27日 開演18:30\n2026年10月28日 開演18:30\n受付開始時間\n17:30より"

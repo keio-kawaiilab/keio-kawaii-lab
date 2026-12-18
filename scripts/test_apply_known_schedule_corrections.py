@@ -1373,7 +1373,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         rows, n = fix([base, old])
         self.assertEqual(2, n)
         self.assertEqual(old, rows[0])
-        self.assertEqual([first+"T17:00", second+"T16:00"], [r["applyEnd"] for r in rows[1:]])
+        self.assertEqual([first+"T17:00", second+"T13:30"], [r["applyEnd"] for r in rows[1:]])
         self.assertTrue(all(r["applyStart"] == "2026-12-10T20:00" and len(r["eventDates"]) == 1 for r in rows[1:]))
         self.assertEqual((rows,0), fix(rows))
 
@@ -1418,8 +1418,25 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual("notice-only", rows[4]["applicationDisplayMode"])
         self.assertNotIn("applyEnd", rows[4])
         self.assertIn("櫻井優衣 12:00", rows[4]["ticketNotice"])
-        self.assertIn("鎮西寿々歌・早瀬ノエル 15:00", rows[4]["ticketNotice"])
+        self.assertIn("早瀬ノエル 14:00", rows[4]["ticketNotice"])
+        self.assertIn("13:30", rows[4]["ticketNotice"])
         self.assertEqual((rows, 0), fix(rows))
+
+    def test_japan_jam_keeps_one_exact_external_performance_with_first_round(self):
+        from apply_known_schedule_corrections import _attach_japan_jam_first_round as attach
+        may1 = dict(id="original", group="CUTIE STREET", title="『JAPAN JAM 2027』",
+                    eventDate="2027-05-01", venue="千葉県 千葉市蘇我スポーツ公園",
+                    eventScope="external", url="https://cutiestreet.asobisystem.com/live_information/detail/48842")
+        may2 = dict(may1, id="other", eventDate="2027-05-02")
+        rows = [may1, may2]
+        self.assertEqual(1, attach(rows))
+        self.assertEqual(0, attach(rows))
+        self.assertEqual(2, len(rows))
+        self.assertNotIn("offers", may2)
+        offer, = may1["offers"]
+        self.assertEqual(("2026-12-18T15:00", "2026-12-21T16:00"),
+                         (offer["applyStart"], offer["applyEnd"]))
+        self.assertNotIn("startTime", may1)
 
     def test_candy_agestock2027_uses_external_schedule_with_verified_pia_round(self):
         rows, report = apply_known_corrections([], include_missing_verified=True)

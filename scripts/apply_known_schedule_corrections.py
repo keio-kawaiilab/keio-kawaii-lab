@@ -2370,11 +2370,11 @@ def _merge_fruits_christmas_online_schedule_aliases(events: list[dict]) -> tuple
 # notices are published separately by the artist; they do not change the sales.
 FRUITS_CHRISTMAS_BINGO_DEADLINES = {
     "2026-12-17": "2026-12-17T17:00",
-    "2026-12-18": "2026-12-18T16:00",
+    "2026-12-18": "2026-12-18T13:30",
 }
 FRUITS_CHRISTMAS_STREAM_CHANGES = {
     "2026-12-17": ("16:00", "https://x.com/FRUITS_ZIPPER/status/2133441895464632379"),
-    "2026-12-18": ("12:00", "https://x.com/FRUITS_ZIPPER/status/2133086959363097088"),
+    "2026-12-18": ("12:00", "https://x.com/FRUITS_ZIPPER/status/2133775333396480458"),
 }
 
 
@@ -2480,8 +2480,66 @@ def _attach_fruits_christmas_day2_stream_change(events: list[dict]) -> tuple[lis
     return _attach_fruits_christmas_stream_change(
         events, day=day, start=start, post=post,
         artist="https://fruitszipper.asobisystem.com/live_information/detail/48371",
-        notice_text="12/18は櫻井優衣 12:00〜、鎮西寿々歌・早瀬ノエル 15:00〜（予定）。",
+        notice_text="12/18は櫻井優衣 12:00〜、鎮西寿々歌 15:00〜（予定）、早瀬ノエル 14:00〜に変更。ビンゴ付き商品の販売は13:30まで。",
     )
+
+
+def _upsert_notice_row(events: list[dict], row: dict) -> int:
+    index = next((i for i, r in enumerate(events) if r.get("id") == row["id"]), len(events))
+    if index == len(events):
+        events.append(row)
+    elif events[index] != row:
+        events[index] = row
+    else:
+        return 0
+    return 1
+
+
+def _attach_japan_jam_first_round(events: list[dict]) -> int:
+    artist = "https://cutiestreet.asobisystem.com/live_information/detail/48842"
+    seller = "https://japanjam.jp/2027/ticket/"
+    day = "2027-05-01"
+    anchor = next((r for r in events if r.get("group") == "CUTIE STREET"
+                   and _day(r) == day and r.get("url") == artist
+                   and "JAPAN JAM 2027" in str(r.get("title") or "")
+                   and "蘇我スポーツ公園" in str(r.get("venue") or "")), None)
+    if anchor is None:
+        return 0
+    offer = dict(
+        sourceRowId="cutie-japan-jam-20270501-first-lottery", sourceGroup="CUTIE STREET",
+        provider="official", url=seller, urls=[seller, artist], ticketType="第1次抽選先行",
+        applyStart="2026-12-18T15:00", applyEnd="2026-12-21T16:00",
+        resultDate="2026-12-24T16:00", paymentStart="2026-12-24T16:00", paymentEnd="2026-12-28T16:00",
+        applicationWindowVerified=True, applicationWindowSource=seller,
+        deadlineVerified=True, deadlineSource=seller,
+    )
+    offers = [o for o in (anchor.get("offers") or []) if o.get("url") != seller] + [offer]
+    fields = {"offers": offers, "applicationDisplayMode": "offers", "applicationStatus": "offers",
+              "urls": list(dict.fromkeys([artist, *(anchor.get("urls") or []), seller]))}
+    if all(anchor.get(k) == v for k, v in fields.items()):
+        return 0
+    anchor.update(fields)
+    return 1
+
+
+def _attach_sweet_tokyo_counter_20261218(events: list[dict]) -> int:
+    url = "https://sweetsteady.asobisystem.com/news/detail/99907"
+    day = "2026-12-18"
+    if not any(r.get("group") == "SWEET STEADY" and _day(r) == day
+               and "Snow Sparkle" in str(r.get("title") or "")
+               and r.get("startTime") == "18:30" and "SGC HALL ARIAKE" in str(r.get("venue") or "")
+               for r in events):
+        return 0
+    row = dict(
+        id="71c71989257f6c470095ce", group="SWEET STEADY",
+        title="SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle",
+        eventDate=day, venue="東京都 SGC HALL ARIAKE", openTime="17:00", startTime="18:30",
+        eventScope="kawaii-lab", url=url, urls=[url], ticketType="会場当日券（注釈付き指定席）",
+        sourceType="official-ticket", primarySource="official",
+        applicationDisplayMode="notice-only", applicationStatus="observed",
+        ticketNotice="17:00整列開始。注釈付き指定席7,500円、現金のみ・1人1枚。販売状況と本人確認書類は公式案内をご確認ください。",
+    )
+    return _upsert_notice_row(events, row)
 
 
 def _attach_agestock_first_round_notice(events: list[dict]) -> int:
@@ -6722,6 +6780,8 @@ def apply_known_corrections(
     out, report["fruitsChristmasBingoDeadlinesFixed"] = _reconcile_fruits_christmas_bingo_deadlines(out)
     out, report["fruitsChristmasDay1StreamChange"] = _attach_fruits_christmas_day1_stream_change(out)
     out, report["fruitsChristmasDay2StreamChange"] = _attach_fruits_christmas_day2_stream_change(out)
+    report["japanJamFirstRoundAttached"] = _attach_japan_jam_first_round(out)
+    report["sweetTokyoDecember18CounterNoticed"] = _attach_sweet_tokyo_counter_20261218(out)
     report["candyAgestockFirstRoundAnnounced"] = _attach_agestock_first_round_notice(out)
     report["hawaii2027GeneralNoticed"], report["pontaSweetAudioNoticed"] = _attach_hawaii_2027_and_ponta_notices(out)
 
