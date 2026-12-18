@@ -4111,7 +4111,7 @@ def _more_star_anniversary_general_sale(events: list[dict]) -> tuple[list[dict],
 
 
 def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], int]:
-    """Keep verified public Pia lotteries separate from FC/upgrade offers."""
+    """Keep verified public Pia offers separate from FC/upgrade offers."""
     pia = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd="
     fruit = "https://fruitszipper.asobisystem.com"
     more = "https://morestar.asobisystem.com"
@@ -4136,6 +4136,8 @@ def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], 
          "https://sweetsteady.asobisystem.com/live_information/detail/47116", (
             ("pia", "プレリザーブ", pia + "42817", "11-22T12:00", "11-30T23:59", "12-04T20:00"),
             ("pia2", "プレリザーブ2次", pia + "46031", "12-05T12:00", "12-09T23:59", "12-12T20:00"),
+            ("pia-general", "一般発売", "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643526&rlsCd=001",
+             "12-19T10:00", None, None),
          )),
         ("otoi-birthday", "SWEET STEADY", "2027-01-18", "SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027",
          "SGCホール有明", "17:30", "19:00",
@@ -4147,21 +4149,30 @@ def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], 
     changes = 0
     for slug, group, day, title, venue, opened, start, anchor, facts in shows:
         canonical_solo = slug in {"okuda-birthday", "otoi-birthday"}
+        okuda_general_urls = {
+            "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643526&rlsCd=001",
+            "https://t.pia.jp/pia/event/event.do?eventCd=2643526&rlsCd=001",
+        } if slug == "okuda-birthday" else set()
         dates = {"date": day, "venue": venue, "openTime": opened, "startTime": start}
         evidence = {anchor, *(fact[2] for fact in facts)}
         by_window = {"2026-" + fact[3]: fact for fact in facts}
         matching = [row for row in events if row.get("group") == group and _day(row) == day
-                    and evidence.intersection(_urls(row))]
+                    and (evidence | okuda_general_urls).intersection(_urls(row))]
         if not any(anchor in _urls(row) for row in matching):
             continue
         old_offers = [row for row in matching if row.get("applyStart") in by_window
                       and (row.get("url") in evidence or str(row.get("id") or "").startswith(slug + "-"))]
         if canonical_solo:
-            offer_urls = {fact[2] for fact in facts}
+            offer_urls = {fact[2] for fact in facts} | okuda_general_urls
             old_offers = [row for row in matching if row in old_offers or row.get("url") in offer_urls]
         verified = []
         for suffix, label, url, begin, end, result in facts:
             provider = "pia" if suffix.startswith("pia") else "official"
+            # General sale is start-only unless the seller supplied a cutoff.
+            state = next((row for row in old_offers
+                          if suffix == "pia-general" and row.get("url") in okuda_general_urls
+                          and row.get("applicationStatus") in
+                          {"sold_out", "sold-out", "closed", "ended"}), {})
             verified.append(repair_pia_result_notice({
                 "id": slug + "-" + suffix, "group": group, "title": title, "eventTitle": title,
                 "eventDate": day, "venue": venue, "openTime": opened, "startTime": start,
@@ -4169,11 +4180,14 @@ def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], 
                 "ticketType": label, "ticketProvider": provider, "url": url, "urls": [url, anchor],
                 "officialScheduleUrl": anchor, "sourceType": provider, "primarySource": provider,
                 "sourceChannel": "known-official-correction",
-                "applyStart": "2026-" + begin, "applyEnd": "2026-" + end,
-                # The second round expires by its window, not a fixed "open" status.
-                **({"applicationStatus": "ended"} if suffix != "pia2" else {}),
+                "applyStart": "2026-" + begin, "applyEnd": "2026-" + end if end else None,
+                # The current rounds expire by their window or verified seller status.
+                **({"applicationStatus": "ended"} if suffix not in {"pia2", "pia-general"} else {}),
                 "applicationWindowVerified": True, "applicationWindowSource": url,
-                "deadlineVerified": True, "deadlineSource": url,
+                **({"deadlineVerified": True, "deadlineSource": url} if end else {
+                    "applicationStartVerified": True, "windowCompleteness": "start-only",
+                    **({"applicationStatus": state["applicationStatus"]} if state else {}),
+                }),
                 **({"resultDate": "2026-" + result, "resultDateSource": url,
                     "resultDeliveryNotice": result[-5:] + "頃から順次"} if result else {}),
             }))

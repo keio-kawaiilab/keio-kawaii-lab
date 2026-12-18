@@ -50,6 +50,31 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_okuda_general_sale_survives_refresh_without_invented_deadline(self):
+        from apply_known_schedule_corrections import _reconcile_december_solo_lotteries
+        anchor = "https://sweetsteady.asobisystem.com/live_information/detail/47116"
+        url = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643526&rlsCd=001"
+        official = {"id": "official", "group": "SWEET STEADY", "eventDate": "2027-01-07",
+                    "title": "奥田彩友 BIRTHDAY LIVE 2027", "url": anchor}
+        rows, _ = _reconcile_december_solo_lotteries([official])
+        sale = [r for r in rows if r.get("url") == url]
+        self.assertEqual(len(sale), 1)
+        self.assertEqual(sale[0]["applyStart"], "2026-12-19T10:00")
+        self.assertIsNone(sale[0]["applyEnd"])
+        self.assertNotIn("deadlineVerified", sale[0])
+        self.assertEqual(sale[0]["windowCompleteness"], "start-only")
+        public, _ = build_public_events(rows)
+        # Verify one calendar occurrence with the general sale and both Pia draws.
+        self.assertEqual(len(public), 1)
+        self.assertEqual(sum(o.get("url") == url for o in public[0]["offers"]), 1)
+        self.assertEqual(sum(o.get("ticketType", "").startswith("プレリザーブ")
+                             for o in public[0]["offers"]), 2)
+        sale[0]["applicationStatus"] = "sold_out"
+        sale[0]["url"] = "https://t.pia.jp/pia/event/event.do?eventCd=2643526&rlsCd=001"
+        again, _ = _reconcile_december_solo_lotteries(rows)
+        self.assertEqual([r["applicationStatus"] for r in again if r.get("url") == url], ["sold_out"])
+        self.assertEqual(again, _reconcile_december_solo_lotteries(again)[0])
+
     def test_ariake_day1_counter_leaves_active_display_after_confirmed_show_end(self):
         base = {"id": "ariake", "group": "KAWAII LAB.合同",
                 "title": "KAWAII LAB. Christmas SESSION 2026", "eventDate": "2026-12-12",
