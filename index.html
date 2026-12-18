@@ -1,207 +1,599 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
-<link rel="icon" type="image/svg+xml" sizes="any" href="./site-icon.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="manifest" href="./site.webmanifest">
-<meta name="theme-color" content="#14386f">
-<meta name="application-name" content="慶應カワラボ同好会">
-<meta name="apple-mobile-web-app-title" content="慶應カワラボ">
-<meta name="google-site-verification" content="6RNd3oIUUFZzoYWwII9WTps4R6YvlcFLEV_UAM7fWk8" />
-<title>慶應カワラボ同好会｜慶應義塾大学登録学生団体 KAWAII LAB.同好会</title>
-<meta name="description" content="慶應義塾大学登録学生団体 KAWAII LAB.同好会の公式サイト。活動内容・入会案内・スケジュールをご紹介します。">
-<link rel="canonical" href="https://keio-kawaiilab.github.io/keio-kawaii-lab/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css">
-<style>
-.nav-schedule-link{background:var(--red)!important;color:#fff!important;font-weight:800!important;box-shadow:0 3px 12px rgba(169,59,79,.2)}
-.schedule-spotlight{background:linear-gradient(125deg,var(--navy) 0%,#35457c 48%,var(--red) 100%);color:#fff;padding:20px;box-shadow:0 10px 30px rgba(38,48,92,.18);position:relative;overflow:hidden}
-.schedule-spotlight::after{content:"";position:absolute;width:230px;height:230px;border:45px solid rgba(255,255,255,.06);border-radius:50%;right:-65px;top:-105px;pointer-events:none}
-.schedule-spotlight-inner{max-width:var(--maxw);margin:auto;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;position:relative;z-index:1}
-.schedule-spotlight-icon{width:66px;height:66px;border-radius:20px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:2rem;box-shadow:0 5px 18px rgba(0,0,0,.18)}
-.schedule-spotlight-copy{line-height:1.5}.schedule-spotlight-kicker{display:inline-block;background:var(--gold);color:#fff;border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:900;letter-spacing:.08em;margin-bottom:5px}.schedule-spotlight h2{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(1.25rem,3.5vw,1.75rem);letter-spacing:.03em;margin:0}.schedule-spotlight p{font-size:.88rem;margin-top:3px;color:rgba(255,255,255,.9)}
-.schedule-spotlight-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fff;color:var(--navy);text-decoration:none;border-radius:999px;padding:13px 22px;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;white-space:nowrap;box-shadow:0 5px 18px rgba(0,0,0,.17);transition:transform .15s,box-shadow .15s}.schedule-spotlight-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.22)}
-.hero-actions .schedule-hero-btn{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 5px 16px rgba(38,48,92,.17)}
-.schedule-float{position:fixed;right:18px;bottom:18px;z-index:999;display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;border:3px solid #fff;border-radius:999px;padding:13px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;box-shadow:0 8px 28px rgba(38,48,92,.3);transition:transform .15s,box-shadow .15s}.schedule-float:hover{transform:translateY(-2px);box-shadow:0 11px 32px rgba(38,48,92,.38)}
-@media(max-width:700px){.schedule-spotlight{padding:16px 14px}.schedule-spotlight-inner{grid-template-columns:52px 1fr;gap:12px}.schedule-spotlight-icon{width:52px;height:52px;border-radius:16px;font-size:1.55rem}.schedule-spotlight-btn{grid-column:1/-1;width:100%;padding:12px 18px}.schedule-spotlight p{font-size:.8rem}.schedule-float{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));justify-content:center;padding:13px 16px;font-size:.95rem}body{padding-bottom:72px}}
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="./site-icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <meta name="theme-color" content="#14386f" />
+    <meta name="application-name" content="慶應カワラボ同好会" />
+    <meta name="apple-mobile-web-app-title" content="慶應カワラボ" />
+    <meta name="google-site-verification" content="6RNd3oIUUFZzoYWwII9WTps4R6YvlcFLEV_UAM7fWk8" />
+    <title>慶應カワラボ同好会｜慶應義塾大学登録学生団体 KAWAII LAB.同好会</title>
+    <meta
+      name="description"
+      content="慶應義塾大学登録学生団体 KAWAII LAB.同好会の公式サイト。活動内容・入会案内・スケジュールをご紹介します。"
+    />
+    <link rel="canonical" href="https://keio-kawaiilab.github.io/keio-kawaii-lab/" />
+    <link rel="stylesheet" href="assets/club/site.css" />
+    <link rel="stylesheet" href="assets/club/home.css" />
+  </head>
+  <body class="a home">
+    <a class="skip" href="#content">本文へ</a>
+    <header>
+      <a href="index.html" class="brand">
+        <img width="48" height="48" src="icon-192.png" alt="" />
+        <span>
+          <small>慶應義塾大学登録学生団体</small>
+          慶應カワラボ同好会
+        </span>
+      </a>
+      <nav aria-label="メイン">
+        <a href="about.html">同好会について</a>
+        <a href="activities.html">活動内容</a>
+        <a href="schedule.html">LIVE・チケット</a>
+        <a href="venues.html">会場ガイド</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+      <div class="social">
+        <a target="_blank" rel="noopener noreferrer" aria-label="X" href="https://x.com/KAWAIILABmri">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M2 2h6.5L14 9.4 20.1 2h2.3l-7.3 8.9 7.4 11.1h-6.4l-5.8-8.2-7 8.2H1l8.1-9.8zm3.2 1.7 12 16.6h2.2L7.6 3.7z"
+            />
+          </svg>
+        </a>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          href="https://www.instagram.com/keio.kawaiilabfun/"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="2" width="20" height="20" rx="6" />
+            <circle cx="12" cy="12" r="4.6" />
+            <circle cx="18" cy="6" r=".5" />
+          </svg>
+        </a>
+      </div>
+      <a href="join.html">
+        入会案内
+        <svg
+          class="arr"
+          aria-hidden="true"
+          viewBox="0 0 32 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+        >
+          <path d="M1 12h28M18 2l11 10-11 10" />
+        </svg>
+      </a>
+      <button class="menu" aria-label="メニューを開く" aria-haspopup="dialog" aria-controls="drawer">
+        <i></i>
+        <i></i>
+      </button>
+    </header>
+    <dialog id="drawer" aria-label="サイトメニュー">
+      <form method="dialog"><button aria-label="閉じる" autofocus>×</button></form>
+      <b>慶應カワラボ同好会</b>
+      <nav>
+        <a href="index.html" aria-current="page">トップ</a>
+        <a href="about.html">同好会について</a>
+        <a href="activities.html">活動内容</a>
+        <a href="join.html">入会案内</a>
+        <a href="schedule.html">LIVE・チケット</a>
+        <a href="venues.html">会場ガイド</a>
+        <a href="setlist-maker.html">セトリメーカー</a>
+        <a href="music-gacha.html">楽曲ガチャ</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">お問い合わせ</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+      </nav>
+      <div class="social">
+        <a target="_blank" rel="noopener noreferrer" aria-label="X" href="https://x.com/KAWAIILABmri">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M2 2h6.5L14 9.4 20.1 2h2.3l-7.3 8.9 7.4 11.1h-6.4l-5.8-8.2-7 8.2H1l8.1-9.8zm3.2 1.7 12 16.6h2.2L7.6 3.7z"
+            />
+          </svg>
+        </a>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          href="https://www.instagram.com/keio.kawaiilabfun/"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="2" width="20" height="20" rx="6" />
+            <circle cx="12" cy="12" r="4.6" />
+            <circle cx="18" cy="6" r=".5" />
+          </svg>
+        </a>
+      </div>
+    </dialog>
+    <main id="content">
+      <div class="hero">
+        <div class="scene">
+          <picture>
+            <source
+              media="(max-width: 500px) and (orientation: portrait)"
+              srcset="assets/club/bay0-mobile.webp"
+            />
+            <img
+              class="day"
+              src="assets/club/bay0.webp"
+              srcset="assets/club/bay0-sm.webp 1040w, assets/club/bay0.webp 2100w"
+              sizes="(max-width:760px) 170vw, 100vw"
+              fetchpriority="high"
+              alt="横浜みなとみらいの街並みと港"
+            />
+          </picture>
+          <picture>
+            <source
+              media="(max-width: 500px) and (orientation: portrait)"
+              srcset="assets/club/bay1-mobile.webp"
+            />
+            <img
+              class="night"
+              fetchpriority="low"
+              src="assets/club/bay1.webp"
+              srcset="assets/club/bay1-sm.webp 900w, assets/club/bay1.webp 1600w"
+              sizes="(max-width:760px) 170vw, 100vw"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
+        </div>
+        <div class="copy">
+          <p>
+            <strong>KAWAII LAB.</strong>
+            非公式ファンサークル
+          </p>
+          <h1>慶應カワラボ同好会</h1>
+          <svg class="underline" aria-hidden="true" viewBox="0 0 440 39">
+            <path
+              d="M5 30Q175 2 431 9Q256 13 115 35"
+              stroke="#ffed53"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="7"
+            />
+          </svg>
+          <svg class="burst" viewBox="0 0 90 95" aria-hidden="true">
+            <path
+              d="M70 58 20 10M81 38 65 4M50 78 4 63"
+              fill="none"
+              stroke="#ffed53"
+              stroke-width="9"
+              stroke-linecap="round"
+            />
+          </svg>
+          <div class="intro">
+            日吉で鑑賞会を開いたり、ライブに遠征したり。
+            <br />
+            ゼミ会では「カワラボ検定」も作っています。
+          </div>
+        </div>
+        <svg class="flight" viewBox="0 0 390 242" aria-hidden="true">
+          <path
+            d="M0 230C172 203 232 69 143 94S93 260 298 64"
+            stroke="white"
+            fill="none"
+            stroke-dasharray="9 9"
+            stroke-width="3"
+          />
+          <path d="M259 28 385 1 312 100 306 60 359 15 296 53Z" fill="#fff" />
+          <path d="M308 72 297 83 296 56 359 15 306 60Z" fill="#ffed53" />
+        </svg>
+        <button
+          type="button"
+          class="print hiyoshi"
+          aria-label="日吉の銀杏並木の写真を拡大"
+          aria-haspopup="dialog"
+        >
+          <img
+            src="assets/club/hiyoshi.webp"
+            srcset="assets/club/hiyoshi-sm.webp 640w, assets/club/hiyoshi.webp 1280w"
+            sizes="(max-width:760px) 40vw, 23vw"
+            alt="日吉キャンパスの黄金色の銀杏並木"
+          />
+          <span>
+            HIYOSHI
+            <small>日吉・銀杏並木</small>
+          </span>
+        </button>
+        <button
+          type="button"
+          class="print mita"
+          aria-label="三田の図書館旧館の写真を拡大"
+          aria-haspopup="dialog"
+        >
+          <img
+            src="assets/club/mita.webp"
+            srcset="assets/club/mita-sm.webp 540w, assets/club/mita.webp 1280w"
+            sizes="(max-width:760px) 40vw, 23vw"
+            alt="三田キャンパスの赤レンガの図書館旧館"
+          />
+          <span>
+            MITA
+            <small>三田・図書館旧館</small>
+          </span>
+        </button>
+        <div class="controls">
+          <button aria-label="前の風景">
+            <svg
+              class="arr"
+              aria-hidden="true"
+              viewBox="0 0 32 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+            >
+              <path d="M1 12h28M18 2l11 10-11 10" />
+            </svg>
+          </button>
+          <span aria-live="polite">
+            01
+            <i></i>
+            02
+          </span>
+          <button aria-label="次の風景">
+            <svg
+              class="arr"
+              aria-hidden="true"
+              viewBox="0 0 32 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+            >
+              <path d="M1 12h28M18 2l11 10-11 10" />
+            </svg>
+          </button>
+          <small>横浜・みなとみらい</small>
+        </div>
+        <a class="ticket" href="schedule.html">
+          <div>
+            <strong>LIVE &amp; TICKET</strong>
+            <span>公演・チケット申込カレンダー</span>
+          </div>
+          <i></i>
+          <svg
+            class="arr"
+            aria-hidden="true"
+            viewBox="0 0 32 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.3"
+          >
+            <path d="M1 12h28M18 2l11 10-11 10" />
+          </svg>
+        </a>
+      </div>
+      <dialog id="photo" aria-label="慶應のキャンパス風景">
+        <form method="dialog"><button aria-label="写真を閉じる" autofocus>×</button></form>
+        <img alt="" width="1280" height="762" />
+        <p aria-live="polite"></p>
+        <button type="button" class="switch">次の写真へ →</button>
+      </dialog>
+      <section class="news" id="news">
+        <h2>
+          NEWS
+          <small>お知らせ</small>
+        </h2>
+        <ul class="news-list">
+          <li>
+            <time datetime="2026-11-24">2026.11.24</time>
+            <span>
+              <a href="setlist-maker.html">
+                自由に曲を選んで画像でシェアできる「セトリメーカー」を公開しました。
+              </a>
+            </span>
+          </li>
+          <li>
+            <time datetime="2026-08-24">2026.08.24</time>
+            <span>
+              <a href="press/20260824-live-ticket-calendar.pdf" target="_blank" rel="noopener">
+                ファン向け情報インフラ第1弾「LIVE &amp; TICKET カレンダー」を公開しました。
+              </a>
+            </span>
+          </li>
+          <li>
+            <time datetime="2026-07-11">2026.07.11</time>
+            <span>公式ホームページを公開しました!</span>
+          </li>
+        </ul>
+      </section>
+      <section class="intro-block">
+        <div>
+          <h2>
+            ABOUT
+            <small>私たちについて</small>
+          </h2>
+          <p class="lead">
+            慶應義塾大学登録学生団体KAWAII LAB.同好会は、KAWAII
+            LAB.発のアイドルグループを応援する慶應生のためのファンサークルです。鑑賞会・ゼミ会・現場遠征・学園祭企画など、仲間と一緒に推し活を楽しんでいます。
+          </p>
+        </div>
+        <div class="card-grid">
+          <a href="about.html">
+            <h3>About</h3>
+            <p>設立の想いや団体概要をご紹介。初心者もファン歴長めの方も、みんなで楽しく活動しています。</p>
+            <svg
+              class="arr"
+              aria-hidden="true"
+              viewBox="0 0 32 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+            >
+              <path d="M1 12h28M18 2l11 10-11 10" />
+            </svg>
+          </a>
+          <a href="activities.html">
+            <h3>活動内容</h3>
+            <p>鑑賞会、ライブ・リリイベ遠征、ゼミ会、学園祭企画など。参加はいつでも自由です。</p>
+            <svg
+              class="arr"
+              aria-hidden="true"
+              viewBox="0 0 32 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+            >
+              <path d="M1 12h28M18 2l11 10-11 10" />
+            </svg>
+          </a>
+          <a href="join.html">
+            <h3>入会案内</h3>
+            <p>入会のご連絡は公式InstagramまたはXのDMで受け付けています。学年・キャンパス不問!</p>
+            <svg
+              class="arr"
+              aria-hidden="true"
+              viewBox="0 0 32 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+            >
+              <path d="M1 12h28M18 2l11 10-11 10" />
+            </svg>
+          </a>
+        </div>
+      </section>
+      <section id="play">
+        <h2>
+          FAN TOOLS
+          <small>どなたでも使えます</small>
+        </h2>
+        <div>
+          <a href="schedule.html">
+            <em>01</em>
+            <b>LIVE &amp; TICKET</b>
+            <small>公演日と申込期限を確認</small>
+            <svg
+              class="arr"
+              aria-hidden="true"
+              viewBox="0 0 32 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+            >
+              <path d="M1 12h28M18 2l11 10-11 10" />
+            </svg>
+          </a>
+          <a href="venues.html">
+            <em>02</em>
+            <b>会場ガイド</b>
+            <small>会場への行き方を調べる</small>
+            <svg
+              class="arr"
+              aria-hidden="true"
+              viewBox="0 0 32 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+            >
+              <path d="M1 12h28M18 2l11 10-11 10" />
+            </svg>
+          </a>
+          <a href="setlist-maker.html">
+            <em>03</em>
+            <b>セトリメーカー</b>
+            <small>セトリを作って画像でシェア</small>
+            <svg
+              class="arr"
+              aria-hidden="true"
+              viewBox="0 0 32 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+            >
+              <path d="M1 12h28M18 2l11 10-11 10" />
+            </svg>
+          </a>
+          <a href="music-gacha.html">
+            <em>04</em>
+            <b>カワラボ楽曲ガチャ</b>
+            <small>公式MVをランダムに選ぶ</small>
+            <svg
+              class="arr"
+              aria-hidden="true"
+              viewBox="0 0 32 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+            >
+              <path d="M1 12h28M18 2l11 10-11 10" />
+            </svg>
+          </a>
+        </div>
+        <div class="schedule-spotlight">
+          <div class="schedule-spotlight-copy">
+            <span class="schedule-spotlight-kicker">自動更新</span>
+            <h2>LIVE・チケット申込カレンダー</h2>
+            <p>公演日・申込期間・締切・当落・入金期限をまとめて確認できます。</p>
+          </div>
+          <a class="schedule-spotlight-btn" href="schedule.html">
+            最新スケジュールを見る
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+      <section class="home-sns">
+        <h2>
+          SNS
+          <small>公式SNS</small>
+        </h2>
+        <div>
+          <p>最新のお知らせや活動情報を発信しています！ ぜひフォローしてください。</p>
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="index.html">
-      <span class="brand-name">KAWAII LAB.同好会</span>
-      <span class="brand-sub">慶應義塾大学登録学生団体</span>
+          <div class="home-sns-buttons">
+            <a
+              class="home-sns-btn instagram"
+              href="https://www.instagram.com/keio.kawaiilabfun/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram公式アカウントを開く"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="6" />
+                <circle cx="12" cy="12" r="4.6" />
+                <circle cx="18" cy="6" r=".5" />
+              </svg>
+
+              <span>
+                Instagram
+                <small>@keio.kawaiilabfun</small>
+              </span>
+            </a>
+
+            <a
+              class="home-sns-btn x-twitter"
+              href="https://x.com/KAWAIILABmri"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X公式アカウントを開く"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M2 2h6.5L14 9.4 20.1 2h2.3l-7.3 8.9 7.4 11.1h-6.4l-5.8-8.2-7 8.2H1l8.1-9.8zm3.2 1.7 12 16.6h2.2L7.6 3.7z"
+                />
+              </svg>
+
+              <span>
+                X
+                <small>@KAWAIILABmri</small>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="cta-band">
+        <h2>
+          <span class="nowrap">いっしょに「KAWAII LAB.」</span>
+          <wbr />
+          <span class="nowrap">を語りませんか?</span>
+        </h2>
+        <p>見学・かけもち歓迎！まずはお気軽にDMをどうぞ!</p>
+        <a class="btn btn-gold" href="join.html">入会案内はこちら</a>
+      </section>
+    </main>
+    <footer>
+      <a href="index.html" class="brand">
+        <img width="48" height="48" src="icon-192.png" alt="" />
+        <span>
+          <small>慶應義塾大学登録学生団体</small>
+          慶應カワラボ同好会
+        </span>
+      </a>
+      <div class="social">
+        <a target="_blank" rel="noopener noreferrer" aria-label="X" href="https://x.com/KAWAIILABmri">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M2 2h6.5L14 9.4 20.1 2h2.3l-7.3 8.9 7.4 11.1h-6.4l-5.8-8.2-7 8.2H1l8.1-9.8zm3.2 1.7 12 16.6h2.2L7.6 3.7z"
+            />
+          </svg>
+        </a>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          href="https://www.instagram.com/keio.kawaiilabfun/"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="2" width="20" height="20" rx="6" />
+            <circle cx="12" cy="12" r="4.6" />
+            <circle cx="18" cy="6" r=".5" />
+          </svg>
+        </a>
+      </div>
+      <nav aria-label="フッターメニュー">
+        <a href="index.html" aria-current="page">トップ</a>
+        <a href="about.html">同好会について</a>
+        <a href="activities.html">活動内容</a>
+        <a href="join.html">入会案内</a>
+        <a href="schedule.html">LIVE・チケット</a>
+        <a href="venues.html">会場ガイド</a>
+        <a href="setlist-maker.html">セトリメーカー</a>
+        <a href="music-gacha.html">楽曲ガチャ</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">お問い合わせ</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+      </nav>
+      <p>
+        ©
+        <span id="year">2026</span>
+        慶應義塾大学登録学生団体KAWAII LAB.同好会
+        <br />
+        当会は特定の企業・事務所とは関係のない非公式ファンサークルです。
+      </p>
+      <details class="credits">
+        <summary>写真クレジット</summary>
+        <small>
+          日吉　
+          <a href="https://commons.wikimedia.org/wiki/File:Keio_University_Hiyoshi_Campus_(3).jpg">Kakidai</a>
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          ／ 三田　
+          <a href="https://commons.wikimedia.org/wiki/File:Old_Keio_University_Library.JPG">Wiiii</a>
+          <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+          （Wikimedia Commons、WebP変換・表示範囲と明るさを調整、各写真は原作と同一ライセンス）
+        </small>
+        <small>
+          横浜の写真　
+          <a href="https://commons.wikimedia.org/wiki/File:Minato_Mirai_21_202403.jpg">Sunwater~jawiki</a>
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          ／
+          <a href="https://commons.wikimedia.org/wiki/File:Minato_Mirai_-_Yokohama_Skyline_March_2025.jpg">
+            Justin Taylor
+          </a>
+          <a href="https://creativecommons.org/licenses/by-2.0/">CC BY 2.0</a>
+          （Wikimedia Commons、WebP変換・表示範囲と色調を調整）
+        </small>
+      </details>
+    </footer>
+    <a class="quick" href="schedule.html" aria-label="LIVE・チケット申込カレンダーを開く" hidden>
+      LIVE・チケットを見る
+      <svg
+        class="arr"
+        aria-hidden="true"
+        viewBox="0 0 32 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+      >
+        <path d="M1 12h28M18 2l11 10-11 10" />
+      </svg>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開閉">☰</button>
-    <nav class="global-nav" id="global-nav" aria-label="サイト内メニュー">
-      <ul>
-        <li><a href="index.html" aria-current="page">トップ</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="activities.html">活動内容</a></li>
-        <li><a href="join.html">入会案内</a></li>
-        <li><a class="nav-schedule-link" href="schedule.html">🎫 LIVE・チケット</a></li>
-        <li><a href="venues.html">会場ガイド</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<section class="schedule-spotlight" aria-label="LIVE・チケット申込カレンダー">
-  <div class="schedule-spotlight-inner">
-    <div class="schedule-spotlight-icon" aria-hidden="true">🎫</div>
-    <div class="schedule-spotlight-copy">
-      <span class="schedule-spotlight-kicker">自動更新</span>
-      <h2>LIVE・チケット申込カレンダー</h2>
-      <p>公演日・申込期間・締切・当落・入金期限をまとめて確認できます。</p>
-    </div>
-    <a class="schedule-spotlight-btn" href="schedule.html">最新スケジュールを見る <span aria-hidden="true">→</span></a>
-  </div>
-</section>
-
-<section class="home-sns">
-  <h2>公式SNS</h2>
-
-  <p>
-    最新のお知らせや活動情報を発信しています！
-    ぜひフォローしてください。
-  </p>
-
-  <div class="home-sns-buttons">
-
-  <a
-  class="home-sns-btn instagram"
-  href="https://www.instagram.com/keio.kawaiilabfun/"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Instagram公式アカウントを開く"
->
-  <span class="sns-icon">📷</span>
-
-  <span>
-    Instagram
-    <small>@keio.kawaiilabfun</small>
-  </span>
-</a>
-
-<a
-  class="home-sns-btn x-twitter"
-  href="https://x.com/KAWAIILABmri"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="X公式アカウントを開く"
->
-  <span class="sns-icon">𝕏</span>
-
-  <span>
-    X
-    <small>@KAWAIILABmri</small>
-  </span>
-</a>
-
-  </div>
-</section>
-
-<main>
-  <section class="hero">
-    <span class="hero-badge">慶應義塾大学登録学生団体</span>
-    <h1>「KAWAII」を、<br class="sp-only"><span class="accent">まじめに</span>たのしむ。</h1>
-    <p class="lead">慶應義塾大学登録学生団体KAWAII LAB.同好会は、KAWAII LAB.発のアイドルグループを応援する慶應生のためのファンサークルです。鑑賞会・ゼミ会・現場遠征・学園祭企画など、仲間と一緒に推し活を楽しんでいます。</p>
-    <div class="hero-actions">
-      <a class="btn schedule-hero-btn" href="schedule.html">🎫 LIVE・チケット予定を見る</a>
-      <a class="btn btn-secondary" href="setlist-maker.html">🎶 セトリメーカー</a>
-      <a class="btn btn-secondary" href="music-gacha.html">🎵 カワラボ楽曲ガチャ</a>
-      <a class="btn btn-primary" href="join.html">入会案内を見る</a>
-      <a class="btn btn-secondary" href="activities.html">活動内容を見る</a>
-    </div>
-  </section>
-  <div class="scallop" aria-hidden="true"></div>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-title reveal">
-        <span class="tricolor-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <h2>私たちについて</h2>
-        <span class="en">Pick Up</span>
-      </div>
-      <div class="card-grid">
-        <div class="card reveal">
-          <h3><span class="emoji" aria-hidden="true">🎀</span>About</h3>
-          <p>設立の想いや団体概要をご紹介。初心者もファン歴長めの方も、みんなで楽しく活動しています。</p>
-          <a class="card-link" href="about.html">くわしく見る →</a>
-        </div>
-        <div class="card reveal">
-          <h3><span class="emoji" aria-hidden="true">🎤</span>活動内容</h3>
-          <p>鑑賞会、ライブ・リリイベ遠征、ゼミ会、学園祭企画など。参加はいつでも自由です。</p>
-          <a class="card-link" href="activities.html">くわしく見る →</a>
-        </div>
-        <div class="card reveal">
-          <h3><span class="emoji" aria-hidden="true">💌</span>入会案内</h3>
-          <p>入会のご連絡は公式InstagramまたはXのDMで受け付けています。学年・キャンパス不問!</p>
-          <a class="card-link" href="join.html">くわしく見る →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section tint-gold">
-    <div class="container">
-      <div class="section-title reveal">
-        <span class="tricolor-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <h2>お知らせ</h2>
-        <span class="en">News</span>
-      </div>
-      <ul class="news-list reveal">
-        <li><time datetime="2026-11-24">2026.11.24</time><span><a href="setlist-maker.html">自由に曲を選んで画像でシェアできる「セトリメーカー」を公開しました。</a></span></li>
-        <li><time datetime="2026-08-24">2026.08.24</time><span><a href="press/20260824-live-ticket-calendar.pdf" target="_blank" rel="noopener">ファン向け情報インフラ第1弾「LIVE &amp; TICKET カレンダー」を公開しました。</a></span></li>
-        <li><time datetime="2026-07-11">2026.07.11</time><span>公式ホームページを公開しました!</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <h2>いっしょに「KAWAII LAB.」を語りませんか?</h2>
-    <p>見学・かけもち歓迎！まずはお気軽にDMをどうぞ!</p>
-    <a class="btn btn-gold" href="join.html">入会案内はこちら</a>
-  </section>
-</main>
-
-<div class="footer-stripe" aria-hidden="true"></div>
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <span class="brand-name">KAWAII LAB.同好会</span>
-      <p>慶應義塾大学登録学生団体<br>当会は特定の企業・事務所とは関係のない非公式ファンサークルです。</p>
-    </div>
-    <nav class="footer-nav" aria-label="フッターメニュー">
-      <ul>
-        <li><a href="index.html">トップ</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="activities.html">活動内容</a></li>
-        <li><a href="join.html">入会案内</a></li>
-        <li><a href="schedule.html">LIVE・チケット</a></li>
-        <li><a href="venues.html">会場ガイド</a></li>
-        <li><a href="music-gacha.html">楽曲ガチャ</a></li>
-        <li><a href="setlist-maker.html">セトリメーカー</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-      </ul>
-    </nav>
-  </div>
-  <p class="copyright">© <span id="year">2026</span> 慶應義塾大学登録学生団体KAWAII LAB.同好会</p>
-</footer>
-
-<a class="schedule-float" href="schedule.html" aria-label="LIVE・チケット申込カレンダーを開く">🎫 LIVE・チケットを見る</a>
-
-<script src="./script.js"></script>
-</body>
+    <script src="./script.js"></script>
+    <script src="assets/club/site.js"></script>
+  </body>
 </html>
