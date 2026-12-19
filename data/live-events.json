@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-19T13:43:03+09:00",
+  "checkedAt": "2026-12-19T13:55:45+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-19T07:26:49+09:00",
     "scannedPages": {
@@ -12957,10 +12957,10 @@
   },
   "publicEventModelReport": {
     "rawEventCount": 263,
-    "passthroughEventCount": 74,
+    "passthroughEventCount": 72,
     "performanceEntityCount": 44,
-    "sourceOccurrenceCount": 261,
-    "mergedSourceOccurrences": 217,
+    "sourceOccurrenceCount": 263,
+    "mergedSourceOccurrences": 219,
     "offerCount": 148,
     "outOfScopeSoloEventCount": 1
   },
@@ -25137,7 +25137,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-19T13:43:03+09:00",
+  "updatedAt": "2026-12-19T13:55:45+09:00",
   "specialEventNormalization": {
     "sourceSpecialRows": 7,
     "canonicalSpecialEvents": 7,
@@ -25153,7 +25153,24 @@
     "duplicateEventIdsDisambiguated": 0,
     "duplicateEventIdRepairs": [],
     "onlinePlaceholderOccurrencesMerged": 0,
-    "fiveverDatedScheduleSourcesAttached": 0
+    "fiveverDatedScheduleSourcesAttached": 0,
+    "publicEvents": {
+      "sourceSpecialRows": 7,
+      "canonicalSpecialEvents": 7,
+      "rowsCollapsed": 0,
+      "releaseEventEntities": 3,
+      "largeBenefitEntities": 4,
+      "onlineBenefitEntities": 15,
+      "onlineSaleRowsCollapsed": 0,
+      "alreadyCanonicalRows": 7,
+      "internalScheduleRowsCollapsed": 0,
+      "duplicateEventIdCollisions": 0,
+      "duplicateEventRowsCollapsed": 0,
+      "duplicateEventIdsDisambiguated": 0,
+      "duplicateEventIdRepairs": [],
+      "onlinePlaceholderOccurrencesMerged": 0,
+      "fiveverDatedScheduleSourcesAttached": 0
+    }
   },
   "publicEvents": [
     {
@@ -26816,36 +26833,6 @@
       ]
     },
     {
-      "id": "3a89812f688a0eb8",
-      "group": "FRUITS ZIPPER",
-      "title": "FRUITS ZIPPER 単独ライブ「お正月ZIPPER！2027」",
-      "eventTitle": "FRUITS ZIPPER 単独ライブ「お正月ZIPPER！2027」",
-      "ticketType": "現在受付なし",
-      "applicationStatus": "none",
-      "eventDate": "2027-01-16",
-      "venue": "LaLa arena TOKYO-BAY",
-      "openTime": "15:30",
-      "startTime": "17:30",
-      "url": "https://fruitszipper.asobisystem.com/live_information/detail/48900",
-      "urls": [
-        "https://fruitszipper.asobisystem.com/live_information/detail/48900"
-      ],
-      "sourceType": "official-schedule",
-      "primarySource": "official",
-      "eventScope": "external",
-      "sourceCandidates": [
-        "official"
-      ],
-      "schedule": [
-        {
-          "date": "2027-01-16",
-          "venue": "LaLa arena TOKYO-BAY",
-          "openTime": "15:30",
-          "startTime": "17:30"
-        }
-      ]
-    },
-    {
       "id": "special-3d31839f9f3ae583",
       "group": "KAWAII LAB.合同",
       "participants": [
@@ -26896,36 +26883,6 @@
       ],
       "officialScheduleUrl": "https://morestar.asobisystem.com/live_information/detail/48629",
       "offers": []
-    },
-    {
-      "id": "e0964c0e400845ab",
-      "group": "FRUITS ZIPPER",
-      "title": "FRUITS ZIPPER 単独ライブ「お正月ZIPPER！2027」",
-      "eventTitle": "FRUITS ZIPPER 単独ライブ「お正月ZIPPER！2027」",
-      "ticketType": "現在受付なし",
-      "applicationStatus": "none",
-      "eventDate": "2027-01-17",
-      "venue": "LaLa arena TOKYO-BAY",
-      "openTime": "14:00",
-      "startTime": "16:00",
-      "url": "https://fruitszipper.asobisystem.com/live_information/detail/48901",
-      "urls": [
-        "https://fruitszipper.asobisystem.com/live_information/detail/48901"
-      ],
-      "sourceType": "official-schedule",
-      "primarySource": "official",
-      "eventScope": "external",
-      "sourceCandidates": [
-        "official"
-      ],
-      "schedule": [
-        {
-          "date": "2027-01-17",
-          "venue": "LaLa arena TOKYO-BAY",
-          "openTime": "14:00",
-          "startTime": "16:00"
-        }
-      ]
     },
     {
       "id": "special-7741bc4cd1d088d4",
@@ -26998,7 +26955,6 @@
       "startTime": "18:00",
       "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
       "urls": [
-        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
         "https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175",
         "https://eplus.jp/sf/detail/4639060001-P0030001P021001",
         "https://hearts-as-one.jp/",
@@ -27009,6 +26965,7 @@
         "https://fruitszipper.asobisystem.com/live_information/detail/46305",
         "https://candytune.asobisystem.com/live_information/detail/46043",
         "https://sweetsteady.asobisystem.com/live_information/detail/47118",
+        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
         "https://hearts-as-one.jp/news/66/",
         "https://w.pia.jp/t/cc2027-soluna/",
         "https://t.pia.jp/pia/event/event.do?eventCd=2690954",
@@ -27218,6 +27175,9 @@
           "primarySource": "pia"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "0345c01bda9df7ef",
         "09417bdbfe1618ab",
@@ -27234,14 +27194,23 @@
         "known-disaster-relief-20270119-pia-second-special"
       ],
       "mergedPublicEventIds": [
-        "performance-external-disaster-relief-concert-2027-2027-01-19-18-00"
+        "0345c01bda9df7ef",
+        "09417bdbfe1618ab",
+        "41b2f8b660fdb7b6",
+        "4eca6b88f9b2400a",
+        "550df856e6a89e0a",
+        "6b0ecd14c4088e04",
+        "80823d65f57d5f7c",
+        "8283e371da3f9d73",
+        "ae436fcfc24874c2",
+        "ba90d3cb863b5bfd",
+        "d35905d3d5b3f017",
+        "known-disaster-relief-20270119-pia-general",
+        "known-disaster-relief-20270119-pia-second-special"
       ],
       "eventTitle": "災害支援基金コンサート",
       "displayTitle": "災害支援基金コンサート",
-      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館"
     },
     {
       "id": "performance-external-fruits-zipper-annx-yokohama-2027-2027-01-23-16-30",
@@ -27253,13 +27222,13 @@
       "startTime": "16:30",
       "url": "https://event.1242.com/events/fzannx/",
       "urls": [
-        "https://event.1242.com/events/fzannx/",
         "https://w.pia.jp/t/fruitszipper-annx/",
         "https://fruitszipper.asobisystem.com/news/detail/88520",
         "https://fruitszipper.asobisystem.com/live_information/detail/44470",
         "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46654",
         "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
-        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=36115"
+        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=36115",
+        "https://event.1242.com/events/fzannx/"
       ],
       "sourceType": "derived",
       "sourcePublishedAt": "2026-09-01",
@@ -27340,20 +27309,22 @@
           "primarySource": "pia"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "64e109f5224038c6",
         "b3a3d7d35c2e5602",
         "cf4bfd6609a0fbb5"
       ],
       "mergedPublicEventIds": [
-        "performance-external-fruits-zipper-annx-yokohama-2027-2027-01-23-16-30"
+        "64e109f5224038c6",
+        "b3a3d7d35c2e5602",
+        "cf4bfd6609a0fbb5"
       ],
       "eventTitle": "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ",
       "displayTitle": "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ",
-      "performanceKey": "external|fruits-zipper-annx-yokohama-2027|2027-01-23|16:30|横浜アリーナ",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|fruits-zipper-annx-yokohama-2027|2027-01-23|16:30|横浜アリーナ"
     },
     {
       "id": "known-candy-nhk-takasaki-20270124",
@@ -27795,21 +27766,22 @@
           "sourceObservedAt": "2026-12-19T13:39:07+09:00"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "0ad20fb66edd6283",
         "81bdc847c388b8aa"
       ],
       "mergedPublicEventIds": [
-        "performance-external-hbc-idolfes-winter-2027-2027-02-11-17-00-zeppsapporo"
+        "0ad20fb66edd6283",
+        "81bdc847c388b8aa"
       ],
       "displayTitle": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter in Zepp Sapporo",
       "participants": [
         "MORE STAR"
       ],
-      "performanceKey": "external|hbc-idolfes-winter-2027|2027-02-11|17:00|zeppsapporo",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|hbc-idolfes-winter-2027|2027-02-11|17:00|zeppsapporo"
     },
     {
       "id": "special-784f8ce6c30d6f32",
@@ -27971,6 +27943,9 @@
           "sourceObservedAt": "2026-12-19T13:39:07+09:00"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "231c5771526f79bf",
         "4ff05ae7bdc0a7f0",
@@ -27978,16 +27953,16 @@
         "98b9c588eb2f64b1"
       ],
       "mergedPublicEventIds": [
-        "performance-external-uniharu-live-2027-2027-02-27-11-15"
+        "231c5771526f79bf",
+        "4ff05ae7bdc0a7f0",
+        "913b977ea8b5ddca",
+        "98b9c588eb2f64b1"
       ],
       "displayTitle": "ユニ春！ライブ 2027 CUTIE STREET",
       "participants": [
         "CUTIE STREET"
       ],
-      "performanceKey": "external|uniharu-live-2027|2027-02-27|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|uniharu-live-2027|2027-02-27|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場"
     },
     {
       "id": "performance-external-uniharu-live-2027-2027-02-28-11-15",
@@ -28097,6 +28072,9 @@
           "sourceObservedAt": "2026-12-19T13:39:07+09:00"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "0769a3469ffc8c25",
         "0a7541f8e16a513a",
@@ -28104,16 +28082,16 @@
         "c2f047191cafb9c0"
       ],
       "mergedPublicEventIds": [
-        "performance-external-uniharu-live-2027-2027-02-28-11-15"
+        "0769a3469ffc8c25",
+        "0a7541f8e16a513a",
+        "a3c7b38bb859d81c",
+        "c2f047191cafb9c0"
       ],
       "displayTitle": "ユニ春！ライブ 2027 CANDY TUNE",
       "participants": [
         "CANDY TUNE"
       ],
-      "performanceKey": "external|uniharu-live-2027|2027-02-28|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|uniharu-live-2027|2027-02-28|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場"
     },
     {
       "id": "ec1327fbb94d2918",
@@ -29061,17 +29039,17 @@
       "organizer": "ぴあふぇす実行委員会",
       "externalEventFamily": "piafes-okinawa-2027-day-one",
       "eventEndDate": "2027-04-17",
+      "ticketType": "最速先行（抽選）",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "known-piafes-okinawa-day-one-20270417"
       ],
       "mergedPublicEventIds": [
-        "performance-external-piafes-okinawa-2027-day-one-2027-04-17-14-00-aec"
+        "known-piafes-okinawa-day-one-20270417"
       ],
       "displayTitle": "ぴあふぇす in OKINAWA 2027 ～琉球海遊祭～",
-      "performanceKey": "external|piafes-okinawa-2027-day-one|2027-04-17|14:00|aecオープンエアーシアターぎのわん",
-      "ticketType": "最速先行（抽選）",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|piafes-okinawa-2027-day-one|2027-04-17|14:00|aecオープンエアーシアターぎのわん"
     },
     {
       "id": "0556436ece1375f1",
@@ -30505,6 +30483,18 @@
       "venue": "LaLa arena TOKYO-BAY",
       "openTime": "15:30",
       "startTime": "17:30",
+      "url": "https://fruitszipper.asobisystem.com/live_information/detail/48900",
+      "urls": [
+        "https://fruitszipper.asobisystem.com/live_information/detail/48900",
+        "https://fruitszipper.asobisystem.com/news/detail/99774",
+        "https://fruitszipper.asobisystem.com/news/detail/99831"
+      ],
+      "sourceType": "official-schedule",
+      "primarySource": "official",
+      "eventScope": "kawaii-lab",
+      "sourceCandidates": [
+        "official"
+      ],
       "schedule": [
         {
           "date": "2027-01-16",
@@ -30513,47 +30503,22 @@
           "startTime": "17:30"
         }
       ],
-      "eventScope": "kawaii-lab",
-      "url": "https://fruitszipper.asobisystem.com/news/detail/99774",
-      "urls": [
-        "https://fruitszipper.asobisystem.com/news/detail/99774"
-      ],
-      "officialScheduleUrl": "https://fruitszipper.asobisystem.com/news/detail/99774",
-      "sourceType": "official-ticket",
-      "primarySource": "official",
-      "sourceChannel": "known-official-correction",
-      "sourcePublishedAt": "2026-12-19",
-      "applicationStartVerified": true,
       "entityType": "performance",
       "performanceEntityVersion": 1,
       "performanceKey": "FRUITS ZIPPER|2027-01-16|time|17:30|lalaarenatokyobay",
       "sourceRowIds": [
-        "652780da7aadf46f",
-        "fruits-oshogatsu-2027-16-annual-fc"
+        "3a89812f688a0eb8",
+        "fruits-oshogatsu-2027-16-annual-fc",
+        "fruits-oshogatsu-2027-16-paid-fc"
       ],
       "offers": [
-        {
-          "sourceRowId": "652780da7aadf46f",
-          "provider": "official",
-          "url": "https://fruitszipper.asobisystem.com/news/detail/99774",
-          "urls": [
-            "https://fruitszipper.asobisystem.com/news/detail/99774"
-          ],
-          "ticketType": "FC先行",
-          "applyStart": "2026-12-19T12:00",
-          "applyEnd": "2026-12-20T23:59",
-          "applicationWindowSource": "https://fruitszipper.asobisystem.com/news/detail/99774",
-          "sourceType": "auto",
-          "sourceChannel": "recent-official-body",
-          "primarySource": "official",
-          "sourcePublishedAt": "2026-12-19"
-        },
         {
           "sourceRowId": "fruits-oshogatsu-2027-16-annual-fc",
           "provider": "official",
           "url": "https://fruitszipper.asobisystem.com/news/detail/99774",
           "urls": [
-            "https://fruitszipper.asobisystem.com/news/detail/99774"
+            "https://fruitszipper.asobisystem.com/news/detail/99774",
+            "https://fruitszipper.asobisystem.com/live_information/detail/48900"
           ],
           "ticketType": "年会費コース会員先行",
           "ticketProvider": "official",
@@ -30564,6 +30529,28 @@
           "applicationDisplayMode": "band",
           "applicationWindowSource": "https://fruitszipper.asobisystem.com/news/detail/99774",
           "deadlineSource": "https://fruitszipper.asobisystem.com/news/detail/99774",
+          "sourceType": "official-ticket",
+          "sourceChannel": "known-official-correction",
+          "primarySource": "official",
+          "sourcePublishedAt": "2026-12-19"
+        },
+        {
+          "sourceRowId": "fruits-oshogatsu-2027-16-paid-fc",
+          "provider": "official",
+          "url": "https://fruitszipper.asobisystem.com/live_information/detail/48900",
+          "urls": [
+            "https://fruitszipper.asobisystem.com/live_information/detail/48900",
+            "https://fruitszipper.asobisystem.com/news/detail/99831"
+          ],
+          "ticketType": "FC有料会員先行（年会費・月会費）",
+          "ticketProvider": "official",
+          "applyStart": "2026-12-21T12:00",
+          "applyEnd": "2026-12-23T23:59",
+          "applicationWindowVerified": true,
+          "deadlineVerified": true,
+          "applicationDisplayMode": "band",
+          "applicationWindowSource": "https://fruitszipper.asobisystem.com/live_information/detail/48900",
+          "deadlineSource": "https://fruitszipper.asobisystem.com/live_information/detail/48900",
           "sourceType": "official-ticket",
           "sourceChannel": "known-official-correction",
           "primarySource": "official",
@@ -30588,6 +30575,18 @@
       "venue": "LaLa arena TOKYO-BAY",
       "openTime": "14:00",
       "startTime": "16:00",
+      "url": "https://fruitszipper.asobisystem.com/live_information/detail/48901",
+      "urls": [
+        "https://fruitszipper.asobisystem.com/live_information/detail/48901",
+        "https://fruitszipper.asobisystem.com/news/detail/99774",
+        "https://fruitszipper.asobisystem.com/news/detail/99831"
+      ],
+      "sourceType": "official-schedule",
+      "primarySource": "official",
+      "eventScope": "kawaii-lab",
+      "sourceCandidates": [
+        "official"
+      ],
       "schedule": [
         {
           "date": "2027-01-17",
@@ -30596,47 +30595,22 @@
           "startTime": "16:00"
         }
       ],
-      "eventScope": "kawaii-lab",
-      "url": "https://fruitszipper.asobisystem.com/news/detail/99774",
-      "urls": [
-        "https://fruitszipper.asobisystem.com/news/detail/99774"
-      ],
-      "officialScheduleUrl": "https://fruitszipper.asobisystem.com/news/detail/99774",
-      "sourceType": "official-ticket",
-      "primarySource": "official",
-      "sourceChannel": "known-official-correction",
-      "sourcePublishedAt": "2026-12-19",
-      "applicationStartVerified": true,
       "entityType": "performance",
       "performanceEntityVersion": 1,
       "performanceKey": "FRUITS ZIPPER|2027-01-17|time|16:00|lalaarenatokyobay",
       "sourceRowIds": [
-        "51202e9701c2d457",
-        "fruits-oshogatsu-2027-17-annual-fc"
+        "e0964c0e400845ab",
+        "fruits-oshogatsu-2027-17-annual-fc",
+        "fruits-oshogatsu-2027-17-paid-fc"
       ],
       "offers": [
-        {
-          "sourceRowId": "51202e9701c2d457",
-          "provider": "official",
-          "url": "https://fruitszipper.asobisystem.com/news/detail/99774",
-          "urls": [
-            "https://fruitszipper.asobisystem.com/news/detail/99774"
-          ],
-          "ticketType": "FC先行",
-          "applyStart": "2026-12-19T12:00",
-          "applyEnd": "2026-12-20T23:59",
-          "applicationWindowSource": "https://fruitszipper.asobisystem.com/news/detail/99774",
-          "sourceType": "auto",
-          "sourceChannel": "recent-official-body",
-          "primarySource": "official",
-          "sourcePublishedAt": "2026-12-19"
-        },
         {
           "sourceRowId": "fruits-oshogatsu-2027-17-annual-fc",
           "provider": "official",
           "url": "https://fruitszipper.asobisystem.com/news/detail/99774",
           "urls": [
-            "https://fruitszipper.asobisystem.com/news/detail/99774"
+            "https://fruitszipper.asobisystem.com/news/detail/99774",
+            "https://fruitszipper.asobisystem.com/live_information/detail/48901"
           ],
           "ticketType": "年会費コース会員先行",
           "ticketProvider": "official",
@@ -30647,6 +30621,28 @@
           "applicationDisplayMode": "band",
           "applicationWindowSource": "https://fruitszipper.asobisystem.com/news/detail/99774",
           "deadlineSource": "https://fruitszipper.asobisystem.com/news/detail/99774",
+          "sourceType": "official-ticket",
+          "sourceChannel": "known-official-correction",
+          "primarySource": "official",
+          "sourcePublishedAt": "2026-12-19"
+        },
+        {
+          "sourceRowId": "fruits-oshogatsu-2027-17-paid-fc",
+          "provider": "official",
+          "url": "https://fruitszipper.asobisystem.com/live_information/detail/48901",
+          "urls": [
+            "https://fruitszipper.asobisystem.com/live_information/detail/48901",
+            "https://fruitszipper.asobisystem.com/news/detail/99831"
+          ],
+          "ticketType": "FC有料会員先行（年会費・月会費）",
+          "ticketProvider": "official",
+          "applyStart": "2026-12-21T12:00",
+          "applyEnd": "2026-12-23T23:59",
+          "applicationWindowVerified": true,
+          "deadlineVerified": true,
+          "applicationDisplayMode": "band",
+          "applicationWindowSource": "https://fruitszipper.asobisystem.com/live_information/detail/48901",
+          "deadlineSource": "https://fruitszipper.asobisystem.com/live_information/detail/48901",
           "sourceType": "official-ticket",
           "sourceChannel": "known-official-correction",
           "primarySource": "official",
