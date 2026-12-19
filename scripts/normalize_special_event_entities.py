@@ -720,6 +720,12 @@ def make_entity(items: list[dict]) -> dict:
         entity["venue"] = venues[0] if len(venues) == 1 else f"複数会場（全{len(schedule)}公演）"
     entity["urls"] = source_urls
     offers = reconcile_fivever_joint_offers(entity, offers)
+    if fivever_joint_source(entity) and {url for _, _, url, _ in FIVEVER_JOINT_SALES}.issubset(
+        {offer.get("url") for offer in offers}
+    ):
+        entity["product"] = "「5EVER KAWAII♡」" + "／".join(
+            f"{group}盤 {quantity}枚セット" for group, _, _, quantity in FIVEVER_JOINT_SALES
+        )
     representative_url = next(
         (
             text(representative.get(field))
@@ -843,7 +849,7 @@ def reconcile_fivever_joint_offers(entity: dict, offers: list[dict]) -> list[dic
         own = next((o for o in matching if o.get("url") == url), matching[0])
         result.append(dict(own, sourceGroup=group, url=url, urls=[url, article],
                            applicationWindowSource=article, deadlineSource=article,
-                           ticketType=f"{group}盤 対象商品予約（参加権付き・先着／1次受付）",
+                           ticketType=f"{group}盤 {quantity}枚セット予約（参加権付き・先着／1次受付）",
                            product=f"「5EVER KAWAII♡」{group}盤 {quantity}枚セット"))
     return result
 

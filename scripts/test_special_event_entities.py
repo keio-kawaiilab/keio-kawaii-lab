@@ -35,6 +35,10 @@ class SpecialEventEntityTests(unittest.TestCase):
             joint = next(r for r in normalized[key] if r["venue"].endswith("B1F"))
             self.assertEqual(1, len(joint["schedule"]))
             self.assertEqual(detail["parts"], joint["parts"])
+            self.assertIn("SWEET STEADY盤 3枚セット", joint["product"])
+            self.assertIn("MORE STAR盤 2枚セット", joint["product"])
+            self.assertIn("3枚セット", joint["offers"][0]["ticketType"])
+            self.assertIn("2枚セット", joint["offers"][1]["ticketType"])
             self.assertIn(schedule_url, joint["urls"])
             self.assertEqual([(x[0], x[2], x[1]) for x in (first, second)],
                              [(o["sourceGroup"], o["url"], o["applicationWindowSource"]) for o in joint["offers"]])

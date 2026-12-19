@@ -7487,6 +7487,36 @@ def _reconcile_more_star_eighth_general(events: list[dict]) -> tuple[list[dict],
     return out, int(out != events)
 
 
+def _add_more_star_eighth_merchandise_notice(events: list[dict]) -> tuple[list[dict], int]:
+    """Attach the day's walk-up goods notice; it is not a ticket or a CD sale."""
+    day, group = "2026-12-22", "MORE STAR"
+    schedule = "https://morestar.asobisystem.com/live_information/detail/48348"
+    article = "https://morestar.asobisystem.com/news/detail/99837"
+    ident = "more-star-8th-20261222-venue-merchandise"
+    title = "MORE STAR 単独ライブ 8th STAR〜きらきらクリスマス会☆〜"
+    venue = "東京都 ヒューリックホール東京"
+    same_day = [r for r in events if _day(r) == day and r.get("group") == group]
+    old = [r for r in same_day if r.get("id") == ident or r.get("url") == article]
+    if not any(r not in old and schedule in _urls(r)
+               and "単独ライブ 8th STAR" in str(r.get("eventTitle") or r.get("title") or "")
+               and "ヒューリックホール東京" in str(r.get("venue") or "") for r in same_day):
+        return events, 0
+    row = {
+        "id": ident, "group": group, "title": title, "eventTitle": title,
+        "eventDate": day, "venue": venue, "openTime": "17:00", "startTime": "18:00",
+        "schedule": [{"date": day, "venue": venue, "openTime": "17:00", "startTime": "18:00"}],
+        "url": article, "urls": [article, schedule], "officialScheduleUrl": schedule,
+        "ticketType": "会場グッズ販売", "ticketProvider": "official",
+        "applicationStatus": "observed", "applicationDisplayMode": "notice-only",
+        "ticketNotice": "先行販売 14:00〜16:30予定。先行販売は公演チケット不要。開演中・終演後も販売予定（在庫・当日の案内を確認）。",
+        "sourceType": "official-ticket", "sourceChannel": "known-official-correction",
+        "primarySource": "official", "eventScope": "kawaii-lab",
+    }
+    if old == [row]:
+        return events, 0
+    return [r for r in events if r not in old] + [row], 1
+
+
 def apply_payload(payload: dict) -> tuple[dict, dict]:
     out = deepcopy(payload)
     events, report = apply_known_corrections(
@@ -7497,6 +7527,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     events, report["cutieDecemberMakeupStreamsReconciled"] = _reconcile_cutie_december_makeup_streams(events)
     events, report["december9PiaAdmissionsUpserted"] = _upsert_december9_pia_admissions(events)
     events, report["moreStarEighthGeneralReconciled"] = _reconcile_more_star_eighth_general(events)
+    events, report["moreStarEighthMerchandiseNoticed"] = _add_more_star_eighth_merchandise_notice(events)
     report["sakuraiSecondSoloFactsEnriched"] = _enrich_sakurai_solo_time_and_notice(events)
     events, report["recordAwardsAudienceReconciled"] = _reconcile_record_awards_audience(events)
     events, report["candyExternalAdmissionReconciled"] = _reconcile_candy_external_admission(events)

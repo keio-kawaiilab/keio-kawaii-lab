@@ -50,6 +50,24 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_more_star_eighth_merchandise_is_notice_only_and_source_scoped(self):
+        from apply_known_schedule_corrections import _add_more_star_eighth_merchandise_notice
+
+        anchor = dict(group="MORE STAR", eventDate="2026-12-22",
+                      title="MORE STAR 単独ライブ 8th STAR〜きらきらクリスマス会☆〜",
+                      venue="東京都 ヒューリックホール東京",
+                      url="https://morestar.asobisystem.com/live_information/detail/48348")
+        wrong = dict(anchor, eventDate="2026-12-23")
+        self.assertEqual(([wrong], 0), _add_more_star_eighth_merchandise_notice([wrong]))
+        rows, added = _add_more_star_eighth_merchandise_notice([anchor, wrong])
+        self.assertEqual(1, added)
+        notice = rows[-1]
+        self.assertIn("14:00〜16:30", notice["ticketNotice"])
+        self.assertIn("公演チケット不要", notice["ticketNotice"])
+        self.assertEqual("notice-only", notice["applicationDisplayMode"])
+        self.assertNotIn("applyEnd", notice)
+        self.assertEqual((rows, 0), _add_more_star_eighth_merchandise_notice(rows))
+
     def test_more_star_eighth_general_prefers_exact_seller_cutoff(self):
         from apply_known_schedule_corrections import _reconcile_more_star_eighth_general as reconcile
         from build_schedule_snapshot import current_offer_rows, parse_moment
