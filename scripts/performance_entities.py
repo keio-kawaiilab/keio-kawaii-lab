@@ -679,6 +679,36 @@ def _collapse_same_reception_aliases(offers: list[dict[str, Any]]) -> list[dict[
     return collapsed
 
 
+def _collapse_candy_fourth_annual_reception(
+    offers: list[dict[str, Any]], group: Any, title: Any, day: str,
+) -> list[dict[str, Any]]:
+    """The exact NEWS 98744 window is one annual-course-only lottery."""
+    news = "https://candytune.asobisystem.com/news/detail/98744"
+    label = "年会費コース会員先行（同行者も年会費コース）"
+    if (group != "CANDY TUNE" or _text(title) != "CANDY TUNE 4th ANNIVERSARY LIVE 2027"
+            or day not in {"2027-06-26", "2027-06-27"}):
+        return offers
+    matches = [offer for offer in offers if (
+        offer.get("url") == news
+        and offer.get("ticketType") in {"FC先行", "CANDY TUNE FC先行", "年会費コース会員先行", label}
+        and (offer.get("applyStart"), offer.get("applyEnd")) == ("2026-12-09T20:00", "2026-12-21T23:59")
+    )]
+    if not matches:
+        return offers
+    preferred = max(matches, key=lambda offer: (
+        offer.get("applicationWindowVerified") is True and offer.get("deadlineVerified") is True,
+        offer.get("ticketType") in {"年会費コース会員先行", label},
+        sum(v not in (None, "", [], {}) for v in offer.values()),
+    ))
+    merged = deepcopy(preferred)
+    merged.update(ticketType=label, applicationStartVerified=True,
+                  applicationWindowVerified=True, applicationWindowSource=news,
+                  deadlineVerified=True, deadlineSource=news)
+    merged["urls"] = _unique_strings([*_event_urls(preferred),
+                                       *(url for offer in matches for url in _event_urls(offer))])
+    return [offer for offer in offers if offer not in matches] + [merged]
+
+
 def _collapse_verified_christmas_upgrade_mirrors(
     offers: list[dict[str, Any]], title: Any, day: str,
 ) -> list[dict[str, Any]]:
@@ -800,6 +830,8 @@ def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]
                 offers.append(offer)
                 seen_offers.add(marker)
 
+    offers = _collapse_candy_fourth_annual_reception(
+        offers, base.get("group"), base.get("eventTitle") or base.get("title"), day)
     offers = _collapse_same_reception_aliases(offers)
     offers = _collapse_official_fc_aliases(offers)
     offers = _collapse_verified_christmas_upgrade_mirrors(

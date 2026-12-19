@@ -85,7 +85,14 @@ class PerformanceEntitiesTest(unittest.TestCase):
                         venue="埼玉県 GMOアリーナさいたま(さいたまスーパーアリーナ)",
                         ticketType="現在受付なし") for i, (day, n) in enumerate(
                             [(sat, "48513"), (sun, "48514")], 1)]
-        original = [article, *mirrors]
+        article["deadlineVerified"] = True
+        generic = dict(article, id="generic", ticketType="FC先行",
+                       applicationWindowVerified=None, deadlineVerified=None,
+                       sourceChannel="recent-official-body")
+        other_round = dict(generic, id="different-round", eventDates=[sat], schedule=article["schedule"][:1],
+                           applyStart="2026-12-22T12:00", applyEnd="2026-12-23T23:59",
+                           ticketType="別日程のFC先行")
+        original = [generic, article, other_round, *mirrors]
         before = deepcopy(original)
         public, _ = build_public_events(original)
         self.assertEqual(before, original)
@@ -95,8 +102,13 @@ class PerformanceEntitiesTest(unittest.TestCase):
         ]):
             self.assertEqual((name, opened, start), (result["eventTitle"], result["openTime"], result["startTime"]))
             self.assertIn(url, result["urls"])
-            offer, = result["offers"]
+            offer, = [o for o in result["offers"] if o["applyEnd"] == "2026-12-21T23:59"]
             self.assertEqual((news, "2026-12-21T23:59"), (offer["url"], offer["applyEnd"]))
+            self.assertEqual("年会費コース会員先行（同行者も年会費コース）", offer["ticketType"])
+            self.assertEqual("news", offer["sourceRowId"])
+            self.assertTrue(offer["deadlineVerified"])
+            self.assertIn("generic", result["sourceRowIds"])
+            self.assertEqual(2 if result["eventDate"] == sat else 1, len(result["offers"]))
 
     def test_arai_online_birthday_keeps_vendor_sale_and_official_mirror_provenance(self):
         sale = "https://sukisuki-shop.com/goods/6500000006010"

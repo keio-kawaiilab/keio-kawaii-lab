@@ -169,8 +169,9 @@ def _same_ticket_kind(expected, offer, entity):
     if (expected_url == "https://candytune.asobisystem.com/news/detail/98744"
             and expected.get("group") == "CANDY TUNE"
             and expected.get("eventDate") in {"2027-06-26", "2027-06-27"}
-            and expected.get("ticketType") == "CANDY TUNE FC先行"
-            and offer.get("ticketType") == "年会費コース会員先行"
+            and expected.get("ticketType") in {"FC先行", "CANDY TUNE FC先行", "年会費コース会員先行"}
+            and offer.get("ticketType") in {"年会費コース会員先行", "年会費コース会員先行（同行者も年会費コース）"}
+            and (offer.get("applyStart"), offer.get("applyEnd")) == ("2026-12-09T20:00", "2026-12-21T23:59")
             and offer.get("url") == expected_url
             and offer.get("applicationWindowVerified") is True):
         return True
