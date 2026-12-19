@@ -148,3 +148,25 @@ html:has(body.venue-renewal){background:#fff;overscroll-behavior-y:none}
 .venue-renewal .vg-head-link{font-size:10px;padding-right:5px;padding-left:5px}
 .venue-renewal .vg-head-link+.vg-head-link::before{margin-right:5px}
 }
+
+.venue-renewal .venue-alert{background:#fff4d9;border-left:4px solid #b15e12;color:#5f3209;font-size:14px;font-weight:700;padding:12px 14px;margin:10px 0}
+.venue-renewal .venue-sources summary{font-weight:700;cursor:pointer;color:var(--navy);padding:5px 0}
+.venue-renewal .venue-sources ul{padding:0 1.2em}
+.venue-renewal .venue-sources a{display:inline-block;text-decoration:underline;text-underline-offset:3px;color:#184f84;padding:6px 0;overflow-wrap:anywhere}
+.venue-renewal .venue-card{content-visibility:auto;contain-intrinsic-size:auto 262px}
+.venue-renewal .venue-card-area{overflow-wrap:anywhere}
+.venue-renewal .venue-card .venue-badge,.venue-renewal .venue-detail-badge{white-space:normal;overflow-wrap:anywhere}
+.venue-renewal .venue-region-tabs,.venue-renewal .venue-type-filters{flex-wrap:wrap}
+.venue-renewal .venue-select-row select{min-width:0;width:100%}
+.venue-renewal .venue-detail-summary>div,.venue-renewal .venue-info-card,.venue-renewal .venue-detail-shell{min-width:0;overflow-wrap:anywhere}
+@media(max-width:640px){.venue-renewal .venue-type-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.venue-renewal .venue-type-filter{font-size:12px;white-space:normal;min-height:42px;padding:4px}.venue-renewal .venue-search{font-size:16px}}
+
+.venue-renewal .venue-region-tabs{grid-template-columns:repeat(9,minmax(0,1fr))}
+@media(max-width:980px){.venue-renewal .venue-region-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.venue-renewal .venue-card-meta dt,.venue-renewal .venue-card-meta dd{min-width:0}
+
+.venue-renewal .venue-region-tab{padding:7px 5px;gap:3px;line-height:1.3}
+.venue-renewal .venue-region-tab small{min-width:17px;font-size:10px}
+@media(max-width:540px){.venue-renewal .venue-region-tab{font-size:11px}.venue-renewal .venue-region-tab small{font-size:10px}.venue-renewal .venue-type-filter{min-width:0}}
+
+@media(max-width:720px){.venue-renewal .vg-head-actions{flex-wrap:wrap;row-gap:0}.venue-renewal .vg-head-link{padding-inline:6px}.venue-renewal .vg-head-link+.vg-head-link::before{margin-right:6px}}

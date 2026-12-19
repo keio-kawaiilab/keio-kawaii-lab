@@ -23,10 +23,10 @@
 <link rel="stylesheet" href="./venue.css">
 <meta property="og:url" content="https://keio-kawaiilab.github.io/keio-kawaii-lab/venues.html">
 <link rel="canonical" href="https://keio-kawaiilab.github.io/keio-kawaii-lab/venues.html">
-<link rel="stylesheet" href="./venue-renewal.css?v=20261209">
+<link rel="stylesheet" href="./venue-renewal.css?v=20261219">
 </head>
 <body class="venue-renewal">
-<header class="vg-header"><div class="vg-head-inner"><div><b>KAWAII LAB.同好会</b><small>慶應義塾大学登録学生団体</small></div><div class="vg-head-actions"><a class="vg-head-link" href="schedule.html">LIVE・チケット</a><a class="vg-head-link" href="index.html">公式サイト</a></div></div></header>
+<header class="vg-header"><div class="vg-head-inner"><div><b>KAWAII LAB.同好会</b><small>慶應義塾大学登録学生団体</small></div><div class="vg-head-actions"><a class="vg-head-link" href="genba/">現場特定班</a><a class="vg-head-link" href="schedule.html">LIVE・チケット</a><a class="vg-head-link" href="index.html">公式サイト</a></div></div></header>
 
 <main>
   <section class="venue-guide-hero">
@@ -34,7 +34,7 @@
       <div class="venue-guide-copy">
         <span class="venue-guide-kicker">VENUE GUIDE</span>
         <h1>ライブ会場ガイド</h1>
-        <p>会場までの行き方と収容人数を、公演スケジュールと一緒に確認できます。</p>
+        <p>最寄り駅や入口、会場ごとの注意点を公演予定とあわせて確認できます。</p>
       </div>
       <div class="venue-guide-stats" aria-label="会場ガイド掲載状況">
         <span><strong id="venue-stat-detailed">—</strong>会場</span>
@@ -54,7 +54,7 @@
           <label class="venue-search-label">
             <span class="sr-only">会場名や駅、地域で検索</span>
             <span class="venue-search-icon" aria-hidden="true">⌕</span>
-            <input class="venue-search" id="venue-search" type="search" placeholder="会場名・駅名で検索" autocomplete="off">
+            <input class="venue-search" id="venue-search" type="search" placeholder="会場名・旧称・駅名で検索" autocomplete="off">
           </label>
           <button class="venue-reset" id="venue-reset" type="button" hidden>条件をクリア</button>
         </div>
@@ -77,18 +77,19 @@
           <button type="button" class="venue-type-filter" data-venue-type="arena" aria-pressed="false">アリーナ</button>
           <button type="button" class="venue-type-filter" data-venue-type="hall" aria-pressed="false">ホール</button>
           <button type="button" class="venue-type-filter" data-venue-type="livehouse" aria-pressed="false">ライブハウス</button>
+          <button type="button" class="venue-type-filter" data-venue-type="stadium" aria-pressed="false">ドーム・<wbr>スタジアム</button>
           <button type="button" class="venue-type-filter" data-venue-type="other" aria-pressed="false">その他</button>
         </div>
 
         <div class="venue-select-row">
-          <label><span>掲載状況</span><select class="venue-filter" id="venue-status-filter"><option value="all">すべての会場</option><option value="scheduled">掲載公演あり</option></select></label>
+          <label><span>掲載状況</span><select class="venue-filter" id="venue-status-filter"><option value="all">すべての会場</option><option value="scheduled">今後の公演あり</option><option value="game">現場特定班の出題会場</option><option value="notice">移転・休館等の注意あり</option></select></label>
           <label><span>並び順</span><select class="venue-filter" id="venue-sort"><option value="recommended">次の公演が近い順</option><option value="name">会場名順</option><option value="region">地域順</option></select></label>
         </div>
       </div>
 
       <div class="venue-result-head">
         <p class="venue-count" id="venue-count">会場情報を読み込んでいます…</p>
-        <div class="venue-guide-legend"><span><i class="detailed"></i>アクセス・収容人数 掲載済み</span></div>
+        <div class="venue-guide-legend"><span><i class="detailed"></i>住所・アクセス・会場別メモを掲載</span></div>
       </div>
       <div class="venue-grid" id="venue-list" aria-live="polite"></div>
       <noscript><p class="venue-empty">会場ガイドの検索にはJavaScriptを使用します。ブラウザの設定をご確認ください。</p></noscript>
@@ -128,7 +129,7 @@
         <li><a href="schedule.html">LIVE・チケット</a></li>
         <li><a href="venues.html">会場ガイド</a></li>
         <li><a href="faq.html">FAQ</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="genba/">現場特定班</a></li><li><a href="contact.html">Contact</a></li>
         <li><a href="privacy.html">Privacy</a></li>
       </ul>
     </nav>
@@ -136,6 +137,6 @@
   <p class="copyright">© <span id="year">2026</span> 慶應義塾大学登録学生団体KAWAII LAB.同好会</p>
 </footer>
 <script src="./script.js"></script>
-<script src="./venues.js"></script>
+<script src="./venues.js?v=20261219"></script>
 </body>
 </html>

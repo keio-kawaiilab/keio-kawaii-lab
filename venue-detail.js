@@ -35,11 +35,9 @@
   }
 
   function normalize(value){
-    return stripAddress(value)
-      .replace(/\u00a0/g," ")
-      .replace(/^(北海道|東京都|京都府|大阪府|.{2,3}県)[\s　]*/,"")
-      .replace(/[\s　・･]/g,"")
-      .replace(/(?:メイン)?大ホール|劇場棟/g,"")
+    return stripAddress(String(value||"").normalize("NFKC"))
+      .replace(/^(?:北海道|東京都|京都府|大阪府|.{2,3}県)(?=\s)/,"")
+      .replace(/[\s・･'’]/g,"").replace(/[〜～~]/g,"~").replace(/[‐‑–—−]/g,"-")
       .toLowerCase();
   }
 
@@ -244,7 +242,7 @@
 
   function render(venue,events,allVenues,updatedAt){
     updateMetadata(venue);
-    var upcoming=upcomingAt(events,venue);
+    var upcoming=venue.archive?[]:upcomingAt(events,venue);
     var next=upcoming[0]||null;
     var groups={};
     upcoming.forEach(function(item){groups[item.group]=true;});
@@ -266,7 +264,7 @@
       return '<a class="venue-related-card" href="'+venueUrl(item)+'"><span>'+esc(item.prefecture)+(item.area?"・"+esc(item.area):"")+'</span><strong>'+esc(item.name)+'</strong></a>';
     }).join(""):'<p class="venue-upcoming-empty">近隣会場の詳細情報を準備中です。</p>';
     var address=venue.address||"公式案内を確認";
-    var detailLabel=venue.provisional?"基本情報・整理中":"詳細ガイド";
+    var detailLabel=venue.notice?venue.notice:venue.provisional?"基本情報・整理中":"詳細ガイド";
 
     root.innerHTML=
       '<nav class="venue-breadcrumb" aria-label="パンくず"><a href="index.html">トップ</a><span>›</span><a href="venues.html">会場ガイド</a><span>›</span><span>'+esc(venue.name)+'</span></nav>'+
@@ -274,18 +272,19 @@
         '<div class="venue-detail-hero-content">'+
           '<div class="venue-detail-badges"><span class="venue-detail-badge">'+esc(venue.prefecture)+'</span><span class="venue-detail-badge">'+esc(venue.type||"ライブ会場")+'</span><span class="venue-detail-badge">'+detailLabel+'</span></div>'+
           '<h1>'+esc(venue.name)+'</h1>'+
-          '<p class="venue-detail-sub">'+esc(venue.area||"エリア確認中")+'｜'+esc(venue.scale||"公演形式により変動")+'</p>'+
+          '<p class="venue-detail-sub">'+esc(venue.area||venue.prefecture)+(venue.scale?"｜"+esc(venue.scale):"")+'</p>'+
+          (venue.notice?'<p class="venue-alert">'+esc(venue.tips[0])+'</p>':"")+
           (next?'<div class="venue-detail-next"><span>次の掲載公演</span><div><strong>'+esc(fmtDate(next.date,true)+"　"+next.group)+'</strong><small>'+esc(next.title)+'</small></div></div>':"")+
           '<div class="venue-detail-actions">'+
-            (venue.officialUrl?'<a class="venue-action" href="'+esc(venue.officialUrl)+'" target="_blank" rel="noopener">公式サイト ↗</a>':"")+
-            '<a class="venue-action" href="'+esc(venue.mapUrl)+'" target="_blank" rel="noopener">地図を開く ↗</a>'+
+            (venue.officialUrl?'<a class="venue-action" href="'+esc(venue.officialUrl)+'" target="_blank" rel="noopener">公式案内 ↗</a>':"")+
+            (venue.archive?"":'<a class="venue-action" href="'+esc(venue.mapUrl)+'" target="_blank" rel="noopener">地図を開く ↗</a>')+
             '<a class="venue-action secondary" href="schedule.html">スケジュールを見る</a>'+
             '<button class="venue-action secondary" id="venue-share" type="button">共有する</button>'+
           '</div>'+
         '</div>'+
       '</section>'+
       '<div class="venue-detail-summary">'+
-        '<div><span>収容人数の目安</span><strong>'+esc(venue.capacityNote||"公式案内を確認")+'</strong></div>'+
+        '<div><span>'+(venue.capacityNote?"収容規模の目安":"所在地")+'</span><strong>'+esc(venue.capacityNote||address)+'</strong></div>'+
         '<div><span>最寄り交通</span><strong>'+esc((venue.access||[])[0]||"公式案内を確認")+'</strong></div>'+
         '<div><span>今後の掲載公演</span><strong>'+upcoming.length+'公演・'+Object.keys(groups).length+'グループ</strong></div>'+
       '</div>'+
@@ -295,13 +294,15 @@
           '<dl class="venue-facts">'+
             '<div><dt>住所</dt><dd>'+esc(address)+(venue.provisional?"":'<button class="venue-copy-address" id="copy-address" type="button" data-address="'+esc(address)+'">住所をコピー</button>')+'</dd></div>'+
             '<div><dt>エリア</dt><dd>'+esc(venue.prefecture)+(venue.area?"・"+esc(venue.area):"")+'</dd></div>'+
-            '<div><dt>会場タイプ</dt><dd>'+esc(venue.type||"ライブ会場")+'・'+esc(venue.scale||"")+'</dd></div>'+
-            '<div><dt>規模の目安</dt><dd>'+esc(venue.capacityNote||"公演形式により変動")+'</dd></div>'+
+            '<div><dt>会場タイプ</dt><dd>'+esc(venue.type||"ライブ会場")+(venue.scale?"・"+esc(venue.scale):"")+'</dd></div>'+
+            (venue.capacityNote?'<div><dt>規模の目安</dt><dd>'+esc(venue.capacityNote)+'</dd></div>':"")+
+            (venue.gameName&&venue.gameName!==venue.name?'<div><dt>ゲーム表記</dt><dd>'+esc(venue.gameName)+'</dd></div>':"")+
           '</dl>'+
           (venue.provisional?'<p class="venue-provisional"><strong>情報を整理中です。</strong><br>公演公式ページと会場公式サイトの案内を優先してご確認ください。</p>':"")+
         '</section>'+
         '<section class="venue-info-card"><h2>🚉 アクセス</h2><ul class="venue-access-list">'+access+'</ul></section>'+
-        '<section class="venue-info-card wide"><h2>💡 はじめて行くときのメモ</h2><ul class="venue-tip-list">'+tips+'</ul></section>'+
+        (!venue.notice||tipItems.length>1?'<section class="venue-info-card wide"><h2>💡 はじめて行くときのメモ</h2><ul class="venue-tip-list">'+(venue.notice?tipItems.slice(1).map(function(t){return "<li>"+esc(t)+"</li>";}).join(""):tips)+'</ul></section>':"")+
+        (venue.sources&&venue.sources.length?'<details class="venue-info-card wide venue-sources"><summary>出典・参考リンク（'+venue.sources.length+'件）</summary><ul>'+venue.sources.map(function(u){return '<li><a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+esc((u===venue.officialUrl?"施設・運営者など":u===venue.capacitySource?"収容規模":"参考資料")+"　"+new URL(u).hostname)+' ↗</a></li>';}).join("")+'</ul></details>':"")+
         '<section class="venue-info-card wide" id="upcoming-events">'+
           '<div class="venue-info-card-head"><h2>🎤 この会場の今後の公演</h2><span class="venue-info-count">'+upcoming.length+'件</span></div>'+
           '<div class="venue-upcoming">'+eventHtml+'</div>'+
@@ -338,6 +339,7 @@
     var all=values[0].venues||[];
     var venue=all.find(function(candidate){
       if(id&&candidate.id===id)return true;
+      if(id)return false;
       if(!requested)return false;
       var requestedKey=normalize(requested);
       return[candidate.name].concat(candidate.aliases||[]).some(function(name){
@@ -345,12 +347,12 @@
         return requestedKey===key;
       });
     });
-    if(!venue&&!requested&&!id){
-      root.innerHTML='<div class="venue-empty"><strong>会場が指定されていません。</strong><br><a href="venues.html">会場一覧から選んでください。</a></div>';
+    if(!venue&&(!requested||id)){
+      root.innerHTML='<div class="venue-empty"><strong>会場が見つかりません。</strong><br><a href="venues.html">会場一覧から選んでください。</a></div>';
       return;
     }
     venue=venue||fallbackVenue(requested);
-    render(venue,values[1].events||[],all,values[0].updatedAt||"");
+    render(venue,(Array.isArray(values[1].publicEvents)?values[1].publicEvents:values[1].events||[]),all,values[0].updatedAt||"");
   }).catch(function(){
     root.innerHTML='<div class="venue-empty"><strong>会場情報を読み込めませんでした。</strong><br><a href="venues.html">会場一覧へ戻る</a></div>';
   });

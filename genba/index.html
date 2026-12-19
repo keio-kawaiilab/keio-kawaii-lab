@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131459">
+<title>慶應カワラボの現場特定班｜ライブ会場当てゲーム</title>
+<meta name="description" content="ライブ会場をひとつ思い浮かべてね。慶應KAWAII LAB.同好会の探偵ねこが、あなたの現場を当てます。">
+<meta property="og:title" content="慶應カワラボの現場特定班｜ライブ会場当てゲーム"><meta property="og:description" content="思い浮かべた現場を、探偵ねこが全国443会場から当てます。"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png" type="image/png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:image" content="https://keio-kawaiilab.github.io/keio-kawaii-lab/genba/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta property="og:image:alt" content="現場特定班 全国443会場からキミの現場を当てます">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://keio-kawaiilab.github.io/keio-kawaii-lab/genba/">
+<meta property="og:url" content="https://keio-kawaiilab.github.io/keio-kawaii-lab/genba/">
+<meta property="og:site_name" content="慶應カワラボ同好会">
+<meta name="twitter:image" content="https://keio-kawaiilab.github.io/keio-kawaii-lab/genba/cover.png">
+<meta name="twitter:image:alt" content="慶應カワラボ presents 現場特定班。全国443会場からキミの現場を当てます。">
+</head>
+<body>
+<canvas id="city" aria-hidden="true"></canvas>
+<header><a class="brand" href="../" aria-label="慶應カワラボ同好会のホームページへ戻る"><svg aria-hidden="true" viewBox="0 0 32 28" width="33" height="30" shape-rendering="crispEdges"><path fill="#fff" d="M2 4H30V11H27V17H30V24H2V17H5V11H2Z"/><path d="M4 6H28V9H25V19H28V22H4V19H7V9H4Z" fill="#7487ff"/><path d="M20 6V22" stroke="#fff" stroke-width="2" stroke-dasharray="3 2"/><path d="M12 9H14V12H17V15H14V18H12V15H9V12H12" fill="#ffef7a"/></svg><span>慶應カワラボ同好会<small>← 同好会トップへ</small></span></a>
+<nav><button id="sound" class="square" aria-label="効果音をオンにする" aria-pressed="false"></button><button class="square" id="help" aria-label="遊び方">?</button></nav></header>
+<noscript>遊ぶにはブラウザでJavaScriptを有効にしてね。</noscript><main id="stage" tabindex="-1"></main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="modalHead"><h2 id="modalTitle"></h2><button class="square" id="close" aria-label="閉じる">×</button></div><div id="info"></div></dialog>
+<div id="notice" role="status"></div>
+<script src="venues.js"></script><script src="game.js"></script><script src="engine.js"></script><script src="art.js"></script><script src="cat.js"></script><script src="ticket.js"></script><script src="ui.js"></script>
+</body></html>

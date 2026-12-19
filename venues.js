@@ -43,8 +43,9 @@
   var activeRegion="all";
   var activePrefecture="all";
   var today=localDate(new Date());
-  var regionOrder=["北海道","東北","関東","中部","近畿","中国","四国","九州・沖縄"];
+  var regionOrder=["北海道","東北","関東","中部","近畿","中国","四国","九州・沖縄","海外"];
   var regionPrefectures={
+    "海外":["海外"],
     "北海道":["北海道"],
     "東北":["青森県","岩手県","宮城県","秋田県","山形県","福島県"],
     "関東":["茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県"],
@@ -81,11 +82,9 @@
   }
 
   function normalize(value){
-    return stripAddress(value)
-      .replace(/\u00a0/g," ")
-      .replace(/^(北海道|東京都|京都府|大阪府|.{2,3}県)[\s　]*/,"")
-      .replace(/[\s　・･]/g,"")
-      .replace(/(?:メイン)?大ホール|劇場棟/g,"")
+    return stripAddress(String(value||"").normalize("NFKC"))
+      .replace(/^(?:北海道|東京都|京都府|大阪府|.{2,3}県)(?=\s)/,"")
+      .replace(/[\s・･'’]/g,"").replace(/[〜～~]/g,"~").replace(/[‐‑–—−]/g,"-")
       .toLowerCase();
   }
 
@@ -165,7 +164,7 @@
   }
 
   function buildScheduleIndex(events){
-    var index={};
+    var index=Object.create(null);
     events.forEach(function(event){
       occurrences(event).forEach(function(row){
         var key=normalize(row.venue);
@@ -242,40 +241,21 @@
 
   function mergeVenues(curated,events){
     var index=buildScheduleIndex(events);
-    var matched={};
-    var result=curated.map(function(source){
+    return curated.map(function(source){
       var venue=Object.assign({},source);
-      var keys=[venue.name].concat(venue.aliases||[]).map(normalize);
-      var foundKey=keys.find(function(key){return index[key];});
-      if(foundKey){
-        venue.scheduleInfo=index[foundKey];
-        matched[foundKey]=true;
-      }else{
-        venue.scheduleInfo=null;
-      }
+      venue.scheduleInfo=null;
+      var keys=new Set([venue.name].concat(venue.aliases||[]).map(normalize));
+      keys.forEach(function(key){
+        if(!key||!index[key]||!index[key].upcoming.length||venue.archive)return;
+        venue.scheduleInfo=combineScheduleInfo(venue.scheduleInfo,index[key]);
+      });
       venue.detailed=!venue.provisional;
       return venue;
     });
-    Object.keys(index).forEach(function(key){
-      if(matched[key])return;
-      var entry=index[key];
-      var aliasMatch=result.find(function(venue){
-        return [venue.name].concat(venue.aliases||[]).some(function(name){
-          var candidate=normalize(name);
-          return candidate===key||candidate.indexOf(key)>=0||key.indexOf(candidate)>=0;
-        });
-      });
-      if(aliasMatch){
-        aliasMatch.scheduleInfo=combineScheduleInfo(aliasMatch.scheduleInfo,entry);
-        matched[key]=true;
-        return;
-      }
-      /* 詳細データが揃うまでは、空の会場カードを一覧へ出さない。 */
-    });
-    return result;
   }
 
   function typeKey(venue){
+    if(["ドーム","スタジアム"].includes(venue.type))return "stadium";
     if(venue.type==="アリーナ"||venue.type==="音楽アリーナ"||venue.type==="イベントホール")return"arena";
     if(venue.type==="ライブハウス")return"livehouse";
     if(venue.type==="ホール"||venue.type==="シアター")return"hall";
@@ -295,7 +275,7 @@
     var scheduled=!!venue.scheduleInfo;
     var next=scheduled&&venue.scheduleInfo.next;
     var groupCount=scheduled?Object.keys(venue.scheduleInfo.groups).length:0;
-    var detailLabel=venue.detailed?"詳細ガイド":"基本情報";
+    var detailLabel=venue.notice||(venue.detailed?"詳細ガイド":"基本情報");
     return '<article class="venue-card'+(scheduled?' is-scheduled':'')+(venue.detailed?' is-detailed':' is-provisional')+'">'+
       '<div class="venue-card-badges">'+
         '<span class="venue-badge">'+esc(venue.prefecture)+(venue.area&&venue.area!==venue.prefecture.replace(/[都府県]$/,"")?"・"+esc(venue.area):"")+'</span>'+
@@ -303,10 +283,10 @@
         '<span class="venue-badge '+(venue.detailed?"verified":"basic")+'">'+detailLabel+'</span>'+
       '</div>'+
       '<h2>'+esc(venue.name)+'</h2>'+
-      (scheduled?'<div class="venue-next"><span>次の掲載公演</span><strong>'+(next?esc(fmtDate(next.date)+" "+next.group):"日程を確認中")+'</strong><small>'+groupCount+'グループ・'+venue.scheduleInfo.upcoming.length+'公演掲載</small></div>':'<p class="venue-card-area">'+esc(venue.scale||"会場")+'</p>')+
+      (scheduled?'<div class="venue-next"><span>次の掲載公演</span><strong>'+(next?esc(fmtDate(next.date)+" "+next.group):"日程を確認中")+'</strong><small>'+groupCount+'グループ・'+venue.scheduleInfo.upcoming.length+'公演掲載</small></div>':'<p class="venue-card-area">'+esc(venue.notice?venue.tips[0]:venue.area||venue.prefecture)+'</p>')+
       '<dl class="venue-card-meta">'+
         '<div><dt>アクセス</dt><dd>'+esc((venue.access||[])[0]||"公式案内を確認")+'</dd></div>'+
-        '<div><dt>規模</dt><dd>'+esc(venue.capacityNote||venue.scale||"公演形式により変動")+'</dd></div>'+
+        '<div><dt>'+(venue.capacityNote?"規模":"所在地")+'</dt><dd>'+esc(venue.capacityNote||venue.address)+'</dd></div>'+
       '</dl>'+
       '<a class="venue-card-link" href="'+venueHref(venue)+'">'+(venue.detailed?"詳しい会場情報を見る":"会場ページを見る")+'</a>'+
     '</article>';
@@ -328,6 +308,7 @@
         var date=String(an.date).localeCompare(String(bn.date));
         if(date)return date;
       }
+      if(!!a.archive!==!!b.archive)return a.archive?1:-1;
       if(a.detailed!==b.detailed)return a.detailed?-1:1;
       if(!!a.featured!==!!b.featured)return a.featured?-1:1;
       return a.name.localeCompare(b.name,"ja");
@@ -341,7 +322,7 @@
       return total+(venue.scheduleInfo?venue.scheduleInfo.upcoming.length:0);
     },0);
     var regions={};
-    allVenues.forEach(function(venue){if(venue.prefecture!=="所在地確認中")regions[venue.prefecture]=true;});
+    allVenues.forEach(function(venue){if(venue.prefecture!=="所在地確認中"&&venue.prefecture!=="海外")regions[venue.prefecture]=true;});
     document.getElementById("venue-stat-detailed").textContent=detailed;
     document.getElementById("venue-stat-scheduled").textContent=scheduled;
     document.getElementById("venue-stat-events").textContent=performances;
@@ -400,14 +381,18 @@
   }
 
   function render(){
-    var q=search.value.trim().toLowerCase();
+    var q=search.value.normalize("NFKC").trim().toLowerCase();
+    var terms=q.split(/\s+/).map(normalize).filter(Boolean);
     var status=statusFilter.value;
     var shown=allVenues.filter(function(venue){
       var hay=[venue.name,venue.prefecture,venue.area,venue.type,venue.address]
-        .concat(venue.aliases||[],venue.access||[])
+        .concat(venue.aliases||[],venue.access||[],venue.searchTerms||[],venue.notice||"")
         .join(" ")
         .toLowerCase();
-      if(q&&hay.indexOf(q)<0)return false;
+      var compact=normalize("＠"+hay);
+      if(!terms.every(function(term){return compact.indexOf(term)>=0;}))return false;
+      if(status==="game"&&!venue.gameName)return false;
+      if(status==="notice"&&!venue.notice)return false;
       if(status==="scheduled"&&!venue.scheduleInfo)return false;
       if(status==="detailed"&&!venue.detailed)return false;
       if(activeRegion!=="all"&&regionOf(venue.prefecture)!==activeRegion)return false;
@@ -438,7 +423,7 @@
       return response.json();
     }).catch(function(){return{events:[]};})
   ]).then(function(values){
-    allVenues=mergeVenues(values[0].venues||[],values[1].events||[]);
+    allVenues=mergeVenues(values[0].venues||[],(Array.isArray(values[1].publicEvents)?values[1].publicEvents:values[1].events||[]));
     updateStats();
     readQuery();
     render();
