@@ -7382,11 +7382,56 @@ def _attach_arai_online_benefit_viewing(events: list[dict], now: datetime | None
     )
 
 
+def _reconcile_fruits_new_year_2027(events: list[dict]) -> tuple[list[dict], int]:
+    """NEWS 99774 announces one annual-FC round covering two distinct shows."""
+    group = "FRUITS ZIPPER"
+    title = "FRUITS ZIPPER 単独ライブ「お正月ZIPPER！2027」"
+    article = "https://fruitszipper.asobisystem.com/news/detail/99774"
+    venue = "LaLa arena TOKYO-BAY"
+    slots = {"2027-01-16": ("15:30", "17:30"), "2027-01-17": ("14:00", "16:00")}
+    begin, end = "2026-12-19T12:00", "2026-12-20T23:59"
+    ids = {f"fruits-oshogatsu-2027-{day[-2:]}-annual-fc" for day in slots}
+    out = []
+    for row in events:
+        if row.get("group") == group and _day(row) in slots:
+            # Consolidate only the same confirmed round, not later membership
+            # offers or separately sourced schedule entries.
+            if row.get("id") in ids or (
+                article in _urls(row) and (row.get("applyStart"), row.get("applyEnd")) == (begin, end)
+                and not row.get("offers")
+            ):
+                continue
+            name = unicodedata.normalize("NFKC", str(row.get("eventTitle") or row.get("title") or ""))
+            if "お正月ZIPPER!2027" in re.sub(r"\s+", "", name):
+                day = _day(row)
+                opened, starts = slots[day]
+                row = {**row, "title": title, "eventTitle": title, "venue": venue,
+                       "openTime": opened, "startTime": starts,
+                       "schedule": [{"date": day, "venue": venue, "openTime": opened, "startTime": starts}]}
+        out.append(row)
+    for day, (opened, starts) in slots.items():
+        out.append({
+            "id": f"fruits-oshogatsu-2027-{day[-2:]}-annual-fc", "group": group,
+            "title": title, "eventTitle": title, "eventDate": day, "venue": venue,
+            "openTime": opened, "startTime": starts,
+            "schedule": [{"date": day, "venue": venue, "openTime": opened, "startTime": starts}],
+            "eventScope": "kawaii-lab", "ticketType": "年会費コース会員先行", "ticketProvider": "official",
+            "url": article, "urls": [article], "officialScheduleUrl": article,
+            "sourceType": "official-ticket", "primarySource": "official",
+            "sourceChannel": "known-official-correction", "sourcePublishedAt": "2026-12-19",
+            "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
+            "applicationWindowVerified": True, "applicationWindowSource": article,
+            "deadlineVerified": True, "deadlineSource": article, "applicationDisplayMode": "band",
+        })
+    return out, int(out != events)
+
+
 def apply_payload(payload: dict) -> tuple[dict, dict]:
     out = deepcopy(payload)
     events, report = apply_known_corrections(
         out.get("events") or [], include_missing_verified=True
     )
+    events, report["fruitsNewYearAnnualPresaleReconciled"] = _reconcile_fruits_new_year_2027(events)
     events, report["ssuggoiLovezDayTicketAdded"] = _add_ssuggoi_lovez_day_ticket(events)
     events, report["cutieDecemberMakeupStreamsReconciled"] = _reconcile_cutie_december_makeup_streams(events)
     events, report["december9PiaAdmissionsUpserted"] = _upsert_december9_pia_admissions(events)

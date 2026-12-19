@@ -50,6 +50,28 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_fruits_new_year_two_occurrences_keep_distinct_times_and_fc_rounds(self):
+        from apply_known_schedule_corrections import _reconcile_fruits_new_year_2027
+        article = "https://fruitszipper.asobisystem.com/news/detail/99774"
+        same = dict(id="same", group="FRUITS ZIPPER", eventDate="2027-01-16",
+                    title="FRUITS ZIPPER お正月ZIPPER！2027", url=article,
+                    applyStart="2026-12-19T12:00", applyEnd="2026-12-20T23:59")
+        other = dict(same, id="later", applyStart="2026-12-23T20:00",
+                     applyEnd="2026-12-25T23:59", ticketType="別の先行",
+                     url="https://fruitszipper.asobisystem.com/news/example")
+        rows, _ = _reconcile_fruits_new_year_2027([same, other])
+        self.assertEqual(3, len(rows))
+        self.assertEqual((rows, 0), _reconcile_fruits_new_year_2027(rows))
+        public, _ = build_public_events(rows)
+        self.assertEqual(
+            [("2027-01-16", "15:30", "17:30"), ("2027-01-17", "14:00", "16:00")],
+            sorted((e["eventDate"], e["openTime"], e["startTime"]) for e in public),
+        )
+        for event in public:
+            annual, = [of for of in event["offers"] if of["ticketType"] == "年会費コース会員先行"]
+            self.assertEqual("2026-12-20T23:59", annual["applyEnd"])
+        self.assertEqual(2, len(next(e for e in public if e["eventDate"] == "2027-01-16")["offers"]))
+
     def test_okuda_general_sale_with_verified_deadline_survives_refresh(self):
         from apply_known_schedule_corrections import _reconcile_december_solo_lotteries
         anchor = "https://sweetsteady.asobisystem.com/live_information/detail/47116"
