@@ -373,6 +373,11 @@ def compatible_benefit(a: dict, b: dict) -> bool:
     right_days = {day for day, _ in right}
     if left_days.intersection(right_days) and sale_urls(a).intersection(sale_urls(b)):
         return True
+    if left.intersection(right) and (fivever_joint_source(a) or fivever_joint_source(b)):
+        if (named_groups(a) == named_groups(b)
+                and (fivever_joint_source(a) or "https://kawaiilab.asobisystem.com/news/detail/99378" in all_urls(a))
+                and (fivever_joint_source(b) or "https://kawaiilab.asobisystem.com/news/detail/99378" in all_urls(b))):
+            return True
     if normalized_series_title(a) != normalized_series_title(b):
         return False
     if left.intersection(right):
@@ -714,6 +719,7 @@ def make_entity(items: list[dict]) -> dict:
         entity["venues"] = venues
         entity["venue"] = venues[0] if len(venues) == 1 else f"複数会場（全{len(schedule)}公演）"
     entity["urls"] = source_urls
+    offers = reconcile_fivever_joint_offers(entity, offers)
     representative_url = next(
         (
             text(representative.get(field))
@@ -780,6 +786,68 @@ def reconcile_cutie_christmas_online_source(event: dict) -> dict:
             "schedule": [{"date": day, "venue": venue, "startTime": "12:30"}]}
 
 
+FIVEVER_JOINT_DATE = "2027-01-24"
+FIVEVER_JOINT_VENUE = "東京都 ベルサール渋谷ガーデンB1F"
+FIVEVER_JOINT_SALES = (
+    ("SWEET STEADY", "https://sweetsteady.asobisystem.com/news/detail/100037",
+     "https://r10.to/hYEWPg", 3),
+    ("MORE STAR", "https://morestar.asobisystem.com/news/detail/100059",
+     "https://r10.to/h5soPq", 2),
+)
+FIVEVER_JOINT_START = "2026-12-22T20:00"
+FIVEVER_JOINT_END = "2026-12-25T12:00"
+
+
+def fivever_joint_source(row: dict) -> bool:
+    return (
+        event_category(row) == "large-benefit"
+        and occurrence_keys(row) == {(FIVEVER_JOINT_DATE, venue_key(FIVEVER_JOINT_VENUE))}
+        and named_groups(row) == {group for group, *_ in FIVEVER_JOINT_SALES}
+        and any(article in all_urls(row) for _, article, _, _ in FIVEVER_JOINT_SALES)
+    )
+
+
+def reconcile_fivever_joint_venue(rows: list[dict]) -> None:
+    # The umbrella itinerary predates the artist articles and lacks the floor.
+    # Match only this dated special event; other floors are not venue aliases.
+    if not any(fivever_joint_source(row) for row in rows):
+        return
+    for row in rows:
+        if (
+            event_category(row) == "large-benefit"
+            and occurrence_keys(row) == {(FIVEVER_JOINT_DATE, venue_key("ベルサール渋谷ガーデン"))}
+            and named_groups(row) == {group for group, *_ in FIVEVER_JOINT_SALES}
+            and "https://kawaiilab.asobisystem.com/news/detail/99378" in all_urls(row)
+        ):
+            row["venue"] = FIVEVER_JOINT_VENUE
+            row["venues"] = [FIVEVER_JOINT_VENUE]
+            row["schedule"] = [{**slot, "venue": FIVEVER_JOINT_VENUE} for slot in schedule_rows(row)]
+
+
+def reconcile_fivever_joint_offers(entity: dict, offers: list[dict]) -> list[dict]:
+    # Both official articles carry both retailer URLs, but each URL buys a
+    # different edition/participation right. The generic provider picker sees
+    # one retailer and otherwise picks the first URL for both artists.
+    if not fivever_joint_source(entity):
+        return offers
+    urls = {url for _, _, url, _ in FIVEVER_JOINT_SALES}
+    if not urls.issubset(all_urls(entity)):
+        return offers
+    matching = [o for o in offers if provider(o) == "rakuten" and o.get("url") in urls
+                and o.get("applyStart") == FIVEVER_JOINT_START and o.get("applyEnd") == FIVEVER_JOINT_END
+                and o.get("applicationWindowVerified") is True]
+    if not matching:
+        return offers
+    result = [o for o in offers if o not in matching]
+    for group, article, url, quantity in FIVEVER_JOINT_SALES:
+        own = next((o for o in matching if o.get("url") == url), matching[0])
+        result.append(dict(own, sourceGroup=group, url=url, urls=[url, article],
+                           applicationWindowSource=article, deadlineSource=article,
+                           ticketType=f"{group}盤 対象商品予約（参加権付き・先着／1次受付）",
+                           product=f"「5EVER KAWAII♡」{group}盤 {quantity}枚セット"))
+    return result
+
+
 def normalize_events(events: list[dict]) -> tuple[list[dict], dict]:
     ordinary = []
     releases = []
@@ -793,6 +861,7 @@ def normalize_events(events: list[dict]) -> tuple[list[dict], dict]:
             reconcile_cutie_christmas_online_source(copy.deepcopy(raw))
         )
     ]
+    reconcile_fivever_joint_venue(expanded_events)
     for event in expanded_events:
         cat = event_category(event)
         if cat == "online-benefit":

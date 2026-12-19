@@ -8,6 +8,47 @@ from normalize_special_event_entities import normalize_payload, validate
 
 
 class SpecialEventEntityTests(unittest.TestCase):
+    def test_fivever_joint_umbrella_floor_and_separate_rakuten_editions(self):
+        from normalize_special_event_entities import FIVEVER_JOINT_SALES
+
+        first, second = FIVEVER_JOINT_SALES
+        umbrella_url = "https://kawaiilab.asobisystem.com/news/detail/99378"
+        schedule_url = "https://morestar.asobisystem.com/live_information/detail/48630"
+        shared = dict(group="KAWAII LAB.合同", participants=[first[0], second[0]],
+                      eventDate="2027-01-24", eventCategory="large-benefit")
+        umbrella = dict(shared, id="umbrella", title="SWEET STEADY／MORE STAR 『5EVER KAWAII♡』大特典会",
+                        venue="東京都 ベルサール渋谷ガーデン", urls=[umbrella_url, schedule_url])
+        offer = dict(provider="rakuten", url=first[2], urls=[second[1], first[2], second[2]],
+                     applyStart="2026-12-22T20:00", applyEnd="2026-12-25T12:00",
+                     applicationWindowVerified=True, applicationWindowSource=second[1],
+                     ticketType="対象商品予約（参加権付き・先着／1次受付）")
+        detail = dict(shared, id="detail", title="5周年記念！ SWEET STEADY／MORE STAR 大特典会開催決定",
+                      venue="東京都 ベルサール渋谷ガーデンB1F", startTime="10:00",
+                      url=second[1], urls=[second[1], first[1], first[2], second[2]],
+                      applicationStatus="none", sourcePublishedAt="2026-12-19", offers=[offer],
+                      parts=[dict(part="第1部", start="10:00", receptionStart="09:45")])
+        other_floor = dict(umbrella, id="different-floor", venue="東京都 ベルサール渋谷ガーデン1F")
+        seed = {"events": [umbrella, detail, other_floor], "publicEvents": [umbrella, detail, other_floor]}
+        normalized, _ = normalize_payload(seed)
+        for key in ("events", "publicEvents"):
+            self.assertEqual(2, len(normalized[key]))
+            joint = next(r for r in normalized[key] if r["venue"].endswith("B1F"))
+            self.assertEqual(1, len(joint["schedule"]))
+            self.assertEqual(detail["parts"], joint["parts"])
+            self.assertIn(schedule_url, joint["urls"])
+            self.assertEqual([(x[0], x[2], x[1]) for x in (first, second)],
+                             [(o["sourceGroup"], o["url"], o["applicationWindowSource"]) for o in joint["offers"]])
+            self.assertTrue(all((o["applyStart"], o["applyEnd"]) == (offer["applyStart"], offer["applyEnd"])
+                                for o in joint["offers"]))
+        expanded, _ = expand_payload(normalized)
+        repeated, _ = normalize_payload(expanded)
+        repeated_joint = next(r for r in repeated["events"] if r["venue"].endswith("B1F"))
+        self.assertEqual(joint["id"], repeated_joint["id"])
+        self.assertEqual([first[2], second[2]], [o["url"] for o in repeated_joint["offers"]])
+        alone, _ = normalize_payload({"events": [umbrella]})
+        self.assertEqual(umbrella["venue"], alone["events"][0]["venue"])
+        self.assertEqual([], alone["events"][0]["offers"])
+
     def test_schedule_only_online_archive_keeps_id_on_repeated_expansion(self):
         archive = dict(url="https://www.youtube.com/watch?v=J8CzHtImBoE",
                        until="2026-12-22T15:00")
