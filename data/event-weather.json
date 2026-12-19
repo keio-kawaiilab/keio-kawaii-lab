@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "horizonDays": 7,
-  "generatedAt": "2026-12-19T23:35+09:00",
+  "generatedAt": "2026-12-20T04:04+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -13,11 +13,12 @@
       "venueKey": "ヒューリックホール東京",
       "eventIds": [
         "0e37c233a0daefa0",
-        "2dedf62251bc1c20",
+        "2db082cda22141a5",
         "b2ec837d96a0ba87",
         "d4afc1ac7d6ec758",
         "known-more-star-8th-20261222-pia-general",
-        "known-more-star-8th-20261222-pia-presale"
+        "known-more-star-8th-20261222-pia-presale",
+        "known-more-star-8th-kawaii-lab-fc-20261222"
       ],
       "areaCode": "130010",
       "areaName": "東京地方",
@@ -95,25 +96,30 @@
     }
   ],
   "stats": {
-    "occurrencesInRange": 13,
-    "uniqueVenueDates": 6,
+    "occurrencesInRange": 15,
+    "uniqueVenueDates": 7,
     "weatherEntries": 4,
     "meshEntries": 0,
-    "failures": 2,
+    "failures": 3,
     "meshTimelineEntries": 0,
     "meshExactTempSlots": 0,
     "hourlyRainEntries": 0
   },
   "failures": [
     {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "venue": "オンライン（SUKISUKI）",
       "reason": "都道府県を解決できません"
     },
     {
-      "date": "2026-12-20",
+      "date": "2026-12-22",
       "venue": "オンライン（SUKISUKI）",
       "reason": "都道府県を解決できません"
+    },
+    {
+      "date": "2026-12-27",
+      "venue": "千葉県 幕張メッセ国際展示場1〜11ホール・イベントホール",
+      "reason": "開催日の予報がまだありません"
     }
   ]
 }
