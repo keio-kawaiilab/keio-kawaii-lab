@@ -77,6 +77,30 @@ class PublicScheduleCoverageTests(unittest.TestCase):
         event.update(title="FRUITS ZIPPER コンサート", eventCategory="live")
         self.assertTrue(audit(data, index, page([]), now=after))
 
+    def test_candy_christmas_live_end_is_not_the_purchase_cutoff(self):
+        from datetime import datetime
+        from build_schedule_snapshot import online_benefit_ended
+
+        day = "2026-12-19"
+        event = {"group": "CANDY TUNE", "title": "CANDY TUNE クリスマス オンライン特典会",
+                 "eventCategory": "online-benefit"}
+        for time in ("18:00:00", "21:46:34"):
+            self.assertFalse(online_benefit_ended(event, day, "17:00",
+                                                 datetime.fromisoformat(day + "T" + time + "+09:00")))
+        end = datetime.fromisoformat(day + "T21:46:35+09:00")
+        self.assertTrue(online_benefit_ended(event, day, "17:00", end))
+        self.assertFalse(online_benefit_ended(dict(event, title="別のオンライン特典会"), day, "17:00", end))
+
+    def test_already_installed_online_benefit_table_can_update_safely(self):
+        from fix_schedule_shell import install_online_benefit_visibility
+
+        page = ("function onlineBenefitEnded(e,o){"
+                "var match=[[\"old\"]].find(function(x){return x[0]===e.group&&x[1]===day&&true});}")
+        updated = install_online_benefit_visibility(page)
+        self.assertIn("2026-12-19T21:46:35", updated)
+        self.assertNotIn('[["old"]]', updated)
+        self.assertEqual(updated, install_online_benefit_visibility(updated))
+
     def test_missing_from_public_model_blocks(self):
         data, index, event = self.fixture()
         data["publicEvents"] = []

@@ -270,6 +270,8 @@ def public_viewing_archive_url(event: dict, now) -> str:
 ONLINE_BENEFIT_ENDS = (
     ("FRUITS ZIPPER", "2026-12-18", "クリスマス", "2026-12-18T17:36:38"),
     ("MORE STAR", "2026-12-18", "新井心菜", "2026-12-18T21:02:58"),
+    # Official CANDY TUNE stream (both halves): youtube.com/watch?v=mgo7qXnd3yM.
+    ("CANDY TUNE", "2026-12-19", "CANDY TUNE クリスマス オンライン特典会", "2026-12-19T21:46:35"),
 )
 ONLINE_BENEFIT_TITLE = "オンライン[ 　]*(?:特典会|サイン会|サイン配信)|オン特"
 

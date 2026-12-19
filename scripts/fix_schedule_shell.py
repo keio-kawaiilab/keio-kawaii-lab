@@ -421,6 +421,16 @@ def install_online_benefit_visibility(page: str) -> str:
         "return !!(cutoff&&now.getTime()>=cutoff.getTime()+(seconds?+seconds[1]*1000:0))}"
         "function occ(e){return rawOccurrences(e).filter(function(o){return !onlineBenefitEnded(e,o)})}"
     )
+    # An already published schedule has the wrapper installed. Refresh its
+    # exact data table without replacing the wrapper or growing another copy.
+    if "function onlineBenefitEnded(e,o)" in page:
+        prefix = "var match="
+        suffix = ".find(function(x){return x[0]===e.group&&x[1]===day&&"
+        tables = list(re.finditer(re.escape(prefix) + r"(\[[^\n;]*?\])" + re.escape(suffix), page))
+        if len(tables) != 1 or not isinstance(json.loads(tables[0][1]), list):
+            raise RuntimeError("Expected one existing online benefit end table")
+        return page[:tables[0].start(1)] + ends + page[tables[0].end(1):]
+
     patch = guard_performance_runtime.replace_once
     page = patch(page, "function occ(e){var r=[];", helpers + "function rawOccurrences(e){var r=[];")
     return patch(page, "function currentEnough(e){var last=", "function currentEnough(e){"
