@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-19T21:59:05+09:00",
   "venues": [
     {
       "id": "nippon-budokan",
@@ -16,7 +16,7 @@
       "access": [
         "東京メトロ東西線・半蔵門線／都営地下鉄新宿線「九段下駅」2番出口から徒歩約5分"
       ],
-      "capacityNote": "オール着席時：約14,500席（コンサート時はステージ構成で変動）",
+      "capacityNote": "施設最大14,501人（立見480人を含む）。公演ごとの座席数は主催者の案内を確認。",
       "officialUrl": "https://www.nipponbudokan.or.jp/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=日本武道館",
       "tips": [
@@ -27,9 +27,11 @@
       ],
       "featured": true,
       "sources": [
-        "https://www.nipponbudokan.or.jp/"
+        "https://www.nipponbudokan.or.jp/",
+        "https://www.nipponbudokan.or.jp/about/facility/?nb_lang=ja"
       ],
-      "gameName": "日本武道館"
+      "gameName": "日本武道館",
+      "capacitySource": "https://www.nipponbudokan.or.jp/about/facility/?nb_lang=ja"
     },
     {
       "id": "ariake-arena",
@@ -46,7 +48,7 @@
         "東京臨海新交通ゆりかもめ「新豊洲駅」「有明テニスの森駅」から徒歩約8分",
         "東京臨海高速鉄道りんかい線「国際展示場駅」「東雲駅」から徒歩約17分"
       ],
-      "capacityNote": "オール着席時：約15,000席（ステージ構成で変動）",
+      "capacityNote": "メインアリーナは最大約15,000席（仮設席を含む）。客席配置で変動します。",
       "officialUrl": "https://ariake-arena.tokyo/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=有明アリーナ",
       "tips": [
@@ -57,9 +59,11 @@
       ],
       "featured": true,
       "sources": [
-        "https://ariake-arena.tokyo/"
+        "https://ariake-arena.tokyo/",
+        "https://ariake-arena.tokyo/organizer/main-arena/"
       ],
-      "gameName": "有明アリーナ"
+      "gameName": "有明アリーナ",
+      "capacitySource": "https://ariake-arena.tokyo/organizer/main-arena/"
     },
     {
       "id": "tokyo-garden-theater",
@@ -80,7 +84,7 @@
         "東京臨海新交通ゆりかもめ「有明駅」2B出口から徒歩約4分",
         "東京臨海高速鉄道りんかい線「国際展示場駅」A出口から徒歩約7分"
       ],
-      "capacityNote": "オール着席時：約8,000席",
+      "capacityNote": "施設最大約8,000人。公演ごとの座席数は主催者の案内を確認。",
       "officialUrl": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=東京ガーデンシアター",
       "tips": [
@@ -91,9 +95,11 @@
       ],
       "featured": true,
       "sources": [
-        "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/"
+        "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/",
+        "https://ariake.shopping-sumitomo-rd.com/about/"
       ],
-      "gameName": "東京ガーデンシアター"
+      "gameName": "東京ガーデンシアター",
+      "capacitySource": "https://ariake.shopping-sumitomo-rd.com/about/"
     },
     {
       "id": "sgc-hall-ariake",
@@ -111,7 +117,7 @@
         "東京臨海新交通ゆりかもめ「東京ビッグサイト駅」から徒歩約5分",
         "東京臨海高速鉄道りんかい線「国際展示場駅」から徒歩約9分"
       ],
-      "capacityNote": "オール着席時：約3,767席",
+      "capacityNote": "着席は最大3,767席（アリーナ椅子席＋固定席）。スタンディング形式は約5,000人規模。",
       "officialUrl": "https://tdp.tv-asahi.co.jp/organizer/hall/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=SGC+HALL+ARIAKE",
       "tips": [
@@ -123,7 +129,8 @@
       "sources": [
         "https://tdp.tv-asahi.co.jp/organizer/hall/"
       ],
-      "gameName": "SGC HALL ARIAKE"
+      "gameName": "SGC HALL ARIAKE",
+      "capacitySource": "https://tdp.tv-asahi.co.jp/organizer/hall/"
     },
     {
       "id": "pia-arena-mm",
@@ -143,7 +150,7 @@
         "JR根岸線／横浜市営地下鉄ブルーライン「桜木町駅」から徒歩約7分",
         "横浜高速鉄道みなとみらい線「みなとみらい駅」1番出口から徒歩約7分"
       ],
-      "capacityNote": "オール着席時：約12,000席",
+      "capacityNote": "施設資料の合計：着席時10,057席、立見形式12,141人。公演ごとに配置が異なります。",
       "officialUrl": "https://pia-arena-mm.jp/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=ぴあアリーナMM",
       "tips": [
@@ -155,9 +162,11 @@
       ],
       "featured": true,
       "sources": [
-        "https://pia-arena-mm.jp/"
+        "https://pia-arena-mm.jp/",
+        "https://pia-arena-mm.jp/assets/images/facility/facility_pamphlet.pdf#page=3"
       ],
-      "gameName": "ぴあアリーナMM"
+      "gameName": "ぴあアリーナMM",
+      "capacitySource": "https://pia-arena-mm.jp/assets/images/facility/facility_pamphlet.pdf#page=3"
     },
     {
       "id": "yokohama-arena",
@@ -174,9 +183,11 @@
       "scale": "大規模",
       "address": "神奈川県横浜市港北区新横浜3-10",
       "access": [
-        "JR東海道新幹線・横浜線／東急新横浜線／相鉄新横浜線／横浜市営地下鉄ブルーライン「新横浜駅」から徒歩約4〜5分"
+        "横浜市営地下鉄ブルーライン・東急新横浜線・相鉄新横浜線「新横浜駅」7・8番出口から徒歩約4分",
+        "JR横浜線「新横浜駅」北口から徒歩約5分",
+        "JR東海道新幹線「新横浜駅」東口から徒歩約5分"
       ],
-      "capacityNote": "オール着席時：約17,000席（ステージ構成で変動）",
+      "capacityNote": "施設最大17,000人。公演ごとの座席数はレイアウトによって異なります。",
       "officialUrl": "https://www.yokohama-arena.co.jp/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=横浜アリーナ",
       "tips": [
@@ -187,9 +198,12 @@
       ],
       "featured": true,
       "sources": [
-        "https://www.yokohama-arena.co.jp/"
+        "https://www.yokohama-arena.co.jp/",
+        "https://www.yokohama-arena.co.jp/organizer/equipment/",
+        "https://www.yokohama-arena.co.jp/access/index.html"
       ],
-      "gameName": "横浜アリーナ"
+      "gameName": "横浜アリーナ",
+      "capacitySource": "https://www.yokohama-arena.co.jp/organizer/equipment/"
     },
     {
       "id": "k-arena-yokohama",
@@ -206,7 +220,8 @@
       "address": "神奈川県横浜市西区みなとみらい6-2-14",
       "access": [
         "JR各線／京急本線／東急東横線／相鉄本線／横浜市営地下鉄ブルーライン「横浜駅」東口から徒歩約9分",
-        "横浜高速鉄道みなとみらい線「新高島駅」4番出口から徒歩約5分"
+        "横浜高速鉄道みなとみらい線「新高島駅」4番出口から徒歩約5分",
+        "横浜高速鉄道みなとみらい線「みなとみらい駅」2いちょう通り口から徒歩約12分"
       ],
       "railLineAliases": [
         "東海道線",
@@ -215,7 +230,7 @@
         "横須賀線",
         "湘南新宿ライン"
       ],
-      "capacityNote": "オール着席時：約20,000席",
+      "capacityNote": "施設の座席数は20,033席。公演ごとの販売席は主催者の案内を確認。",
       "officialUrl": "https://k-arena.com/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kアリーナ横浜",
       "tips": [
@@ -226,9 +241,12 @@
       ],
       "featured": true,
       "sources": [
-        "https://k-arena.com/"
+        "https://k-arena.com/",
+        "https://k-arena.com/floor/",
+        "https://k-arena.com/access/"
       ],
-      "gameName": "Kアリーナ横浜"
+      "gameName": "Kアリーナ横浜",
+      "capacitySource": "https://k-arena.com/floor/"
     },
     {
       "id": "zepp-haneda",
@@ -392,7 +410,7 @@
         "東京メトロ千代田線・副都心線「明治神宮前〈原宿〉駅」から徒歩約5分",
         "JR各線ほか「渋谷駅」から徒歩約15分"
       ],
-      "capacityNote": "オール着席時：約12,900席（ステージ構成で変動）",
+      "capacityNote": "施設案内の客席数は12,898席（最大12,934席）。公演ごとの座席数は主催者の案内を確認。",
       "officialUrl": "https://www.jpnsport.go.jp/yoyogi/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=国立代々木競技場第一体育館",
       "tips": [
@@ -401,9 +419,11 @@
       ],
       "featured": true,
       "sources": [
-        "https://www.jpnsport.go.jp/yoyogi/"
+        "https://www.jpnsport.go.jp/yoyogi/",
+        "https://www.jpnsport.go.jp/yoyogi/facility/1st.html"
       ],
-      "gameName": "国立代々木競技場 第一体育館"
+      "gameName": "国立代々木競技場 第一体育館",
+      "capacitySource": "https://www.jpnsport.go.jp/yoyogi/facility/1st.html"
     },
     {
       "id": "makuhari-messe-event-hall",
@@ -421,7 +441,7 @@
       "access": [
         "JR京葉線「海浜幕張駅」から徒歩約5分"
       ],
-      "capacityNote": "オール着席時：約9,000席（ステージ構成で変動）",
+      "capacityNote": "イベントホールの最大収容人数は9,000人。固定席と可動席があり、公演ごとに配置が異なります。",
       "officialUrl": "https://www.m-messe.co.jp/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=幕張メッセ+幕張イベントホール",
       "tips": [
@@ -431,9 +451,11 @@
       ],
       "featured": true,
       "sources": [
-        "https://www.m-messe.co.jp/"
+        "https://www.m-messe.co.jp/",
+        "https://www.m-messe.co.jp/organizers/guide/eventhall/guide_eventhall"
       ],
-      "gameName": "幕張メッセ 幕張イベントホール"
+      "gameName": "幕張メッセ 幕張イベントホール",
+      "capacitySource": "https://www.m-messe.co.jp/organizers/guide/eventhall/guide_eventhall"
     },
     {
       "id": "toyosu-pit",
@@ -904,7 +926,7 @@
         "名古屋市営地下鉄名城線「名城公園駅」から徒歩すぐ（約0分）",
         "名古屋市営地下鉄鶴舞線「浄心駅」から徒歩約18分"
       ],
-      "capacityNote": "オール着席時：約15,000席",
+      "capacityNote": "施設最大17,000人（立見含む）。着席形式は15,000人。公演ごとに配置が異なります。",
       "officialUrl": "https://www.ig-arena.jp/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=IGアリーナ",
       "tips": [
@@ -912,9 +934,11 @@
         "ロッカーの事前予約サービスがあります。"
       ],
       "sources": [
-        "https://www.ig-arena.jp/"
+        "https://www.ig-arena.jp/",
+        "https://www.ig-arena.jp/news/201/"
       ],
-      "gameName": "IGアリーナ"
+      "gameName": "IGアリーナ",
+      "capacitySource": "https://www.ig-arena.jp/news/201/"
     },
     {
       "id": "niterra-forest-hall",
@@ -1268,16 +1292,18 @@
         "福岡市地下鉄箱崎線「呉服町駅」から徒歩約17分",
         "福岡市地下鉄空港線・箱崎線「中洲川端駅」から徒歩約18分"
       ],
-      "capacityNote": "オール着席時：約15,000席（ステージ構成で変動）",
+      "capacityNote": "施設最大15,000人。コンサートは1万人規模に対応し、公演ごとに座席数が異なります。",
       "officialUrl": "https://www.marinemesse.or.jp/messe/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=マリンメッセ福岡A館",
       "tips": [
         "博多駅西日本シティ銀行前F乗り場、天神ソラリアステージ前2A乗り場などから路線バスを利用できます。公演別の臨時バスは西鉄の運行情報を確認してください。"
       ],
       "sources": [
-        "https://www.marinemesse.or.jp/messe/"
+        "https://www.marinemesse.or.jp/messe/",
+        "https://www.marinemesse.or.jp/messe/organizer/"
       ],
-      "gameName": "マリンメッセ福岡A館"
+      "gameName": "マリンメッセ福岡A館",
+      "capacitySource": "https://www.marinemesse.or.jp/messe/organizer/"
     },
     {
       "id": "fukuoka-sunpalace",
@@ -5391,10 +5417,11 @@
       "sources": [
         "https://www.t-i-forum.co.jp/access/access/",
         "https://www.t-i-forum.co.jp/img/organizer/facilities/a/241-01-access-10.pdf#page=1",
-        "https://www.metro.tokyo.lg.jp/information/press/2026/06/2026060401"
+        "https://www.metro.tokyo.lg.jp/information/press/2026/06/2026060401",
+        "https://www.t-i-forum.co.jp/organizer/facilities/a/"
       ],
       "officialUrl": "https://www.t-i-forum.co.jp/access/access/",
-      "capacityNote": "",
+      "capacityNote": "ホールAの客席数は5,012席。公演ごとの販売席は主催者の案内を確認。",
       "notice": "利用日を確認",
       "gameName": "東京国際フォーラム ホールA",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E4%B8%B8%E3%81%AE%E5%86%853-5-1%20%E6%9D%B1%E4%BA%AC%E5%9B%BD%E9%9A%9B%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A9%E3%83%A0%20%E3%83%9B%E3%83%BC%E3%83%AB%E6%A3%9FA%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%20%E6%9D%B1%E4%BA%AC%E5%9B%BD%E9%9A%9B%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A9%E3%83%A0%20%E3%83%9B%E3%83%BC%E3%83%ABA",
@@ -5403,7 +5430,8 @@
         "山手線",
         "京浜東北線",
         "東京メトロ有楽町線"
-      ]
+      ],
+      "capacitySource": "https://www.t-i-forum.co.jp/organizer/facilities/a/"
     },
     {
       "id": "jp-d4a02c2815",
@@ -9862,13 +9890,15 @@
       ],
       "sources": [
         "https://www.namba-hatch.com/access.html",
-        "https://www.oud.co.jp/riverplace/access/"
+        "https://www.oud.co.jp/riverplace/access/",
+        "https://www.oud.co.jp/riverplace/about/namba-hatch.html"
       ],
       "officialUrl": "https://www.namba-hatch.com/access.html",
-      "capacityNote": "",
+      "capacityNote": "スタンディング形式は最大1,931人、椅子席形式は最大755人。",
       "gameName": "なんばHatch",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%B9%8A%E7%94%BA1-3-1%20%E6%B9%8A%E7%94%BA%E3%83%AA%E3%83%90%E3%83%BC%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%20%E3%81%AA%E3%82%93%E3%81%B0Hatch",
-      "scale": ""
+      "scale": "",
+      "capacitySource": "https://www.oud.co.jp/riverplace/about/namba-hatch.html"
     },
     {
       "id": "jp-e42aa89ab0",
@@ -10198,13 +10228,15 @@
       ],
       "sources": [
         "https://www.totteikobe.jp/access",
-        "https://www.totteikobe.jp/"
+        "https://www.totteikobe.jp/",
+        "https://www.totteikobe.jp/for_organizer/"
       ],
       "officialUrl": "https://www.totteikobe.jp/access",
-      "capacityNote": "",
+      "capacityNote": "施設最大10,000人。アリーナ床面の配置によって収容人数は異なります。",
       "gameName": "GLION ARENA KOBE",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%96%B0%E6%B8%AF%E7%94%BA2-1%20GLION%20ARENA%20KOBE",
-      "scale": ""
+      "scale": "",
+      "capacitySource": "https://www.totteikobe.jp/for_organizer/"
     },
     {
       "id": "jp-f0c207b386",
@@ -12655,12 +12687,14 @@
       ],
       "officialUrl": "https://www.nntt.jac.go.jp/access/index.html",
       "sources": [
-        "https://www.nntt.jac.go.jp/access/index.html"
+        "https://www.nntt.jac.go.jp/access/index.html",
+        "https://www.nntt.jac.go.jp/guide/playhouse/"
       ],
       "aliases": [],
-      "capacityNote": "",
+      "capacityNote": "中劇場の施設規模は1,038席。舞台形式や公演によって客席配置が異なります。",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%9C%AC%E7%94%BA1-1-1%20%E6%96%B0%E5%9B%BD%E7%AB%8B%E5%8A%87%E5%A0%B4%20%E4%B8%AD%E5%8A%87%E5%A0%B4",
-      "scale": ""
+      "scale": "",
+      "capacitySource": "https://www.nntt.jac.go.jp/guide/playhouse/"
     },
     {
       "id": "gunma-music-center",
@@ -12866,15 +12900,17 @@
       "officialUrl": "https://noevir-stadium.jp/access/index.php",
       "sources": [
         "https://noevir-stadium.jp/access/index.php",
-        "https://fruitszipper.asobisystem.com/live_information/detail/47569"
+        "https://fruitszipper.asobisystem.com/live_information/detail/47569",
+        "https://www.vissel-kobe.co.jp/stadium/"
       ],
       "aliases": [
         "ノエスタ",
         "御崎公園球技場"
       ],
-      "capacityNote": "",
+      "capacityNote": "スタジアムの収容人数は30,132人。ライブ公演の客席数とは異なります。",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E5%85%B5%E5%BA%AB%E5%8C%BA%E5%BE%A1%E5%B4%8E%E7%94%BA1-2-2%20%E3%83%8E%E3%82%A8%E3%83%93%E3%82%A2%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0%E7%A5%9E%E6%88%B8",
-      "scale": ""
+      "scale": "",
+      "capacitySource": "https://www.vissel-kobe.co.jp/stadium/"
     },
     {
       "id": "zepp-new-taipei",
