@@ -4137,7 +4137,7 @@ def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], 
             ("pia", "プレリザーブ", pia + "42817", "11-22T12:00", "11-30T23:59", "12-04T20:00"),
             ("pia2", "プレリザーブ2次", pia + "46031", "12-05T12:00", "12-09T23:59", "12-12T20:00"),
             ("pia-general", "一般発売", "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643526&rlsCd=001",
-             "12-19T10:00", None, None),
+             "12-19T10:00", "12-24T23:59", None),
          )),
         ("otoi-birthday", "SWEET STEADY", "2027-01-18", "SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027",
          "SGCホール有明", "17:30", "19:00",
@@ -4168,7 +4168,7 @@ def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], 
         verified = []
         for suffix, label, url, begin, end, result in facts:
             provider = "pia" if suffix.startswith("pia") else "official"
-            # General sale is start-only unless the seller supplied a cutoff.
+            # Do not reopen a sold-out general sale before the advertised cutoff.
             state = next((row for row in old_offers
                           if suffix == "pia-general" and row.get("url") in okuda_general_urls
                           and row.get("applicationStatus") in
@@ -4180,14 +4180,13 @@ def _reconcile_december_solo_lotteries(events: list[dict]) -> tuple[list[dict], 
                 "ticketType": label, "ticketProvider": provider, "url": url, "urls": [url, anchor],
                 "officialScheduleUrl": anchor, "sourceType": provider, "primarySource": provider,
                 "sourceChannel": "known-official-correction",
-                "applyStart": "2026-" + begin, "applyEnd": "2026-" + end if end else None,
+                "applyStart": "2026-" + begin, "applyEnd": "2026-" + end,
                 # The current rounds expire by their window or verified seller status.
                 **({"applicationStatus": "ended"} if suffix not in {"pia2", "pia-general"} else {}),
                 "applicationWindowVerified": True, "applicationWindowSource": url,
-                **({"deadlineVerified": True, "deadlineSource": url} if end else {
-                    "applicationStartVerified": True, "windowCompleteness": "start-only",
-                    **({"applicationStatus": state["applicationStatus"]} if state else {}),
-                }),
+                "deadlineVerified": True, "deadlineSource": url,
+                **({"applicationStartVerified": True} if suffix == "pia-general" else {}),
+                **({"applicationStatus": state["applicationStatus"]} if state else {}),
                 **({"resultDate": "2026-" + result, "resultDateSource": url,
                     "resultDeliveryNotice": result[-5:] + "頃から順次"} if result else {}),
             }))

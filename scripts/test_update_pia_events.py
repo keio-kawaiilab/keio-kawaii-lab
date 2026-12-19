@@ -179,7 +179,7 @@ class PiaParserTests(unittest.TestCase):
         self.assertNotIn("applicationStatus", next(r for r in rows if r.get("id") == "okuda-birthday-pia2"))
         general, = [r for r in rows if r.get("ticketType") == "一般発売"]
         self.assertEqual("2026-12-19T10:00", general["applyStart"])
-        self.assertIsNone(general["applyEnd"])
+        self.assertEqual("2026-12-24T23:59", general["applyEnd"])
         self.assertTrue(general["applicationStartVerified"])
 
     def test_december_lotteries_preserve_independent_membership_rounds(self):

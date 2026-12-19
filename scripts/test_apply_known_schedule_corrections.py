@@ -50,7 +50,7 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
-    def test_okuda_general_sale_survives_refresh_without_invented_deadline(self):
+    def test_okuda_general_sale_with_verified_deadline_survives_refresh(self):
         from apply_known_schedule_corrections import _reconcile_december_solo_lotteries
         anchor = "https://sweetsteady.asobisystem.com/live_information/detail/47116"
         url = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643526&rlsCd=001"
@@ -60,9 +60,9 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         sale = [r for r in rows if r.get("url") == url]
         self.assertEqual(len(sale), 1)
         self.assertEqual(sale[0]["applyStart"], "2026-12-19T10:00")
-        self.assertIsNone(sale[0]["applyEnd"])
-        self.assertNotIn("deadlineVerified", sale[0])
-        self.assertEqual(sale[0]["windowCompleteness"], "start-only")
+        self.assertEqual(sale[0]["applyEnd"], "2026-12-24T23:59")
+        self.assertTrue(sale[0]["deadlineVerified"])
+        self.assertEqual(sale[0]["deadlineSource"], url)
         public, _ = build_public_events(rows)
         # Verify one calendar occurrence with the general sale and both Pia draws.
         self.assertEqual(len(public), 1)
