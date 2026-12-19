@@ -7,7 +7,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from schedule_scope import HOSTED, infer_event_scope, is_verified_more_star_first_tour
-from apply_known_schedule_corrections import repair_candy_oita_eplus_link
+from apply_known_schedule_corrections import _reconcile_fruits_new_year_2027, repair_candy_oita_eplus_link
 
 
 SPECIAL_CATEGORIES = {"release-event", "large-benefit"}
@@ -970,6 +970,7 @@ def build_public_events(events: list[dict[str, Any]]) -> tuple[list[dict[str, An
     """
     raw = [deepcopy(event) for event in events if isinstance(event, dict)]
     raw = _merge_verified_arai_birthday_mirror(raw)
+    raw, _ = _reconcile_fruits_new_year_2027(raw, allow_missing=False)
     for event in raw:
         _reconcile_verified_candy_fourth_anniversary(event)
         _reconcile_verified_christmas_session(event)

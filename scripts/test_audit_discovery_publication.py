@@ -6,6 +6,24 @@ from audit_discovery_publication import _verified_replacement_represented, audit
 
 
 class DiscoveryPublicationTest(unittest.TestCase):
+    def test_fruits_new_year_generic_matches_only_the_verified_same_day_window(self):
+        day = "2027-01-17"
+        url = "https://fruitszipper.asobisystem.com/live_information/detail/48901"
+        observed = dict(group="FRUITS ZIPPER", eventDate=day, startTime="16:00",
+                        url=url, ticketType="チケット受付",
+                        applyStart="2026-12-21T12:00", applyEnd="2026-12-23T23:59")
+        offer = {**observed, "ticketType": "FC有料会員先行（年会費・月会費）",
+                 "applicationWindowSource": url, "deadlineSource": url,
+                 "applicationWindowVerified": True, "deadlineVerified": True}
+        state = {"observations": [{"expectedOffers": [observed]}]}
+        event = dict(group="FRUITS ZIPPER", eventDate=day, startTime="16:00", offers=[offer])
+        def missing(e):
+            return audit(state, {"publicEvents": [e]}, today=date(2026, 12, 19))["missingOffers"]
+        self.assertFalse(missing(event))
+        self.assertTrue(missing({**event, "eventDate": "2027-01-16"}))
+        self.assertTrue(missing({**event, "offers": [{**offer, "deadlineVerified": False}]}))
+        self.assertTrue(missing({**event, "offers": [{**offer, "applyEnd": "2026-12-23T22:59"}]}))
+
     def test_yui_annual_refinement_requires_exact_application_and_article(self):
         from audit_discovery_publication import _same_ticket_kind
         news = "https://fruitszipper.asobisystem.com/news/detail/98611"

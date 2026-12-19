@@ -55,22 +55,31 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         article = "https://fruitszipper.asobisystem.com/news/detail/99774"
         same = dict(id="same", group="FRUITS ZIPPER", eventDate="2027-01-16",
                     title="FRUITS ZIPPER お正月ZIPPER！2027", url=article,
-                    applyStart="2026-12-19T12:00", applyEnd="2026-12-20T23:59")
-        other = dict(same, id="later", applyStart="2026-12-23T20:00",
-                     applyEnd="2026-12-25T23:59", ticketType="別の先行",
+                    applyStart="2026-12-19T12:00", applyEnd="2026-12-20T23:59",
+                    ticketType="FC先行", releaseRetentionReason="missing-from-current-refresh")
+        mirror = dict(same, id="mirror", url="https://fruitszipper.asobisystem.com/live_information/detail/48900",
+                      applyStart=None, applyEnd=None, ticketType="現在受付なし", eventScope="external")
+        other = dict(same, id="later", applyStart="2026-12-25T20:00",
+                     applyEnd="2026-12-27T23:59", ticketType="別の先行",
                      url="https://fruitszipper.asobisystem.com/news/example")
         rows, _ = _reconcile_fruits_new_year_2027([same, other])
-        self.assertEqual(3, len(rows))
+        self.assertEqual(5, len(rows))
         self.assertEqual((rows, 0), _reconcile_fruits_new_year_2027(rows))
-        public, _ = build_public_events(rows)
+        # Late official-index restoration and old acquisition rows cannot
+        # masquerade as an external schedule or a second generic offer.
+        public, _ = build_public_events([*rows, same, mirror])
         self.assertEqual(
             [("2027-01-16", "15:30", "17:30"), ("2027-01-17", "14:00", "16:00")],
             sorted((e["eventDate"], e["openTime"], e["startTime"]) for e in public),
         )
         for event in public:
-            annual, = [of for of in event["offers"] if of["ticketType"] == "年会費コース会員先行"]
+            self.assertEqual("kawaii-lab", event["eventScope"])
+            annual, = [o for o in event["offers"] if o["url"] == article]
+            self.assertEqual("年会費コース会員先行", annual["ticketType"])
             self.assertEqual("2026-12-20T23:59", annual["applyEnd"])
-        self.assertEqual(2, len(next(e for e in public if e["eventDate"] == "2027-01-16")["offers"]))
+            paid, = [o for o in event["offers"] if o["ticketType"] == "FC有料会員先行（年会費・月会費）"]
+            self.assertEqual(("2026-12-21T12:00", "2026-12-23T23:59"), (paid["applyStart"], paid["applyEnd"]))
+        self.assertEqual(3, len(next(e for e in public if e["eventDate"] == "2027-01-16")["offers"]))
 
     def test_okuda_general_sale_with_verified_deadline_survives_refresh(self):
         from apply_known_schedule_corrections import _reconcile_december_solo_lotteries

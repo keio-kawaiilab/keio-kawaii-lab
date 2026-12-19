@@ -7382,47 +7382,63 @@ def _attach_arai_online_benefit_viewing(events: list[dict], now: datetime | None
     )
 
 
-def _reconcile_fruits_new_year_2027(events: list[dict]) -> tuple[list[dict], int]:
-    """NEWS 99774 announces one annual-FC round covering two distinct shows."""
+def _reconcile_fruits_new_year_2027(
+    events: list[dict], *, allow_missing: bool = True,
+) -> tuple[list[dict], int]:
+    """Keep both official dates and two verified FC rounds through final rendering."""
     group = "FRUITS ZIPPER"
     title = "FRUITS ZIPPER 単独ライブ「お正月ZIPPER！2027」"
-    article = "https://fruitszipper.asobisystem.com/news/detail/99774"
+    annual = "https://fruitszipper.asobisystem.com/news/detail/99774"
+    paid_news = "https://fruitszipper.asobisystem.com/news/detail/99831"
     venue = "LaLa arena TOKYO-BAY"
-    slots = {"2027-01-16": ("15:30", "17:30"), "2027-01-17": ("14:00", "16:00")}
-    begin, end = "2026-12-19T12:00", "2026-12-20T23:59"
-    ids = {f"fruits-oshogatsu-2027-{day[-2:]}-annual-fc" for day in slots}
+    slots = {"2027-01-16": ("15:30", "17:30", "48900"),
+             "2027-01-17": ("14:00", "16:00", "48901")}
+    windows = (("annual-fc", "年会費コース会員先行", "2026-12-19T12:00", "2026-12-20T23:59"),
+               ("paid-fc", "FC有料会員先行（年会費・月会費）", "2026-12-21T12:00", "2026-12-23T23:59"))
+    def details(day):
+        return "https://fruitszipper.asobisystem.com/live_information/detail/" + slots[day][2]
+    def exact(row):
+        day = _day(row)
+        return (row.get("group") == group and day in slots
+                and any(u in _urls(row) for u in (annual, paid_news, details(day))))
+    if not allow_missing and not any(exact(row) for row in events):
+        return events, 0
     out = []
     for row in events:
-        if row.get("group") == group and _day(row) in slots:
-            # Consolidate only the same confirmed round, not later membership
-            # offers or separately sourced schedule entries.
-            if row.get("id") in ids or (
-                article in _urls(row) and (row.get("applyStart"), row.get("applyEnd")) == (begin, end)
-                and not row.get("offers")
+        day = _day(row)
+        if row.get("group") == group and day in slots:
+            opened, starts, _ = slots[day]
+            if exact(row) and not row.get("offers") and any(
+                (row.get("applyStart"), row.get("applyEnd")) == (begin, end)
+                for _, _, begin, end in windows
             ):
+                # The release guard may restore the generic duplicate from
+                # the preceding refresh. Reconcile again at the render boundary.
                 continue
             name = unicodedata.normalize("NFKC", str(row.get("eventTitle") or row.get("title") or ""))
-            if "お正月ZIPPER!2027" in re.sub(r"\s+", "", name):
-                day = _day(row)
-                opened, starts = slots[day]
+            if exact(row) or "お正月ZIPPER!2027" in re.sub(r"\s+", "", name):
                 row = {**row, "title": title, "eventTitle": title, "venue": venue,
-                       "openTime": opened, "startTime": starts,
+                       "eventScope": "kawaii-lab", "openTime": opened, "startTime": starts,
                        "schedule": [{"date": day, "venue": venue, "openTime": opened, "startTime": starts}]}
         out.append(row)
-    for day, (opened, starts) in slots.items():
-        out.append({
-            "id": f"fruits-oshogatsu-2027-{day[-2:]}-annual-fc", "group": group,
-            "title": title, "eventTitle": title, "eventDate": day, "venue": venue,
-            "openTime": opened, "startTime": starts,
-            "schedule": [{"date": day, "venue": venue, "openTime": opened, "startTime": starts}],
-            "eventScope": "kawaii-lab", "ticketType": "年会費コース会員先行", "ticketProvider": "official",
-            "url": article, "urls": [article], "officialScheduleUrl": article,
-            "sourceType": "official-ticket", "primarySource": "official",
-            "sourceChannel": "known-official-correction", "sourcePublishedAt": "2026-12-19",
-            "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
-            "applicationWindowVerified": True, "applicationWindowSource": article,
-            "deadlineVerified": True, "deadlineSource": article, "applicationDisplayMode": "band",
-        })
+    for day, (opened, starts, _) in slots.items():
+        schedule = details(day)
+        for suffix, label, begin, end in windows:
+            url = annual if suffix == "annual-fc" else schedule
+            sources = [annual, schedule] if suffix == "annual-fc" else [schedule, paid_news]
+            out.append({
+                "id": f"fruits-oshogatsu-2027-{day[-2:]}-{suffix}", "group": group,
+                "title": title, "eventTitle": title, "eventDate": day, "venue": venue,
+                "openTime": opened, "startTime": starts,
+                "schedule": [{"date": day, "venue": venue, "openTime": opened, "startTime": starts}],
+                "eventScope": "kawaii-lab", "ticketType": label, "ticketProvider": "official",
+                "url": url, "urls": sources, "officialScheduleUrl": schedule,
+                "sourceType": "official-ticket", "primarySource": "official",
+                "sourceChannel": "known-official-correction", "sourcePublishedAt": "2026-12-19",
+                "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
+                "applicationWindowVerified": True, "applicationWindowSource": url,
+                "deadlineVerified": True, "deadlineSource": url, "applicationDisplayMode": "band",
+            })
     return out, int(out != events)
 
 

@@ -132,6 +132,26 @@ def _same_ticket_kind(expected, offer, entity):
             and expected_url in source_urls):
         return True
 
+    # These exact New Year schedule pages publish membership eligibility
+    # even when the collector gives the reception a generic ticket label.
+    fruits_new_year_days = {
+        "2027-01-16": "https://fruitszipper.asobisystem.com/live_information/detail/48900",
+        "2027-01-17": "https://fruitszipper.asobisystem.com/live_information/detail/48901",
+    }
+    day_url = fruits_new_year_days.get(expected.get("eventDate"))
+    annual_news = "https://fruitszipper.asobisystem.com/news/detail/99774"
+    if (expected.get("group") == "FRUITS ZIPPER" and day_url
+            and offer.get("url") == offer.get("applicationWindowSource") == offer.get("deadlineSource") == expected_url
+            and offer.get("applicationWindowVerified") is True and offer.get("deadlineVerified") is True
+            and ((
+                expected_url == day_url and expected.get("ticketType") == "チケット受付"
+                and offer.get("ticketType") == "FC有料会員先行（年会費・月会費）"
+            ) or (
+                expected_url == annual_news and expected.get("ticketType") == "FC先行"
+                and offer.get("ticketType") == "年会費コース会員先行"
+            ))):
+        return True
+
     # The exact same official article supplies the eligibility and signed-in
     # application destination. The caller still compares date and full window.
     if (expected_url == "https://fruitszipper.asobisystem.com/news/detail/98611"
