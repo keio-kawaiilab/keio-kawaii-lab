@@ -45,8 +45,8 @@
   }
 
   function normalizeVenue(value){
-    return String(value||"")
-      .replace(/^(北海道|東京都|京都府|大阪府|.{2,3}県)[\s　]*/,"")
+    return String(value||"").normalize("NFKC")
+      .replace(/^(北海道|東京都|京都府|大阪府|.{2,3}県)[\s　]+/,"")
       .replace(/[\s　・･]/g,"")
       .replace(/(?:メイン)?大ホール|劇場棟/g,"")
       .toLowerCase();
@@ -56,7 +56,7 @@
     return String(value||"")
       .normalize("NFKC")
       .replace(/[\[［(（].*?[\]］)）]/g,"")
-      .replace(/JR(?:北海道|東日本|東海|西日本|四国|九州)?/g,"")
+      .replace(/JR(?:北海道|東日本|東海(?!道)|西日本|四国|九州)?/g,"")
       .replace(/京浜急行電鉄/g,"京急")
       .replace(/相模鉄道/g,"相鉄")
       .replace(/小田急電鉄/g,"小田急")
@@ -90,7 +90,7 @@
   }
 
   function venueLineKeys(venue){
-    var raw=(venue.railLineAliases||[]).slice();
+    var raw=(venue.railLineAliases||[]).concat(venue.transitLineAliases||[]);
     (venue.access||[]).forEach(function(item){
       var prefix=String(item||"").split("「")[0];
       prefix.split(/[／/・]/).forEach(function(part){
@@ -99,7 +99,7 @@
     });
     var result=[];
     raw.forEach(function(item){
-      lineKeys(item).forEach(function(key){if(key.length>=3&&result.indexOf(key)<0)result.push(key);});
+      lineKeys(item).forEach(function(key){if((key.length>=3||key==="境線"||key==="呉線")&&result.indexOf(key)<0)result.push(key);});
     });
     return result;
   }
@@ -109,19 +109,30 @@
     var venueKeys=venueLineKeys(venue);
     return routeKeys.some(function(routeKey){
       return venueKeys.some(function(venueKey){
-        return routeKey===venueKey||routeKey.indexOf(venueKey)>=0||venueKey.indexOf(routeKey)>=0;
+        if(routeKey===venueKey)return true;
+        if(routeKey.length<3||venueKey.length<3)return false;
+        return routeKey.indexOf(venueKey)>=0||venueKey.indexOf(routeKey)>=0;
       });
     });
   }
 
   function resolveVenue(name,venues){
     var requested=normalizeVenue(name);
-    return venues.find(function(venue){
-      return[venue.name].concat(venue.aliases||[]).some(function(candidate){
-        var key=normalizeVenue(candidate);
-        return key&&(requested===key||requested.indexOf(key)>=0||key.indexOf(requested)>=0);
-      });
-    })||null;
+    if(!requested)return null;
+    // Prefer an exact match across the full guide before considering partial names.
+    var best=null, length=0;
+    for(var i=0;i<venues.length;i++){
+      var venue=venues[i];
+      var names=[venue.name].concat(venue.aliases||[]);
+      for(var j=0;j<names.length;j++){
+        var key=normalizeVenue(names[j]);
+        if(key===requested)return venue;
+        if(key.length<4||requested.indexOf(key)<0)continue;
+        if(key.length>length){best=venue;length=key.length;}
+        else if(key.length===length&&best!==venue)best=null;
+      }
+    }
+    return best;
   }
 
   function occurrenceRows(event){

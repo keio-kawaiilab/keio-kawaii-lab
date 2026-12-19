@@ -1438,7 +1438,11 @@
       "sources": [
         "https://www.hinode-dream.jp/shimizu-marine-park"
       ],
-      "gameName": "清水マリンパーク"
+      "gameName": "清水マリンパーク",
+      "railLineAliases": [
+        "東海道本線",
+        "静岡清水線"
+      ]
     },
     {
       "id": "kanazawa-kagekiza",
@@ -1463,7 +1467,11 @@
       "sources": [
         "https://www.kagekiza.gr.jp/"
       ],
-      "gameName": "金沢歌劇座"
+      "gameName": "金沢歌劇座",
+      "railLineAliases": [
+        "IRいしかわ鉄道線",
+        "北陸新幹線"
+      ]
     },
     {
       "id": "kitakyushu-messe",
@@ -1492,7 +1500,12 @@
       "sources": [
         "https://hello-kitakyushu.or.jp/messe/"
       ],
-      "gameName": "北九州メッセ"
+      "gameName": "北九州メッセ",
+      "railLineAliases": [
+        "鹿児島本線",
+        "日豊本線",
+        "山陽新幹線"
+      ]
     },
     {
       "id": "west-japan-general-exhibition-center",
@@ -1518,7 +1531,12 @@
       "sources": [
         "https://hello-kitakyushu.or.jp/nishiten/"
       ],
-      "gameName": "西日本総合展示場"
+      "gameName": "西日本総合展示場",
+      "railLineAliases": [
+        "鹿児島本線",
+        "日豊本線",
+        "山陽新幹線"
+      ]
     },
     {
       "id": "happiness-arena",
@@ -1546,7 +1564,10 @@
       "sources": [
         "https://www.nagasakistadiumcity.com/facilities/"
       ],
-      "gameName": "HAPPINESS ARENA"
+      "gameName": "HAPPINESS ARENA",
+      "railLineAliases": [
+        "長崎本線"
+      ]
     },
     {
       "id": "zepp-namba-osaka",
@@ -1718,7 +1739,11 @@
       "sources": [
         "https://toyama-arena.co.jp/"
       ],
-      "gameName": "YKK AP ARENA"
+      "gameName": "YKK AP ARENA",
+      "railLineAliases": [
+        "あいの風とやま鉄道線",
+        "北陸新幹線"
+      ]
     },
     {
       "id": "axes-sapporo",
@@ -1802,7 +1827,11 @@
       "tips": [
         "あづま総合運動公園には球場と陸上競技場、体育館があります。公演ごとに集合場所を確認してから降車停留所を選んでください。"
       ],
-      "gameName": "福島あづま球場／あづま総合運動公園"
+      "gameName": "福島あづま球場／あづま総合運動公園",
+      "railLineAliases": [
+        "東北本線",
+        "東北新幹線"
+      ]
     },
     {
       "id": "nagashima-spa-dome",
@@ -1828,7 +1857,11 @@
       "tips": [
         "バスの行き先は「長島温泉」です。遊園地内での移動があるので、入園とイベント参加の条件を公演案内で確認してください。"
       ],
-      "gameName": "ナガシマスパードーム"
+      "gameName": "ナガシマスパードーム",
+      "railLineAliases": [
+        "関西本線",
+        "近鉄名古屋線"
+      ]
     },
     {
       "id": "saitama-stadium-outdoor-special",
@@ -1853,7 +1886,10 @@
       "sources": [
         "https://www.stadium2002.com/"
       ],
-      "gameName": "埼玉スタジアム2002 野外特設会場"
+      "gameName": "埼玉スタジアム2002 野外特設会場",
+      "railLineAliases": [
+        "埼玉高速鉄道線"
+      ]
     },
     {
       "id": "aeonmall-hakusan-parking-event",
@@ -1880,7 +1916,10 @@
       "tips": [
         "会場は屋外の平面駐車場です。館内のイベントスペースと区別し、当日の指定区画を確認してください。"
       ],
-      "gameName": "イオンモール白山 平面駐車場"
+      "gameName": "イオンモール白山 平面駐車場",
+      "railLineAliases": [
+        "IRいしかわ鉄道線"
+      ]
     },
     {
       "id": "marine-messe-fukuoka-b",
@@ -1906,7 +1945,12 @@
       "sources": [
         "https://www.marinemesse.or.jp/messe-b/"
       ],
-      "gameName": "マリンメッセ福岡B館"
+      "gameName": "マリンメッセ福岡B館",
+      "railLineAliases": [
+        "福岡市地下鉄空港線",
+        "鹿児島本線",
+        "西鉄天神大牟田線"
+      ]
     },
     {
       "id": "pacifico-yokohama-exhibition-d",
@@ -1963,7 +2007,10 @@
         "https://www.city.miyakojima.lg.jp/gyosei/kaihatsu/hirara/",
         "https://filmoffice.ocvb.or.jp/location-search/tworiba-sunsetbeach"
       ],
-      "gameName": "宮古島コースタルリゾートヒララ トゥリバー地区特設会場"
+      "gameName": "宮古島コースタルリゾートヒララ トゥリバー地区特設会場",
+      "transitLineAliases": [
+        "みやこ下地島エアポートライナー"
+      ]
     },
     {
       "id": "hulic-hall-tokyo",
@@ -2123,6 +2170,9 @@
       ],
       "sources": [
         "https://blaisdellcenter.com/"
+      ],
+      "transitLineAliases": [
+        "TheBus"
       ]
     },
     {
@@ -2149,7 +2199,18 @@
       "sources": [
         "https://www.duomusicexchange.com/"
       ],
-      "gameName": "duo MUSIC EXCHANGE"
+      "gameName": "duo MUSIC EXCHANGE",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "東急東横線",
+        "東京メトロ銀座線",
+        "東急田園都市線",
+        "京王井の頭線",
+        "東京メトロ半蔵門線",
+        "東京メトロ副都心線",
+        "湘南新宿ライン"
+      ]
     },
     {
       "id": "toyosuna-park",
@@ -2204,7 +2265,18 @@
       "sources": [
         "https://towershibuya.jp/"
       ],
-      "gameName": "タワーレコード渋谷店 9F屋上"
+      "gameName": "タワーレコード渋谷店 9F屋上",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "東急東横線",
+        "東京メトロ銀座線",
+        "東急田園都市線",
+        "京王井の頭線",
+        "東京メトロ半蔵門線",
+        "東京メトロ副都心線",
+        "湘南新宿ライン"
+      ]
     },
     {
       "id": "lalaport-toyosu-seaside-deck",
@@ -2578,7 +2650,12 @@
       "capacitySource": "https://www.sapporo-shiminhall.org/hallguide/",
       "gameName": "札幌市民ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8C%971%E6%9D%A1%E8%A5%BF1%E4%B8%81%E7%9B%AE%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E6%B0%91%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "札幌市営地下鉄東西線",
+        "札幌市営地下鉄南北線",
+        "札幌市営地下鉄東豊線"
+      ]
     },
     {
       "id": "jp-a17c65b2a5",
@@ -2603,7 +2680,10 @@
       "capacitySource": "https://www.obihiro-foundation.jp/shisetsu/bunkahall/shousai/",
       "gameName": "帯広市民文化ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%E5%B8%AF%E5%BA%83%E5%B8%82%E8%A5%BF5%E6%9D%A1%E5%8D%9711%E4%B8%81%E7%9B%AE48%E7%95%AA%E5%9C%B02%20%E5%B8%AF%E5%BA%83%E5%B8%82%E6%B0%91%E6%96%87%E5%8C%96%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "根室本線"
+      ]
     },
     {
       "id": "jp-01ff5a5c3e",
@@ -2674,7 +2754,12 @@
       "capacityNote": "",
       "gameName": "FLAT HACHINOHE",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E6%A3%AE%E7%9C%8C%E5%85%AB%E6%88%B8%E5%B8%82%E5%A4%A7%E5%AD%97%E5%B0%BB%E5%86%85%E7%94%BA%E5%AD%97%E4%B8%89%E6%9D%A1%E7%9B%AE7-7%20FLAT%20HACHINOHE",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "八戸線",
+        "東北新幹線",
+        "青い森鉄道線"
+      ]
     },
     {
       "id": "jp-c57b558834",
@@ -2697,7 +2782,12 @@
       "capacityNote": "",
       "gameName": "マエダアリーナ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E6%A3%AE%E7%9C%8C%E9%9D%92%E6%A3%AE%E5%B8%82%E5%AE%AE%E7%94%B0%E5%AD%97%E9%AB%98%E7%80%AC22-2%20%E3%83%9E%E3%82%A8%E3%83%80%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "青い森鉄道線",
+        "津軽線",
+        "奥羽本線"
+      ]
     },
     {
       "id": "jp-c1eb44322d",
@@ -2726,7 +2816,12 @@
       "capacitySource": "https://aobunkanko.com/wp-content/uploads/2022/09/hall-miekata2.pdf#page=1",
       "gameName": "リンクステーションホール青森",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E6%A3%AE%E7%9C%8C%E9%9D%92%E6%A3%AE%E5%B8%82%E5%A0%A4%E7%94%BA1-4-1%20%E3%83%AA%E3%83%B3%E3%82%AF%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%9B%E3%83%BC%E3%83%AB%E9%9D%92%E6%A3%AE",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "青い森鉄道線",
+        "津軽線",
+        "奥羽本線"
+      ]
     },
     {
       "id": "jp-3681e3494e",
@@ -2751,7 +2846,10 @@
       "capacitySource": "https://www.hirosaki-kaikan.jp/about/hall/",
       "gameName": "弘前市民会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E6%A3%AE%E7%9C%8C%E5%BC%98%E5%89%8D%E5%B8%82%E4%B8%8B%E7%99%BD%E9%8A%80%E7%94%BA1-6%20%E5%BC%98%E5%89%8D%E5%B8%82%E6%B0%91%E4%BC%9A%E9%A4%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "奥羽本線"
+      ]
     },
     {
       "id": "jp-c3bcedfe6c",
@@ -2803,7 +2901,11 @@
       "capacityNote": "",
       "gameName": "盛岡タカヤアリーナ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B2%A9%E6%89%8B%E7%9C%8C%E7%9B%9B%E5%B2%A1%E5%B8%82%E6%9C%AC%E5%AE%AE5-4-1%20%E7%9B%9B%E5%B2%A1%E3%82%BF%E3%82%AB%E3%83%A4%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東北本線",
+        "東北新幹線"
+      ]
     },
     {
       "id": "jp-2de5f89882",
@@ -2829,7 +2931,11 @@
       "capacitySource": "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/087/553/hyokashito.pdf#page=1",
       "gameName": "岩手産業文化センター アピオ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B2%A9%E6%89%8B%E7%9C%8C%E6%BB%9D%E6%B2%A2%E5%B8%82%E7%A0%82%E8%BE%BC389-20%20%E5%B2%A9%E6%89%8B%E7%94%A3%E6%A5%AD%E6%96%87%E5%8C%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%82%A2%E3%83%94%E3%82%AA",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "東北本線",
+        "東北新幹線"
+      ]
     },
     {
       "id": "jp-0c8a58475c",
@@ -2856,7 +2962,11 @@
       "capacitySource": "https://mice.jnto.go.jp/organizer-support/search/venue-detail/433.html",
       "gameName": "トーサイクラシックホール岩手",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B2%A9%E6%89%8B%E7%9C%8C%E7%9B%9B%E5%B2%A1%E5%B8%82%E5%86%85%E4%B8%B813-1%20%E3%83%88%E3%83%BC%E3%82%B5%E3%82%A4%E3%82%AF%E3%83%A9%E3%82%B7%E3%83%83%E3%82%AF%E3%83%9B%E3%83%BC%E3%83%AB%E5%B2%A9%E6%89%8B",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "東北本線",
+        "東北新幹線"
+      ]
     },
     {
       "id": "jp-96bde4e6f4",
@@ -2882,7 +2992,11 @@
       "capacitySource": "https://www.mfca.jp/shiminbunka/guidance",
       "gameName": "盛岡市民文化ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B2%A9%E6%89%8B%E7%9C%8C%E7%9B%9B%E5%B2%A1%E5%B8%82%E7%9B%9B%E5%B2%A1%E9%A7%85%E8%A5%BF%E9%80%9A2-9-1%20%E7%9B%9B%E5%B2%A1%E5%B8%82%E6%B0%91%E6%96%87%E5%8C%96%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "東北本線",
+        "東北新幹線"
+      ]
     },
     {
       "id": "jp-c933b54e29",
@@ -2936,7 +3050,11 @@
       "capacitySource": "https://www01.vegalta.co.jp/game/stadium.html",
       "gameName": "宮城スタジアム",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%AE%AE%E5%9F%8E%E7%9C%8C%E5%AE%AE%E5%9F%8E%E9%83%A1%E5%88%A9%E5%BA%9C%E7%94%BA%E8%8F%85%E8%B0%B7%E5%AD%97%E8%88%9840-1%20%E5%AE%AE%E5%9F%8E%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "東北本線",
+        "利府支線"
+      ]
     },
     {
       "id": "jp-d562d14f37",
@@ -3091,7 +3209,11 @@
       "capacityNote": "",
       "gameName": "CNAアリーナ★あきた",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A7%8B%E7%94%B0%E7%9C%8C%E7%A7%8B%E7%94%B0%E5%B8%82%E5%85%AB%E6%A9%8B%E6%9C%AC%E7%94%BA6%E4%B8%81%E7%9B%AE12-20%20CNA%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A%E2%98%85%E3%81%82%E3%81%8D%E3%81%9F",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "奥羽本線",
+        "羽越本線"
+      ]
     },
     {
       "id": "jp-4c33ce9ddf",
@@ -3116,7 +3238,11 @@
       "capacitySource": "https://akiat.jp/about/",
       "gameName": "あきた芸術劇場ミルハス",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A7%8B%E7%94%B0%E7%9C%8C%E7%A7%8B%E7%94%B0%E5%B8%82%E5%8D%83%E7%A7%8B%E6%98%8E%E5%BE%B3%E7%94%BA2-52%20%E3%81%82%E3%81%8D%E3%81%9F%E8%8A%B8%E8%A1%93%E5%8A%87%E5%A0%B4%E3%83%9F%E3%83%AB%E3%83%8F%E3%82%B9",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "奥羽本線",
+        "羽越本線"
+      ]
     },
     {
       "id": "jp-bf1fd5955a",
@@ -3168,7 +3294,10 @@
       "capacitySource": "https://yamagata-bunka.jp/facility/hall.html",
       "gameName": "やまぎん県民ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E5%BD%A2%E7%9C%8C%E5%B1%B1%E5%BD%A2%E5%B8%82%E5%8F%8C%E8%91%89%E7%94%BA1-2-38%20%E3%82%84%E3%81%BE%E3%81%8E%E3%82%93%E7%9C%8C%E6%B0%91%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "奥羽本線"
+      ]
     },
     {
       "id": "jp-09ce2dde0e",
@@ -3217,7 +3346,10 @@
       "capacityNote": "",
       "gameName": "荘銀タクト鶴岡",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E5%BD%A2%E7%9C%8C%E9%B6%B4%E5%B2%A1%E5%B8%82%E9%A6%AC%E5%A0%B4%E7%94%BA11-61%20%E8%8D%98%E9%8A%80%E3%82%BF%E3%82%AF%E3%83%88%E9%B6%B4%E5%B2%A1",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "羽越本線"
+      ]
     },
     {
       "id": "jp-083068ab00",
@@ -3242,7 +3374,10 @@
       "capacitySource": "https://kibou-hall.sakata.yamagata.jp/use-guide/",
       "gameName": "酒田市民会館 希望ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E5%BD%A2%E7%9C%8C%E9%85%92%E7%94%B0%E5%B8%82%E6%9C%AC%E7%94%BA%E4%BA%8C%E4%B8%81%E7%9B%AE2%E7%95%AA10%E5%8F%B7%20%E9%85%92%E7%94%B0%E5%B8%82%E6%B0%91%E4%BC%9A%E9%A4%A8%20%E5%B8%8C%E6%9C%9B%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "羽越本線"
+      ]
     },
     {
       "id": "jp-1f5df0773e",
@@ -3267,7 +3402,11 @@
       "capacitySource": "https://www.city.koriyama.lg.jp/soshiki/44/1662.html",
       "gameName": "宝来屋 ボンズアリーナ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E9%83%A1%E5%B1%B1%E5%B8%82%E8%B1%8A%E7%94%B0%E7%94%BA3-10%20%E5%AE%9D%E6%9D%A5%E5%B1%8B%20%E3%83%9C%E3%83%B3%E3%82%BA%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "東北本線",
+        "東北新幹線"
+      ]
     },
     {
       "id": "jp-c47147f3a7",
@@ -3290,7 +3429,10 @@
       "capacityNote": "",
       "gameName": "いわき芸術文化交流館アリオス",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E3%81%84%E3%82%8F%E3%81%8D%E5%B8%82%E5%B9%B3%E5%AD%97%E4%B8%89%E5%B4%8E1-6%20%E3%81%84%E3%82%8F%E3%81%8D%E8%8A%B8%E8%A1%93%E6%96%87%E5%8C%96%E4%BA%A4%E6%B5%81%E9%A4%A8%E3%82%A2%E3%83%AA%E3%82%AA%E3%82%B9",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "常磐線"
+      ]
     },
     {
       "id": "jp-32e0c83ae9",
@@ -3316,7 +3458,11 @@
       "capacitySource": "https://www.bunka-manabi.or.jp/kc-center/institution/hall-large.html",
       "gameName": "けんしん郡山文化センター",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E9%83%A1%E5%B1%B1%E5%B8%82%E5%A0%A4%E4%B8%8B%E7%94%BA1-2%20%E3%81%91%E3%82%93%E3%81%97%E3%82%93%E9%83%A1%E5%B1%B1%E6%96%87%E5%8C%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "東北本線",
+        "東北新幹線"
+      ]
     },
     {
       "id": "jp-5ac2f74854",
@@ -3343,7 +3489,11 @@
       "capacitySource": "https://www.city.aizuwakamatsu.fukushima.jp/docs/2024073000055/file_contents/zentaiban.pdf#page=44",
       "gameName": "會津風雅堂",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E4%BC%9A%E6%B4%A5%E8%8B%A5%E6%9D%BE%E5%B8%82%E5%9F%8E%E6%9D%B1%E7%94%BA12-1%20%E6%9C%83%E6%B4%A5%E9%A2%A8%E9%9B%85%E5%A0%82",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "磐越西線",
+        "只見線"
+      ]
     },
     {
       "id": "jp-f6eb149297",
@@ -3395,7 +3545,10 @@
       "capacitySource": "https://mitokoumon.com/convention/convention-facility/adastria_mito_arena/",
       "gameName": "アダストリアみとアリーナ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%8C%A8%E5%9F%8E%E7%9C%8C%E6%B0%B4%E6%88%B8%E5%B8%82%E7%B7%91%E7%94%BA2-3-10%20%E3%82%A2%E3%83%80%E3%82%B9%E3%83%88%E3%83%AA%E3%82%A2%E3%81%BF%E3%81%A8%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "常磐線"
+      ]
     },
     {
       "id": "jp-84dfc8fba3",
@@ -3420,7 +3573,10 @@
       "capacitySource": "https://www.ibarakiken-bunkacenter.com/facilities/hall_l.html",
       "gameName": "ザ・ヒロサワ・シティ会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%8C%A8%E5%9F%8E%E7%9C%8C%E6%B0%B4%E6%88%B8%E5%B8%82%E5%8D%83%E6%B3%A2%E7%94%BA%E6%9D%B1%E4%B9%85%E4%BF%9D697%20%E3%82%B6%E3%83%BB%E3%83%92%E3%83%AD%E3%82%B5%E3%83%AF%E3%83%BB%E3%82%B7%E3%83%86%E3%82%A3%E4%BC%9A%E9%A4%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "常磐線"
+      ]
     },
     {
       "id": "jp-49253e0ca6",
@@ -3445,7 +3601,10 @@
       "capacitySource": "https://www.mito-hall.jp/outline/index.html",
       "gameName": "水戸市民会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%8C%A8%E5%9F%8E%E7%9C%8C%E6%B0%B4%E6%88%B8%E5%B8%82%E6%B3%89%E7%94%BA1%E4%B8%81%E7%9B%AE7%E7%95%AA1%E5%8F%B7%20%E6%B0%B4%E6%88%B8%E5%B8%82%E6%B0%91%E4%BC%9A%E9%A4%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "常磐線"
+      ]
     },
     {
       "id": "jp-a16ffa2456",
@@ -3497,7 +3656,10 @@
       "capacityNote": "",
       "gameName": "国営ひたち海浜公園",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%8C%A8%E5%9F%8E%E7%9C%8C%E3%81%B2%E3%81%9F%E3%81%A1%E3%81%AA%E3%81%8B%E5%B8%82%E9%A6%AC%E6%B8%A1%E5%AD%97%E5%A4%A7%E6%B2%BC605-4%20%E5%9B%BD%E5%96%B6%E3%81%B2%E3%81%9F%E3%81%A1%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "常磐線"
+      ]
     },
     {
       "id": "jp-51ebee3c57",
@@ -3547,7 +3709,11 @@
       "capacityNote": "",
       "gameName": "栃木県総合文化センター",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%A0%83%E6%9C%A8%E7%9C%8C%E5%AE%87%E9%83%BD%E5%AE%AE%E5%B8%82%E6%9C%AC%E7%94%BA1-8%20%E6%A0%83%E6%9C%A8%E7%9C%8C%E7%B7%8F%E5%90%88%E6%96%87%E5%8C%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "宇都宮線",
+        "東北新幹線"
+      ]
     },
     {
       "id": "jp-1dbe8b868b",
@@ -3595,7 +3761,10 @@
       "capacityNote": "",
       "gameName": "日本トーターグリーンドーム前橋",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%BE%A4%E9%A6%AC%E7%9C%8C%E5%89%8D%E6%A9%8B%E5%B8%82%E5%B2%A9%E7%A5%9E%E7%94%BA1-2-1%20%E6%97%A5%E6%9C%AC%E3%83%88%E3%83%BC%E3%82%BF%E3%83%BC%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%83%89%E3%83%BC%E3%83%A0%E5%89%8D%E6%A9%8B",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "両毛線"
+      ]
     },
     {
       "id": "jp-dee5b6fba3",
@@ -3620,7 +3789,12 @@
       "capacitySource": "https://gunma-convention.jp/search/002/",
       "gameName": "高崎アリーナ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%BE%A4%E9%A6%AC%E7%9C%8C%E9%AB%98%E5%B4%8E%E5%B8%82%E4%B8%8B%E5%92%8C%E7%94%B0%E7%94%BA4-1-18%20%E9%AB%98%E5%B4%8E%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "高崎線",
+        "上越新幹線",
+        "北陸新幹線"
+      ]
     },
     {
       "id": "jp-cf098cce0b",
@@ -3644,7 +3818,12 @@
       "capacityNote": "",
       "gameName": "Gメッセ群馬",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%BE%A4%E9%A6%AC%E7%9C%8C%E9%AB%98%E5%B4%8E%E5%B8%82%E5%B2%A9%E6%8A%BC%E7%94%BA12-24%20G%E3%83%A1%E3%83%83%E3%82%BB%E7%BE%A4%E9%A6%AC",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "高崎線",
+        "上越新幹線",
+        "北陸新幹線"
+      ]
     },
     {
       "id": "jp-6ba7182a78",
@@ -3668,7 +3847,12 @@
       "capacityNote": "",
       "gameName": "高崎芸術劇場",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%BE%A4%E9%A6%AC%E7%9C%8C%E9%AB%98%E5%B4%8E%E5%B8%82%E6%A0%84%E7%94%BA9-1%20%E9%AB%98%E5%B4%8E%E8%8A%B8%E8%A1%93%E5%8A%87%E5%A0%B4",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "高崎線",
+        "上越新幹線",
+        "北陸新幹線"
+      ]
     },
     {
       "id": "jp-a40048ac38",
@@ -3773,7 +3957,10 @@
       "capacitySource": "https://www.stadium2002.com/stadium_10.html",
       "gameName": "埼玉スタジアム2002",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%9F%BC%E7%8E%89%E7%9C%8C%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E5%B8%82%E7%B7%91%E5%8C%BA%E4%B8%AD%E9%87%8E%E7%94%B0500%20%E5%9F%BC%E7%8E%89%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A02002",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "埼玉高速鉄道線"
+      ]
     },
     {
       "id": "jp-379278ea45",
@@ -3810,7 +3997,13 @@
       "notice": "主要3区画の再開予定を確認",
       "gameName": "GMOアリーナさいたま",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%9F%BC%E7%8E%89%E7%9C%8C%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%96%B0%E9%83%BD%E5%BF%838%20GMO%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "京浜東北線",
+        "高崎線",
+        "宇都宮線",
+        "埼京線"
+      ]
     },
     {
       "id": "jp-7b4f5efe34",
@@ -3960,7 +4153,13 @@
       "capacityNote": "",
       "gameName": "HEAVEN'S ROCK さいたま新都心 VJ-3",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%9F%BC%E7%8E%89%E7%9C%8C%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%B8%8A%E8%90%BD%E5%90%884-1-1%20HEAVEN%27S%20ROCK%20%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E6%96%B0%E9%83%BD%E5%BF%83%20VJ-3",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "京浜東北線",
+        "高崎線",
+        "宇都宮線",
+        "埼京線"
+      ]
     },
     {
       "id": "jp-1b2229d1a6",
@@ -3984,7 +4183,12 @@
       "capacityNote": "",
       "gameName": "けやきひろば",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%9F%BC%E7%8E%89%E7%9C%8C%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%96%B0%E9%83%BD%E5%BF%8310%20%E3%81%91%E3%82%84%E3%81%8D%E3%81%B2%E3%82%8D%E3%81%B0",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "京浜東北線",
+        "高崎線",
+        "宇都宮線"
+      ]
     },
     {
       "id": "jp-48ad37d446",
@@ -4150,7 +4354,11 @@
       "capacitySource": "https://www.cbs.or.jp/chiba/wp/wp-content/uploads/2025/07/chiba-b-seats.pdf#page=1",
       "gameName": "千葉県文化会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E8%91%89%E7%9C%8C%E5%8D%83%E8%91%89%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%B8%82%E5%A0%B4%E7%94%BA11%E7%95%AA2%E5%8F%B7%20%E5%8D%83%E8%91%89%E7%9C%8C%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "内房線",
+        "外房線"
+      ]
     },
     {
       "id": "jp-516495d9d6",
@@ -4198,7 +4406,10 @@
       "capacitySource": "https://www.kashiwa-sbk.com/facility/",
       "gameName": "柏市民文化会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E8%91%89%E7%9C%8C%E6%9F%8F%E5%B8%82%E6%9F%8F%E4%B8%8B107%20%E6%9F%8F%E5%B8%82%E6%B0%91%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "常磐線"
+      ]
     },
     {
       "id": "jp-e22a2ad55f",
@@ -4223,7 +4434,10 @@
       "capacityNote": "",
       "gameName": "舞浜アンフィシアター",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E8%91%89%E7%9C%8C%E6%B5%A6%E5%AE%89%E5%B8%82%E8%88%9E%E6%B5%9C2-50%20%E8%88%9E%E6%B5%9C%E3%82%A2%E3%83%B3%E3%83%95%E3%82%A3%E3%82%B7%E3%82%A2%E3%82%BF%E3%83%BC",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "京葉線"
+      ]
     },
     {
       "id": "jp-669a4a21c3",
@@ -4272,7 +4486,12 @@
       "capacityNote": "",
       "gameName": "千葉市蘇我スポーツ公園",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E8%91%89%E7%9C%8C%E5%8D%83%E8%91%89%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%B7%9D%E5%B4%8E%E7%94%BA1-20%20%E5%8D%83%E8%91%89%E5%B8%82%E8%98%87%E6%88%91%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84%E5%85%AC%E5%9C%92",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "内房線",
+        "外房線",
+        "京葉線"
+      ]
     },
     {
       "id": "jp-5070736ce9",
@@ -4305,7 +4524,11 @@
       ],
       "gameName": "東京ドーム",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%87%E4%BA%AC%E5%8C%BA%E5%BE%8C%E6%A5%BD1-3-61%20%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "中央総武線",
+        "都営三田線"
+      ]
     },
     {
       "id": "jp-7b8c117b94",
@@ -4361,7 +4584,11 @@
       "capacityNote": "",
       "gameName": "国立競技場",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E9%9C%9E%E3%83%B6%E4%B8%98%E7%94%BA10-1%20%E5%9B%BD%E7%AB%8B%E7%AB%B6%E6%8A%80%E5%A0%B4",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "都営大江戸線",
+        "中央総武線"
+      ]
     },
     {
       "id": "jp-44c5e9a3e1",
@@ -4411,7 +4638,11 @@
       "capacitySource": "https://www.sumo.or.jp/kokugikan/?vm=r",
       "gameName": "両国国技館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A2%A8%E7%94%B0%E5%8C%BA%E6%A8%AA%E7%B6%B21-3-28%20%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "都営大江戸線",
+        "中央総武線"
+      ]
     },
     {
       "id": "jp-17a7bbc2b6",
@@ -4492,7 +4723,12 @@
       "capacitySource": "https://www.jpnsport.go.jp/yoyogi/facility/2nd.html",
       "gameName": "国立代々木競技場 第二体育館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%8D%972-1-1%20%E5%9B%BD%E7%AB%8B%E4%BB%A3%E3%80%85%E6%9C%A8%E7%AB%B6%E6%8A%80%E5%A0%B4%20%E7%AC%AC%E4%BA%8C%E4%BD%93%E8%82%B2%E9%A4%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "山手線",
+        "東京メトロ千代田線",
+        "東京メトロ副都心線"
+      ]
     },
     {
       "id": "jp-0362d5aee9",
@@ -4519,7 +4755,11 @@
       "capacitySource": "https://www.tef.or.jp/tmg/arena/index.html?tabNumber=1",
       "gameName": "東京体育館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%8D%83%E9%A7%84%E3%83%B6%E8%B0%B71-17-1%20%E6%9D%B1%E4%BA%AC%E4%BD%93%E8%82%B2%E9%A4%A8",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "都営大江戸線",
+        "中央総武線"
+      ]
     },
     {
       "id": "jp-f30de715e0",
@@ -4545,7 +4785,18 @@
       "notice": "利用日を確認",
       "gameName": "Bunkamura オーチャードホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%822-24-1%20Bunkamura%20Bunkamura%20%E3%82%AA%E3%83%BC%E3%83%81%E3%83%A3%E3%83%BC%E3%83%89%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "東急東横線",
+        "東京メトロ銀座線",
+        "東急田園都市線",
+        "京王井の頭線",
+        "東京メトロ半蔵門線",
+        "東京メトロ副都心線",
+        "湘南新宿ライン"
+      ]
     },
     {
       "id": "jp-bea285a5fa",
@@ -4573,7 +4824,12 @@
       "capacitySource": "https://jcom.hall-info.jp/about/big_hall.html",
       "gameName": "J:COMホール八王子",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%85%AB%E7%8E%8B%E5%AD%90%E5%B8%82%E5%AD%90%E5%AE%89%E7%94%BA4-7-1%20%E3%82%B5%E3%82%B6%E3%83%B3%E3%82%B9%E3%82%AB%E3%82%A4%E3%82%BF%E3%83%AF%E3%83%BC%E5%85%AB%E7%8E%8B%E5%AD%904%E9%9A%8E%20J%3ACOM%E3%83%9B%E3%83%BC%E3%83%AB%E5%85%AB%E7%8E%8B%E5%AD%90",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "中央線",
+        "横浜線",
+        "京王線"
+      ]
     },
     {
       "id": "jp-634ef42184",
@@ -4602,7 +4858,11 @@
       "capacityNote": "",
       "gameName": "Kanadevia Hall",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%87%E4%BA%AC%E5%8C%BA%E5%BE%8C%E6%A5%BD1-3-61%20%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%86%E3%82%A3%E5%86%85%20Kanadevia%20Hall",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "中央総武線",
+        "都営三田線"
+      ]
     },
     {
       "id": "jp-682f6f904b",
@@ -4626,7 +4886,12 @@
       "capacityNote": "",
       "gameName": "NHKホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%8D%972-2-1%20NHK%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "東京メトロ千代田線",
+        "東京メトロ副都心線"
+      ]
     },
     {
       "id": "jp-694a8efa9c",
@@ -4653,7 +4918,12 @@
       "capacitySource": "https://tokyo-tachikawa.org/spot/1625/",
       "gameName": "TACHIKAWA STAGE GARDEN",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%AB%8B%E5%B7%9D%E5%B8%82%E7%B7%91%E7%94%BA3-3%20GREEN%20SPRINGS%20N1%20TACHIKAWA%20STAGE%20GARDEN",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "中央線",
+        "南武線",
+        "青梅線"
+      ]
     },
     {
       "id": "jp-6efafd17db",
@@ -4676,7 +4946,11 @@
       "capacityNote": "",
       "gameName": "かつしかシンフォニーヒルズ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%91%9B%E9%A3%BE%E5%8C%BA%E7%AB%8B%E7%9F%B36-33-1%20%E3%81%8B%E3%81%A4%E3%81%97%E3%81%8B%E3%82%B7%E3%83%B3%E3%83%95%E3%82%A9%E3%83%8B%E3%83%BC%E3%83%92%E3%83%AB%E3%82%BA",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "京成本線",
+        "京成押上線"
+      ]
     },
     {
       "id": "jp-c83f5b4985",
@@ -4726,7 +5000,11 @@
       "capacitySource": "https://www.gotokyo.org/jp/spot/580/index.html",
       "gameName": "すみだトリフォニーホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A2%A8%E7%94%B0%E5%8C%BA%E9%8C%A6%E7%B3%B81-2-3%20%E3%81%99%E3%81%BF%E3%81%A0%E3%83%88%E3%83%AA%E3%83%95%E3%82%A9%E3%83%8B%E3%83%BC%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "総武線",
+        "東京メトロ半蔵門線"
+      ]
     },
     {
       "id": "jp-dbd8313b35",
@@ -4750,7 +5028,12 @@
       "capacityNote": "",
       "gameName": "たましんRISURUホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%AB%8B%E5%B7%9D%E5%B8%82%E9%8C%A6%E7%94%BA3-3-20%20%E3%81%9F%E3%81%BE%E3%81%97%E3%82%93RISURU%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "中央線",
+        "南武線",
+        "青梅線"
+      ]
     },
     {
       "id": "jp-437cd18a1e",
@@ -4777,7 +5060,11 @@
       "capacitySource": "https://www.nicesnet.jp/facility/zero/daihall.html",
       "gameName": "なかのZERO",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E9%87%8E%E5%8C%BA%E4%B8%AD%E9%87%8E2-9-7%20%E3%81%AA%E3%81%8B%E3%81%AEZERO",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "中央線",
+        "東京メトロ東西線"
+      ]
     },
     {
       "id": "jp-df2908a671",
@@ -4852,7 +5139,12 @@
       "capacityNote": "",
       "gameName": "ザ・ガーデンホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%9B%AE%E9%BB%92%E5%8C%BA%E4%B8%89%E7%94%B01-13-2%20%E6%81%B5%E6%AF%94%E5%AF%BF%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E5%86%85%20%E3%82%B6%E3%83%BB%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "東京メトロ日比谷線"
+      ]
     },
     {
       "id": "jp-cd18395291",
@@ -4900,7 +5192,11 @@
       "capacityNote": "",
       "gameName": "北とぴあ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8C%97%E5%8C%BA%E7%8E%8B%E5%AD%901-11-1%20%E5%8C%97%E3%81%A8%E3%81%B4%E3%81%82",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "京浜東北線",
+        "東京メトロ南北線"
+      ]
     },
     {
       "id": "jp-aaea24fc68",
@@ -4923,7 +5219,12 @@
       "capacityNote": "",
       "gameName": "大田区民ホール・アプリコ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A4%A7%E7%94%B0%E5%8C%BA%E8%92%B2%E7%94%B05-37-3%20%E5%A4%A7%E7%94%B0%E5%8C%BA%E6%B0%91%E3%83%9B%E3%83%BC%E3%83%AB%E3%83%BB%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B3",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "京浜東北線",
+        "東急多摩川線",
+        "東急池上線"
+      ]
     },
     {
       "id": "jp-846fe80776",
@@ -4970,7 +5271,11 @@
       "capacityNote": "",
       "gameName": "文京シビックホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%87%E4%BA%AC%E5%8C%BA%E6%98%A5%E6%97%A51-16-21%20%E6%96%87%E4%BA%AC%E3%82%B7%E3%83%93%E3%83%83%E3%82%AF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%86%85%20%E6%96%87%E4%BA%AC%E3%82%B7%E3%83%93%E3%83%83%E3%82%AF%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東京メトロ丸ノ内線",
+        "東京メトロ南北線"
+      ]
     },
     {
       "id": "jp-e929c38b4c",
@@ -5040,7 +5345,11 @@
       "capacityNote": "",
       "gameName": "杉並公会堂",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E4%B8%8A%E8%8D%BB1-23-15%20%E6%9D%89%E4%B8%A6%E5%85%AC%E4%BC%9A%E5%A0%82",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "中央線",
+        "東京メトロ丸ノ内線"
+      ]
     },
     {
       "id": "jp-2ada873c78",
@@ -5089,7 +5398,12 @@
       "notice": "利用日を確認",
       "gameName": "東京国際フォーラム ホールA",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E4%B8%B8%E3%81%AE%E5%86%853-5-1%20%E6%9D%B1%E4%BA%AC%E5%9B%BD%E9%9A%9B%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A9%E3%83%A0%20%E3%83%9B%E3%83%BC%E3%83%AB%E6%A3%9FA%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%20%E6%9D%B1%E4%BA%AC%E5%9B%BD%E9%9A%9B%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A9%E3%83%A0%20%E3%83%9B%E3%83%BC%E3%83%ABA",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "京浜東北線",
+        "東京メトロ有楽町線"
+      ]
     },
     {
       "id": "jp-d4a02c2815",
@@ -5115,7 +5429,12 @@
       "notice": "利用日を確認",
       "gameName": "東京国際フォーラム ホールC",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E4%B8%B8%E3%81%AE%E5%86%853-5-1%20%E6%9D%B1%E4%BA%AC%E5%9B%BD%E9%9A%9B%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A9%E3%83%A0%20%E3%83%9B%E3%83%BC%E3%83%AB%E6%A3%9FC%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%20%E6%9D%B1%E4%BA%AC%E5%9B%BD%E9%9A%9B%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A9%E3%83%A0%20%E3%83%9B%E3%83%BC%E3%83%ABC",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "京浜東北線",
+        "東京メトロ有楽町線"
+      ]
     },
     {
       "id": "jp-ca10084af5",
@@ -5142,7 +5461,15 @@
       "capacityNote": "",
       "gameName": "東京建物 Brillia HALL",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E6%9D%B1%E6%B1%A0%E8%A2%8B1-19-1%20%E6%9D%B1%E4%BA%AC%E5%BB%BA%E7%89%A9%20Brillia%20HALL",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "西武池袋線",
+        "東武東上線",
+        "埼京線",
+        "東京メトロ有楽町線",
+        "東京メトロ丸ノ内線"
+      ]
     },
     {
       "id": "jp-1f34f95910",
@@ -5166,7 +5493,15 @@
       "capacityNote": "",
       "gameName": "東京芸術劇場",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E8%A5%BF%E6%B1%A0%E8%A2%8B1-8-1%20%E6%9D%B1%E4%BA%AC%E8%8A%B8%E8%A1%93%E5%8A%87%E5%A0%B4",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "西武池袋線",
+        "東武東上線",
+        "埼京線",
+        "東京メトロ有楽町線",
+        "東京メトロ丸ノ内線"
+      ]
     },
     {
       "id": "jp-060befa036",
@@ -5240,7 +5575,14 @@
       "capacityNote": "",
       "gameName": "品川ステラボール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E9%AB%98%E8%BC%AA4-10-30%20%E5%93%81%E5%B7%9D%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B9%E3%83%9B%E3%83%86%E3%83%AB%20%E3%83%9E%E3%82%AF%E3%82%BB%E3%83%AB%20%E3%82%A2%E3%82%AF%E3%82%A2%E3%83%91%E3%83%BC%E3%82%AF%E5%86%85%20%E5%93%81%E5%B7%9D%E3%82%B9%E3%83%86%E3%83%A9%E3%83%9C%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "京急本線",
+        "京浜東北線",
+        "東海道線",
+        "横須賀線"
+      ]
     },
     {
       "id": "jp-cd37798325",
@@ -5264,7 +5606,14 @@
       "capacityNote": "",
       "gameName": "品川インターシティホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E6%B8%AF%E5%8D%972-15-4%20%E5%93%81%E5%B7%9D%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%B7%E3%83%86%E3%82%A3%20%E3%83%9B%E3%83%BC%E3%83%AB%E6%A3%9F1%E9%9A%8E%20%E5%93%81%E5%B7%9D%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%B7%E3%83%86%E3%82%A3%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "京急本線",
+        "京浜東北線",
+        "東海道線",
+        "横須賀線"
+      ]
     },
     {
       "id": "jp-9b8fa38f22",
@@ -5416,7 +5765,12 @@
       "archive": true,
       "gameName": "日比谷公園大音楽堂",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E6%97%A5%E6%AF%94%E8%B0%B7%E5%85%AC%E5%9C%921-5%20%E6%97%A5%E6%AF%94%E8%B0%B7%E5%85%AC%E5%9C%92%E5%A4%A7%E9%9F%B3%E6%A5%BD%E5%A0%82",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東京メトロ丸ノ内線",
+        "東京メトロ千代田線",
+        "東京メトロ日比谷線"
+      ]
     },
     {
       "id": "jp-d518fd4f02",
@@ -5442,7 +5796,12 @@
       "capacityNote": "",
       "gameName": "上野恩賜公園 野外ステージ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E4%B8%8A%E9%87%8E%E5%85%AC%E5%9C%92%20%E4%B8%8D%E5%BF%8D%E6%B1%A0%E7%95%94%20%E4%B8%8A%E9%87%8E%E6%81%A9%E8%B3%9C%E5%85%AC%E5%9C%92%20%E9%87%8E%E5%A4%96%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "京成本線",
+        "東京メトロ千代田線",
+        "東京メトロ銀座線"
+      ]
     },
     {
       "id": "jp-b7a077bb31",
@@ -5467,7 +5826,12 @@
       "capacityNote": "",
       "gameName": "代々木公園 野外ステージ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%8D%972%E4%B8%81%E7%9B%AE%20%E4%BB%A3%E3%80%85%E6%9C%A8%E5%85%AC%E5%9C%92B%E5%9C%B0%E5%8C%BA%20%E4%BB%A3%E3%80%85%E6%9C%A8%E5%85%AC%E5%9C%92%20%E9%87%8E%E5%A4%96%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "東京メトロ千代田線",
+        "東京メトロ副都心線"
+      ]
     },
     {
       "id": "jp-a95d9d64a4",
@@ -5520,7 +5884,11 @@
       "capacitySource": "https://www.zepp.co.jp/hall/shinjuku/",
       "gameName": "Zepp Shinjuku (TOKYO)",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA1-29-1%20%E6%9D%B1%E6%80%A5%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA%E3%82%BF%E3%83%AF%E3%83%BC%E5%9C%B0%E4%B8%8B%20Zepp%20Shinjuku%20%28TOKYO%29",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "西武新宿線",
+        "山手線"
+      ]
     },
     {
       "id": "jp-3b22fac71f",
@@ -5546,7 +5914,12 @@
       "capacityNote": "",
       "gameName": "Spotify O-Crest",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%822-14-8%20O-EAST%E3%83%93%E3%83%AB5%E9%9A%8E%20Spotify%20O-Crest",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "京王井の頭線"
+      ]
     },
     {
       "id": "jp-00904b78cb",
@@ -5571,7 +5944,12 @@
       "capacityNote": "",
       "gameName": "Spotify O-nest",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%86%86%E5%B1%B1%E7%94%BA2-3%20O-WEST%E3%83%93%E3%83%AB6%E9%9A%8E%20Spotify%20O-nest",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "京王井の頭線"
+      ]
     },
     {
       "id": "jp-1b5e6db43b",
@@ -5597,7 +5975,18 @@
       "capacityNote": "",
       "gameName": "渋谷CLUB QUATTRO",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%AE%87%E7%94%B0%E5%B7%9D%E7%94%BA32-13%204%E9%9A%8E%20%E6%B8%8B%E8%B0%B7CLUB%20QUATTRO",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "東急東横線",
+        "東京メトロ銀座線",
+        "東急田園都市線",
+        "京王井の頭線",
+        "東京メトロ半蔵門線",
+        "東京メトロ副都心線",
+        "湘南新宿ライン"
+      ]
     },
     {
       "id": "jp-8a69741613",
@@ -5620,7 +6009,18 @@
       "capacityNote": "",
       "gameName": "渋谷WWW",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%AE%87%E7%94%B0%E5%B7%9D%E7%94%BA13-17%20%E3%83%A9%E3%82%A4%E3%82%BA%E3%83%93%E3%83%AB%E5%9C%B0%E4%B8%8B%20%E6%B8%8B%E8%B0%B7WWW",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "東急東横線",
+        "東京メトロ銀座線",
+        "東急田園都市線",
+        "京王井の頭線",
+        "東京メトロ半蔵門線",
+        "東京メトロ副都心線",
+        "湘南新宿ライン"
+      ]
     },
     {
       "id": "jp-ad2377b978",
@@ -5643,7 +6043,18 @@
       "capacityNote": "",
       "gameName": "渋谷WWW X",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%AE%87%E7%94%B0%E5%B7%9D%E7%94%BA13-17%20%E3%83%A9%E3%82%A4%E3%82%BA%E3%83%93%E3%83%AB2%E9%9A%8E%20%E6%B8%8B%E8%B0%B7WWW%20X",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "東急東横線",
+        "東京メトロ銀座線",
+        "東急田園都市線",
+        "京王井の頭線",
+        "東京メトロ半蔵門線",
+        "東京メトロ副都心線",
+        "湘南新宿ライン"
+      ]
     },
     {
       "id": "jp-7585dda49d",
@@ -5667,7 +6078,12 @@
       "capacityNote": "",
       "gameName": "渋谷ストリーム ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B73-21-3%20%E6%B8%8B%E8%B0%B7%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%A04%E9%9A%8E%E5%85%A5%E5%8F%A3%20%E6%B8%8B%E8%B0%B7%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%A0%20%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "京王井の頭線"
+      ]
     },
     {
       "id": "jp-b734a1e27b",
@@ -5691,7 +6107,18 @@
       "capacityNote": "",
       "gameName": "渋谷近未来会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B71-11-1%20%E3%83%92%E3%83%A5%E3%83%BC%E3%83%AA%E3%83%83%E3%82%AF%E6%B8%8B%E8%B0%B7%E7%BE%8E%E7%AB%B9%E9%80%9A%E3%82%8A%E3%83%93%E3%83%AB%E5%9C%B0%E4%B8%8B1%E9%9A%8E%20%E6%B8%8B%E8%B0%B7%E8%BF%91%E6%9C%AA%E6%9D%A5%E4%BC%9A%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "東急東横線",
+        "東京メトロ銀座線",
+        "東急田園都市線",
+        "京王井の頭線",
+        "東京メトロ半蔵門線",
+        "東京メトロ副都心線",
+        "湘南新宿ライン"
+      ]
     },
     {
       "id": "jp-bc64c64b1f",
@@ -5714,7 +6141,18 @@
       "capacityNote": "",
       "gameName": "SHIBUYA PLEASURE PLEASURE",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%822-29-5%20%E6%B8%8B%E8%B0%B7%E3%83%97%E3%83%A9%E3%82%A4%E3%83%A06%E9%9A%8E%20SHIBUYA%20PLEASURE%20PLEASURE",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "東急東横線",
+        "東京メトロ銀座線",
+        "東急田園都市線",
+        "京王井の頭線",
+        "東京メトロ半蔵門線",
+        "東京メトロ副都心線",
+        "湘南新宿ライン"
+      ]
     },
     {
       "id": "jp-2d6b6a4c10",
@@ -5739,7 +6177,18 @@
       "capacityNote": "",
       "gameName": "Veats Shibuya",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%AE%87%E7%94%B0%E5%B7%9D%E7%94%BA33-1%20%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E6%9D%B1%E4%BA%AC%E6%B8%8B%E8%B0%B7%E3%83%93%E3%83%AB%E5%9C%B0%E4%B8%8B1%E3%83%BB2%E9%9A%8E%20Veats%20Shibuya",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "東急東横線",
+        "東京メトロ銀座線",
+        "東急田園都市線",
+        "京王井の頭線",
+        "東京メトロ半蔵門線",
+        "東京メトロ副都心線",
+        "湘南新宿ライン"
+      ]
     },
     {
       "id": "jp-06ffda2048",
@@ -5765,7 +6214,12 @@
       "capacityNote": "",
       "gameName": "LIQUIDROOM",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%9D%B13-16-6%20LIQUIDROOM",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "東京メトロ日比谷線"
+      ]
     },
     {
       "id": "jp-ce953d5dc2",
@@ -5790,7 +6244,12 @@
       "capacityNote": "",
       "gameName": "恵比寿ザ・ガーデンルーム",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%9B%AE%E9%BB%92%E5%8C%BA%E4%B8%89%E7%94%B01-13-2%20%E6%81%B5%E6%AF%94%E5%AF%BF%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E5%86%85%20%E6%81%B5%E6%AF%94%E5%AF%BF%E3%82%B6%E3%83%BB%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%AB%E3%83%BC%E3%83%A0",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "埼京線",
+        "東京メトロ日比谷線"
+      ]
     },
     {
       "id": "jp-fa3d53b278",
@@ -5839,7 +6298,11 @@
       "capacityNote": "",
       "gameName": "新宿LOFT",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA1-12-9%20%E3%82%BF%E3%83%86%E3%83%8F%E3%83%8A%E3%83%93%E3%83%AB%E5%9C%B0%E4%B8%8B2%E9%9A%8E%20%E6%96%B0%E5%AE%BFLOFT",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "西武新宿線",
+        "山手線"
+      ]
     },
     {
       "id": "jp-ed76bd7327",
@@ -5887,7 +6350,11 @@
       "capacityNote": "",
       "gameName": "新宿MARZ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA2-45-1%20%E7%AC%AC1%E3%83%88%E3%82%AD%E3%83%AF%E3%83%93%E3%83%AB%E5%9C%B0%E4%B8%8B1%E9%9A%8E%20%E6%96%B0%E5%AE%BFMARZ",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "西武新宿線",
+        "山手線"
+      ]
     },
     {
       "id": "jp-27681aad53",
@@ -5914,7 +6381,12 @@
       "archive": true,
       "gameName": "新宿FACE",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA1-20-1%20%E3%83%92%E3%83%A5%E3%83%BC%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%91%E3%83%93%E3%83%AA%E3%82%AA%E3%83%B3%E6%96%B0%E5%AE%BF%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA7%E9%9A%8E%20%E6%96%B0%E5%AE%BFFACE",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山手線",
+        "中央線",
+        "埼京線"
+      ]
     },
     {
       "id": "jp-6536c6609e",
@@ -6015,7 +6487,11 @@
       "capacitySource": "https://www.seata.jp/floor/",
       "gameName": "吉祥寺CLUB SEATA",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%AD%A6%E8%94%B5%E9%87%8E%E5%B8%82%E5%90%89%E7%A5%A5%E5%AF%BA%E6%9C%AC%E7%94%BA1-20-3%20%E5%90%89%E7%A5%A5%E5%AF%BA%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E3%83%97%E3%83%A9%E3%82%B6%E5%9C%B0%E4%B8%8B1%E9%9A%8E%20%E5%90%89%E7%A5%A5%E5%AF%BACLUB%20SEATA",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "中央線",
+        "京王井の頭線"
+      ]
     },
     {
       "id": "jp-df6afd859e",
@@ -6041,7 +6517,13 @@
       "capacityNote": "",
       "gameName": "赤羽ReNY alpha",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8C%97%E5%8C%BA%E8%B5%A4%E7%BE%BD1-7-9%20%E8%B5%A4%E7%BE%BD%E7%AC%AC%E4%B8%80%E8%91%89%E5%B1%B1%E3%83%93%E3%83%ABB2F%20%E8%B5%A4%E7%BE%BDReNY%20alpha",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "京浜東北線",
+        "埼京線",
+        "宇都宮線",
+        "高崎線"
+      ]
     },
     {
       "id": "jp-2a30a7622b",
@@ -6113,7 +6595,15 @@
       "capacitySource": "https://harevutai.com/about/",
       "gameName": "池袋harevutai",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E6%9D%B1%E6%B1%A0%E8%A2%8B1-19-1%20Hareza%E6%B1%A0%E8%A2%8B1F%20%E6%B1%A0%E8%A2%8Bharevutai",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "山手線",
+        "西武池袋線",
+        "東武東上線",
+        "埼京線",
+        "東京メトロ有楽町線",
+        "東京メトロ丸ノ内線"
+      ]
     },
     {
       "id": "jp-67361a3fb5",
@@ -6209,7 +6699,12 @@
       "capacityNote": "",
       "gameName": "新宿WALLY",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA1-2-13%20%E6%96%B0%E5%85%89%E3%83%93%E3%83%ABB2F%20%E6%96%B0%E5%AE%BFWALLY",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東京メトロ副都心線",
+        "都営新宿線",
+        "東京メトロ丸ノ内線"
+      ]
     },
     {
       "id": "jp-ae22f8fb8f",
@@ -6312,7 +6807,12 @@
       "capacityNote": "",
       "gameName": "横浜スタジアム",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%A8%AA%E6%B5%9C%E5%85%AC%E5%9C%92%20%E6%A8%AA%E6%B5%9C%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "根岸線",
+        "京浜東北線",
+        "横浜市営地下鉄ブルーライン"
+      ]
     },
     {
       "id": "jp-94142a3cb5",
@@ -6337,7 +6837,12 @@
       "capacitySource": "https://yokohama-buntai.jp/facility/",
       "gameName": "横浜BUNTAI",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E4%B8%AD%E5%8C%BA%E4%B8%8D%E8%80%81%E7%94%BA2%E4%B8%81%E7%9B%AE7%E7%95%AA1%20%E6%A8%AA%E6%B5%9CBUNTAI",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "根岸線",
+        "京浜東北線",
+        "横浜市営地下鉄ブルーライン"
+      ]
     },
     {
       "id": "jp-bc6ffeee62",
@@ -6386,7 +6891,10 @@
       "capacitySource": "https://plan.pacifico.co.jp/national-convention-hall",
       "gameName": "パシフィコ横浜 国立大ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E8%A5%BF%E5%8C%BA%E3%81%BF%E3%81%AA%E3%81%A8%E3%81%BF%E3%82%89%E3%81%841-1-1%20%E3%83%91%E3%82%B7%E3%83%95%E3%82%A3%E3%82%B3%E6%A8%AA%E6%B5%9C%20%E5%9B%BD%E7%AB%8B%E5%A4%A7%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "みなとみらい線"
+      ]
     },
     {
       "id": "jp-3b84bc0724",
@@ -6409,7 +6917,12 @@
       "capacityNote": "",
       "gameName": "ミューザ川崎シンフォニーホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E5%B9%B8%E5%8C%BA%E5%A4%A7%E5%AE%AE%E7%94%BA1310%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B6%E5%B7%9D%E5%B4%8E%E3%82%B7%E3%83%B3%E3%83%95%E3%82%A9%E3%83%8B%E3%83%BC%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東海道線",
+        "京浜東北線",
+        "南武線"
+      ]
     },
     {
       "id": "jp-235e258415",
@@ -6432,7 +6945,11 @@
       "capacityNote": "",
       "gameName": "小田原三の丸ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B0%8F%E7%94%B0%E5%8E%9F%E5%B8%82%E6%9C%AC%E7%94%BA1-7-50%20%E5%B0%8F%E7%94%B0%E5%8E%9F%E4%B8%89%E3%81%AE%E4%B8%B8%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東海道線",
+        "小田急小田原線"
+      ]
     },
     {
       "id": "jp-2da59b48f2",
@@ -6480,7 +6997,11 @@
       "capacityNote": "",
       "gameName": "茅ヶ崎市民文化会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%8C%85%E3%83%B6%E5%B4%8E%E5%B8%82%E8%8C%85%E3%83%B6%E5%B4%8E1-11-1%20%E8%8C%85%E3%83%B6%E5%B4%8E%E5%B8%82%E6%B0%91%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東海道線",
+        "相模線"
+      ]
     },
     {
       "id": "jp-44a07a9863",
@@ -6503,7 +7024,12 @@
       "capacityNote": "",
       "gameName": "鎌倉芸術館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E9%8E%8C%E5%80%89%E5%B8%82%E5%A4%A7%E8%88%B96-1-2%20%E9%8E%8C%E5%80%89%E8%8A%B8%E8%A1%93%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東海道線",
+        "横須賀線",
+        "根岸線"
+      ]
     },
     {
       "id": "jp-6ab744a5f4",
@@ -6531,7 +7057,13 @@
       "capacitySource": "https://www.fashion-press.net/maps/63101/",
       "gameName": "CLUB CITTA'",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E5%B7%9D%E5%B4%8E%E5%8C%BA%E5%B0%8F%E5%B7%9D%E7%94%BA5-7%20CLUB%20CITTA%27",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "東海道線",
+        "京浜東北線",
+        "南武線",
+        "京急本線"
+      ]
     },
     {
       "id": "jp-40691bd1a4",
@@ -6582,7 +7114,10 @@
       "capacityNote": "",
       "gameName": "横浜みなとみらいブロンテ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E8%A5%BF%E5%8C%BA%E3%81%BF%E3%81%AA%E3%81%A8%E3%81%BF%E3%82%89%E3%81%845-3-1%20%E3%83%95%E3%82%A3%E3%83%AB%E3%83%9F%E3%83%BC%20%E6%A8%AA%E6%B5%9C%E3%81%BF%E3%81%AA%E3%81%A8%E3%81%BF%E3%82%89%E3%81%84%E3%83%96%E3%83%AD%E3%83%B3%E3%83%86",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "みなとみらい線"
+      ]
     },
     {
       "id": "jp-2139bea0fa",
@@ -6605,7 +7140,12 @@
       "capacityNote": "",
       "gameName": "新横浜 NEW SIDE BEACH!!",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E6%B8%AF%E5%8C%97%E5%8C%BA%E6%96%B0%E6%A8%AA%E6%B5%9C3-10%20%E6%A8%AA%E6%B5%9C%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A1F%20%E6%96%B0%E6%A8%AA%E6%B5%9C%20NEW%20SIDE%20BEACH%21%21",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "横浜線",
+        "横浜市営地下鉄ブルーライン",
+        "東海道新幹線"
+      ]
     },
     {
       "id": "jp-1037ec4842",
@@ -6630,7 +7170,12 @@
       "notice": "2026年12月に移転",
       "gameName": "1000 CLUB",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E4%B8%AD%E5%8C%BA%E9%95%B7%E8%80%85%E7%94%BA8-124%20%E6%B8%85%E6%AD%A3%E5%85%AC%E3%83%97%E3%83%A9%E3%82%B6B1F%201000%20CLUB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "京急本線",
+        "横浜市営地下鉄ブルーライン",
+        "根岸線"
+      ]
     },
     {
       "id": "jp-6894e037c5",
@@ -6653,7 +7198,13 @@
       "capacityNote": "",
       "gameName": "川崎セルビアンナイト",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E5%B7%9D%E5%B4%8E%E5%8C%BA%E5%B0%8F%E5%B7%9D%E7%94%BA14-1%20%E4%BB%B2%E7%AB%A0%E3%83%93%E3%83%AB3F%20%E5%B7%9D%E5%B4%8E%E3%82%BB%E3%83%AB%E3%83%93%E3%82%A2%E3%83%B3%E3%83%8A%E3%82%A4%E3%83%88",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東海道線",
+        "京浜東北線",
+        "南武線",
+        "京急本線"
+      ]
     },
     {
       "id": "jp-5493699f9a",
@@ -6677,7 +7228,10 @@
       "capacityNote": "",
       "gameName": "横浜赤レンガ倉庫 イベント広場",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%96%B0%E6%B8%AF1-1%20%E6%A8%AA%E6%B5%9C%E8%B5%A4%E3%83%AC%E3%83%B3%E3%82%AC%E5%80%89%E5%BA%AB%20%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E5%BA%83%E5%A0%B4",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "みなとみらい線"
+      ]
     },
     {
       "id": "jp-e801882eaf",
@@ -6702,7 +7256,13 @@
       "capacityNote": "",
       "gameName": "ラ チッタデッラ 中央噴水広場",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E5%B7%9D%E5%B4%8E%E5%8C%BA%E5%B0%8F%E5%B7%9D%E7%94%BA4-1%20%E3%83%A9%20%E3%83%81%E3%83%83%E3%82%BF%E3%83%87%E3%83%83%E3%83%A9%20%E4%B8%AD%E5%A4%AE%E5%99%B4%E6%B0%B4%E5%BA%83%E5%A0%B4",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東海道線",
+        "京浜東北線",
+        "南武線",
+        "京急本線"
+      ]
     },
     {
       "id": "jp-8e7156f0b3",
@@ -6778,7 +7338,13 @@
       "capacitySource": "https://www.pref.niigata.lg.jp/sec/toshiseibi/1194452157006.html",
       "gameName": "デンカビッグスワンスタジアム",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E6%BD%9F%E7%9C%8C%E6%96%B0%E6%BD%9F%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%B8%85%E4%BA%94%E9%83%8E67-12%20%E3%83%87%E3%83%B3%E3%82%AB%E3%83%93%E3%83%83%E3%82%B0%E3%82%B9%E3%83%AF%E3%83%B3%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "信越本線",
+        "越後線",
+        "白新線",
+        "上越新幹線"
+      ]
     },
     {
       "id": "jp-cce2e46b69",
@@ -6804,7 +7370,11 @@
       "capacitySource": "https://www.pref.niigata.lg.jp/site/niigata-sports/supogasyuku-naga0002.html",
       "gameName": "アオーレ長岡",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E6%BD%9F%E7%9C%8C%E9%95%B7%E5%B2%A1%E5%B8%82%E5%A4%A7%E6%89%8B%E9%80%9A1-4-10%20%E3%82%A2%E3%82%AA%E3%83%BC%E3%83%AC%E9%95%B7%E5%B2%A1",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "信越本線",
+        "上越新幹線"
+      ]
     },
     {
       "id": "jp-22560d55b6",
@@ -6831,7 +7401,13 @@
       "capacityNote": "",
       "gameName": "朱鷺メッセ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E6%BD%9F%E7%9C%8C%E6%96%B0%E6%BD%9F%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%B8%87%E4%BB%A3%E5%B3%B66-1%20%E6%9C%B1%E9%B7%BA%E3%83%A1%E3%83%83%E3%82%BB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "信越本線",
+        "越後線",
+        "白新線",
+        "上越新幹線"
+      ]
     },
     {
       "id": "jp-0ef6c20dc9",
@@ -6856,7 +7432,13 @@
       "capacitySource": "https://www.n-terrsa.jp/facility/hall.php",
       "gameName": "新潟テルサ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E6%BD%9F%E7%9C%8C%E6%96%B0%E6%BD%9F%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%90%98%E6%9C%A8185-18%20%E6%96%B0%E6%BD%9F%E3%83%86%E3%83%AB%E3%82%B5",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "信越本線",
+        "越後線",
+        "白新線",
+        "上越新幹線"
+      ]
     },
     {
       "id": "jp-dd654cad26",
@@ -6882,7 +7464,11 @@
       "capacitySource": "https://www.city.nagaoka.niigata.jp/shisetsu/bunka/gekijyou.html",
       "gameName": "長岡市立劇場",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E6%BD%9F%E7%9C%8C%E9%95%B7%E5%B2%A1%E5%B8%82%E5%B9%B8%E7%94%BA2-1-2%20%E9%95%B7%E5%B2%A1%E5%B8%82%E7%AB%8B%E5%8A%87%E5%A0%B4",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "信越本線",
+        "上越新幹線"
+      ]
     },
     {
       "id": "jp-c75671b171",
@@ -6905,7 +7491,10 @@
       "capacityNote": "",
       "gameName": "新潟LOTS",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E6%BD%9F%E7%9C%8C%E6%96%B0%E6%BD%9F%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%B9%B8%E8%A5%BF4-3-5%20%E6%96%B0%E6%BD%9FLOTS",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "越後線"
+      ]
     },
     {
       "id": "jp-afd8e95d1a",
@@ -6929,7 +7518,11 @@
       "capacityNote": "",
       "gameName": "苗場スキー場",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E6%BD%9F%E7%9C%8C%E5%8D%97%E9%AD%9A%E6%B2%BC%E9%83%A1%E6%B9%AF%E6%B2%A2%E7%94%BA%E4%B8%89%E5%9B%BD202%20%E8%8B%97%E5%A0%B4%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "上越線",
+        "上越新幹線"
+      ]
     },
     {
       "id": "jp-0636060d2e",
@@ -6955,7 +7548,11 @@
       "notice": "大ホール休館",
       "gameName": "オーバード・ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%B1%B1%E7%9C%8C%E5%AF%8C%E5%B1%B1%E5%B8%82%E7%89%9B%E5%B3%B6%E7%94%BA9-28%EF%BC%88%E5%A4%A7%E3%83%9B%E3%83%BC%E3%83%AB%EF%BC%89%EF%BC%8F%E5%90%8C%E7%94%BA9-17%EF%BC%88%E4%B8%AD%E3%83%9B%E3%83%BC%E3%83%AB%EF%BC%89%20%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%89%E3%83%BB%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "あいの風とやま鉄道線",
+        "北陸新幹線"
+      ]
     },
     {
       "id": "jp-9471244d6e",
@@ -6978,7 +7575,11 @@
       "capacityNote": "",
       "gameName": "富山県民会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%B1%B1%E7%9C%8C%E5%AF%8C%E5%B1%B1%E5%B8%82%E6%96%B0%E7%B7%8F%E6%9B%B2%E8%BC%AA4-18%20%E5%AF%8C%E5%B1%B1%E7%9C%8C%E6%B0%91%E4%BC%9A%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "あいの風とやま鉄道線",
+        "北陸新幹線"
+      ]
     },
     {
       "id": "jp-d7dae53381",
@@ -7001,7 +7602,11 @@
       "capacityNote": "",
       "gameName": "石川県立音楽堂",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%9F%B3%E5%B7%9D%E7%9C%8C%E9%87%91%E6%B2%A2%E5%B8%82%E6%98%AD%E5%92%8C%E7%94%BA20-1%20%E7%9F%B3%E5%B7%9D%E7%9C%8C%E7%AB%8B%E9%9F%B3%E6%A5%BD%E5%A0%82",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "IRいしかわ鉄道線",
+        "北陸新幹線"
+      ]
     },
     {
       "id": "jp-bfac5666fd",
@@ -7026,7 +7631,11 @@
       "capacityNote": "",
       "gameName": "金沢EIGHT HALL",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%9F%B3%E5%B7%9D%E7%9C%8C%E9%87%91%E6%B2%A2%E5%B8%82%E7%89%87%E7%94%BA1-6-10%20%E3%83%96%E3%83%A9%E3%82%B6%E3%83%BC%E3%83%93%E3%83%AB2%E9%9A%8E%20%E9%87%91%E6%B2%A2EIGHT%20HALL",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "IRいしかわ鉄道線",
+        "北陸新幹線"
+      ]
     },
     {
       "id": "jp-18d834ec40",
@@ -7050,7 +7659,11 @@
       "capacityNote": "",
       "gameName": "サンドーム福井",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E4%BA%95%E7%9C%8C%E8%B6%8A%E5%89%8D%E5%B8%82%E7%93%9C%E7%94%9F%E7%94%BA5-1-1%20%E3%82%B5%E3%83%B3%E3%83%89%E3%83%BC%E3%83%A0%E7%A6%8F%E4%BA%95",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "ハピラインふくい線",
+        "福井鉄道福武線"
+      ]
     },
     {
       "id": "jp-66ac83f9ff",
@@ -7076,7 +7689,11 @@
       "capacitySource": "https://www.city.fukui.lg.jp/sisei/plan/sonota/sisetu.html",
       "gameName": "フェニックス・プラザ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E4%BA%95%E7%9C%8C%E7%A6%8F%E4%BA%95%E5%B8%82%E7%94%B0%E5%8E%9F1-13-6%20%E3%83%95%E3%82%A7%E3%83%8B%E3%83%83%E3%82%AF%E3%82%B9%E3%83%BB%E3%83%97%E3%83%A9%E3%82%B6",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "福井鉄道福武線",
+        "えちぜん鉄道三国芦原線"
+      ]
     },
     {
       "id": "jp-74766a7437",
@@ -7149,7 +7766,11 @@
       "capacitySource": "https://www.yamanashi-kbh.jp/floor-guide/",
       "gameName": "YCC県民文化ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%94%B2%E5%BA%9C%E5%B8%82%E5%AF%BF%E7%94%BA26-1%20YCC%E7%9C%8C%E6%B0%91%E6%96%87%E5%8C%96%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "中央本線",
+        "身延線"
+      ]
     },
     {
       "id": "jp-8b39d54504",
@@ -7224,7 +7845,11 @@
       "capacitySource": "https://www.nagano-cvb.or.jp/modules/convention/facility/c001",
       "gameName": "エムウェーブ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E9%87%8E%E7%9C%8C%E9%95%B7%E9%87%8E%E5%B8%82%E5%A4%A7%E5%AD%97%E5%8C%97%E9%95%B7%E6%B1%A0195%20%E3%82%A8%E3%83%A0%E3%82%A6%E3%82%A7%E3%83%BC%E3%83%96",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "信越本線",
+        "北陸新幹線"
+      ]
     },
     {
       "id": "jp-4dac15254c",
@@ -7250,7 +7875,11 @@
       "notice": "利用日を確認",
       "gameName": "ビッグハット",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E9%87%8E%E7%9C%8C%E9%95%B7%E9%87%8E%E5%B8%82%E8%8B%A5%E9%87%8C3-22-2%20%E3%83%93%E3%83%83%E3%82%B0%E3%83%8F%E3%83%83%E3%83%88",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "信越本線",
+        "北陸新幹線"
+      ]
     },
     {
       "id": "jp-8eacce1c40",
@@ -7273,7 +7902,11 @@
       "capacityNote": "",
       "gameName": "まつもと市民芸術館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E9%87%8E%E7%9C%8C%E6%9D%BE%E6%9C%AC%E5%B8%82%E6%B7%B1%E5%BF%973-10-1%20%E3%81%BE%E3%81%A4%E3%82%82%E3%81%A8%E5%B8%82%E6%B0%91%E8%8A%B8%E8%A1%93%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "篠ノ井線",
+        "大糸線"
+      ]
     },
     {
       "id": "jp-a70274271e",
@@ -7298,7 +7931,11 @@
       "capacitySource": "https://www.culture.nagano.jp/facilities/412/",
       "gameName": "キッセイ文化ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E9%87%8E%E7%9C%8C%E6%9D%BE%E6%9C%AC%E5%B8%82%E5%A4%A7%E5%AD%97%E6%B0%B4%E6%B1%B269-2%20%E3%82%AD%E3%83%83%E3%82%BB%E3%82%A4%E6%96%87%E5%8C%96%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "篠ノ井線",
+        "大糸線"
+      ]
     },
     {
       "id": "jp-b3db7e9469",
@@ -7348,7 +7985,11 @@
       "capacityNote": "",
       "gameName": "ホクト文化ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E9%87%8E%E7%9C%8C%E9%95%B7%E9%87%8E%E5%B8%82%E8%8B%A5%E9%87%8C1-1-3%20%E3%83%9B%E3%82%AF%E3%83%88%E6%96%87%E5%8C%96%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "信越本線",
+        "北陸新幹線"
+      ]
     },
     {
       "id": "jp-25c7891e64",
@@ -7371,7 +8012,10 @@
       "capacityNote": "",
       "gameName": "長野市芸術館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E9%87%8E%E7%9C%8C%E9%95%B7%E9%87%8E%E5%B8%82%E5%A4%A7%E5%AD%97%E9%B6%B4%E8%B3%80%E7%B7%91%E7%94%BA1613%E7%95%AA%E5%9C%B0%20%E9%95%B7%E9%87%8E%E5%B8%82%E8%8A%B8%E8%A1%93%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "長野電鉄長野線"
+      ]
     },
     {
       "id": "jp-63045f534f",
@@ -7400,7 +8044,10 @@
       "capacitySource": "https://gifu-sports.org/gmc/shisetsudata/deaidoom/",
       "gameName": "で愛ドーム",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B2%90%E9%98%9C%E7%9C%8C%E5%B2%90%E9%98%9C%E5%B8%82%E9%95%B7%E8%89%AF%E7%A6%8F%E5%85%89%E5%A4%A7%E9%87%8E2675-28%20%E3%81%A7%E6%84%9B%E3%83%89%E3%83%BC%E3%83%A0",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-e3d0d903b6",
@@ -7429,7 +8076,11 @@
       "notice": "利用日を確認",
       "gameName": "ぎふしんフォーラム",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B2%90%E9%98%9C%E7%9C%8C%E5%B2%90%E9%98%9C%E5%B8%82%E7%BE%8E%E6%B1%9F%E5%AF%BA%E7%94%BA2-6%20%E3%81%8E%E3%81%B5%E3%81%97%E3%82%93%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A9%E3%83%A0",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "東海道本線",
+        "名鉄名古屋本線"
+      ]
     },
     {
       "id": "jp-f3961b7127",
@@ -7452,7 +8103,11 @@
       "capacityNote": "",
       "gameName": "バロー文化ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B2%90%E9%98%9C%E7%9C%8C%E5%A4%9A%E6%B2%BB%E8%A6%8B%E5%B8%82%E5%8D%81%E4%B9%9D%E7%94%B0%E7%94%BA2-8%20%E3%83%90%E3%83%AD%E3%83%BC%E6%96%87%E5%8C%96%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "中央本線",
+        "太多線"
+      ]
     },
     {
       "id": "jp-0bd1e848c5",
@@ -7476,7 +8131,10 @@
       "capacityNote": "",
       "gameName": "エコパスタジアム",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E8%A2%8B%E4%BA%95%E5%B8%82%E6%84%9B%E9%87%8E2300-1%20%E3%82%A8%E3%82%B3%E3%83%91%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-7e89649b9c",
@@ -7502,7 +8160,10 @@
       "capacityNote": "",
       "gameName": "ツインメッセ静岡",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E9%9D%99%E5%B2%A1%E5%B8%82%E9%A7%BF%E6%B2%B3%E5%8C%BA%E6%9B%B2%E9%87%913-1-10%20%E3%83%84%E3%82%A4%E3%83%B3%E3%83%A1%E3%83%83%E3%82%BB%E9%9D%99%E5%B2%A1",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-3629f1bd21",
@@ -7526,7 +8187,10 @@
       "capacityNote": "",
       "gameName": "浜松アリーナ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E6%B5%9C%E6%9D%BE%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%92%8C%E7%94%B0%E7%94%BA808-1%20%E6%B5%9C%E6%9D%BE%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-635c824e6b",
@@ -7550,7 +8214,10 @@
       "capacityNote": "",
       "gameName": "静岡エコパアリーナ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E8%A2%8B%E4%BA%95%E5%B8%82%E6%84%9B%E9%87%8E2300-1%20%E9%9D%99%E5%B2%A1%E3%82%A8%E3%82%B3%E3%83%91%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-4b46a2eddb",
@@ -7573,7 +8240,10 @@
       "capacityNote": "",
       "gameName": "アクトシティ浜松 大ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E6%B5%9C%E6%9D%BE%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%9D%BF%E5%B1%8B%E7%94%BA111-1%20%E3%82%A2%E3%82%AF%E3%83%88%E3%82%B7%E3%83%86%E3%82%A3%E6%B5%9C%E6%9D%BE%20A%E3%82%BE%E3%83%BC%E3%83%B3%20%E3%82%A2%E3%82%AF%E3%83%88%E3%82%B7%E3%83%86%E3%82%A3%E6%B5%9C%E6%9D%BE%20%E5%A4%A7%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-a179a16378",
@@ -7600,7 +8270,10 @@
       "notice": "利用日を確認",
       "gameName": "沼津市民文化センター",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E6%B2%BC%E6%B4%A5%E5%B8%82%E5%BE%A1%E5%B9%B8%E7%94%BA15-1%20%E6%B2%BC%E6%B4%A5%E5%B8%82%E6%B0%91%E6%96%87%E5%8C%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-c2d6bef4b6",
@@ -7626,7 +8299,10 @@
       "capacitySource": "https://www.marinart.jp/spec/",
       "gameName": "静岡市清水文化会館マリナート",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E9%9D%99%E5%B2%A1%E5%B8%82%E6%B8%85%E6%B0%B4%E5%8C%BA%E5%B3%B6%E5%B4%8E%E7%94%BA214%20%E9%9D%99%E5%B2%A1%E5%B8%82%E6%B8%85%E6%B0%B4%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8%E3%83%9E%E3%83%AA%E3%83%8A%E3%83%BC%E3%83%88",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-7ddda3961b",
@@ -7649,7 +8325,10 @@
       "capacityNote": "",
       "gameName": "LIVE ROXY SHIZUOKA",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E9%9D%99%E5%B2%A1%E5%B8%82%E8%91%B5%E5%8C%BA%E9%BB%92%E9%87%91%E7%94%BA28-1-2%20LIVE%20ROXY%20SHIZUOKA",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-9eab102f8d",
@@ -7699,7 +8378,11 @@
       "capacitySource": "https://aichi-sc.jp/facility/toyotastadium/",
       "gameName": "豊田スタジアム",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E8%B1%8A%E7%94%B0%E5%B8%82%E5%8D%83%E7%9F%B3%E7%94%BA7-2%20%E8%B1%8A%E7%94%B0%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "名鉄三河線",
+        "名鉄豊田線"
+      ]
     },
     {
       "id": "jp-4e5e23d807",
@@ -7725,7 +8408,10 @@
       "capacityNote": "",
       "gameName": "Aichi Sky Expo",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%B8%B8%E6%BB%91%E5%B8%82%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%A25-10-1%20Aichi%20Sky%20Expo",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "名鉄空港線"
+      ]
     },
     {
       "id": "jp-3f33ab122a",
@@ -7755,7 +8441,10 @@
       "capacitySource": "https://aichi-sc.jp/facility/nespahall/",
       "gameName": "クロコくんホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8D%97%E5%8C%BA%E6%9D%B1%E5%8F%88%E5%85%B5%E3%83%B1%E7%94%BA5-1-16%20NGK%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84%E3%83%97%E3%83%A9%E3%82%B6%20%E3%82%AF%E3%83%AD%E3%82%B3%E3%81%8F%E3%82%93%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-5eea2c1b18",
@@ -7807,7 +8496,11 @@
       "capacitySource": "https://aichi-sc.jp/facility/skyhalltoyota/",
       "gameName": "スカイホール豊田",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E8%B1%8A%E7%94%B0%E5%B8%82%E5%85%AB%E5%B9%A1%E7%94%BA1-20%20%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%9B%E3%83%BC%E3%83%AB%E8%B1%8A%E7%94%B0",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "名鉄三河線",
+        "名鉄豊田線"
+      ]
     },
     {
       "id": "jp-e49c139960",
@@ -7857,7 +8550,11 @@
       "capacitySource": "https://ichinomiya-hall.jp/ichinomiya/facility/hall/index.html",
       "gameName": "一宮市民会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E4%B8%80%E5%AE%AE%E5%B8%82%E6%9C%9D%E6%97%A52-5-1%20%E4%B8%80%E5%AE%AE%E5%B8%82%E6%B0%91%E4%BC%9A%E9%A4%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "東海道本線",
+        "名鉄名古屋本線"
+      ]
     },
     {
       "id": "jp-1e81941012",
@@ -7882,7 +8579,10 @@
       "capacitySource": "https://www.city.kariya.lg.jp/shisetsu/bunka/shimin_hall/1005397.html",
       "gameName": "刈谷市総合文化センター アイリス",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%88%88%E8%B0%B7%E5%B8%82%E8%8B%A5%E6%9D%BE%E7%94%BA2-104%20%E5%88%88%E8%B0%B7%E5%B8%82%E7%B7%8F%E5%90%88%E6%96%87%E5%8C%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%82%A2%E3%82%A4%E3%83%AA%E3%82%B9",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-af94c95fff",
@@ -7906,7 +8606,10 @@
       "capacityNote": "",
       "gameName": "岡崎市民会館 あおいホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%B2%A1%E5%B4%8E%E5%B8%82%E5%85%AD%E4%BE%9B%E7%94%BA%E5%AD%97%E5%87%BA%E5%B4%8E15-1%20%E5%B2%A1%E5%B4%8E%E5%B8%82%E6%B0%91%E4%BC%9A%E9%A4%A8%20%E3%81%82%E3%81%8A%E3%81%84%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-71b72ce308",
@@ -8079,7 +8782,11 @@
       "capacityNote": "",
       "gameName": "名古屋ボトムライン",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8D%83%E7%A8%AE%E5%8C%BA%E4%BB%8A%E6%B1%A04-7-11%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%83%9C%E3%83%88%E3%83%A0%E3%83%A9%E3%82%A4%E3%83%B3",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "名古屋市営地下鉄東山線",
+        "名古屋市営地下鉄桜通線"
+      ]
     },
     {
       "id": "jp-25f823fbb2",
@@ -8128,7 +8835,11 @@
       "notice": "利用日を確認",
       "gameName": "四日市ドーム",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E9%87%8D%E7%9C%8C%E5%9B%9B%E6%97%A5%E5%B8%82%E5%B8%82%E5%A4%A7%E5%AD%97%E7%BE%BD%E6%B4%A5%E7%94%B25169%20%E5%9B%9B%E6%97%A5%E5%B8%82%E3%83%89%E3%83%BC%E3%83%A0",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "関西本線",
+        "近鉄名古屋線"
+      ]
     },
     {
       "id": "jp-e13b6def41",
@@ -8154,7 +8865,10 @@
       "capacitySource": "https://www.pref.mie.lg.jp/mb/sports_sunarena.htm",
       "gameName": "三重県営サンアリーナ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E9%87%8D%E7%9C%8C%E4%BC%8A%E5%8B%A2%E5%B8%82%E6%9C%9D%E7%86%8A%E7%94%BA%E5%AD%97%E9%B4%A8%E8%B0%B74383-4%20%E4%B8%89%E9%87%8D%E7%9C%8C%E5%96%B6%E3%82%B5%E3%83%B3%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "近鉄鳥羽線"
+      ]
     },
     {
       "id": "jp-6107775507",
@@ -8177,7 +8891,11 @@
       "capacityNote": "",
       "gameName": "クラギ文化ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E9%87%8D%E7%9C%8C%E6%9D%BE%E9%98%AA%E5%B8%82%E5%B7%9D%E4%BA%95%E7%94%BA690%20%E3%82%AF%E3%83%A9%E3%82%AE%E6%96%87%E5%8C%96%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "紀勢本線",
+        "近鉄山田線"
+      ]
     },
     {
       "id": "jp-bf1756d641",
@@ -8203,7 +8921,10 @@
       "capacitySource": "https://www.kankomie.or.jp/spot/2507",
       "gameName": "四日市市文化会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E9%87%8D%E7%9C%8C%E5%9B%9B%E6%97%A5%E5%B8%82%E5%B8%82%E5%AE%89%E5%B3%B62-5-3%20%E5%9B%9B%E6%97%A5%E5%B8%82%E5%B8%82%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "近鉄名古屋線"
+      ]
     },
     {
       "id": "jp-623c42f3d5",
@@ -8228,7 +8949,11 @@
       "capacitySource": "https://www.pref.mie.lg.jp/INBOUND/HP/MICE/p0043300010.htm",
       "gameName": "柿安シティホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E9%87%8D%E7%9C%8C%E6%A1%91%E5%90%8D%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA3-20%20%E6%9F%BF%E5%AE%89%E3%82%B7%E3%83%86%E3%82%A3%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "関西本線",
+        "近鉄名古屋線"
+      ]
     },
     {
       "id": "jp-82b02305be",
@@ -8251,7 +8976,11 @@
       "capacityNote": "",
       "gameName": "滋賀ダイハツアリーナ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%BB%8B%E8%B3%80%E7%9C%8C%E5%A4%A7%E6%B4%A5%E5%B8%82%E4%B8%8A%E7%94%B0%E4%B8%8A%E4%B8%AD%E9%87%8E%E7%94%BA779%20%E6%BB%8B%E8%B3%80%E3%83%80%E3%82%A4%E3%83%8F%E3%83%84%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "琵琶湖線",
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-bda45a1320",
@@ -8276,7 +9005,11 @@
       "capacitySource": "https://www.bunpla.jp/about/hall1/",
       "gameName": "ひこね市文化プラザ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%BB%8B%E8%B3%80%E7%9C%8C%E5%BD%A6%E6%A0%B9%E5%B8%82%E9%87%8E%E7%80%AC%E7%94%BA187-4%20%E3%81%B2%E3%81%93%E3%81%AD%E5%B8%82%E6%96%87%E5%8C%96%E3%83%97%E3%83%A9%E3%82%B6",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "琵琶湖線",
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-e937ff60cb",
@@ -8302,7 +9035,11 @@
       "notice": "利用日を確認",
       "gameName": "守山市民ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%BB%8B%E8%B3%80%E7%9C%8C%E5%AE%88%E5%B1%B1%E5%B8%82%E4%B8%89%E5%AE%85%E7%94%BA125%20%E5%AE%88%E5%B1%B1%E5%B8%82%E6%B0%91%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "琵琶湖線",
+        "東海道本線"
+      ]
     },
     {
       "id": "jp-7c38a7b1fb",
@@ -8403,7 +9140,11 @@
       "capacityNote": "",
       "gameName": "京都パルスプラザ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%BC%8F%E8%A6%8B%E5%8C%BA%E7%AB%B9%E7%94%B0%E9%B3%A5%E7%BE%BD%E6%AE%BF%E7%94%BA5%20%E4%BA%AC%E9%83%BD%E3%83%91%E3%83%AB%E3%82%B9%E3%83%97%E3%83%A9%E3%82%B6",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "近鉄京都線",
+        "京都市営地下鉄烏丸線"
+      ]
     },
     {
       "id": "jp-eb833347f0",
@@ -8428,7 +9169,11 @@
       "capacitySource": "https://www.kyoto-kankou.or.jp/info_search/3737",
       "gameName": "宇治市文化センター",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E5%AE%87%E6%B2%BB%E5%B8%82%E6%8A%98%E5%B1%85%E5%8F%B01-1%20%E5%AE%87%E6%B2%BB%E5%B8%82%E6%96%87%E5%8C%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "奈良線",
+        "京阪宇治線"
+      ]
     },
     {
       "id": "jp-909e70568a",
@@ -8477,7 +9222,10 @@
       "capacityNote": "",
       "gameName": "京都磔磔",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E5%AF%8C%E5%B0%8F%E8%B7%AF%E4%BB%8F%E5%85%89%E5%AF%BA%E4%B8%8B%E3%83%AB%E7%AD%8B%E5%B1%8B%E7%94%BA136-9%20%E4%BA%AC%E9%83%BD%E7%A3%94%E7%A3%94",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "阪急京都本線"
+      ]
     },
     {
       "id": "jp-ca17f5319c",
@@ -8502,7 +9250,10 @@
       "capacityNote": "",
       "gameName": "京都MUSE",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E5%9B%9B%E6%9D%A1%E9%80%9A%E6%9F%B3%E9%A6%AC%E5%A0%B4%E8%A5%BF%E5%85%A5%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%BA389%E4%BA%AC%E9%83%BD3F%20%E4%BA%AC%E9%83%BDMUSE",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "阪急京都本線"
+      ]
     },
     {
       "id": "jp-cd778f4e9c",
@@ -8628,7 +9379,11 @@
       "capacityNote": "",
       "gameName": "インテックス大阪",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E5%8D%97%E6%B8%AF%E5%8C%971-5-102%20%E3%82%A4%E3%83%B3%E3%83%86%E3%83%83%E3%82%AF%E3%82%B9%E5%A4%A7%E9%98%AA",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "ニュートラム",
+        "南港ポートタウン線"
+      ]
     },
     {
       "id": "jp-ba647d95b8",
@@ -8655,7 +9410,11 @@
       "notice": "改修休館",
       "gameName": "エディオンアリーナ大阪",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD3-4-36%20%E3%82%A8%E3%83%87%E3%82%A3%E3%82%AA%E3%83%B3%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A%E5%A4%A7%E9%98%AA",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "南海本線",
+        "南海高野線"
+      ]
     },
     {
       "id": "jp-a9c8c9558e",
@@ -8688,7 +9447,10 @@
       "notice": "利用日を確認",
       "gameName": "大阪城ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A7%E9%98%AA%E5%9F%8E3-1%20%E5%A4%A7%E9%98%AA%E5%9F%8E%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "大阪環状線"
+      ]
     },
     {
       "id": "jp-dfe455764f",
@@ -8893,7 +9655,11 @@
       "capacityNote": "",
       "gameName": "服部緑地野外音楽堂",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E8%B1%8A%E4%B8%AD%E5%B8%82%E6%9C%8D%E9%83%A8%E7%B7%91%E5%9C%B01-7%20%E6%9C%8D%E9%83%A8%E7%B7%91%E5%9C%B0%E9%87%8E%E5%A4%96%E9%9F%B3%E6%A5%BD%E5%A0%82",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "北大阪急行線",
+        "北大阪急行南北線"
+      ]
     },
     {
       "id": "jp-31c1ce115a",
@@ -8918,7 +9684,11 @@
       "capacitySource": "https://www.city.minoh.lg.jp/shisetsu/halltanto/bunka-geino-gekijyo.html",
       "gameName": "東京建物 Brillia HALL 箕面",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AE%95%E9%9D%A2%E5%B8%82%E8%88%B9%E5%A0%B4%E6%9D%B13-10-1%20%E6%9D%B1%E4%BA%AC%E5%BB%BA%E7%89%A9%20Brillia%20HALL%20%E7%AE%95%E9%9D%A2",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "北大阪急行線",
+        "北大阪急行南北線"
+      ]
     },
     {
       "id": "jp-fc40bddfe7",
@@ -8970,7 +9740,11 @@
       "capacitySource": "https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000004/4613/R4siryou1-5.pdf#page=3",
       "gameName": "枚方市総合文化芸術センター",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%9E%9A%E6%96%B9%E5%B8%82%E6%96%B0%E7%94%BA2-1-60%EF%BC%88%E6%9C%AC%E9%A4%A8%EF%BC%89%20%E6%9E%9A%E6%96%B9%E5%B8%82%E7%B7%8F%E5%90%88%E6%96%87%E5%8C%96%E8%8A%B8%E8%A1%93%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "京阪本線",
+        "京阪交野線"
+      ]
     },
     {
       "id": "jp-ffc1bb67a2",
@@ -9017,7 +9791,12 @@
       "capacityNote": "",
       "gameName": "SkyシアターMBS",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E6%A2%85%E7%94%B03-2-2%20JP%E3%82%BF%E3%83%AF%E3%83%BC%E5%A4%A7%E9%98%AA6F%20Sky%E3%82%B7%E3%82%A2%E3%82%BF%E3%83%BCMBS",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "JR京都線",
+        "JR神戸線",
+        "大阪環状線"
+      ]
     },
     {
       "id": "jp-14d2c6f560",
@@ -9113,7 +9892,12 @@
       "capacityNote": "",
       "gameName": "梅田CLUB QUATTRO",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E5%A4%AA%E8%9E%8D%E5%AF%BA%E7%94%BA8-17%20%E3%83%97%E3%83%A9%E3%82%B6%E6%A2%85%E7%94%B010F%20%E6%A2%85%E7%94%B0CLUB%20QUATTRO",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "JR京都線",
+        "JR神戸線",
+        "大阪環状線"
+      ]
     },
     {
       "id": "jp-24664f8a6f",
@@ -9139,7 +9923,12 @@
       "capacitySource": "https://www.shan-gri-la.jp/img/hall.pdf#page=1",
       "gameName": "梅田シャングリラ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E5%A4%A7%E6%B7%80%E5%8D%971-1-14%20%E6%A2%85%E7%94%B0%E3%82%B7%E3%83%A3%E3%83%B3%E3%82%B0%E3%83%AA%E3%83%A9",
-      "scale": "小規模"
+      "scale": "小規模",
+      "railLineAliases": [
+        "JR京都線",
+        "JR神戸線",
+        "大阪環状線"
+      ]
     },
     {
       "id": "jp-8f32c387d9",
@@ -9189,7 +9978,12 @@
       "capacityNote": "",
       "gameName": "心斎橋BIGCAT",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B1-6-14%20BIGSTEP%204F%20%E5%BF%83%E6%96%8E%E6%A9%8BBIGCAT",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "御堂筋線",
+        "長堀鶴見緑地線",
+        "四つ橋線"
+      ]
     },
     {
       "id": "jp-27b304bde6",
@@ -9215,7 +10009,11 @@
       "capacitySource": "https://janusosaka.com/about/",
       "gameName": "心斎橋Music Club JANUS",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%9D%B1%E5%BF%83%E6%96%8E%E6%A9%8B2-4-30%205F%20%E5%BF%83%E6%96%8E%E6%A9%8BMusic%20Club%20JANUS",
-      "scale": "小規模"
+      "scale": "小規模",
+      "railLineAliases": [
+        "堺筋線",
+        "長堀鶴見緑地線"
+      ]
     },
     {
       "id": "jp-726523b16d",
@@ -9239,7 +10037,11 @@
       "capacityNote": "",
       "gameName": "心斎橋SUNHALL",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-9-28%20%E3%83%93%E3%83%83%E3%82%B0%E3%82%B9%E3%83%86%E3%83%83%E3%83%97%E3%82%B5%E3%82%A6%E3%82%B9B2F%20%E5%BF%83%E6%96%8E%E6%A9%8BSUNHALL",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "御堂筋線",
+        "長堀鶴見緑地線"
+      ]
     },
     {
       "id": "jp-121a9bb60f",
@@ -9262,7 +10064,11 @@
       "capacityNote": "",
       "gameName": "心斎橋VARON",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%97%E8%88%B9%E5%A0%B44-4-10%20%E8%BE%B0%E9%87%8E%E5%BF%83%E6%96%8E%E6%A9%8B%E3%83%93%E3%83%ABB1F%20%E5%BF%83%E6%96%8E%E6%A9%8BVARON",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "御堂筋線",
+        "長堀鶴見緑地線"
+      ]
     },
     {
       "id": "jp-b0bce60d6c",
@@ -9287,7 +10093,10 @@
       "capacityNote": "",
       "gameName": "心斎橋FANJ twice",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-10%20B1F%20%E5%BF%83%E6%96%8E%E6%A9%8BFANJ%20twice",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "四つ橋線"
+      ]
     },
     {
       "id": "jp-c06bcaaab6",
@@ -9311,7 +10120,10 @@
       "capacityNote": "",
       "gameName": "アメリカ村DROP",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8BB1F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91DROP",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "四つ橋線"
+      ]
     },
     {
       "id": "jp-91bc62bf16",
@@ -9363,7 +10175,10 @@
       "capacitySource": "https://koshien.hanshin.co.jp/stadium_guide/seat.html",
       "gameName": "阪神甲子園球場",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E8%A5%BF%E5%AE%AE%E5%B8%82%E7%94%B2%E5%AD%90%E5%9C%92%E7%94%BA1-82%20%E9%98%AA%E7%A5%9E%E7%94%B2%E5%AD%90%E5%9C%92%E7%90%83%E5%A0%B4",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "阪神本線"
+      ]
     },
     {
       "id": "jp-fb47cc7769",
@@ -9441,7 +10256,10 @@
       "capacitySource": "https://www.city.himeji.lg.jp/kanko/0000006638.html",
       "gameName": "アクリエひめじ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%A7%AB%E8%B7%AF%E5%B8%82%E7%A5%9E%E5%B1%8B%E7%94%BA143-2%20%E3%82%A2%E3%82%AF%E3%83%AA%E3%82%A8%E3%81%B2%E3%82%81%E3%81%98",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "JR神戸線"
+      ]
     },
     {
       "id": "jp-49bff80115",
@@ -9464,7 +10282,12 @@
       "capacityNote": "",
       "gameName": "神戸国際会館こくさいホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%BE%A1%E5%B9%B8%E9%80%9A8-1-6%20%E7%A5%9E%E6%88%B8%E5%9B%BD%E9%9A%9B%E4%BC%9A%E9%A4%A8%E3%81%93%E3%81%8F%E3%81%95%E3%81%84%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "JR神戸線",
+        "阪急神戸本線",
+        "阪神本線"
+      ]
     },
     {
       "id": "jp-492f1954ea",
@@ -9513,7 +10336,12 @@
       "capacityNote": "",
       "gameName": "神戸VARIT.",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%B8%8B%E5%B1%B1%E6%89%8B%E9%80%9A2-13-3%20%E5%BB%BA%E5%89%B5%E3%83%93%E3%83%AB%E5%9C%B0%E4%B8%8B1%E9%9A%8E%20%E7%A5%9E%E6%88%B8VARIT.",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "JR神戸線",
+        "阪急神戸本線",
+        "阪神本線"
+      ]
     },
     {
       "id": "jp-dc1bb19542",
@@ -9537,7 +10365,12 @@
       "capacityNote": "",
       "gameName": "神戸チキンジョージ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%B8%8B%E5%B1%B1%E6%89%8B%E9%80%9A2-17-2%20%E5%9C%B0%E4%B8%8B1%E9%9A%8E%20%E7%A5%9E%E6%88%B8%E3%83%81%E3%82%AD%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%BC%E3%82%B8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "JR神戸線",
+        "阪急神戸本線",
+        "阪神本線"
+      ]
     },
     {
       "id": "jp-d002a58c93",
@@ -9588,7 +10421,11 @@
       "capacitySource": "https://nara100.com/introduce_1.html",
       "gameName": "なら100年会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A5%88%E8%89%AF%E7%9C%8C%E5%A5%88%E8%89%AF%E5%B8%82%E4%B8%89%E6%9D%A1%E5%AE%AE%E5%89%8D%E7%94%BA7-1%20%E3%81%AA%E3%82%89100%E5%B9%B4%E4%BC%9A%E9%A4%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "大和路線",
+        "奈良線"
+      ]
     },
     {
       "id": "jp-68c0242b92",
@@ -9612,7 +10449,11 @@
       "capacityNote": "",
       "gameName": "奈良県橿原文化会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A5%88%E8%89%AF%E7%9C%8C%E6%A9%BF%E5%8E%9F%E5%B8%82%E5%8C%97%E5%85%AB%E6%9C%A8%E7%94%BA3-65-5%20%E5%A5%88%E8%89%AF%E7%9C%8C%E6%A9%BF%E5%8E%9F%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "近鉄橿原線",
+        "近鉄大阪線"
+      ]
     },
     {
       "id": "jp-20d199fec0",
@@ -9637,7 +10478,11 @@
       "capacitySource": "https://www.wakayamasposhin.or.jp/big-whale/access/",
       "gameName": "和歌山ビッグホエール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E5%92%8C%E6%AD%8C%E5%B1%B1%E5%B8%82%E6%89%8B%E5%B9%B32-1-1%20%E5%92%8C%E6%AD%8C%E5%B1%B1%E3%83%93%E3%83%83%E3%82%B0%E3%83%9B%E3%82%A8%E3%83%BC%E3%83%AB",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "紀勢本線",
+        "きのくに線"
+      ]
     },
     {
       "id": "jp-1d8a9d89cb",
@@ -9663,7 +10508,13 @@
       "capacitySource": "https://www.city.wakayama.wakayama.jp/kankou/conventionkaisaihojyo/1024972.html",
       "gameName": "和歌山県民文化会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E5%92%8C%E6%AD%8C%E5%B1%B1%E5%B8%82%E5%B0%8F%E6%9D%BE%E5%8E%9F%E9%80%9A1-1%20%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E6%B0%91%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "紀勢本線",
+        "きのくに線",
+        "阪和線",
+        "南海本線"
+      ]
     },
     {
       "id": "jp-4c849f7ba8",
@@ -9686,7 +10537,10 @@
       "capacityNote": "",
       "gameName": "米子市公会堂",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%B3%A5%E5%8F%96%E7%9C%8C%E7%B1%B3%E5%AD%90%E5%B8%82%E8%A7%92%E7%9B%A4%E7%94%BA2-61%20%E7%B1%B3%E5%AD%90%E5%B8%82%E5%85%AC%E4%BC%9A%E5%A0%82",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "境線"
+      ]
     },
     {
       "id": "jp-224059eb91",
@@ -9715,7 +10569,10 @@
       "capacitySource": "https://db.pref.tottori.jp/konnatoki.nsf/91f78cd36a6d9134492574f3000e234c/4c8b486371a1557949258419000c2440",
       "gameName": "鳥取県立倉吉未来中心",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%B3%A5%E5%8F%96%E7%9C%8C%E5%80%89%E5%90%89%E5%B8%82%E9%A7%84%E7%B5%8C%E5%AF%BA%E7%94%BA212-5%20%E5%80%89%E5%90%89%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%E5%86%85%20%E3%82%A8%E3%83%BC%E3%82%B9%E3%83%91%E3%83%83%E3%82%AF%E6%9C%AA%E6%9D%A5%E4%B8%AD%E5%BF%83",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "山陰本線"
+      ]
     },
     {
       "id": "jp-744270cbd8",
@@ -9738,7 +10595,10 @@
       "capacityNote": "",
       "gameName": "とりぎん文化会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%B3%A5%E5%8F%96%E7%9C%8C%E9%B3%A5%E5%8F%96%E5%B8%82%E5%B0%9A%E5%BE%B3%E7%94%BA101-5%20%E3%81%A8%E3%82%8A%E3%81%8E%E3%82%93%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山陰本線"
+      ]
     },
     {
       "id": "jp-287bb86e33",
@@ -9765,7 +10625,10 @@
       "notice": "利用日を確認",
       "gameName": "出雲市民会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E5%87%BA%E9%9B%B2%E5%B8%82%E5%A1%A9%E5%86%B6%E6%9C%89%E5%8E%9F%E7%94%BA2-15%20%E5%87%BA%E9%9B%B2%E5%B8%82%E6%B0%91%E4%BC%9A%E9%A4%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "山陰本線"
+      ]
     },
     {
       "id": "jp-dd80739885",
@@ -9793,7 +10656,10 @@
       "notice": "改修休館",
       "gameName": "島根県民会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E6%9D%BE%E6%B1%9F%E5%B8%82%E6%AE%BF%E7%94%BA158%20%E5%B3%B6%E6%A0%B9%E7%9C%8C%E6%B0%91%E4%BC%9A%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山陰本線"
+      ]
     },
     {
       "id": "jp-2183278413",
@@ -9820,7 +10686,10 @@
       "capacityNote": "",
       "gameName": "ジップアリーナ岡山",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B2%A1%E5%B1%B1%E7%9C%8C%E5%B2%A1%E5%B1%B1%E5%B8%82%E5%8C%97%E5%8C%BA%E3%81%84%E3%81%9A%E3%81%BF%E7%94%BA2-1-3%20%E3%82%B7%E3%82%B2%E3%83%88%E3%83%BC%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A%E5%B2%A1%E5%B1%B1",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山陽本線"
+      ]
     },
     {
       "id": "jp-899f2c5c35",
@@ -9849,7 +10718,10 @@
       "notice": "利用日を確認",
       "gameName": "倉敷市民会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B2%A1%E5%B1%B1%E7%9C%8C%E5%80%89%E6%95%B7%E5%B8%82%E6%9C%AC%E7%94%BA17-1%20%E5%80%89%E6%95%B7%E5%B8%82%E6%B0%91%E4%BC%9A%E9%A4%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "山陽本線"
+      ]
     },
     {
       "id": "jp-5ee7a13836",
@@ -9872,7 +10744,10 @@
       "capacityNote": "",
       "gameName": "コンベックス岡山",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B2%A1%E5%B1%B1%E7%9C%8C%E5%B2%A1%E5%B1%B1%E5%B8%82%E5%8C%97%E5%8C%BA%E5%A4%A7%E5%86%85%E7%94%B0675%20%E3%82%B3%E3%83%B3%E3%83%99%E3%83%83%E3%82%AF%E3%82%B9%E5%B2%A1%E5%B1%B1",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山陽本線"
+      ]
     },
     {
       "id": "jp-f222c23076",
@@ -9895,7 +10770,10 @@
       "capacityNote": "",
       "gameName": "岡山芸術創造劇場 ハレノワ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B2%A1%E5%B1%B1%E7%9C%8C%E5%B2%A1%E5%B1%B1%E5%B8%82%E5%8C%97%E5%8C%BA%E8%A1%A8%E7%94%BA3-11-50%20%E5%B2%A1%E5%B1%B1%E8%8A%B8%E8%A1%93%E5%89%B5%E9%80%A0%E5%8A%87%E5%A0%B4%20%E3%83%8F%E3%83%AC%E3%83%8E%E3%83%AF",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山陽本線"
+      ]
     },
     {
       "id": "jp-a5a39c1d28",
@@ -9918,7 +10796,10 @@
       "capacityNote": "",
       "gameName": "岡山CRAZYMAMA KINGDOM",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B2%A1%E5%B1%B1%E7%9C%8C%E5%B2%A1%E5%B1%B1%E5%B8%82%E5%8C%97%E5%8C%BA%E4%B8%AD%E5%A4%AE%E7%94%BA6-22%20%E4%B8%AD%E5%A4%AE%E7%94%BA%E3%83%92%E3%83%AB%E3%82%BA4%E9%9A%8E%20%E5%B2%A1%E5%B1%B1CRAZYMAMA%20KINGDOM",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山陽本線"
+      ]
     },
     {
       "id": "jp-50b9be911e",
@@ -9943,7 +10824,10 @@
       "capacitySource": "https://www.sanfrecce.co.jp/games/stadium/access?tab=train",
       "gameName": "エディオンピースウイング広島",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%BA%83%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%8C%BA%E5%9F%BA%E7%94%BA15-2-1%20%E3%82%A8%E3%83%87%E3%82%A3%E3%82%AA%E3%83%B3%E3%83%94%E3%83%BC%E3%82%B9%E3%82%A6%E3%82%A4%E3%83%B3%E3%82%B0%E5%BA%83%E5%B3%B6",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "山陽本線"
+      ]
     },
     {
       "id": "jp-6e9717e29f",
@@ -9971,7 +10855,10 @@
       "capacitySource": "https://newsroom.mazda.com/ja/publicity/release/2019/201903/190301b.html",
       "gameName": "MAZDA Zoom-Zoom スタジアム広島",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%BA%83%E5%B3%B6%E5%B8%82%E5%8D%97%E5%8C%BA%E5%8D%97%E8%9F%B9%E5%B1%8B2-3-1%20MAZDA%20Zoom-Zoom%20%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0%E5%BA%83%E5%B3%B6",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "山陽本線"
+      ]
     },
     {
       "id": "jp-504f15362a",
@@ -9994,7 +10881,10 @@
       "capacityNote": "",
       "gameName": "ふくやま芸術文化ホール リーデンローズ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BA%83%E5%B3%B6%E7%9C%8C%E7%A6%8F%E5%B1%B1%E5%B8%82%E6%9D%BE%E6%B5%9C%E7%94%BA2-1-10%20%E3%81%B5%E3%81%8F%E3%82%84%E3%81%BE%E8%8A%B8%E8%A1%93%E6%96%87%E5%8C%96%E3%83%9B%E3%83%BC%E3%83%AB%20%E3%83%AA%E3%83%BC%E3%83%87%E3%83%B3%E3%83%AD%E3%83%BC%E3%82%BA",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山陽本線"
+      ]
     },
     {
       "id": "jp-289ad9b140",
@@ -10022,7 +10912,10 @@
       "capacitySource": "https://www.city.hiroshima.lg.jp/faq/tourism-culture/1001622/1002461.html",
       "gameName": "アステールプラザ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%BA%83%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%8C%BA%E5%8A%A0%E5%8F%A4%E7%94%BA4-17%20JMS%E3%82%A2%E3%82%B9%E3%83%86%E3%83%BC%E3%83%AB%E3%83%97%E3%83%A9%E3%82%B6",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "広電江波線"
+      ]
     },
     {
       "id": "jp-f4010da753",
@@ -10050,7 +10943,10 @@
       "capacityNote": "",
       "gameName": "呉市文化ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%91%89%E5%B8%82%E4%B8%AD%E5%A4%AE3-10-1%20%E5%91%89%E4%BF%A1%E7%94%A8%E9%87%91%E5%BA%AB%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "呉線"
+      ]
     },
     {
       "id": "jp-c919ab83ee",
@@ -10074,7 +10970,10 @@
       "capacityNote": "",
       "gameName": "広島サンプラザホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%BA%83%E5%B3%B6%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%95%86%E5%B7%A5%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC3-1-1%20%E5%BA%83%E5%B3%B6%E3%82%B5%E3%83%B3%E3%83%97%E3%83%A9%E3%82%B6%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山陽本線"
+      ]
     },
     {
       "id": "jp-7e05c450b8",
@@ -10144,7 +11043,10 @@
       "capacityNote": "",
       "gameName": "広島CLUB QUATTRO",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%BA%83%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%9C%AC%E9%80%9A10-1%20%E5%BA%83%E5%B3%B6%E3%83%91%E3%83%AB%E3%82%B3%E6%9C%AC%E9%A4%A810%E9%9A%8E%20%E5%BA%83%E5%B3%B6CLUB%20QUATTRO",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "広電本線"
+      ]
     },
     {
       "id": "jp-2664a5f652",
@@ -10168,7 +11070,10 @@
       "capacityNote": "",
       "gameName": "下関市民会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E5%8F%A3%E7%9C%8C%E4%B8%8B%E9%96%A2%E5%B8%82%E7%AB%B9%E5%B4%8E%E7%94%BA4-5-1%20%E4%B8%8B%E9%96%A2%E5%B8%82%E6%B0%91%E4%BC%9A%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山陽本線"
+      ]
     },
     {
       "id": "jp-959613f427",
@@ -10193,7 +11098,10 @@
       "notice": "利用日を確認",
       "gameName": "周南市文化会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E5%8F%A3%E7%9C%8C%E5%91%A8%E5%8D%97%E5%B8%82%E5%BE%B3%E5%B1%B15854-41%20%E5%91%A8%E5%8D%97%E5%B8%82%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "山陽本線"
+      ]
     },
     {
       "id": "jp-e413683f22",
@@ -10219,7 +11127,10 @@
       "capacitySource": "https://ishinhall.com/hall/facility/",
       "gameName": "KDDI維新ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E5%8F%A3%E7%9C%8C%E5%B1%B1%E5%8F%A3%E5%B8%82%E5%B0%8F%E9%83%A1%E4%BB%A4%E5%92%8C1-1-1%20KDDI%E7%B6%AD%E6%96%B0%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "山陽本線"
+      ]
     },
     {
       "id": "jp-a0cd158472",
@@ -10244,7 +11155,10 @@
       "capacitySource": "https://www.asty-tokushima.jp/organizer/facility/hall/",
       "gameName": "アスティとくしま",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BE%B3%E5%B3%B6%E7%9C%8C%E5%BE%B3%E5%B3%B6%E5%B8%82%E5%B1%B1%E5%9F%8E%E7%94%BA%E6%9D%B1%E6%B5%9C%E5%82%8D%E7%A4%BA1-1%20%E3%82%A2%E3%82%B9%E3%83%86%E3%82%A3%E3%81%A8%E3%81%8F%E3%81%97%E3%81%BE",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "高徳線"
+      ]
     },
     {
       "id": "jp-c1864b7a94",
@@ -10271,7 +11185,10 @@
       "notice": "改修休館",
       "gameName": "鳴門市文化会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BE%B3%E5%B3%B6%E7%9C%8C%E9%B3%B4%E9%96%80%E5%B8%82%E6%92%AB%E9%A4%8A%E7%94%BA%E5%8D%97%E6%B5%9C%E5%AD%97%E6%9D%B1%E6%B5%9C24-7%20%E9%B3%B4%E9%96%80%E5%B8%82%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "鳴門線"
+      ]
     },
     {
       "id": "jp-dda934eb84",
@@ -10297,7 +11214,11 @@
       "capacityNote": "",
       "gameName": "あなぶきアリーナ香川",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E5%B7%9D%E7%9C%8C%E9%AB%98%E6%9D%BE%E5%B8%82%E3%82%B5%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%886-11%20%E3%81%82%E3%81%AA%E3%81%B6%E3%81%8D%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A%E9%A6%99%E5%B7%9D",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "予讃線",
+        "高徳線"
+      ]
     },
     {
       "id": "jp-6a5405d0fa",
@@ -10323,7 +11244,11 @@
       "capacitySource": "https://www.my-kagawa.jp/point/480",
       "gameName": "サンポートホール高松",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E5%B7%9D%E7%9C%8C%E9%AB%98%E6%9D%BE%E5%B8%82%E3%82%B5%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%882-1%20%E9%AB%98%E6%9D%BE%E3%82%B7%E3%83%B3%E3%83%9C%E3%83%AB%E3%82%BF%E3%83%AF%E3%83%BC%E3%83%BB%E3%83%9B%E3%83%BC%E3%83%AB%E6%A3%9F%20%E3%82%B5%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%88%E3%83%9B%E3%83%BC%E3%83%AB%E9%AB%98%E6%9D%BE",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "予讃線",
+        "高徳線"
+      ]
     },
     {
       "id": "jp-bd08b534bf",
@@ -10346,7 +11271,12 @@
       "capacityNote": "",
       "gameName": "高松festhalle",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E5%B7%9D%E7%9C%8C%E9%AB%98%E6%9D%BE%E5%B8%82%E5%B8%B8%E7%A3%90%E7%94%BA1-3-2%20%E9%AB%98%E6%9D%BEfesthalle",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "高松琴平電鉄琴平線",
+        "高松琴平電鉄長尾線",
+        "高松琴平電鉄志度線"
+      ]
     },
     {
       "id": "jp-32d6335f19",
@@ -10420,7 +11350,10 @@
       "capacityNote": "",
       "gameName": "愛媛県県民文化会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E5%AA%9B%E7%9C%8C%E6%9D%BE%E5%B1%B1%E5%B8%82%E9%81%93%E5%BE%8C%E7%94%BA2-5-1%20%E6%84%9B%E5%AA%9B%E7%9C%8C%E7%9C%8C%E6%B0%91%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "伊予鉄道城南線"
+      ]
     },
     {
       "id": "jp-3f0fa17df8",
@@ -10444,7 +11377,12 @@
       "capacityNote": "",
       "gameName": "松山WstudioRED",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E5%AA%9B%E7%9C%8C%E6%9D%BE%E5%B1%B1%E5%B8%82%E6%B9%8A%E7%94%BA4-10-8%20BE-FLAT%E5%9C%B0%E4%B8%8B1%E9%9A%8E%20%E6%9D%BE%E5%B1%B1WstudioRED",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "伊予鉄道高浜線",
+        "伊予鉄道横河原線",
+        "伊予鉄道郡中線"
+      ]
     },
     {
       "id": "jp-63056c62ea",
@@ -10470,7 +11408,10 @@
       "notice": "利用日を確認",
       "gameName": "高知県立県民体育館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E7%9F%A5%E7%9C%8C%E9%AB%98%E7%9F%A5%E5%B8%82%E6%A1%9F%E6%A9%8B%E9%80%9A2-1-53%20%E9%AB%98%E7%9F%A5%E7%9C%8C%E7%AB%8B%E7%9C%8C%E6%B0%91%E4%BD%93%E8%82%B2%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "土讃線"
+      ]
     },
     {
       "id": "jp-6f37ae7d38",
@@ -10495,7 +11436,10 @@
       "capacitySource": "https://www.bunkaplaza.or.jp/facility/halls/",
       "gameName": "高知市文化プラザかるぽーと",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E7%9F%A5%E7%9C%8C%E9%AB%98%E7%9F%A5%E5%B8%82%E4%B9%9D%E5%8F%8D%E7%94%B02-1%20%E9%AB%98%E7%9F%A5%E5%B8%82%E6%96%87%E5%8C%96%E3%83%97%E3%83%A9%E3%82%B6%E3%81%8B%E3%82%8B%E3%81%BD%E3%83%BC%E3%81%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "とさでん交通後免線"
+      ]
     },
     {
       "id": "jp-0a5523b981",
@@ -10602,7 +11546,10 @@
       "capacityNote": "",
       "gameName": "ベスト電器スタジアム",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E6%9D%B1%E5%B9%B3%E5%B0%BE%E5%85%AC%E5%9C%922-1-1%20%E3%83%99%E3%82%B9%E3%83%88%E9%9B%BB%E5%99%A8%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "福岡市地下鉄空港線"
+      ]
     },
     {
       "id": "jp-8ccb2d5319",
@@ -10631,7 +11578,12 @@
       "notice": "利用日を確認",
       "gameName": "福岡国際センター",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E7%AF%89%E6%B8%AF%E6%9C%AC%E7%94%BA2-2%20%E7%A6%8F%E5%B2%A1%E5%9B%BD%E9%9A%9B%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "福岡市地下鉄空港線",
+        "鹿児島本線",
+        "西鉄天神大牟田線"
+      ]
     },
     {
       "id": "jp-0a151c6117",
@@ -10678,7 +11630,10 @@
       "capacityNote": "",
       "gameName": "久留米シティプラザ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E4%B9%85%E7%95%99%E7%B1%B3%E5%B8%82%E5%85%AD%E3%83%84%E9%96%80%E7%94%BA8-1%20%E4%B9%85%E7%95%99%E7%B1%B3%E3%82%B7%E3%83%86%E3%82%A3%E3%83%97%E3%83%A9%E3%82%B6",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "西鉄天神大牟田線"
+      ]
     },
     {
       "id": "jp-d96626c520",
@@ -10705,7 +11660,11 @@
       "notice": "利用日を確認",
       "gameName": "博多座",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E4%B8%8B%E5%B7%9D%E7%AB%AF%E7%94%BA2-1%20%E5%8D%9A%E5%A4%9A%E5%BA%A7",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "福岡市地下鉄空港線",
+        "福岡市地下鉄箱崎線"
+      ]
     },
     {
       "id": "jp-31a775a324",
@@ -10732,7 +11691,10 @@
       "capacitySource": "https://yurix.munakata.com/pdf/documents/file12.pdf#page=1",
       "gameName": "宗像ユリックス",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%AE%97%E5%83%8F%E5%B8%82%E4%B9%85%E5%8E%9F400%20%E5%AE%97%E5%83%8F%E3%83%A6%E3%83%AA%E3%83%83%E3%82%AF%E3%82%B9",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "鹿児島本線"
+      ]
     },
     {
       "id": "jp-66026c3a19",
@@ -10757,7 +11719,11 @@
       "capacitySource": "https://www.city.kitakyushu.lg.jp/contents/02100115.html",
       "gameName": "J:COM北九州芸術劇場",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%8C%97%E4%B9%9D%E5%B7%9E%E5%B8%82%E5%B0%8F%E5%80%89%E5%8C%97%E5%8C%BA%E5%AE%A4%E7%94%BA1%E4%B8%81%E7%9B%AE1-1-11%20%E3%83%AA%E3%83%90%E3%83%BC%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E5%8C%97%E4%B9%9D%E5%B7%9E%E5%86%85%20J%3ACOM%E5%8C%97%E4%B9%9D%E5%B7%9E%E8%8A%B8%E8%A1%93%E5%8A%87%E5%A0%B4",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "鹿児島本線",
+        "日豊本線"
+      ]
     },
     {
       "id": "jp-4dcd3fbf7b",
@@ -10829,7 +11795,11 @@
       "capacityNote": "",
       "gameName": "福岡BEAT STATION",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%B8%A1%E8%BE%BA%E9%80%9A4-11-4%20%E7%A6%8F%E5%B2%A1BEAT%20STATION",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "西鉄天神大牟田線",
+        "福岡市地下鉄七隈線"
+      ]
     },
     {
       "id": "jp-a7231469c4",
@@ -10878,7 +11848,11 @@
       "capacityNote": "",
       "gameName": "福岡INSA",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%98%A5%E5%90%893-5-7%20%E5%9C%B0%E4%B8%8B1%E9%9A%8E%20%E7%A6%8F%E5%B2%A1INSA",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "福岡市地下鉄空港線",
+        "福岡市地下鉄箱崎線"
+      ]
     },
     {
       "id": "jp-d6a043c811",
@@ -10903,7 +11877,10 @@
       "capacitySource": "https://www.saga-sc.jp/facility/116.html",
       "gameName": "SAGAアリーナ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BD%90%E8%B3%80%E7%9C%8C%E4%BD%90%E8%B3%80%E5%B8%82%E6%97%A5%E3%81%AE%E5%87%BA2-1-10%20SAGA%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "長崎本線"
+      ]
     },
     {
       "id": "jp-bf69dff4e5",
@@ -10928,7 +11905,10 @@
       "capacitySource": "https://www.city.saga.lg.jp/bunka-sports/bunka-geijutsu/3/2852.html",
       "gameName": "佐賀市文化会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BD%90%E8%B3%80%E7%9C%8C%E4%BD%90%E8%B3%80%E5%B8%82%E6%97%A5%E3%81%AE%E5%87%BA1-21-10%20%E4%BD%90%E8%B3%80%E5%B8%82%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "長崎本線"
+      ]
     },
     {
       "id": "jp-40dae54bc6",
@@ -10951,7 +11931,11 @@
       "capacityNote": "",
       "gameName": "鳥栖市民文化会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BD%90%E8%B3%80%E7%9C%8C%E9%B3%A5%E6%A0%96%E5%B8%82%E5%AE%BF%E7%94%BA807-17%20%E9%B3%A5%E6%A0%96%E5%B8%82%E6%B0%91%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "鹿児島本線",
+        "長崎本線"
+      ]
     },
     {
       "id": "jp-95ce782fa0",
@@ -10976,7 +11960,10 @@
       "capacityNote": "",
       "gameName": "PEACE STADIUM Connected by SoftBank",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E7%9C%8C%E9%95%B7%E5%B4%8E%E5%B8%82%E5%B9%B8%E7%94%BA7-1%20%E9%95%B7%E5%B4%8E%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0%E3%82%B7%E3%83%86%E3%82%A3%E5%86%85%20PEACE%20STADIUM%20Connected%20by%20SoftBank",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "長崎電気軌道本線"
+      ]
     },
     {
       "id": "jp-f75b8c7181",
@@ -11004,7 +11991,10 @@
       "notice": "大ホール休止",
       "gameName": "アルカスSASEBO",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E7%9C%8C%E4%BD%90%E4%B8%96%E4%BF%9D%E5%B8%82%E4%B8%89%E6%B5%A6%E7%94%BA2-3%20%E3%82%A2%E3%83%AB%E3%82%AB%E3%82%B9SASEBO",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "佐世保線"
+      ]
     },
     {
       "id": "jp-a35671ec5a",
@@ -11030,7 +12020,10 @@
       "capacitySource": "https://brickhall.jp/floor/large_hall/",
       "gameName": "ベネックス長崎ブリックホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E7%9C%8C%E9%95%B7%E5%B4%8E%E5%B8%82%E8%8C%82%E9%87%8C%E7%94%BA2-38%20%E3%83%99%E3%83%8D%E3%83%83%E3%82%AF%E3%82%B9%E9%95%B7%E5%B4%8E%E3%83%96%E3%83%AA%E3%83%83%E3%82%AF%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "長崎本線"
+      ]
     },
     {
       "id": "jp-a95dbe0de0",
@@ -11054,7 +12047,10 @@
       "capacitySource": "https://isahayaculturehall.jp/access/",
       "gameName": "諫早文化会館",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E7%9C%8C%E8%AB%AB%E6%97%A9%E5%B8%82%E5%AE%87%E9%83%BD%E7%94%BA9-2%20%E8%AB%AB%E6%97%A9%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "長崎本線"
+      ]
     },
     {
       "id": "jp-05d986b27d",
@@ -11102,7 +12098,10 @@
       "capacityNote": "",
       "gameName": "グランメッセ熊本",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%86%8A%E6%9C%AC%E7%9C%8C%E4%B8%8A%E7%9B%8A%E5%9F%8E%E9%83%A1%E7%9B%8A%E5%9F%8E%E7%94%BA%E7%A6%8F%E5%AF%8C1010%20%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%A1%E3%83%83%E3%82%BB%E7%86%8A%E6%9C%AC",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "鹿児島本線"
+      ]
     },
     {
       "id": "jp-42013a104b",
@@ -11127,7 +12126,10 @@
       "capacitySource": "https://stage1kmj.jp/reservation",
       "gameName": "市民会館シアーズホーム夢ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%86%8A%E6%9C%AC%E7%9C%8C%E7%86%8A%E6%9C%AC%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%A1%9C%E7%94%BA1-3%20%E5%B8%82%E6%B0%91%E4%BC%9A%E9%A4%A8%E3%82%B7%E3%82%A2%E3%83%BC%E3%82%BA%E3%83%9B%E3%83%BC%E3%83%A0%E5%A4%A2%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "熊本市電"
+      ]
     },
     {
       "id": "jp-3856af394b",
@@ -11152,7 +12154,10 @@
       "notice": "改修休館",
       "gameName": "熊本県立劇場",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%86%8A%E6%9C%AC%E7%9C%8C%E7%86%8A%E6%9C%AC%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A7%E6%B1%9F2-7-1%20%E7%86%8A%E6%9C%AC%E7%9C%8C%E7%AB%8B%E5%8A%87%E5%A0%B4",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "豊肥本線"
+      ]
     },
     {
       "id": "jp-4d267f7af9",
@@ -11203,7 +12208,10 @@
       "capacityNote": "",
       "gameName": "クラサスドーム大分",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%88%86%E7%9C%8C%E5%A4%A7%E5%88%86%E5%B8%82%E5%A4%A7%E5%AD%97%E6%A8%AA%E5%B0%BE1351%20%E3%82%AF%E3%83%A9%E3%82%B5%E3%82%B9%E3%83%89%E3%83%BC%E3%83%A0%E5%A4%A7%E5%88%86",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "日豊本線"
+      ]
     },
     {
       "id": "jp-fd7a738cf7",
@@ -11228,7 +12236,10 @@
       "notice": "利用日を確認",
       "gameName": "ビーコンプラザ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%88%86%E7%9C%8C%E5%88%A5%E5%BA%9C%E5%B8%82%E5%B1%B1%E3%81%AE%E6%89%8B%E7%94%BA12-1%20%E3%83%93%E3%83%BC%E3%82%B3%E3%83%B3%E3%83%97%E3%83%A9%E3%82%B6",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "日豊本線"
+      ]
     },
     {
       "id": "jp-2094ec349a",
@@ -11252,7 +12263,10 @@
       "capacityNote": "",
       "gameName": "メディキット県民文化センター",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%AE%AE%E5%B4%8E%E7%9C%8C%E5%AE%AE%E5%B4%8E%E5%B8%82%E8%88%B9%E5%A1%9A3%E4%B8%81%E7%9B%AE210%E7%95%AA%E5%9C%B0%20%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AD%E3%83%83%E3%83%88%E7%9C%8C%E6%B0%91%E6%96%87%E5%8C%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "日豊本線"
+      ]
     },
     {
       "id": "jp-209ed2b658",
@@ -11277,7 +12291,10 @@
       "capacitySource": "https://www.miyazakibunkahall.jp/facilities/mainhall",
       "gameName": "宮崎市民文化ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%AE%AE%E5%B4%8E%E7%9C%8C%E5%AE%AE%E5%B4%8E%E5%B8%82%E8%8A%B1%E5%B1%B1%E6%89%8B%E6%9D%B13-25-3%20%E5%AE%AE%E5%B4%8E%E5%B8%82%E6%B0%91%E6%96%87%E5%8C%96%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "日豊本線"
+      ]
     },
     {
       "id": "jp-628574f603",
@@ -11302,7 +12319,10 @@
       "capacitySource": "https://www.city.miyakonojo.miyazaki.jp/soshiki/20/3982.html",
       "gameName": "都城市総合文化ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%AE%AE%E5%B4%8E%E7%9C%8C%E9%83%BD%E5%9F%8E%E5%B8%82%E5%8C%97%E5%8E%9F%E7%94%BA1106%E7%95%AA%E5%9C%B0100%20%E9%83%BD%E5%9F%8E%E5%B8%82%E7%B7%8F%E5%90%88%E6%96%87%E5%8C%96%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "日豊本線"
+      ]
     },
     {
       "id": "jp-0a57163ad6",
@@ -11331,7 +12351,10 @@
       "notice": "メインアリーナ休止",
       "gameName": "西原商会アリーナ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%B0%B8%E5%90%891-30-1%20%E8%A5%BF%E5%8E%9F%E5%95%86%E4%BC%9A%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
-      "scale": "大規模"
+      "scale": "大規模",
+      "railLineAliases": [
+        "鹿児島本線"
+      ]
     },
     {
       "id": "jp-270d3e81af",
@@ -11354,7 +12377,11 @@
       "capacityNote": "",
       "gameName": "宝山ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%B1%B1%E4%B8%8B%E7%94%BA5-3%20%E5%AE%9D%E5%B1%B1%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "鹿児島市電",
+        "鹿児島本線"
+      ]
     },
     {
       "id": "jp-a636c5f273",
@@ -11382,7 +12409,10 @@
       "notice": "改修休館",
       "gameName": "川商ホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%8E%E6%AC%A1%E9%83%8E2-3-1%20%E5%B7%9D%E5%95%86%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "鹿児島本線"
+      ]
     },
     {
       "id": "jp-d96bf4b592",
@@ -11406,7 +12436,11 @@
       "capacityNote": "",
       "gameName": "鹿児島CAPARVO HALL",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9D%B1%E5%8D%83%E7%9F%B3%E7%94%BA3-41%20%E3%82%AD%E3%83%A3%E3%83%91%E3%83%AB%E3%83%9C%E3%83%93%E3%83%AB8%E9%9A%8E%20%E9%B9%BF%E5%85%90%E5%B3%B6CAPARVO%20HALL",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "鹿児島市電",
+        "鹿児島本線"
+      ]
     },
     {
       "id": "jp-2abf0718cb",
@@ -11435,7 +12469,10 @@
       "capacitySource": "https://okinawa-arena.jp/organizer/equipment",
       "gameName": "沖縄サントリーアリーナ",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B2%96%E7%B8%84%E7%9C%8C%E6%B2%96%E7%B8%84%E5%B8%82%E5%B1%B1%E5%86%851-16-1%20%E6%B2%96%E7%B8%84%E3%82%B5%E3%83%B3%E3%83%88%E3%83%AA%E3%83%BC%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
-      "scale": "大規模"
+      "scale": "大規模",
+      "transitLineAliases": [
+        "沖縄高速バス111番"
+      ]
     },
     {
       "id": "jp-6b0d37d394",
@@ -11459,7 +12496,10 @@
       "capacityNote": "",
       "gameName": "アイム・ユニバース てだこホール",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B2%96%E7%B8%84%E7%9C%8C%E6%B5%A6%E6%B7%BB%E5%B8%82%E4%BB%B2%E9%96%931-9-3%20%E3%82%A2%E3%82%A4%E3%83%A0%E3%83%BB%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9%20%E3%81%A6%E3%81%A0%E3%81%93%E3%83%9B%E3%83%BC%E3%83%AB",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "ゆいレール"
+      ]
     },
     {
       "id": "jp-21bb086ce4",
@@ -11483,7 +12523,10 @@
       "capacityNote": "",
       "gameName": "那覇文化芸術劇場なはーと",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B2%96%E7%B8%84%E7%9C%8C%E9%82%A3%E8%A6%87%E5%B8%82%E4%B9%85%E8%8C%82%E5%9C%B03-26-27%20%E9%82%A3%E8%A6%87%E6%96%87%E5%8C%96%E8%8A%B8%E8%A1%93%E5%8A%87%E5%A0%B4%E3%81%AA%E3%81%AF%E3%83%BC%E3%81%A8",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "ゆいレール"
+      ]
     },
     {
       "id": "jp-ddc541d977",
@@ -11511,7 +12554,10 @@
       "notice": "3階ホール休館",
       "gameName": "ミュージックタウン音市場",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B2%96%E7%B8%84%E7%9C%8C%E6%B2%96%E7%B8%84%E5%B8%82%E4%B8%8A%E5%9C%B01-1-1%20%E3%82%B3%E3%82%B6%E3%83%BB%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%83%83%E3%82%AF%E3%82%BF%E3%82%A6%E3%83%B33%E9%9A%8E%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%83%83%E3%82%AF%E3%82%BF%E3%82%A6%E3%83%B3%E9%9F%B3%E5%B8%82%E5%A0%B4",
-      "scale": "中規模"
+      "scale": "中規模",
+      "transitLineAliases": [
+        "琉球バス交通23番具志川線"
+      ]
     },
     {
       "id": "jp-2284a74eba",
@@ -11536,7 +12582,10 @@
       "capacitySource": "https://www.oki-conven.jp/institution/tenji/",
       "gameName": "沖縄コンベンションセンター 展示棟",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B2%96%E7%B8%84%E7%9C%8C%E5%AE%9C%E9%87%8E%E6%B9%BE%E5%B8%82%E7%9C%9F%E5%BF%97%E5%96%9C4-3-1%20%E6%B2%96%E7%B8%84%E3%82%B3%E3%83%B3%E3%83%99%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E5%B1%95%E7%A4%BA%E6%A3%9F%20%E6%B2%96%E7%B8%84%E3%82%B3%E3%83%B3%E3%83%99%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E5%B1%95%E7%A4%BA%E6%A3%9F",
-      "scale": "大規模"
+      "scale": "大規模",
+      "transitLineAliases": [
+        "沖縄バス32番"
+      ]
     },
     {
       "id": "odaiba-wangan",
@@ -11586,7 +12635,10 @@
       "aliases": [],
       "capacityNote": "",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E7%9C%8C%E4%BD%90%E4%B8%96%E4%BF%9D%E5%B8%82%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%86%E3%83%B3%E3%83%9C%E3%82%B9%E7%94%BA1-1%20%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%86%E3%83%B3%E3%83%9C%E3%82%B9%20%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%BF%E3%83%BC%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "大村線"
+      ]
     },
     {
       "id": "new-national-playhouse",
@@ -11631,7 +12683,12 @@
       "aliases": [],
       "capacityNote": "",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%BE%A4%E9%A6%AC%E7%9C%8C%E9%AB%98%E5%B4%8E%E5%B8%82%E9%AB%98%E6%9D%BE%E7%94%BA28-2%20%E7%BE%A4%E9%A6%AC%E9%9F%B3%E6%A5%BD%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "高崎線",
+        "上越新幹線",
+        "北陸新幹線"
+      ]
     },
     {
       "id": "sapporo-factory-atrium",
@@ -11732,7 +12789,10 @@
       ],
       "capacityNote": "",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%AE%89%E5%9F%8E%E5%B8%82%E5%A4%A7%E6%9D%B1%E7%94%BA9-30%201F%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E5%AE%89%E5%9F%8E%201F%20SAISON%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0",
-      "scale": ""
+      "scale": "",
+      "railLineAliases": [
+        "東海道本線"
+      ]
     },
     {
       "id": "usj-gramercy",
@@ -11785,7 +12845,10 @@
       ],
       "capacityNote": "",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B2%96%E7%B8%84%E7%9C%8C%E5%AE%9C%E9%87%8E%E6%B9%BE%E5%B8%82%E7%9C%9F%E5%BF%97%E5%96%9C4-2-1%20AEC%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%82%A8%E3%82%A2%E3%83%BC%E3%82%B7%E3%82%A2%E3%82%BF%E3%83%BC%E3%81%8E%E3%81%AE%E3%82%8F%E3%82%93",
-      "scale": ""
+      "scale": "",
+      "transitLineAliases": [
+        "沖縄バス32番"
+      ]
     },
     {
       "id": "noevir-stadium-kobe",
@@ -11837,7 +12900,10 @@
       ],
       "capacityNote": "スタンディング時 2,245人／椅子使用時 1,025人",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E6%B9%BE%20%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E8%8E%8A%E5%8D%80%E6%96%B0%E5%8C%97%E5%A4%A7%E9%81%93%E5%9B%9B%E6%AE%B53%E8%99%9F%20%E5%AE%8F%E5%8C%AF%E5%BB%A3%E5%A0%B48F%20Zepp%20New%20Taipei",
-      "scale": "中規模"
+      "scale": "中規模",
+      "railLineAliases": [
+        "桃園空港MRT"
+      ]
     }
   ]
 }
