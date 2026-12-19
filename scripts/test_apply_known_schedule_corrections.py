@@ -1243,6 +1243,9 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         ball = next(r for r in rows if r["eventDate"] == "2027-01-16")
         self.assertEqual((nhk["openTime"], nhk["startTime"]), ("11:00", "11:50"))
         self.assertEqual((ball["openTime"], ball["startTime"]), ("12:30", "14:00"))
+        self.assertEqual(ball["url"], "https://www.bleague.jp/news_detail/id=668958")
+        self.assertEqual(ball["url"], ball["eventScopeSourceUrl"])
+        self.assertIn(ball["url"], ball["performanceFactSources"])
         from reconcile_official_schedule_index import reconcile
         index = {"entries": [{"group": "CANDY TUNE", "date": "2027-01-16",
                               "url": candy, "representedBy": "0bdecace01391a7b",
