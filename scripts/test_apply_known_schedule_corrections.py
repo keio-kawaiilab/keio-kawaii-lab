@@ -50,6 +50,39 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_more_star_eighth_general_prefers_exact_seller_cutoff(self):
+        from apply_known_schedule_corrections import _reconcile_more_star_eighth_general as reconcile
+        from build_schedule_snapshot import current_offer_rows, parse_moment
+
+        anchor = "https://morestar.asobisystem.com/live_information/detail/48348"
+        direct = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2644493&rlsCd=001"
+        parent = dict(id="show", group="MORE STAR", eventDate="2026-12-22",
+                      title="MORE STAR 単独ライブ 8th STAR〜きらきらクリスマス会☆〜",
+                      venue="東京都 ヒューリックホール東京", openTime="17:00", startTime="18:00",
+                      eventScope="kawaii-lab", url=anchor)
+        alias = dict(parent, id="fallback", ticketType="一般発売",
+                     url="https://red-hot.ne.jp/play/detail.php?pid=py29002", applyStart="2026-12-19T18:00")
+        prior = dict(parent, id="prior", ticketType="プレイガイド最速先行",
+                     url="https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=47219",
+                     applyStart="2026-12-09T18:00", applyEnd="2026-12-14T23:59")
+        other = dict(alias, id="another-show", group="CANDY TUNE")
+        self.assertEqual(([alias], 0), reconcile([alias]))
+        rows, changed = reconcile([parent, alias, prior, other])
+        self.assertEqual(1, changed)
+        self.assertIn(other, rows)
+        self.assertIn(prior, rows)
+        self.assertEqual((rows, 0), reconcile(rows))
+        public, _ = build_public_events([r for r in rows if r is not other])
+        show, = public
+        offer, = [o for o in show["offers"] if "一般発売" in o["ticketType"]]
+        self.assertEqual((direct, direct, "2026-12-21T23:59"),
+                         (offer["url"], offer["deadlineSource"], offer["applyEnd"]))
+        self.assertEqual(1, len(current_offer_rows(show, parse_moment("2026-12-21T23:59"))))
+        self.assertEqual([], current_offer_rows(show, parse_moment("2026-12-22T00:00")))
+        sold, _ = reconcile([*rows, dict(alias, id="sold", url=direct, applicationStatus="sold_out")])
+        show, = build_public_events([r for r in sold if r is not other])[0]
+        self.assertEqual([], current_offer_rows(show, parse_moment("2026-12-20T12:00")))
+
     def test_fruits_new_year_two_occurrences_keep_distinct_times_and_fc_rounds(self):
         from apply_known_schedule_corrections import _reconcile_fruits_new_year_2027
         article = "https://fruitszipper.asobisystem.com/news/detail/99774"

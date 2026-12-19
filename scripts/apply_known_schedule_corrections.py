@@ -7442,6 +7442,51 @@ def _reconcile_fruits_new_year_2027(
     return out, int(out != events)
 
 
+def _reconcile_more_star_eighth_general(events: list[dict]) -> tuple[list[dict], int]:
+    """Use the exact Pia round rather than the promoter's start-only fallback."""
+    day, begin, end = MORE_STAR_8TH_DAY, "2026-12-19T18:00", "2026-12-21T23:59"
+    title, venue = "MORE STAR 単独ライブ 8th STAR〜きらきらクリスマス会☆〜", "東京都 ヒューリックホール東京"
+    anchor = "https://morestar.asobisystem.com/live_information/detail/48348"
+    via = "https://red-hot.ne.jp/play/detail.php?pid=py29002"
+    direct = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2644493&rlsCd=001"
+    short = "https://w.pia.jp/t/morestar-8th-christmas/"
+    aliases = {direct, short, "https://t.pia.jp/pia/event/event.do?eventCd=2644493&rlsCd=001"}
+    announcement = "https://x.com/MORE_STAR_/status/2134212159202873617"
+
+    def occurrence(row):
+        return (row.get("group") == "MORE STAR" and _day(row) == day
+                and "単独ライブ 8th STAR" in str(row.get("eventTitle") or row.get("title") or ""))
+
+    if not any(occurrence(row) and anchor in _urls(row) for row in events):
+        return events, 0
+
+    def same_sale(row):
+        if not occurrence(row) or "一般" not in str(row.get("ticketType") or ""):
+            return False
+        url = str(row.get("url") or "").replace("&amp;", "&")
+        return url in aliases or (url == via and row.get("applyStart") == begin)
+
+    matched = [row for row in events if same_sale(row)]
+    closed = next((row for row in matched if row.get("soldOutObserved")
+                   or row.get("applicationStatus") in {"sold_out", "sold-out", "closed", "ended"}), {})
+    sale = {
+        "id": "known-more-star-8th-20261222-pia-general", "group": "MORE STAR",
+        "title": title, "eventTitle": title, "eventDate": day, "venue": venue,
+        "openTime": "17:00", "startTime": "18:00", "eventScope": "kawaii-lab",
+        "schedule": [{"date": day, "venue": venue, "openTime": "17:00", "startTime": "18:00"}],
+        "ticketType": "一般発売", "ticketProvider": "pia", "url": direct,
+        "urls": [direct, short, via, anchor, announcement], "officialScheduleUrl": anchor,
+        "sourceType": "pia", "primarySource": "pia", "sourceChannel": "known-official-correction",
+        "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
+        "applicationWindowVerified": True, "applicationWindowSource": direct,
+        "deadlineVerified": True, "deadlineSource": direct,
+        **({"applicationStatus": closed.get("applicationStatus") or "sold_out"} if closed else {}),
+        **({"soldOutObserved": True} if closed.get("soldOutObserved") else {}),
+    }
+    out = [row for row in events if not same_sale(row)] + [sale]
+    return out, int(out != events)
+
+
 def apply_payload(payload: dict) -> tuple[dict, dict]:
     out = deepcopy(payload)
     events, report = apply_known_corrections(
@@ -7451,6 +7496,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     events, report["ssuggoiLovezDayTicketAdded"] = _add_ssuggoi_lovez_day_ticket(events)
     events, report["cutieDecemberMakeupStreamsReconciled"] = _reconcile_cutie_december_makeup_streams(events)
     events, report["december9PiaAdmissionsUpserted"] = _upsert_december9_pia_admissions(events)
+    events, report["moreStarEighthGeneralReconciled"] = _reconcile_more_star_eighth_general(events)
     report["sakuraiSecondSoloFactsEnriched"] = _enrich_sakurai_solo_time_and_notice(events)
     events, report["recordAwardsAudienceReconciled"] = _reconcile_record_awards_audience(events)
     events, report["candyExternalAdmissionReconciled"] = _reconcile_candy_external_admission(events)
