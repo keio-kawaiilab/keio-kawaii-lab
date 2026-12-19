@@ -251,6 +251,12 @@
       "駅から会場までの所要時間は混雑や信号待ちで延びることがあります。時間に余裕を持って向かうと安心です。",
       "入場口や座席構成は公演ごとに異なるため、チケットと主催者の案内をあわせて確認してください。"
     ];
+    // Dated guidance for Japanese events expires at midnight in Japan.
+    var jstDate=new Date(Date.now()+9*60*60*1000).toISOString().slice(0,10);
+    var datedTips=(venue.datedTips||[]).filter(function(tip){
+      return tip&&/^\d{4}-\d{2}-\d{2}$/.test(tip.through)&&tip.text&&jstDate<=tip.through;
+    }).map(function(tip){return tip.text;});
+    if(datedTips.length)tipItems=venue.notice?tipItems.slice(0,1).concat(datedTips,tipItems.slice(1)):datedTips.concat(tipItems);
     var tips=tipItems.map(function(item){return"<li>"+esc(item)+"</li>";}).join("");
     var eventHtml=upcoming.length?upcoming.map(function(item){
       return '<div class="venue-upcoming-item">'+

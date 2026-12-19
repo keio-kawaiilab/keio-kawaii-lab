@@ -204,10 +204,48 @@ def apply_christmas_day1_venue_correction(payload: dict[str, Any]) -> tuple[dict
     return corrected, report
 
 
+def repair_sakuraba_venue_prefecture(payload: dict[str, Any]) -> int:
+    """The dated CUTIE STREET schedule puts this Tokyo venue in Kanagawa."""
+    official_schedule = "https://cutiestreet.asobisystem.com/live_information/detail/46962"
+    venue_source = "https://tdp.tv-asahi.co.jp/hall/event/0206/"
+    bad, correct = "神奈川県 SGCホール有明", "東京都 SGCホール有明"
+    day = "2027-01-29"
+    changed = 0
+    for key in ("events", "publicEvents"):
+        for row in payload.get(key) or []:
+            if (not isinstance(row, dict) or row.get("group") != "CUTIE STREET"
+                    or row.get("eventDate") != day or "桜庭遥花" not in _text(row)
+                    or "生誕祭" not in _text(row)
+                    or official_schedule not in [row.get("url"), row.get("officialScheduleUrl"), *(row.get("urls") or [])]):
+                continue
+            repaired = False
+            if row.get("venue") == bad:
+                row["venue"] = correct
+                repaired = True
+            slots = row.get("schedule")
+            if isinstance(slots, list):
+                fixed_slots = [
+                    {**slot, "venue": correct}
+                    if isinstance(slot, dict) and slot.get("date") == day and slot.get("venue") == bad
+                    else slot for slot in slots
+                ]
+                if fixed_slots != slots:
+                    row["schedule"] = fixed_slots
+                    repaired = True
+            if repaired:
+                if isinstance(row.get("venues"), list):
+                    row["venues"] = list(dict.fromkeys(correct if value == bad else value for value in row["venues"]))
+                row["performanceFactSources"] = {**(row.get("performanceFactSources") or {}), "venue": venue_source}
+                changed += 1
+    return changed
+
+
 def apply_all(payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
     corrected, christmas_report = apply_christmas_day1_venue_correction(payload)
     corrected, ohanami_report = apply_ohanami_two_show_correction(corrected)
+    sakuraba_changed = repair_sakuraba_venue_prefecture(corrected)
     return corrected, {
+        "sakurabaVenuePrefecture": {"modifiedRows": sakuraba_changed},
         "christmasSessionDay1Venue": christmas_report,
         "sweetSteadyOhanamiTwoShows": ohanami_report,
     }

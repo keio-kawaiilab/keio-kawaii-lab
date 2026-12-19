@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T22:04:44+09:00",
+  "updatedAt": "2026-12-19T23:01:42+09:00",
   "venues": [
     {
       "id": "nippon-budokan",
@@ -121,7 +121,7 @@
       "officialUrl": "https://tdp.tv-asahi.co.jp/organizer/hall/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=SGC+HALL+ARIAKE",
       "tips": [
-        "会場は東京ドリームパーク1階。有明アリーナや有明ガーデン内の東京ガーデンシアターとは別の建物です。",
+        "東京ドリームパークに着いたら1階のSGCホールへ。同じ建物のEXシアター有明は3階の別会場です。有明アリーナや東京ガーデンシアターとも異なります。",
         "ホール内1階ホワイエのロッカーは現金専用。建物内には電子決済専用のロッカーもあります。ホール内に大型ロッカーはないので、大きな荷物は入場前に駅などで預けるのがおすすめです。",
         "ホール内の荷物はその公演の終了後に受け取ってください。座席方式や入場列は公演ごとの案内を確認してください。"
       ],
@@ -129,7 +129,8 @@
       "sources": [
         "https://tdp.tv-asahi.co.jp/organizer/hall/",
         "https://tdp.tv-asahi.co.jp/access/",
-        "https://tdp.tv-asahi.co.jp/hall/faq/"
+        "https://tdp.tv-asahi.co.jp/hall/faq/",
+        "https://tdp.tv-asahi.co.jp/theater/about/"
       ],
       "gameName": "SGC HALL ARIAKE",
       "capacitySource": "https://tdp.tv-asahi.co.jp/organizer/hall/"
@@ -2101,16 +2102,20 @@
       "scale": "大規模",
       "address": "217-60 Kintex-ro, Ilsanseo-gu, Goyang-si, Gyeonggi-do, Republic of Korea",
       "access": [
-        "ソウル地下鉄3号線「大化（Daehwa）駅」方面からKINTEXへアクセス。現地の最新交通案内を確認"
+        "ソウル駅（서울역）からGTX-Aでキンテックス駅（킨텍스역）へ。5番出口から第2展示場（제2전시장）方面へ。",
+        "地下鉄3号線の大化駅（대화역）を使う場合は、2番出口から第2展示場まで徒歩約15分。"
       ],
       "capacityNote": "第2展示場の複数ホール使用。収容人数は催事レイアウトにより変動",
       "officialUrl": "https://www.kintex.com/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=KINTEX%20Exhibition%20Center%202",
       "tips": [
-        "GTX-AのKINTEX駅からは5番出口が第2展示場側です。第1展示場と間違えないようにしてください。"
+        "第1展示場ではなく、第2展示場（제2전시장）へ。入るホール番号はチケットや主催者の案内で確認してください。"
       ],
       "sources": [
-        "https://www.kintex.com/"
+        "https://www.kintex.com/",
+        "https://cppr.koti.re.kr/site/stnDetail?railwyId=RID241201000022&stnId=ST000060",
+        "https://www.kcdf.or.kr/hanbokexpo/cms/content/view/225",
+        "https://k-dex.kr/eng/visitor/location/"
       ]
     },
     {
@@ -2127,16 +2132,20 @@
       "scale": "大規模",
       "address": "217-60 Kintex-ro, Ilsanseo-gu, Goyang-si, Gyeonggi-do, Republic of Korea",
       "access": [
-        "ソウル地下鉄3号線「大化（Daehwa）駅」方面からKINTEXへアクセス。現地の最新交通案内を確認"
+        "ソウル駅（서울역）からGTX-Aでキンテックス駅（킨텍스역）へ。5番出口から第2展示場（제2전시장）方面へ。",
+        "地下鉄3号線の大化駅（대화역）を使う場合は、2番出口から第2展示場まで徒歩約15分。"
       ],
       "capacityNote": "Hall 9A：6,509㎡。収容人数は催事レイアウトにより変動",
       "officialUrl": "https://www.kintex.com/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=KINTEX%20Hall%209A",
       "tips": [
-        "GTX-AのKINTEX駅からは5番出口が第2展示場側です。展示場に着いたらHall 9Aの案内表示を確認してください。"
+        "第1展示場ではなく、第2展示場（제2전시장）へ。到着後はHall 9Aの案内表示を確認してください。"
       ],
       "sources": [
-        "https://www.kintex.com/"
+        "https://www.kintex.com/",
+        "https://cppr.koti.re.kr/site/stnDetail?railwyId=RID241201000022&stnId=ST000060",
+        "https://www.kcdf.or.kr/hanbokexpo/cms/content/view/225",
+        "https://k-dex.kr/eng/visitor/location/"
       ]
     },
     {
@@ -8207,7 +8216,8 @@
       "address": "静岡県静岡市駿河区曲金3-1-10",
       "access": [
         "JR「静岡駅」北口11番のりばから、しずてつバス「登呂コープタウン」行きで約10分。「南郵便局ツインメッセ前」で下車",
-        "JR「静岡駅」南口21番のりばから、しずてつバス みなみ線（中田経由・内回り）。「豊田中学ツインメッセ前」で下車"
+        "JR「静岡駅」南口21番のりばから、しずてつバス みなみ線（中田経由・内回り）。「豊田中学ツインメッセ前」で下車",
+        "静岡鉄道「春日町駅」から徒歩約12分"
       ],
       "tips": [
         "静岡駅からのバスは、北口発と南口発で降りる停留所名が異なります。乗り場番号だけでなく、行き先と降車停留所を確認してください。",
@@ -8218,7 +8228,9 @@
         "https://www.t-messe.or.jp/access/?vm=r",
         "https://www.city.shizuoka.lg.jp/shisetsu/s0000837.html",
         "https://t-messe.or.jp/floormap/",
-        "https://www.t-messe.or.jp/news_topics/news.php?id=613"
+        "https://www.t-messe.or.jp/news_topics/news.php?id=613",
+        "https://tgc.girlswalker.com/shizuoka/2027/access/",
+        "https://tgc.girlswalker.com/kawacolle/"
       ],
       "officialUrl": "https://www.t-messe.or.jp/access/?vm=r",
       "capacityNote": "",
@@ -8227,6 +8239,16 @@
       "scale": "",
       "railLineAliases": [
         "東海道本線"
+      ],
+      "datedTips": [
+        {
+          "through": "2027-01-10",
+          "text": "2027年1月9日（TGCしずおか）・10日（カワコレ）は会場の立体駐車場を一般来場者は利用できません。静岡駅からバス、または静鉄「春日町駅」から徒歩がおすすめです。"
+        },
+        {
+          "through": "2027-01-10",
+          "text": "1月10日のカワコレはキャリーケースやベビーカーなどの大型荷物を持ち込めません。近隣のコインロッカーか、当日の会場クローク（有料）へ。"
+        }
       ]
     },
     {

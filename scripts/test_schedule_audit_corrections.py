@@ -6,11 +6,35 @@ import unittest
 from schedule_audit_corrections import (
     CHRISTMAS_DAY1_AUDIT_ID,
     apply_christmas_day1_venue_correction,
+    apply_all,
 )
 from test_ohanami_two_show_correction import OhanamiTwoShowCorrectionTest  # noqa: F401
 
 
 class ScheduleAuditCorrectionsTest(unittest.TestCase):
+    def test_sakuraba_preserves_offers_and_corrects_only_exact_source_occurrence(self):
+        source = "https://cutiestreet.asobisystem.com/live_information/detail/46962"
+        bad = "神奈川県 SGCホール有明"
+        original = dict(id="b7ff617679edf847", group="CUTIE STREET", title="桜庭遥花 生誕祭 2027",
+                        eventDate="2027-01-29", venue=bad, venues=[bad], urls=[source],
+                        schedule=[dict(date="2027-01-29", venue=bad, startTime="19:00")],
+                        offers=[dict(id="fc", applyEnd="2026-12-20T23:59")])
+        different = dict(original, urls=["https://example.org/schedule"])
+        correct = dict(original, venue="SGCホール有明", schedule=[], venues=["SGCホール有明"])
+        data, report = apply_all({"events": [original, different], "publicEvents": [correct]})
+        fixed = data["events"][0]
+        self.assertEqual(1, report["sakurabaVenuePrefecture"]["modifiedRows"])
+        self.assertEqual("東京都 SGCホール有明", fixed["venue"])
+        self.assertEqual([fixed["venue"]], fixed["venues"])
+        self.assertEqual(fixed["venue"], fixed["schedule"][0]["venue"])
+        self.assertEqual("19:00", fixed["schedule"][0]["startTime"])
+        self.assertEqual(original["offers"], fixed["offers"])
+        self.assertEqual(original["id"], fixed["id"])
+        self.assertEqual(different, data["events"][1])
+        self.assertEqual(correct, data["publicEvents"][0])
+        self.assertEqual(bad, original["schedule"][0]["venue"])
+        self.assertEqual(data, apply_all(data)[0])
+
     def fixture(self):
         return {
             "events": [
