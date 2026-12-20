@@ -204,6 +204,14 @@ def _same_ticket_kind(expected, offer, entity):
     # This FC article and the organizer's ticket section publish the same
     # second-round upgrade. Verify provenance on both sides, not just dates.
     organizer = "https://tgc.girlswalker.com/kawacolle/#sec_ticket"
+    fc_application = "https://kawaiilab.asobisystem.com/feature/a97f221cbd9315c5922ebd72334186da?_normalbrowse_=1"
+    legacy_organizer_link = offer.get("url") == offer.get("applicationWindowSource") == offer.get("deadlineSource") == organizer
+    verified_fc_link = (
+        offer.get("sourceRowId") == "known-kawacolle-shizuoka-20270110-upgrade-round-2"
+        and offer.get("url") == fc_application
+        and offer.get("applicationWindowSource") == offer.get("deadlineSource") == expected_url
+        and organizer in (offer.get("urls") or [])
+    )
     if (expected.get("ticketType") == "アップグレード抽選"
             and expected_url == "https://kawaiilab.asobisystem.com/news/detail/99565"
             and expected_url in [entity.get("url"), *(entity.get("urls") or [])]
@@ -212,7 +220,7 @@ def _same_ticket_kind(expected, offer, entity):
             and expected.get("applyStart") == "2026-12-18T18:00"
             and expected.get("applyEnd") == "2026-12-20T23:59"
             and offer.get("ticketType") == "アップグレード抽選 第2弾（KAWAII LAB. FC先行購入者・未取得者限定）"
-            and offer.get("url") == offer.get("applicationWindowSource") == offer.get("deadlineSource") == organizer
+            and (legacy_organizer_link or verified_fc_link)
             and offer.get("applicationWindowVerified") is True and offer.get("deadlineVerified") is True):
         return True
 

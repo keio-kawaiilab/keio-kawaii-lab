@@ -110,6 +110,17 @@ class DiscoveryPublicationTest(unittest.TestCase):
                       {"applicationWindowSource": fc}, {"url": fc}, {"ticketType": "一般発売"}):
             self.assertEqual([expected], missing(dict(offer, **edits)))
 
+        direct = dict(offer,
+                      sourceRowId="known-kawacolle-shizuoka-20270110-upgrade-round-2",
+                      url="https://kawaiilab.asobisystem.com/feature/a97f221cbd9315c5922ebd72334186da?_normalbrowse_=1",
+                      applicationWindowSource=fc, deadlineSource=fc, urls=[fc, organizer])
+        self.assertEqual([], missing(direct))
+        self.assertEqual([expected], missing(direct, eventDate="2027-01-09"))
+        for edits in ({"urls": [fc]}, {"url": direct["url"] + "0"},
+                      {"sourceRowId": "other-reception"}, {"deadlineSource": organizer},
+                      {"applyEnd": "2026-12-21T23:59"}):
+            self.assertEqual([expected], missing(dict(direct, **edits)))
+
     def test_tokyo_counter_time_is_verified_after_the_official_correction(self):
         article = "https://candytune.asobisystem.com/news/detail/98831"
         expected = {"group": "CANDY TUNE", "eventDate": "2026-12-08",
