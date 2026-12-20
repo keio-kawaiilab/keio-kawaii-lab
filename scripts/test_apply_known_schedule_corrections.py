@@ -2776,6 +2776,24 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual("https://www.youtube.com/watch?v=kSJ8T57HBVE", late["url"])
         self.assertIn("佐野愛花／板倉可奈／増田彩乃", late["title"])
 
+    def test_dec20_online_benefit_times_are_scoped_and_dont_change_sales(self):
+        from apply_known_schedule_corrections import _reconcile_dec20_online_benefit_times as fix
+        day = "2026-12-20"
+        def row(ident, group, goods, start):
+            url = f"https://sukisuki-shop.com/goods/650000000{goods}"
+            return dict(id=ident, group=group, eventCategory="online-benefit", eventDate=day,
+                        url=url, startTime=start, schedule=[dict(date=day, startTime=start)],
+                        offers=[dict(url=url, applyEnd="2026-12-20T18:00")])
+        more = row("special-e77874535cd54629", "MORE STAR", 5949, "10:30")
+        candy = row("special-bbba30600c15f3e2", "CANDY TUNE", 6015, "17:00")
+        different = row("another", "MORE STAR", 5949, "10:30")
+        self.assertEqual(fix([more, candy, different]), 2)
+        self.assertEqual((more["endTime"], more["schedule"][0]["endTime"]), ("16:45:07", "16:45:07"))
+        self.assertEqual((candy["startTime"], candy["schedule"][0]["startTime"]), ("17:30", "17:30"))
+        self.assertEqual(candy["offers"][0]["applyEnd"], "2026-12-20T18:00")
+        self.assertNotIn("endTime", different)
+        self.assertEqual(fix([more, candy, different]), 0)
+
     def test_dec15_online_benefit_viewing_has_no_sale_and_survives_collector_drop(self):
         from datetime import datetime
         from copy import deepcopy

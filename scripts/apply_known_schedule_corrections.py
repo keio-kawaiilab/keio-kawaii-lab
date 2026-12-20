@@ -7281,6 +7281,44 @@ def _attach_shiraishi_online_benefit_viewing(events: list[dict], now: datetime |
     return changed
 
 
+def _reconcile_dec20_online_benefit_times(events: list[dict]) -> int:
+    """Separate artist-confirmed stream times from the shop's sale windows."""
+    day = "2026-12-20"
+    changed = 0
+    for row in events:
+        if _day(row) != day or row.get("eventCategory") != "online-benefit":
+            continue
+        sources = set(_urls(row))
+        before = deepcopy(row)
+        if (row.get("id") == "special-e77874535cd54629" and row.get("group") == "MORE STAR"
+                and sources.intersection({
+                    "https://sukisuki-shop.com/goods/6500000005949",
+                    "https://sukisuki-shop.com/goods/6500000005950",
+                })):
+            # The official first- and second-half posts link to the same video.
+            # liveBroadcastDetails.endTimestamp is 07:45:07 UTC.
+            source = "https://www.youtube.com/watch?v=ryvutB0Yzvc"
+            row.update(endTime="16:45:07", streamEndSourceUrl=source)
+            for slot in row.get("schedule") or []:
+                if slot.get("date") == day:
+                    slot["endTime"] = "16:45:07"
+        elif (row.get("id") == "special-bbba30600c15f3e2" and row.get("group") == "CANDY TUNE"
+              and sources.intersection({
+                  "https://sukisuki-shop.com/goods/6500000006014",
+                  "https://sukisuki-shop.com/goods/6500000006015",
+              })):
+            # The announcement changes the start only. Keep the seller's
+            # printed sale cutoff until SUKISUKI confirms an extension.
+            source = "https://x.com/CANDY_TUNE_/status/2134552132628152651"
+            row.update(startTime="17:30", streamStartSourceUrl=source)
+            for slot in row.get("schedule") or []:
+                if slot.get("date") == day:
+                    slot["startTime"] = "17:30"
+            row["urls"] = list(dict.fromkeys([*_urls(row), source]))
+        changed += row != before
+    return changed
+
+
 def _attach_verified_online_benefit_viewing(
     events: list[dict], now: datetime | None, *, since: str, until: str,
     specs: tuple[tuple[str, str, str, str, tuple[int, ...], str, str], ...],
@@ -7548,6 +7586,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     report["candyCircusFinalPpvAdded"] = _attach_candy_circus_final_ppv(events)
     report["moreStarAnniversaryPpvAdded"] = _attach_more_star_anniversary_ppv(events)
     report["shiraishiOnlineBenefitViewingAttached"] = _attach_shiraishi_online_benefit_viewing(events)
+    report["dec20OnlineBenefitTimesReconciled"] = _reconcile_dec20_online_benefit_times(events)
     report["dec15OnlineBenefitViewingAttached"] = _attach_dec15_online_benefit_viewing(events)
     report["dec17CutieOnlineBenefitViewingAttached"] = _attach_dec17_cutie_online_benefit_viewing(events)
     report["dec17FruitsOnlineBenefitViewingAttached"] = _attach_dec17_fruits_online_benefit_viewing(events)
