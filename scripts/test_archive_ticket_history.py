@@ -4,6 +4,23 @@ import archive_ticket_history as mod
 
 
 class ArchiveTicketHistoryTests(unittest.TestCase):
+    def test_new_year_merchandise_deadline_is_retracted_only_from_public_flow(self):
+        false = dict(id="false", group="FRUITS ZIPPER", eventDate="2027-01-16",
+                     ticketType="チケット受付", eventTitle="お正月ZIPPER！2027", startTime="17:30",
+                     sourceKey="group-official", ticketProvider="official",
+                     sourceUrl="https://fruitszipper.asobisystem.com/news/detail/99831",
+                     applyStart="2026-12-18", applyEnd="2027-01-03", publishable=True, flowEligible=True)
+        real = dict(false, id="real", sourceUrl="https://fruitszipper.asobisystem.com/news/detail/99774",
+                    ticketType="年会費コース会員先行", applyEnd="2026-12-20T23:59")
+        result = mod.archive_payload({"events": []}, {"entries": [false, real]}, self.registry,
+                                     "2026-12-20T20:55:00+09:00")
+        rows = {r["id"]: r for r in result["entries"]}
+        self.assertFalse(rows["false"]["publishable"])
+        self.assertFalse(rows["false"]["flowEligible"])
+        self.assertEqual("2027-01-03", rows["false"]["applyEnd"])
+        self.assertTrue(rows["real"]["publishable"])
+        self.assertTrue(rows["real"]["flowEligible"])
+
     def test_pia_result_notice_enriches_retained_fifth_tour_history(self):
         row = {
             "id": "tour-history", "group": "KAWAII LAB.合同",

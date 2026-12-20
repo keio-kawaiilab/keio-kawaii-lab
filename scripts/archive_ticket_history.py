@@ -268,6 +268,20 @@ def merge_entry(existing: dict, incoming: dict, now: str) -> dict:
 
 
 def retract_known_upgrade_misclassification(entry: dict) -> dict:
+    withdrawn = "https://fruitszipper.asobisystem.com/news/detail/99831"
+    if (
+        canonical_source_url(clean(entry.get("sourceUrl"))) == withdrawn
+        and clean(entry.get("group")) == "FRUITS ZIPPER"
+        and clean(entry.get("eventDate")) == "2027-01-16"
+        and clean(entry.get("ticketType")) == "チケット受付"
+        and clean(entry.get("applyEnd")) == "2027-01-03"
+    ):
+        return dict(entry, publishable=False, flowEligible=False,
+                    classificationCorrection={
+                        "reason": "withdrawn article resolved to homepage; adjacent goods window was not admission",
+                        "sourceUrl": withdrawn,
+                        "windowSourceUrl": "https://fruitszipper.asobisystem.com/news/detail/99882",
+                    })
     more_star_summary = "https://morestar.asobisystem.com/news/detail/67975"
     if (
         canonical_source_url(clean(entry.get("sourceUrl"))) == more_star_summary
