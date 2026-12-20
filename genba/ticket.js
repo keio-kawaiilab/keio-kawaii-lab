@@ -19,8 +19,8 @@ function ticketArt(v,n,misses){
  for(const y of [99,534]){
  g.beginPath();g.arc(828,y,24,0,Math.PI*2);g.fillStyle=ink;g.fill()
  }
- rect(123,140,218,59,ink,10);
- print('現 場 特 定 班',232,171,29,193,gold,'center');
+ rect(123,140,264,59,ink,10);
+ print('会場アキネーター',255,171,29,240,gold,'center');
  print('慶應 KAWAII LAB.同好会',789,171,24,415,ink,'right');
  box(124,221,665,4,ink);
  print('私の現場、当てられた！',125,265,29,650,'#5944a9');

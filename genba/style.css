@@ -21,7 +21,7 @@ section{width:min(100%,510px);min-width:0;animation:enter .22s ease-out}
 .tag{font-weight:900;font-size:clamp(15px,2.35svh,21px);letter-spacing:.15em;text-shadow:0 2px 0 var(--ink),0 0 7px #1d2165;line-height:1.3;gap:14px}
 .tag:before,.tag:after{content:'';display:block;width:2.2em;height:4px;background:var(--gold);box-shadow:0 2px var(--ink);transform:skew(30deg)}
 .tag:after{transform:skew(-30deg)}
-.logo{position:relative;font-size:min(13.8vw,12.4svh,115px);line-height:1.2;letter-spacing:.015em;font-weight:1000;transform:rotate(-4deg) skewX(-9deg);margin:.15em 0 .17em;white-space:nowrap;font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif;isolation:isolate}
+.logo{position:relative;font-size:min(9.9vw,10.5svh,88px);line-height:1.2;letter-spacing:.015em;font-weight:1000;transform:rotate(-4deg) skewX(-9deg);margin:.15em 0 .17em;white-space:nowrap;font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif;isolation:isolate}
 .logo b{font-weight:inherit;color:#ffed60;-webkit-text-stroke:.035em #ffed60;text-shadow:0 .055em #ed8a32}
 .logo span{color:#fff;-webkit-text-stroke:.035em #fff;text-shadow:0 .055em #77bcff}
 .logo:before,.logo:after{position:absolute;content:attr(data-text);inset:0;z-index:-1;color:var(--ink);-webkit-text-stroke:.15em var(--ink);text-shadow:0 .09em var(--ink)}
@@ -89,7 +89,7 @@ input{width:100%;border:2px solid #4e51a0;background:white;color:var(--ink);bord
  header{padding: max(env(safe-area-inset-top),15px) 15px 0}.brand{gap:6px;font-size:14px}.brand svg{width:27px}
  nav{gap:9px}.square{width:39px;height:39px}
  #stage{padding:73px 16px max(55px,9svh)}
- .logo{font-size:14.3vw;margin:.32em 0 .38em}
+ .logo{font-size:9.9vw;margin:.32em 0 .38em}
  .home .mascot{width:min(57vw,29svh);margin:2svh auto 2.1svh}
  .intro{font-size:clamp(16px,4.7vw,20px)}
  .tag{font-size:16px;gap:9px}.start{width:min(82vw,341px);margin-top:3.2svh}
@@ -100,7 +100,7 @@ input{width:100%;border:2px solid #4e51a0;background:white;color:var(--ink);bord
 }
 @media(max-height:720px){
  #stage{padding-top:65px;padding-bottom:38px}.home .mascot{width:min(25svh,48vw);margin:10px auto}
- .logo{font-size:min(13.6vw,11svh);margin:.12em 0 .25em}.play .mascot,.result .mascot{width:16svh}
+ .logo{font-size:min(9.9vw,10svh);margin:.12em 0 .25em}.play .mascot,.result .mascot{width:16svh}
  .home .start{margin-top:14px}.mini{margin-top:16px}.question{min-height:126px}.answer{min-height:48px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

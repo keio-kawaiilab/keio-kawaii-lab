@@ -20,11 +20,11 @@ function beep(notes=[620]){
 }
 function render(name,html){
  screen=name;
- stage.innerHTML='<section class="'+name+'">'+html+'</section>';cats();window.scrollTo(0,0);stage.setAttribute('aria-label',stage.querySelector('h2,h1')?.innerText||'現場特定班');stage.focus({preventScroll:true});
+ stage.innerHTML='<section class="'+name+'">'+html+'</section>';cats();window.scrollTo(0,0);stage.setAttribute('aria-label',stage.querySelector('h2,h1')?.innerText||'会場アキネーター');stage.focus({preventScroll:true});
 }
 function home(){
  steps=[];banned=[];current=null;saveRound();
- render('home','<div class="tag">ライブ会場当てゲーム</div><h1 aria-label="現場特定班" class="logo" data-text="現場特定班"><i class="spark l"></i><span>現場</span><b>特定班</b><i class="spark r"></i></h1>'+cat('home')+'<p class="intro">ライブ会場をひとつ思い浮かべてね。<br>キミの<strong>「現場」</strong>、当ててみせるよ！</p><button class="start" data-act="start">捜査スタート</button>'+listButton());
+ render('home','<div class="tag">ライブ会場当てゲーム</div><h1 aria-label="会場アキネーター" class="logo" data-text="会場アキネーター"><i class="spark l"></i><span>会場</span><b>アキネーター</b><i class="spark r"></i></h1>'+cat('home')+'<p class="intro">ライブ会場をひとつ思い浮かべてね。<br>キミの<strong>「現場」</strong>、当ててみせるよ！</p><button class="start" data-act="start">捜査スタート</button>'+listButton());
 }
 const answerOptions=[[2,'はい','yes'],[-2,'いいえ','no'],[1,'たぶんそう','likely'],[-1,'たぶん違う','unlikely'],[0,'わからない','unknown']];
 const answerName=a=>answerOptions.find(o=>o[0]===a)[1];
@@ -117,7 +117,7 @@ function confetti(){
 }
 function shareText(v){
  const url=location.hostname.endsWith('.chatgpt.site')||location.hostname==='127.0.0.1'||location.hostname==='localhost'||location.protocol==='file:'?'':'\n'+new URL('./',location.href).href;
- return '慶應カワラボの現場特定班に「'+v.n+'」を'+steps.length+'問で'+(banned.length?'当てられた！':'一発で当てられた！')+'\n全国'+venues.length+'会場に対応'+'\n#現場特定班 #慶應カワラボ同好会'+url;
+ return '慶應カワラボの会場アキネーターに「'+v.n+'」を'+steps.length+'問で'+(banned.length?'当てられた！':'一発で当てられた！')+'\n全国'+venues.length+'会場に対応'+'\n#会場アキネーター #慶應カワラボ同好会'+url;
 }
 function lost(){
  const near=current.rows.filter(r=>r.cost<.99);
