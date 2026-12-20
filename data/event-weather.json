@@ -1,7 +1,7 @@
 {
   "date": "2026-12-20",
   "horizonDays": 7,
-  "generatedAt": "2026-12-20T08:27+09:00",
+  "generatedAt": "2026-12-20T11:01+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -24,12 +24,12 @@
       "areaCode": "130010",
       "areaName": "東京地方",
       "precision": "area",
-      "label": "くもり",
-      "max": 10.0,
-      "min": 2.0,
-      "pop": "30",
-      "popLabel": "1日",
-      "issuedAt": "2026-12-19T17:00:00+09:00",
+      "label": "晴れ 時々 くもり",
+      "max": null,
+      "min": null,
+      "pop": null,
+      "popLabel": "",
+      "issuedAt": "2026-12-20T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -45,11 +45,11 @@
       "areaName": "千葉県",
       "precision": "area",
       "label": "くもり一時雨",
-      "max": 15.0,
+      "max": 16.0,
       "min": 9.0,
-      "pop": "50",
+      "pop": "60",
       "popLabel": "1日",
-      "issuedAt": "2026-12-19T17:00:00+09:00",
+      "issuedAt": "2026-12-20T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -70,7 +70,7 @@
       "min": 4.0,
       "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2026-12-19T17:00:00+09:00",
+      "issuedAt": "2026-12-20T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -85,12 +85,32 @@
       "areaCode": "120010",
       "areaName": "千葉県",
       "precision": "area",
-      "label": "くもり時々晴れ",
-      "max": 14.0,
+      "label": "くもり",
+      "max": 16.0,
       "min": 6.0,
       "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2026-12-19T17:00:00+09:00",
+      "issuedAt": "2026-12-20T11:00:00+09:00",
+      "meshTime": null,
+      "meshTempBand": null,
+      "coordinates": null
+    },
+    {
+      "date": "2026-12-27",
+      "venue": "千葉県 幕張メッセ国際展示場1〜11ホール・イベントホール",
+      "venueKey": "幕張メッセ国際展示場1〜11ホールイベントホール",
+      "eventIds": [
+        "da43f198690c39ef"
+      ],
+      "areaCode": "120010",
+      "areaName": "千葉県",
+      "precision": "area",
+      "label": "くもり時々晴れ",
+      "max": 11.0,
+      "min": 4.0,
+      "pop": "30",
+      "popLabel": "1日",
+      "issuedAt": "2026-12-20T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -99,9 +119,9 @@
   "stats": {
     "occurrencesInRange": 16,
     "uniqueVenueDates": 7,
-    "weatherEntries": 4,
+    "weatherEntries": 5,
     "meshEntries": 0,
-    "failures": 3,
+    "failures": 2,
     "meshTimelineEntries": 0,
     "meshExactTempSlots": 0,
     "hourlyRainEntries": 0
@@ -116,11 +136,6 @@
       "date": "2026-12-22",
       "venue": "オンライン（SUKISUKI）",
       "reason": "都道府県を解決できません"
-    },
-    {
-      "date": "2026-12-27",
-      "venue": "千葉県 幕張メッセ国際展示場1〜11ホール・イベントホール",
-      "reason": "開催日の予報がまだありません"
     }
   ]
 }
