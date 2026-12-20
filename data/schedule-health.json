@@ -1,16 +1,15 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-20T23:59:15.283532+09:00",
-  "candidateUpdatedAt": "2026-12-20T23:59:14+09:00",
-  "previousEventCount": 264,
-  "candidateEventCount": 260,
-  "protectedPreviousCount": 201,
+  "generatedAt": "2026-12-21T00:05:39.905262+09:00",
+  "candidateUpdatedAt": "2026-12-21T00:05:39+09:00",
+  "previousEventCount": 260,
+  "candidateEventCount": 255,
+  "protectedPreviousCount": 194,
   "errorCount": 0,
-  "warningCount": 25,
+  "warningCount": 24,
   "errors": [],
   "warnings": [
-    "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
-    "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
+    "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
@@ -35,7 +34,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "91bd0213e9db385229d2945287a59a0c36f6ed3898fade367fdd9966cd29a78b",
+  "candidateSha256": "26ca31502bffde1177e606849733ba46fb1b8e8a66d33fb4006c862d1517caf2",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48514",
@@ -64,7 +63,6 @@
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46322",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46323",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46962",
-    "url:https://cutiestreet.asobisystem.com/live_information/detail/48771",
     "url:https://cutiestreet.asobisystem.com/news/detail/98036",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46295",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46296",
@@ -88,6 +86,7 @@
     "url:https://kawaiilab.asobisystem.com/live_information/detail/46243",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/98122",
+    "url:https://kawaiilab.asobisystem.com/news/detail/98542",
     "url:https://kawaiilab.asobisystem.com/news/detail/99378",
     "url:https://members.k-arena-club.com/sitenews_det.php?id=22262",
     "url:https://members.k-arena-club.com/sitenews_det.php?id=22263",
@@ -123,8 +122,7 @@
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47682",
     "url:https://sweetsteady.asobisystem.com/news/detail/93737",
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
-    "url:https://sweetsteady.asobisystem.com/news/detail/98308",
-    "url:https://sweetsteady.asobisystem.com/news/detail/98310",
+    "url:https://t.pia.jp/",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://w.pia.jp/t/charityconcert2027/",
@@ -156,7 +154,6 @@
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46322",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46323",
     "url:https://cutiestreet.asobisystem.com/live_information/detail/46962",
-    "url:https://cutiestreet.asobisystem.com/live_information/detail/48771",
     "url:https://cutiestreet.asobisystem.com/news/detail/98036",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46295",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/46296",
@@ -178,6 +175,7 @@
     "url:https://kawaiilab.asobisystem.com/live_information/detail/46243",
     "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/98122",
+    "url:https://kawaiilab.asobisystem.com/news/detail/98542",
     "url:https://kawaiilab.asobisystem.com/news/detail/99378",
     "url:https://morestar.asobisystem.com/live_information/detail/46449",
     "url:https://morestar.asobisystem.com/live_information/detail/46450",
@@ -210,8 +208,6 @@
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47682",
     "url:https://sweetsteady.asobisystem.com/news/detail/93737",
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
-    "url:https://sweetsteady.asobisystem.com/news/detail/98308",
-    "url:https://sweetsteady.asobisystem.com/news/detail/98310",
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
   ],
   "reconciledBaseDateMessageCount": 0,
@@ -329,50 +325,15 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "residualLocalIsolationCount": 2,
-  "residualLocalIsolations": [
-    "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
-    "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行"
-  ],
-  "rowFailuresCanBlockRelease": false,
-  "quarantineCount": 7,
+  "quarantineCount": 1,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
       "action": "restored previous row",
       "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
-      "action": "last-chance restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
-      "action": "last-chance restored previous row",
-      "restoredPreviousRows": 1
     }
   ],
+  "rowFailuresCanBlockRelease": false,
   "officialIndexReconciledAfterQuarantine": {
     "projectedJointParticipantCount": 0,
     "reassignedCount": 0,
