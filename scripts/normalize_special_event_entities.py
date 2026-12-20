@@ -800,7 +800,8 @@ FIVEVER_JOINT_SALES = (
     ("MORE STAR", "https://morestar.asobisystem.com/news/detail/100059",
      "https://r10.to/h5soPq", 2),
 )
-FIVEVER_JOINT_START = "2026-12-22T20:00"
+# The revised MORE STAR notice separates its window from the older common announcement.
+FIVEVER_JOINT_STARTS = {"SWEET STEADY": "2026-12-22T20:00", "MORE STAR": "2026-12-23T20:00"}
 FIVEVER_JOINT_END = "2026-12-25T12:00"
 
 
@@ -840,14 +841,21 @@ def reconcile_fivever_joint_offers(entity: dict, offers: list[dict]) -> list[dic
     if not urls.issubset(all_urls(entity)):
         return offers
     matching = [o for o in offers if provider(o) == "rakuten" and o.get("url") in urls
-                and o.get("applyStart") == FIVEVER_JOINT_START and o.get("applyEnd") == FIVEVER_JOINT_END
+                and o.get("applyStart") in FIVEVER_JOINT_STARTS.values()
+                and o.get("applyEnd") == FIVEVER_JOINT_END
                 and o.get("applicationWindowVerified") is True]
     if not matching:
         return offers
     result = [o for o in offers if o not in matching]
     for group, article, url, quantity in FIVEVER_JOINT_SALES:
-        own = next((o for o in matching if o.get("url") == url), matching[0])
+        start = FIVEVER_JOINT_STARTS[group]
+        own = max(matching, key=lambda o: (
+            o.get("url") == url and o.get("applyStart") == start,
+            o.get("url") == url,
+            o.get("applicationWindowSource") == article and o.get("applyStart") == start,
+        ))
         result.append(dict(own, sourceGroup=group, url=url, urls=[url, article],
+                           applyStart=start,
                            applicationWindowSource=article, deadlineSource=article,
                            ticketType=f"{group}盤 {quantity}枚セット予約（参加権付き・先着／1次受付）",
                            product=f"「5EVER KAWAII♡」{group}盤 {quantity}枚セット"))

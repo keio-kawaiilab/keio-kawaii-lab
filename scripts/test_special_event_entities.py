@@ -25,7 +25,9 @@ class SpecialEventEntityTests(unittest.TestCase):
         detail = dict(shared, id="detail", title="5周年記念！ SWEET STEADY／MORE STAR 大特典会開催決定",
                       venue="東京都 ベルサール渋谷ガーデンB1F", startTime="10:00",
                       url=second[1], urls=[second[1], first[1], first[2], second[2]],
-                      applicationStatus="none", sourcePublishedAt="2026-12-19", offers=[offer],
+                      applicationStatus="none", sourcePublishedAt="2026-12-20", offers=[
+                          offer, dict(offer, applyStart="2026-12-23T20:00", sourceGroup="MORE STAR")
+                      ],
                       parts=[dict(part="第1部", start="10:00", receptionStart="09:45")])
         other_floor = dict(umbrella, id="different-floor", venue="東京都 ベルサール渋谷ガーデン1F")
         seed = {"events": [umbrella, detail, other_floor], "publicEvents": [umbrella, detail, other_floor]}
@@ -42,13 +44,16 @@ class SpecialEventEntityTests(unittest.TestCase):
             self.assertIn(schedule_url, joint["urls"])
             self.assertEqual([(x[0], x[2], x[1]) for x in (first, second)],
                              [(o["sourceGroup"], o["url"], o["applicationWindowSource"]) for o in joint["offers"]])
-            self.assertTrue(all((o["applyStart"], o["applyEnd"]) == (offer["applyStart"], offer["applyEnd"])
-                                for o in joint["offers"]))
+            self.assertEqual(["2026-12-22T20:00", "2026-12-23T20:00"],
+                             [o["applyStart"] for o in joint["offers"]])
+            self.assertTrue(all(o["applyEnd"] == offer["applyEnd"] for o in joint["offers"]))
         expanded, _ = expand_payload(normalized)
         repeated, _ = normalize_payload(expanded)
         repeated_joint = next(r for r in repeated["events"] if r["venue"].endswith("B1F"))
         self.assertEqual(joint["id"], repeated_joint["id"])
         self.assertEqual([first[2], second[2]], [o["url"] for o in repeated_joint["offers"]])
+        self.assertEqual(["2026-12-22T20:00", "2026-12-23T20:00"],
+                         [o["applyStart"] for o in repeated_joint["offers"]])
         alone, _ = normalize_payload({"events": [umbrella]})
         self.assertEqual(umbrella["venue"], alone["events"][0]["venue"])
         self.assertEqual([], alone["events"][0]["offers"])
