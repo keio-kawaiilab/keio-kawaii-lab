@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-20T13:05:05.149148+09:00",
-  "candidateUpdatedAt": "2026-12-20T13:05:04+09:00",
-  "previousEventCount": 263,
-  "candidateEventCount": 262,
-  "protectedPreviousCount": 200,
+  "generatedAt": "2026-12-20T13:20:11.922383+09:00",
+  "candidateUpdatedAt": "2026-12-20T13:20:11+09:00",
+  "previousEventCount": 261,
+  "candidateEventCount": 260,
+  "protectedPreviousCount": 198,
   "errorCount": 0,
   "warningCount": 23,
   "errors": [],
@@ -33,7 +33,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
     "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "afef7c35c8b3ac17924d74b544a01bd642c176ca738ebd6f1f7f2164c626a7e8",
+  "candidateSha256": "906297e7013b532a01d2f93b2bd764cc28f82d7d301a243f8e2c202758a87e84",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48514",
@@ -322,7 +322,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 57,
+  "quarantineCount": 56,
   "quarantineActions": [
     {
       "error": "Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 2027年1月19日(火)・20日(水)災害支援基金コンサート出演決定!! / チケット受付",
@@ -341,11 +341,6 @@
     },
     {
       "error": "active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "result date is before application deadline: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / プレリザーブ",
       "action": "restored previous row",
       "restoredPreviousRows": 1
     },
@@ -625,15 +620,15 @@
     "unresolved": [
       {
         "group": "FRUITS ZIPPER",
-        "date": "2027-03-07",
-        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48876",
-        "representedBy": "7779185b3346f24b"
-      },
-      {
-        "group": "FRUITS ZIPPER",
         "date": "2027-01-19",
         "url": "https://fruitszipper.asobisystem.com/live_information/detail/46305",
         "representedBy": "8aade57487be9a36"
+      },
+      {
+        "group": "FRUITS ZIPPER",
+        "date": "2027-03-07",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48876",
+        "representedBy": "7779185b3346f24b"
       },
       {
         "group": "CANDY TUNE",
