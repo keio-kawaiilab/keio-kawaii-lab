@@ -35,11 +35,19 @@ class HardenPiaEventsTests(unittest.TestCase):
         final, = normalized
         self.assertEqual(("2026-12-08T00:00", "2026-12-22T01:00"),
                          (final["applyStart"], final["applyEnd"]))
+        qualified_lot = lot + "&bundleCd=b2670825"
+        self.assertEqual("annx", final["id"])
+        self.assertEqual(qualified_lot, final["url"])
+        self.assertEqual([qualified_lot, ANNX_YOKOHAMA_PIA], final["urls"])
+        self.assertEqual([qualified_lot], h.pia_detail_urls(final))
         self.assertTrue(source_evidence_for_deadline(final))
         self.assertFalse(source_evidence_for_deadline({**final, "applyStart": "2026-12-08T01:00"}))
         unrelated = {**sale, "url": lot.replace("46654", "99999")}
         other, _ = h.harden([unrelated], DummySession("アクセスが集中しております"))
         self.assertFalse(other[0]["applicationWindowVerified"])
+        self.assertEqual(unrelated["url"], other[0]["url"])
+        [unscoped], _ = h.harden([{**sale, "urls": [lot]}], DummySession("アクセスが集中しております"))
+        self.assertEqual(lot, unscoped["url"])
 
     def test_budokan_exact_lot_survives_unavailable_detail(self):
         from update_pia_events import SWEET_BUDOKAN_PIA, SWEET_BUDOKAN_TITLE

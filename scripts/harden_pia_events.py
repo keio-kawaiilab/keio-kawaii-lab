@@ -290,10 +290,22 @@ def harden(events: list[dict], session: requests.Session, history: list[dict] | 
             continue
 
         event = repair_title_and_schedule(event, events)
+        bundle = verified_bundle_window(event)
+        preferred = (bundle or {}).get("preferredDetailUrl")
+        if preferred and event.get("url") != preferred:
+            # Keep the sale ID and bundle evidence; the unscoped detail can
+            # redirect away from this offer and should not be polled again.
+            old_url = event.get("url")
+            event["url"] = preferred
+            event["urls"] = list(dict.fromkeys([preferred, *(
+                url for url in event.get("urls") or [] if url != old_url
+            )]))
+            if event.get("resultDateSource") == old_url:
+                event["resultDateSource"] = preferred
         ended = str(event.get("applicationStatus") or "").strip().lower() in ENDED_STATUSES
         detail_start, detail_end, detail_deadline, detail_result, evidence_url = fetch_detail_evidence(session, event)
 
-        if not (detail_start and detail_end) and (bundle := verified_bundle_window(event)):
+        if not (detail_start and detail_end) and bundle:
             detail_start, detail_end = bundle["applyStart"], bundle["applyEnd"]
             evidence_url = bundle["windowEvidenceUrl"]
 

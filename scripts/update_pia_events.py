@@ -75,6 +75,7 @@ VERIFIED_EVENT_PAGE_OVERRIDES = {
             "46654": {
                 "ticketType": "最終先行", "applyStart": "2026-12-08T00:00",
                 "applyEnd": "2026-12-22T01:00", "windowEvidenceUrl": ANNX_YOKOHAMA_PIA,
+                "preferredDetailUrl": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46654&bundleCd=b2670825",
                 "resultDate": "2026-12-25T18:00", "resultDeliveryNotice": "18:00頃から順次",
             },
             "36115": {
