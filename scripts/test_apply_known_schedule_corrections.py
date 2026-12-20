@@ -1263,6 +1263,13 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual((ball["openTime"], ball["startTime"]), ("12:30", "14:00"))
         self.assertEqual(ball["url"], "https://www.bleague.jp/news_detail/id=668958")
         self.assertEqual(ball["url"], ball["eventScopeSourceUrl"])
+        self.assertEqual(ball["url"], ball["festivalTimetableUrl"])
+        self.assertEqual(ball["artistAppearances"], [{
+            "group": "CANDY TUNE", "time": "ハーフタイム",
+            "stage": "U18オールスター戦・試合開始17:10予定",
+        }])
+        self.assertNotIn("artistAppearances", nhk)
+        self.assertNotIn("artistAppearances", other)
         self.assertIn(ball["url"], ball["performanceFactSources"])
         from reconcile_official_schedule_index import reconcile
         index = {"entries": [{"group": "CANDY TUNE", "date": "2027-01-16",

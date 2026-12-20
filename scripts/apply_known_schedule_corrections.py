@@ -588,6 +588,13 @@ def _reconcile_candy_external_admission(events: list[dict]) -> tuple[list[dict],
             "entityType": "performance", "performanceEntityVersion": 1,
             "ticketType": "現在受付なし", "applicationDisplayMode": "offers", "offers": offers,
         }
+        if ident == "known-candy-bleague-day2-20270116":
+            # The league gives a halftime slot, not a wall-clock time for the artist.
+            row["festivalTimetableUrl"] = host
+            row["artistAppearances"] = [{
+                "group": group, "time": "ハーフタイム",
+                "stage": "U18オールスター戦・試合開始17:10予定",
+            }]
         if old != [row]:
             out = [r for r in out if r not in old] + [row]
             changed += 1
