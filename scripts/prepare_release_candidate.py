@@ -21,7 +21,7 @@ from apply_known_schedule_corrections import (
 )
 from expand_special_event_entities import expand_payload
 from enforce_physical_event_invariant import enforce_payload
-from normalize_special_event_entities import venue_key
+from normalize_special_event_entities import reconnect_fivever_more_star_schedule_sources, venue_key
 from audit_schedule_release import (
     JST,
     clock_minutes,
@@ -837,6 +837,8 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
 
     # All publishers cross this boundary, including article-only refreshes.
     known_correction_report["sakuraiSecondSoloFactsEnriched"] = _enrich_sakurai_solo_time_and_notice(out["events"])
+
+    reconnect_fivever_more_star_schedule_sources(out["events"])
 
     checked_at = now.astimezone(JST).isoformat(timespec="seconds")
     out["checkedAt"] = checked_at

@@ -1160,6 +1160,20 @@ def reconnect_fivever_more_star_schedule_sources(events: list[dict]) -> int:
         if extra:
             row["urls"] = [*urls, *extra]
             added += len(extra)
+        # The aggregate keeps both dates. Schedule-only occurrences can each
+        # link to the matching artist detail without duplicating future offers.
+        if matches == set(aliases):
+            exact = {day: {"sourceUrl": url} for (day, _), url in aliases.items()}
+            # The static aggregate card also needs a source valid on both dates.
+            if row.get("url") in aliases.values():
+                row["url"] = official
+            if row.get("applicationDisplayMode") == "schedule-only" and not row.get("offers"):
+                if not row.get("occurrenceDetails") or row["occurrenceDetails"] == exact:
+                    row["displayByOccurrence"] = True
+                    row["occurrenceDetails"] = exact
+            elif row.get("occurrenceDetails") == exact:
+                row.pop("occurrenceDetails", None)
+                row.pop("displayByOccurrence", None)
     return added
 
 
