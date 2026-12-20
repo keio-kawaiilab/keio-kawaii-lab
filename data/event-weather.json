@@ -1,7 +1,7 @@
 {
   "date": "2026-12-21",
   "horizonDays": 7,
-  "generatedAt": "2026-12-21T04:54+09:00",
+  "generatedAt": "2026-12-21T08:48+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -30,12 +30,56 @@
       "pop": "0",
       "popLabel": "18〜00時",
       "issuedAt": "2026-12-21T05:00:00+09:00",
-      "meshTime": "00:00",
-      "meshTempBand": "0〜4℃",
+      "meshTime": "18:00",
+      "meshTempBand": "5〜9℃",
       "coordinates": {
         "lat": 35.673576,
         "lon": 139.762802
-      }
+      },
+      "meshTimeline": [
+        {
+          "time": "06:00",
+          "label": "晴れ",
+          "validAt": "2026-12-22T06:00+09:00",
+          "temp": 3
+        },
+        {
+          "time": "09:00",
+          "label": "晴れ",
+          "validAt": "2026-12-22T09:00+09:00",
+          "temp": 4
+        },
+        {
+          "time": "12:00",
+          "label": "晴れ",
+          "validAt": "2026-12-22T12:00+09:00",
+          "temp": 9
+        },
+        {
+          "time": "15:00",
+          "label": "晴れ",
+          "validAt": "2026-12-22T15:00+09:00",
+          "temp": 10
+        },
+        {
+          "time": "18:00",
+          "label": "晴れ",
+          "validAt": "2026-12-22T18:00+09:00",
+          "temp": 8
+        },
+        {
+          "time": "21:00",
+          "label": "晴れ",
+          "validAt": "2026-12-22T21:00+09:00",
+          "temp": 6
+        },
+        {
+          "time": "24:00",
+          "label": "晴れ",
+          "validAt": "2026-12-23T00:00+09:00",
+          "temp": 6
+        }
+      ]
     },
     {
       "date": "2026-12-25",
@@ -125,8 +169,8 @@
     "weatherEntries": 5,
     "meshEntries": 1,
     "failures": 1,
-    "meshTimelineEntries": 0,
-    "meshExactTempSlots": 0,
+    "meshTimelineEntries": 1,
+    "meshExactTempSlots": 7,
     "hourlyRainEntries": 0
   },
   "failures": [
