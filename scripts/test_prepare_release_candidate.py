@@ -391,6 +391,34 @@ class PrepareReleaseCandidateTests(unittest.TestCase):
         self.assertEqual(0, report["retainedPreviousRows"])
         self.assertNotIn("old-retailer-card", {row.get("id") for row in prepared["events"]})
 
+    def test_dec20_confirmed_broadcast_facts_survive_the_release_boundary(self):
+        day = "2026-12-20"
+        def entity(ident, group, title, start, goods):
+            url = f"https://sukisuki-shop.com/goods/650000000{goods}"
+            venue = "オンライン（SUKISUKI）"
+            return dict(id=ident, group=group, title=title, eventDate=day, eventDates=[day],
+                        eventCategory="online-benefit", eventScope="kawaii-lab", venue=venue,
+                        startTime=start, schedule=[dict(date=day, startTime=start, venue=venue)],
+                        entityType="special-event", specialEventEntityVersion=1, url=url,
+                        sourceType="sukisuki", primarySource="sukisuki",
+                        ticketType="現在受付なし", offers=[dict(sourceRowId=str(goods),
+                        sourceGroup=group, provider="sukisuki", ticketProvider="sukisuki", url=url, urls=[url],
+                        ticketType="オンライン特典会・先着販売", applyStart="2026-12-18T17:00",
+                        applicationStatus="open", applyEnd=day+"T18:00")])
+        more = entity("special-e77874535cd54629", "MORE STAR",
+                      "MORE STAR クリスマス オンライン特典会", "10:30", 5949)
+        candy = entity("special-bbba30600c15f3e2", "CANDY TUNE",
+                       "福山梨乃 生誕 オンライン特典会", "17:00", 6015)
+        output, report = prep.prepare({}, {"events": [more, candy]},
+                                      datetime.fromisoformat(day+"T17:45:00+09:00"))
+        rows = {r["id"]: r for r in output["events"]}
+        self.assertEqual(rows[more["id"]]["schedule"][0]["endTime"], "16:45:07")
+        updated = rows[candy["id"]]
+        self.assertEqual(updated["schedule"][0]["startTime"], "17:30")
+        self.assertEqual(updated["offers"][0]["applyEnd"], day+"T18:00")
+        self.assertTrue(updated["publicViewingArchive"]["url"].endswith("TSMfT-jHQwE"))
+        self.assertEqual(report["knownScheduleCorrections"]["dec20OnlineBenefitTimesReconciled"], 2)
+
     def test_different_ticket_providers_are_never_semantically_collapsed(self):
         base = {
             "group": "CANDY TUNE", "title": "CANDY TUNE", "ticketType": "抽選 プレリク",

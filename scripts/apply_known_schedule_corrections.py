@@ -7311,6 +7311,15 @@ def _reconcile_dec20_online_benefit_times(events: list[dict]) -> int:
             # printed sale cutoff until SUKISUKI confirms an extension.
             source = "https://x.com/CANDY_TUNE_/status/2134552132628152651"
             row.update(startTime="17:30", streamStartSourceUrl=source)
+            # The official player advertises the archive cutoff, separate
+            # from both the actual stream conclusion and the bingo sale.
+            row["publicViewingArchive"] = {
+                "url": "https://www.youtube.com/watch?v=TSMfT-jHQwE",
+                "since": day + "T17:30",
+                "until": "2026-12-27T23:59",
+                "source": "https://www.youtube.com/watch?v=TSMfT-jHQwE",
+                "announcement": "https://x.com/CANDY_TUNE_/status/2134567859334647856",
+            }
             for slot in row.get("schedule") or []:
                 if slot.get("date") == day:
                     slot["startTime"] = "17:30"

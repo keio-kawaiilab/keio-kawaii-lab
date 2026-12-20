@@ -17,6 +17,7 @@ from apply_known_schedule_corrections import (
     _attach_dec17_fruits_online_benefit_viewing, _attach_dec18_fruits_online_benefit_viewing,
     _attach_shiraishi_online_benefit_viewing,
     _enrich_sakurai_solo_time_and_notice, apply_known_corrections,
+    _reconcile_dec20_online_benefit_times,
 )
 from expand_special_event_entities import expand_payload
 from enforce_physical_event_invariant import enforce_payload
@@ -823,6 +824,11 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
     )
     known_correction_report["dec18FruitsOnlineBenefitViewingAttached"] = (
         _attach_dec18_fruits_online_benefit_viewing(out["events"], now)
+    )
+    # Distributed collection may arrive here as individual retailer offers.
+    # Apply exact broadcast facts after the physical entity has been built.
+    known_correction_report["dec20OnlineBenefitTimesReconciled"] = (
+        _reconcile_dec20_online_benefit_times(out["events"])
     )
     known_correction_report["araiOnlineBenefitViewingAttached"] = _attach_arai_online_benefit_viewing(out["events"], now)
     known_correction_report["candyDecemberLineupNoticeAttached"] = (
