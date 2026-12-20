@@ -648,25 +648,25 @@ def _kawacolle_shizuoka_offers() -> list[dict]:
             "sourceChannel": "known-official-correction",
             **({"sourcePublishedAt": "2026-11-17"} if source_group != "KAWAII LAB. upgrade" else {}),
         })
-    # The organizer has announced a separate FC-only round. Its public
-    # ticket section is the source; there is not yet a direct application URL.
-    second_upgrade = KAWACOLLE_SHIZUOKA_ORGANIZER + "#sec_ticket"
+    # The official FC notice links the members-only form for this same round.
+    second_upgrade = "https://kawaiilab.asobisystem.com/feature/a97f221cbd9315c5922ebd72334186da?_normalbrowse_=1"
+    second_notice = "https://kawaiilab.asobisystem.com/news/detail/99565"
     offers.append({
         "sourceRowId": "known-kawacolle-shizuoka-20270110-upgrade-round-2",
         "sourceGroup": "KAWAII LAB.合同",
         "provider": "official",
         "ticketType": "アップグレード抽選 第2弾（KAWAII LAB. FC先行購入者・未取得者限定）",
         "url": second_upgrade,
-        "urls": [second_upgrade],
+        "urls": [second_upgrade, second_notice, KAWACOLLE_SHIZUOKA_ORGANIZER + "#sec_ticket"],
         "applyStart": "2026-12-18T18:00",
         "applyEnd": "2026-12-20T23:59",
         "resultDate": "2026-12-23T15:00",
         "applicationWindowVerified": True,
         "deadlineVerified": True,
-        "applicationWindowSource": second_upgrade,
-        "deadlineSource": second_upgrade,
-        "resultDateSource": second_upgrade,
-        "sourceType": "official-organizer",
+        "applicationWindowSource": second_notice,
+        "deadlineSource": second_notice,
+        "resultDateSource": second_notice,
+        "sourceType": "official-fc",
         "primarySource": "official",
         "sourceChannel": "known-official-correction",
     })

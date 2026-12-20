@@ -62,6 +62,23 @@ class GeneralSalesTest(unittest.TestCase):
         apply_verified_general_sales(events, rows)
         self.assertEqual(events, once)
 
+    def test_shizuoka_closed_routes_override_stale_open_without_touching_upgrade_or_card(self):
+        from apply_known_schedule_corrections import _add_tgc_shizuoka_second_upgrades
+        rows = [r for r in self.observations if r['id'].startswith('verified-general-tgc-shizuoka-')]
+        old = [dict(deepcopy(r['offer']), applicationStatus='open',
+                    sourceObservedAt='2026-12-13T20:56:00+09:00') for r in rows]
+        event = dict(group='KAWAII LAB.合同', eventScope='external', eventDate='2027-01-09',
+                     startTime='14:00', title='SDGs推進 TGC しずおか 2027',
+                     url=rows[0]['officialScheduleUrl'], offers=old)
+        _add_tgc_shizuoka_second_upgrades([event])
+        upgrades = deepcopy(event['offers'][3:])
+        apply_verified_general_sales([event], rows)
+        self.assertEqual(['sold_out', 'ended', 'open'],
+                         [o['applicationStatus'] for o in event['offers'][:3]])
+        self.assertEqual(['2027-01-08T23:59', '2027-01-08T23:59', None],
+                         [o.get('applyEnd') for o in event['offers'][:3]])
+        self.assertEqual(upgrades, event['offers'][3:])
+
     def test_newer_pia_observation_is_not_overwritten(self):
         public, _ = build_public_events(self.raw)
         apply_verified_general_sales(public, self.observations)

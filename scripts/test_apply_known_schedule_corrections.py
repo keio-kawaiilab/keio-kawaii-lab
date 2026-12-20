@@ -1658,7 +1658,8 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertIn("未取得者限定", second["ticketType"])
         self.assertEqual(("2026-12-18T18:00", "2026-12-20T23:59", "2026-12-23T15:00"),
                          (second["applyStart"], second["applyEnd"], second["resultDate"]))
-        self.assertEqual("https://tgc.girlswalker.com/kawacolle/#sec_ticket", second["url"])
+        self.assertEqual("https://kawaiilab.asobisystem.com/feature/a97f221cbd9315c5922ebd72334186da?_normalbrowse_=1", second["url"])
+        self.assertEqual("https://kawaiilab.asobisystem.com/news/detail/99565", second["deadlineSource"])
         public, = [e for e in build_public_events(corrected)[0] if e.get("eventDate") == "2027-01-10"]
         self.assertEqual(1, sum(o["url"] == second["url"] and o["applyEnd"] == second["applyEnd"]
                                 for o in public["offers"]))
