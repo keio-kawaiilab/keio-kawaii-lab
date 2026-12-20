@@ -2776,6 +2776,21 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual("https://www.youtube.com/watch?v=kSJ8T57HBVE", late["url"])
         self.assertIn("佐野愛花／板倉可奈／増田彩乃", late["title"])
 
+    def test_withdrawn_fruits_new_year_false_offer_is_removed_without_real_rounds(self):
+        from apply_known_schedule_corrections import apply_known_corrections
+        row = dict(id="false", group="FRUITS ZIPPER", eventDate="2027-01-16",
+                   title="FRUITS ZIPPER 単独ライブ「お正月ZIPPER！2027」",
+                   ticketType="チケット受付", url="https://fruitszipper.asobisystem.com/news/detail/99831",
+                   sourceChannel="official-continuous", applyStart="2026-12-18", applyEnd="2027-01-03")
+        annual = dict(row, id="annual", url="https://fruitszipper.asobisystem.com/news/detail/99774",
+                      ticketType="年会費コース会員先行", applyEnd="2026-12-20T23:59")
+        paid = dict(row, id="paid", url="https://fruitszipper.asobisystem.com/live_information/detail/48900",
+                    ticketType="FC有料会員先行", applyEnd="2026-12-23T23:59")
+        cleaned, report = apply_known_corrections([row, annual, paid])
+        self.assertEqual(1, report["withdrawnFruitsNewYearOfferRemoved"])
+        self.assertTrue({"annual", "paid"} <= {item["id"] for item in cleaned})
+        self.assertNotIn("false", {item["id"] for item in cleaned})
+
     def test_dec20_online_benefit_times_are_scoped_and_dont_change_sales(self):
         from apply_known_schedule_corrections import _reconcile_dec20_online_benefit_times as fix
         day = "2026-12-20"
@@ -2791,6 +2806,11 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual((more["endTime"], more["schedule"][0]["endTime"]), ("16:45:07", "16:45:07"))
         self.assertEqual((candy["startTime"], candy["schedule"][0]["startTime"]), ("17:30", "17:30"))
         self.assertEqual(candy["offers"][0]["applyEnd"], "2026-12-20T18:00")
+        self.assertEqual((candy["endTime"], candy["schedule"][0]["endTime"]), ("20:30:29", "20:30:29"))
+        same_canonical = row("special-1f0e5c7e36bfe26a", "CANDY TUNE", 6015, "17:30")
+        self.assertEqual(1, fix([same_canonical]))
+        self.assertEqual("20:30:29", same_canonical["endTime"])
+        self.assertEqual("2026-12-27T23:59", same_canonical["publicViewingArchive"]["until"])
         self.assertNotIn("endTime", different)
         self.assertEqual(fix([more, candy, different]), 0)
 

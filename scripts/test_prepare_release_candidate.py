@@ -415,6 +415,7 @@ class PrepareReleaseCandidateTests(unittest.TestCase):
         self.assertEqual(rows[more["id"]]["schedule"][0]["endTime"], "16:45:07")
         updated = rows[candy["id"]]
         self.assertEqual(updated["schedule"][0]["startTime"], "17:30")
+        self.assertEqual(updated["schedule"][0]["endTime"], "20:30:29")
         self.assertEqual(updated["offers"][0]["applyEnd"], day+"T18:00")
         self.assertTrue(updated["publicViewingArchive"]["url"].endswith("TSMfT-jHQwE"))
         self.assertEqual(report["knownScheduleCorrections"]["dec20OnlineBenefitTimesReconciled"], 2)

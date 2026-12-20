@@ -5043,6 +5043,16 @@ def apply_known_corrections(
     }
 
     for event in source:
+        # This withdrawn detail returned the artist homepage, where adjacent
+        # merchandise and live cards were read as a single ticket article.
+        if (event.get("group") == "FRUITS ZIPPER"
+                and _day(event) == "2027-01-16"
+                and event.get("sourceChannel") == "official-continuous"
+                and event.get("url") == "https://fruitszipper.asobisystem.com/news/detail/99831"
+                and event.get("ticketType") == "チケット受付"
+                and event.get("applyEnd") == "2027-01-03"):
+            report["withdrawnFruitsNewYearOfferRemoved"] = report.get("withdrawnFruitsNewYearOfferRemoved", 0) + 1
+            continue
         # Check the offer's own source, not supporting links on real offers.
         if any(event.get(field) in MERRY_KAWAII_RETAIL_ARTICLES
                for field in ("url", "applicationWindowSource")):
@@ -7302,7 +7312,7 @@ def _reconcile_dec20_online_benefit_times(events: list[dict]) -> int:
             for slot in row.get("schedule") or []:
                 if slot.get("date") == day:
                     slot["endTime"] = "16:45:07"
-        elif (row.get("id") == "special-bbba30600c15f3e2" and row.get("group") == "CANDY TUNE"
+        elif (row.get("id") in {"special-bbba30600c15f3e2", "special-1f0e5c7e36bfe26a"} and row.get("group") == "CANDY TUNE"
               and sources.intersection({
                   "https://sukisuki-shop.com/goods/6500000006014",
                   "https://sukisuki-shop.com/goods/6500000006015",
@@ -7310,7 +7320,10 @@ def _reconcile_dec20_online_benefit_times(events: list[dict]) -> int:
             # The announcement changes the start only. Keep the seller's
             # printed sale cutoff until SUKISUKI confirms an extension.
             source = "https://x.com/CANDY_TUNE_/status/2134552132628152651"
-            row.update(startTime="17:30", streamStartSourceUrl=source)
+            # The official player later confirmed 11:30:29 UTC as the actual
+            # conclusion. Viewing availability is not an extended live slot.
+            row.update(startTime="17:30", streamStartSourceUrl=source, endTime="20:30:29",
+                       streamEndSourceUrl="https://www.youtube.com/watch?v=TSMfT-jHQwE")
             # The official player advertises the archive cutoff, separate
             # from both the actual stream conclusion and the bingo sale.
             row["publicViewingArchive"] = {
@@ -7322,7 +7335,7 @@ def _reconcile_dec20_online_benefit_times(events: list[dict]) -> int:
             }
             for slot in row.get("schedule") or []:
                 if slot.get("date") == day:
-                    slot["startTime"] = "17:30"
+                    slot.update(startTime="17:30", endTime="20:30:29")
             row["urls"] = list(dict.fromkeys([*_urls(row), source]))
         changed += row != before
     return changed

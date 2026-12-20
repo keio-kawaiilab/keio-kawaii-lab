@@ -11,6 +11,15 @@ from resolve_source_priority import resolve
 
 
 class ContinuousDiscoveryTests(unittest.TestCase):
+    def test_removed_detail_home_redirect_does_not_mix_adjacent_windows(self):
+        home = "https://fruitszipper.asobisystem.com/"
+        candidate = discovery.parser.Candidate("FRUITS ZIPPER", "お正月ZIPPER！2027", home + "news/detail/99831")
+        response = unittest.mock.Mock(url=home)
+        response.text = ("<h1>お正月ZIPPER！2027 公演開催決定</h1>"
+                         "<p>早瀬ノエル生誕祭グッズ 販売期間：12/18〜1/3</p>")
+        with patch.object(discovery.requests.Session, "get", return_value=response):
+            self.assertEqual(([], None, "irrelevant"), discovery.read_candidate(candidate, {}, {}))
+
     def test_merry_kawaii_shop_notice_cannot_become_fukuyama_admission(self):
         from apply_known_schedule_corrections import apply_payload
         url = "https://candytune.asobisystem.com/news/detail/99683"

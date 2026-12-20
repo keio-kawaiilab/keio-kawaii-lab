@@ -1101,6 +1101,16 @@ def read_candidate(candidate, existing, headers):
             time.sleep(0.5)
             response = session.get(candidate.url, timeout=18)
             response.raise_for_status()
+    requested_path = urlparse(candidate.url).path.rstrip("/")
+    final_url = getattr(response, "url", None)
+    if "/detail/" in requested_path and isinstance(final_url, str):
+        landed = urlparse(final_url)
+        if landed.netloc == urlparse(candidate.url).netloc and landed.path.rstrip("/") in {
+            "", "/news", "/news/list", "/live_information", "/live_information/schedule/list",
+        }:
+            # A removed/unpublished detail can resolve to a successful
+            # index response. Do not combine its unrelated headline dates.
+            return [], None, "irrelevant"
     soup = BeautifulSoup(response.text, "html.parser")
     soup = soup.select_one(".section--detail") or soup
     for node in soup.select("header, footer, nav, script, style"):
