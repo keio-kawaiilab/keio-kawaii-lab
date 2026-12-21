@@ -362,18 +362,34 @@ function draw(auto=false,target,member=''){
  sound('flip');const r=rec;setTimeout(()=>{if(screen==='opening'&&r===rec)result()},900)
  }
 }
+const foilMarkup='<canvas id="foil" width="600" height="280" role="button" tabindex="0" aria-label="銀色の部分をこすって削る" aria-describedby="message"></canvas>';
 function scratch(top=true){
  const n=count*c.multi,full=!limit();
  const first=full?btn('stock','スクラッチを補充','primary'):btn('open',n===1?'1枚開ける':n+'枚まとめて開ける','primary');
  render(panel('CDスクラッチ',`${playHead()}
  <div class="scratch-card">
   <div class="ticket-top">${img('star')} SCRATCH TICKET ${img('star')}</div>
-  <div class="foil"><div class="under" aria-live="polite">${full?'配布終了':''}</div>${full?'':'<canvas id="foil" width="600" height="280" role="button" tabindex="0" aria-label="銀色の部分をこすって削る" aria-describedby="message"></canvas>'}</div>
+  <div class="foil"><div class="under" aria-live="polite">${full?'配布終了':''}</div>${full?'':foilMarkup}</div>
   <div id="message">${full?'残りの券が1口分未満です':n>1?'1枚削ると'+n+'枚分の結果が出るよ':'銀色の部分をこすってね'}</div>
  </div>
  <div id="next">${first}</div>${playOptions()}
- <div id="more" hidden></div>`,'home','disc'),'setup',top);
- if(!full)coat()
+ <div id="more" hidden>${btn('nextcard','もう1枚削る','ghost')}</div>`,'home','disc'),'setup',top);
+ if(!full){
+  coat();
+  const more=$('#more button');
+  let touch;
+  more.addEventListener('touchstart',e=>{
+   touch=e.touches.length===1?e.touches[0]:null
+  },{passive:true});
+  more.addEventListener('touchcancel',()=>{touch=null});
+  more.addEventListener('touchend',e=>{
+   const start=touch,end=e.changedTouches[0];touch=null;
+   if(!start||!end||start.identifier!==end.identifier||e.touches.length||!e.cancelable)return;
+   if(Math.hypot(end.clientX-start.clientX,end.clientY-start.clientY)>12)return;
+   // Suppress the compatibility click before exposing the options below.
+   e.preventDefault();more.click()
+  },{passive:false})
+ }
 }
 function placePrize(){
  const el=$('.under');
@@ -386,12 +402,19 @@ function placePrize(){
  el.innerHTML=`<strong>${p?p.grade+'賞':'参加賞'}</strong><b>${p?p.label:'ポストカード'}</b><span>${p?variant(c,t):c.names[t[2]]}</span>`;
  el.classList.toggle('winner',!!p)
 }
-function coat(){
- const f=$('#foil'),a=f.getContext('2d',{willReadFrequently:true});
+let foilTexture;
+function makeFoil(){
+ const texture=document.createElement('canvas');texture.width=600;texture.height=280;
+ const a=texture.getContext('2d');
  const grad=a.createLinearGradient(30,0,570,280);
  ['#849bb7','#d7e1ef','#f5faff','#b4c4da','#e5f3ff','#a9bbd5'].forEach((color,j)=>grad.addColorStop(j/5,color));a.fillStyle=grad;a.fillRect(0,0,600,280);
  for(let j=0;j<12500;j++){a.fillStyle=Math.random()<.5?'#fff6':'#0c31551c';a.fillRect(Math.random()*600,Math.random()*280,2,2)}
  a.fillStyle='#5a6d89';a.textAlign='center';a.font='900 46px sans-serif';a.fillText('✦  SCRATCH  ✦',300,157);
+ return texture
+}
+function coat(){
+ const f=$('#foil'),a=f.getContext('2d',{willReadFrequently:true});
+ a.drawImage(foilTexture??=makeFoil(),0,0);
  let last=null,steps=0,startPos;
  function erase(e){
   if(!f.isConnected||!f.hasPointerCapture(e.pointerId))return;
@@ -414,7 +437,7 @@ function coat(){
  f.onpointermove=erase;
  f.onpointerup=e=>{
   if(!startPos||!e.isPrimary)return;
-  if(Math.hypot(e.clientX-startPos[0],e.clientY-startPos[1])<7)openOne();
+  if(Math.hypot(e.clientX-startPos[0],e.clientY-startPos[1])<=(e.pointerType==='touch'?12:7))openOne();
   else check();
   last=null;startPos=null
  };
@@ -431,7 +454,23 @@ function openOne(){
  sound(k<0?'flip':'rare');
  $('#message').textContent=k<0?'参加賞をゲット！':('参加賞　'+c.names[post]+' のポストカード');
  $('#next').innerHTML=btn('skip','結果を見る','primary');
- if(limit()>0){$('#more').hidden=false;$('#more').innerHTML=btn('again','もう一度削る','ghost')}
+ if(limit()>0)$('#more').hidden=false
+}
+function nextCard(keyboard){
+ if(screen!=='scratch'||!rec||rec.tickets.length!==1||$('#foil')||$('#more').hidden)return;
+ // Refresh stock in case another tab used the last ticket.
+ loadConfig();
+ if(!limit())return setup(false);
+ rec=null;screen='setup';
+ const under=$('.under');
+ under.textContent='';under.classList.remove('winner');
+ under.insertAdjacentHTML('afterend',foilMarkup);
+ coat();
+ $('#message').textContent='銀色の部分をこすってね';
+ $('#next').innerHTML=btn('open','1枚開ける','primary');
+ $('#more').hidden=true;
+ $('.play-options').hidden=false;
+ if(keyboard)$('#foil').focus({preventScroll:true})
 }
 function gradeTotals(r,cfg){
  const tally=new Map(cfg.prizes.map(p=>[p.grade+'賞',0]));
@@ -619,6 +658,7 @@ document.addEventListener('click',async e=>{
  case 'auto':db.fav[group]=$('#aim').dataset.value;dlg.close();draw(true);break;
  case 'draw':draw();break;
  case 'open':openOne();break;
+ case 'nextcard':nextCard(target.matches(':focus-visible'));break;
  case 'skip':if(screen==='opening'||screen==='scratch')result();break;
  case 'share':share();break;
  case 'again':if(recordView)count=targeted(rec)?1:rec.n;setup();break;
