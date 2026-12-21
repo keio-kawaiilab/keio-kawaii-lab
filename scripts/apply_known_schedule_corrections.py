@@ -1429,6 +1429,19 @@ def repair_pia_result_notice(event: dict) -> dict:
     explicitly identifies these already collected offers and their result
     times, so enrich only exact event/window matches and never create a band.
     """
+    # A retained Pia listing can carry the result announcement as its
+    # deadline. Correct only this exact reviewed sale and the bad timestamp;
+    # a future genuine seller change must not be overwritten.
+    fifth_lot = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=58655"
+    fifth_bundle = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028"
+    if (event.get("url") == fifth_lot and fifth_bundle in _urls(event)
+            and event.get("title") == "KAWAII LAB. 5th ANNIVERSARY TOUR"
+            and event.get("applyStart") == "2026-12-21T12:00"
+            and event.get("applyEnd") == event.get("resultDate") == "2027-01-13T18:00"):
+        return {**event, "applyEnd": "2027-01-05T23:59",
+                "deadlineVerified": True, "applicationWindowVerified": True,
+                "deadlineSource": fifth_lot, "applicationWindowSource": fifth_lot,
+                "resultDateSource": fifth_lot, "resultDeliveryNotice": "18:00頃から順次"}
     notice = "https://kawaiilab.asobisystem.com/news/detail/93888"
     facts = (
         ("FRUITS ZIPPER", "2026-12-17", "2026-10-09T12:00", "2026-10-15T23:59", "2026-10-22T20:00"),

@@ -223,6 +223,24 @@ def source_evidence_for_deadline(event: dict) -> bool:
     return any("asobisystem.com" in value or "sukisuki-shop.com" in value for value in urls(event))
 
 
+def is_verified_pia_result_as_deadline_correction(previous: dict, candidate: dict) -> bool:
+    # Allow only a result-time conflation on the same reviewed sale; ordinary
+    # deadline shortenings must still be quarantined for review.
+    if (lot_key(previous) != "pia:58655" or lot_key(candidate) != "pia:58655"
+            or previous.get("url") != candidate.get("url")
+            or previous.get("title") != candidate.get("title")
+            or previous.get("group") != candidate.get("group")):
+        return False
+    from update_pia_events import verified_bundle_window
+    reviewed = verified_bundle_window(candidate)
+    return bool(reviewed and reviewed.get("resultDate")
+                and previous.get("applyEnd") == previous.get("resultDate") == reviewed["resultDate"]
+                and previous.get("applyStart") == candidate.get("applyStart") == reviewed["applyStart"]
+                and candidate.get("applyEnd") == reviewed["applyEnd"]
+                and candidate.get("resultDate") == reviewed["resultDate"]
+                and source_evidence_for_deadline(candidate))
+
+
 def label(event: dict) -> str:
     return f"{event.get('group') or '?'} / {event.get('title') or '?'} / {event.get('ticketType') or '?'}"
 
@@ -584,9 +602,12 @@ def audit(previous: dict, candidate: dict, now: datetime) -> tuple[list[str], li
             if not new_end:
                 errors.append(f"active deadline disappeared for {match_key}: {label(old)}")
             elif new_end < old_end:
-                errors.append(
-                    f"deadline moved earlier for {match_key}: {old.get('applyEnd')} -> {match.get('applyEnd')} (manual review required)"
-                )
+                if is_verified_pia_result_as_deadline_correction(old, deadline_match):
+                    warnings.append(f"Pia result timestamp corrected to the reviewed application deadline for {match_key}")
+                else:
+                    errors.append(
+                        f"deadline moved earlier for {match_key}: {old.get('applyEnd')} -> {match.get('applyEnd')} (manual review required)"
+                    )
             elif new_end > old_end:
                 if source_evidence_for_deadline(deadline_match):
                     warnings.append(

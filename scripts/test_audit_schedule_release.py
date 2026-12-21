@@ -118,6 +118,30 @@ class AuditScheduleReleaseTests(unittest.TestCase):
         errors, _, _ = audit(old, new, NOW)
         self.assertTrue(any("deadline moved earlier" in error for error in errors))
 
+    def test_exact_pia_fifth_tour_result_timestamp_correction_survives_audit(self):
+        from apply_known_schedule_corrections import repair_pia_result_notice
+        lot = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=58655"
+        bundle = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028"
+        old = base_pia(group="FRUITS ZIPPER", title="KAWAII LAB. 5th ANNIVERSARY TOUR",
+                       ticketType="2次プレリザーブ", eventDate="2027-01-30",
+                       eventDates=["2027-01-30", "2027-04-04"], url=lot, urls=[lot, bundle],
+                       applyStart="2026-12-21T12:00", applyEnd="2027-01-13T18:00",
+                       resultDate="2027-01-13T18:00", deadlineSource=lot, applicationWindowSource=lot)
+        new = repair_pia_result_notice(old)
+        self.assertEqual(("2027-01-05T23:59", "2027-01-13T18:00"),
+                         (new["applyEnd"], new["resultDate"]))
+        self.assertEqual(new, repair_pia_result_notice(new))
+        errors, warnings, _ = audit(payload([old]), payload([new]), NOW)
+        self.assertEqual([], errors)
+        self.assertTrue(any("Pia result timestamp corrected" in warning for warning in warnings))
+        for altered in ({**new, "applyEnd": "2027-01-04T23:59"},
+                        {**new, "deadlineVerified": False},
+                        {**new, "urls": [lot]}):
+            errors, _, _ = audit(payload([old]), payload([altered]), NOW)
+            self.assertTrue(any("deadline moved earlier" in error for error in errors))
+        unrelated = {**old, "url": lot.replace("58655", "58656")}
+        self.assertEqual(unrelated, repair_pia_result_notice(unrelated))
+
     def test_verified_deadline_extension_is_allowed(self):
         old = payload([base_pia()])
         new = payload([base_pia(applyEnd="2026-08-27T23:59")])
