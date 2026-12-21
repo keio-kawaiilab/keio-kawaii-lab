@@ -11,7 +11,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from apply_known_schedule_corrections import FRUITS_CHRISTMAS_BINGO_DEADLINES, FRUITS_CHRISTMAS_STREAM_CHANGES
-from prepare_release_candidate import official_fc_offer_key
+from prepare_release_candidate import is_false_more_star_first_tour_window, official_fc_offer_key
 
 from audit_schedule_release import (
     JST,
@@ -54,19 +54,21 @@ def is_global_integrity_error(error: str) -> bool:
 
 
 def previous_without_intentional_scope_exclusions(previous: dict, candidate: dict) -> dict:
-    """Do not restore rows the collector explicitly verified as out of scope."""
+    """Do not restore verified exclusions or the exact fabricated mirror window."""
     excluded = {
         f"url:{str(value).strip()}"
         for value in candidate.get("outOfScopeScheduleUrls", [])
         if str(value).strip()
     }
-    if not excluded:
-        return previous
-    filtered = copy.deepcopy(previous)
-    filtered["events"] = [
+    filtered_events = [
         event for event in _events(previous)
         if excluded.isdisjoint(stable_keys(event))
+        and not is_false_more_star_first_tour_window(event)
     ]
+    if len(filtered_events) == len(_events(previous)):
+        return previous
+    filtered = copy.deepcopy(previous)
+    filtered["events"] = copy.deepcopy(filtered_events)
     return filtered
 
 

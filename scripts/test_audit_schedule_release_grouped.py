@@ -248,6 +248,20 @@ class GroupedReleaseAuditTests(unittest.TestCase):
         self.assertEqual([], actions)
         self.assertEqual("ok", report["status"])
 
+    def test_repair_excludes_only_known_false_more_star_mirror_window(self):
+        url = "https://morestar.asobisystem.com/live_information/detail/48831"
+        old = event("mirror", "2027-06-22", "MORE STAR 1st TOUR 2027〈愛知公演〉", "MORE STAR")
+        old.update(url=url, urls=[url], sourceType="auto", sourceChannel="official-continuous",
+                   ticketType="FC先行", applyStart="2027-12-22T23:59", applyEnd="2028-06-22")
+        correct = {**old, "id": "verified", "applyStart": "2026-12-14T19:00",
+                   "applyEnd": "2026-12-22T23:59"}
+        repaired, errors, _, _, actions = repair_local_errors(
+            payload([old, correct]), payload([correct]), NOW
+        )
+        self.assertEqual(["verified"], [r["id"] for r in repaired["events"]])
+        self.assertEqual([], errors)
+        self.assertEqual([], actions)
+
     def test_release_repair_withholds_bad_brand_new_row_only(self):
         stable = event("stable", "2026-09-24", "既存公演")
         bad = event("bad-new", "2026-10-01", "新規だが壊れた公演")
