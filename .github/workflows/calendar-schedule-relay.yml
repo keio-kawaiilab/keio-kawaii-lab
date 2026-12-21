@@ -61,13 +61,23 @@ jobs:
           # of truth, regardless of whether the previous run was scheduled.
           now="$(date -u +%s)"
 
-          updated_at="$(gh api "repos/$GITHUB_REPOSITORY/contents/data/live-events.json?ref=main" \
-            --jq .content | tr -d '\n' | base64 -d | jq -r '.updatedAt // empty')"
-          if [ -n "$updated_at" ]; then
-            updated_epoch="$(date -u -d "$updated_at" +%s)"
-            data_age="$((now - updated_epoch))"
-            if [ "$data_age" -lt 480 ]; then
-              echo "Public calendar is only ${data_age}s old; relay stands down."
+          # The calendar is over 1 MB. GitHub's default Contents response
+          # can omit its base64 payload at this size; request the file itself.
+          calendar="$(gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/data/live-events.json?ref=main")"
+          checked_at="$(jq -r '.checkedAt // .updatedAt // empty' <<<"$calendar")"
+          official_at="$(jq -r '.ticketCollectorDiagnostics.collectedAt // empty' <<<"$calendar")"
+
+          # History and resale jobs can update the published file without
+          # checking official news. Match the watchdog's 25-minute source
+          # limit while preserving the relay's eight-minute publication grace.
+          if [ -n "$checked_at" ] && [ -n "$official_at" ] &&
+             checked_epoch="$(date -u -d "$checked_at" +%s 2>/dev/null)" &&
+             official_epoch="$(date -u -d "$official_at" +%s 2>/dev/null)"; then
+            data_age="$((now - checked_epoch))"
+            official_age="$((now - official_epoch))"
+            if [ "$data_age" -lt 480 ] && [ "$official_age" -le 1500 ]; then
+              echo "Calendar check is ${data_age}s old and official collection ${official_age}s old; relay stands down."
               exit 0
             fi
           fi
