@@ -976,15 +976,19 @@ class ContinuousDiscoveryTests(unittest.TestCase):
             def __enter__(self): return self
             def __exit__(self, *args): return None
             def get(self, *args, **kwargs): return Response()
-        with patch.object(discovery.requests, "Session", return_value=Session()):
-            rows, review, status = discovery.read_candidate(candidate, {"events": []}, {})
-        self.assertEqual("schedule-only", status)
-        self.assertIsNone(review)
-        self.assertEqual(1, len(rows))
-        self.assertEqual("2026-12-21", rows[0]["eventDate"])
-        self.assertEqual("Zepp Haneda", rows[0]["venue"])
-        self.assertEqual("18:00", rows[0]["startTime"])
-        self.assertEqual("現在受付なし", rows[0]["ticketType"])
+        # Exercise advance and same-day announcement imports without using CI's clock.
+        for day in (datetime(2026, 10, 25, 12), datetime(2026, 12, 21, 12)):
+            with self.subTest(today=day.date()), patch.object(discovery, "datetime") as clock:
+                clock.now.return_value = day.replace(tzinfo=discovery.parser.JST)
+                with patch.object(discovery.requests, "Session", return_value=Session()):
+                    rows, review, status = discovery.read_candidate(candidate, {"events": []}, {})
+                self.assertEqual("schedule-only", status)
+                self.assertIsNone(review)
+                self.assertEqual(1, len(rows))
+                self.assertEqual("2026-12-21", rows[0]["eventDate"])
+                self.assertEqual("Zepp Haneda", rows[0]["venue"])
+                self.assertEqual("18:00", rows[0]["startTime"])
+                self.assertEqual("現在受付なし", rows[0]["ticketType"])
 
     def test_new_show_without_confirmed_venue_is_kept_as_review_not_ignored(self):
         candidate = discovery.parser.Candidate(
@@ -1000,7 +1004,10 @@ class ContinuousDiscoveryTests(unittest.TestCase):
             def __enter__(self): return self
             def __exit__(self, *args): return None
             def get(self,*args,**kwargs): return Response()
-        with patch.object(discovery.requests, "Session", return_value=Session()):
+        with patch.object(discovery, "datetime") as clock, patch.object(
+            discovery.requests, "Session", return_value=Session(),
+        ):
+            clock.now.return_value = datetime(2026, 10, 25, 12, tzinfo=discovery.parser.JST)
             rows, review, status = discovery.read_candidate(candidate, {"events":[]}, {})
         self.assertEqual("pending",status)
         self.assertEqual([],rows)
