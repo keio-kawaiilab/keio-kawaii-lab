@@ -8,6 +8,8 @@ import unicodedata
 HOSTED = "kawaii-lab"
 EXTERNAL = "external"
 VALID_SCOPES = {HOSTED, EXTERNAL}
+# 1/16 iF Vol.1: official lineup lists only eight MATES members.
+IF_MATES_ONLY_SCHEDULE_URL = "https://kawaiilab.asobisystem.com/live_information/detail/48949"
 
 EXTERNAL_HINT_RE = re.compile(
     r"(?:FEST(?:IVAL)?|フェス|TGC|東京ガールズコレクション|RUNWAY|ランウェイ|"

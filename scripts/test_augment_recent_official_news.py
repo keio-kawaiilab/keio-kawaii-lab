@@ -132,6 +132,7 @@ class KawaiiLabUmbrellaDiscoveryTests(unittest.TestCase):
         fixtures = (
             ("47302", "2026-12-06", "らぶちゃんと!vol.4@浅草花劇場"),
             ("48258", "2026-12-22", "ONE AND ONLY Vol.48 Xmas SP@Zepp Shinjuku"),
+            ("48949", "2027-01-16", "iF Vol.1@duo music exchange"),
         )
         for detail_id, day, title in fixtures:
             with self.subTest(detail_id=detail_id):

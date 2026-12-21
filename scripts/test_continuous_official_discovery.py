@@ -11,6 +11,33 @@ from resolve_source_priority import resolve
 
 
 class ContinuousDiscoveryTests(unittest.TestCase):
+    def test_first_tour_detail_mirrors_do_not_infer_new_offer_windows(self):
+        for detail, date, city in [(48831, "06.22", "愛知"), (48832, "06.29", "大阪"), (48833, "07.07", "東京")]:
+            with self.subTest(detail=detail):
+                url = f"https://morestar.asobisystem.com/live_information/detail/{detail}"
+                title = f"MORE STAR 1st TOUR 2027〈{city}公演〉"
+                response = unittest.mock.Mock(url=url)
+                response.text = (
+                    f'<div class="section--detail"><h1>{title}</h1>公演日<br>2027.{date}'
+                    '<p>MORE STAR FC先行受付スタート</p>'
+                    '<a>https://morestar.asobisystem.com/news/detail/98312</a>'
+                    '<p>受付期間：〜12/22(火)23:59まで</p>'
+                    '<p>6/22 DIAMOND HALL<br>6/29 なんばHatch<br>7/7 豊洲PIT</p></div>'
+                )
+                with patch.object(discovery.requests.Session, "get", return_value=response):
+                    candidate = discovery.parser.Candidate("MORE STAR", title, url)
+                    self.assertEqual(([], None, "index-only"), discovery.read_candidate(candidate, {}, {}))
+
+    def test_verified_if_mates_only_detail_does_not_supply_offers(self):
+        url = "https://kawaiilab.asobisystem.com/live_information/detail/48949"
+        title = "iF Vol.1@duo music exchange"
+        response = unittest.mock.Mock(url=url)
+        response.text = (f'<h1>{title}</h1><p>2027.01.16</p>'
+                         '<p>一般発売 1月10日20:00〜1月15日23:59</p><p>#カワラボメイツ</p>')
+        with patch.object(discovery.requests.Session, "get", return_value=response):
+            candidate = discovery.parser.Candidate("KAWAII LAB. FC", title, url)
+            self.assertEqual(([], None, "irrelevant"), discovery.read_candidate(candidate, {}, {}))
+
     def test_removed_detail_home_redirect_does_not_mix_adjacent_windows(self):
         home = "https://fruitszipper.asobisystem.com/"
         candidate = discovery.parser.Candidate("FRUITS ZIPPER", "お正月ZIPPER！2027", home + "news/detail/99831")

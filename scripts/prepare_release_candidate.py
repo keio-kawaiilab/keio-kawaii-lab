@@ -20,6 +20,7 @@ from apply_known_schedule_corrections import (
     _reconcile_dec20_online_benefit_times,
 )
 from expand_special_event_entities import expand_payload
+from schedule_scope import IF_MATES_ONLY_SCHEDULE_URL
 from enforce_physical_event_invariant import enforce_payload
 from normalize_special_event_entities import reconnect_fivever_more_star_schedule_sources, venue_key
 from audit_schedule_release import (
@@ -641,6 +642,23 @@ def withdrawn_sukisuki_snapshot(event: dict) -> bool:
     return bool(match and match.group(1) in WITHDRAWN_SUKISUKI_GOODS)
 
 
+def is_false_more_star_first_tour_window(event: dict) -> bool:
+    """Exclude only the fabricated closing-to-performance range on these mirrors."""
+    return (
+        event.get("group") == "MORE STAR"
+        and event.get("sourceType") == "auto"
+        and event.get("sourceChannel") == "official-continuous"
+        and event.get("eventDate") == "2027-06-22"
+        and event.get("ticketType") == "FC先行"
+        and event.get("applyStart") == "2027-12-22T23:59"
+        and event.get("applyEnd") == "2028-06-22"
+        and event.get("url") in {
+            f"https://morestar.asobisystem.com/live_information/detail/{n}"
+            for n in (48831, 48832, 48833)
+        }
+    )
+
+
 def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]:
     # Preserve the actual prior public representation for the final change check.
     # Special events are expanded below for collector compatibility, then folded
@@ -657,16 +675,18 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
     candidate, candidate_expand = expand_payload(candidate)
     excluded_source_urls = {
         text(value) for value in candidate.get("outOfScopeScheduleUrls", []) if text(value)
-    }
+    } | {IF_MATES_ONLY_SCHEDULE_URL}
     all_source_events = [dict(event) for event in candidate.get("events", []) if isinstance(event, dict)]
     invalid_candidate = [
         str(event.get("id") or "")
         for event in all_source_events
         if known_invalid_lawson_admission_band(event)
     ]
+    false_more_star_windows = [event for event in all_source_events if is_false_more_star_first_tour_window(event)]
     source_events = [
         event for event in all_source_events
         if not known_invalid_lawson_admission_band(event)
+        and not is_false_more_star_first_tour_window(event)
         and not (event.get("sourceStale") and withdrawn_sukisuki_snapshot(event))
     ]
     source_public_events = [
@@ -711,6 +731,9 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
             continue
         if known_invalid_lawson_admission_band(old):
             invalid_previous.append(str(old.get("id") or ""))
+            continue
+        if is_false_more_star_first_tour_window(old):
+            false_more_star_windows.append(old)
             continue
         if withdrawn_sukisuki_snapshot(old):
             withdrawn_sukisuki_previous.append(str(old.get("id") or ""))
@@ -759,10 +782,13 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
     duplicate_resale_windows_removed = before_resale_dedupe - len(events)
     out = dict(candidate)
     out["events"] = events
+    out["outOfScopeScheduleUrls"] = sorted(excluded_source_urls)
     if isinstance(candidate.get("publicEvents"), list):
         out["publicEvents"] = [
             event for event in source_public_events
             if not known_invalid_lawson_admission_band(event)
+            and not is_false_more_star_first_tour_window(event)
+            and not excluded_source_urls.intersection(urls(event))
             and not (event.get("sourceStale") and withdrawn_sukisuki_snapshot(event))
         ]
     out["releasePreparation"] = {
@@ -775,6 +801,7 @@ def prepare(previous: dict, candidate: dict, now: datetime) -> tuple[dict, dict]
         "retainedPreviousRows": len(retained),
         "retained": retained,
         "withdrawnSukisukiPreviousRowIdsExcluded": withdrawn_sukisuki_previous,
+        "falseMoreStarFirstTourWindowIdsExcluded": sorted({str(event.get("id") or "") for event in false_more_star_windows}),
         "outOfScopeCandidateRowsExcluded": len(excluded_candidate),
         "outOfScopeCandidateRowIds": excluded_candidate,
         "outOfScopePreviousRowsExcluded": len(excluded_previous),

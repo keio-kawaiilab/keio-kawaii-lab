@@ -21,7 +21,7 @@ from bs4 import BeautifulSoup
 import augment_recent_official_news as body
 import update_live_events as ticket
 import update_official_schedule as official
-from schedule_scope import infer_event_scope
+from schedule_scope import IF_MATES_ONLY_SCHEDULE_URL, infer_event_scope
 
 DATA_PATH = Path("data/live-events.json")
 BASE = "https://kawaiilab.asobisystem.com"
@@ -43,6 +43,7 @@ OUT_OF_SCOPE_SCHEDULE_URLS = {
     "https://kawaiilab.asobisystem.com/live_information/detail/47302",
     # 12/22 ONE AND ONLY Vol.48: Lawson and Zepp list MATES but none of the five covered groups.
     "https://kawaiilab.asobisystem.com/live_information/detail/48258",
+    IF_MATES_ONLY_SCHEDULE_URL,
 }
 
 

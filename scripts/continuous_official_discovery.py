@@ -20,6 +20,7 @@ from bs4 import BeautifulSoup
 import update_live_events as parser
 import update_live_events_v2 as retention
 from apply_known_schedule_corrections import MERRY_KAWAII_RETAIL_ARTICLES
+from schedule_scope import IF_MATES_ONLY_SCHEDULE_URL
 
 WORKERS = 24
 TRANSIENT_ARTICLE_HTTP = {502, 503, 504}
@@ -1149,6 +1150,25 @@ def read_candidate(candidate, existing, headers):
     # directly (e.g. MORE STAR Christmas 85449 and Shizuoka 96508).
     if candidate.url in {FRUITS_ROLLING_TICKET_SUMMARY, MORE_STAR_ROLLING_TICKET_SUMMARY}:
         return [], None, "index-only"
+    # These show-detail pages all copy the same FC closing line and itinerary.
+    # Their dated headers are performance dates, not article publication dates.
+    # The official SCHEDULE index keeps each show; NEWS 98312 owns the offer.
+    if (candidate.group == "MORE STAR"
+            and candidate.url in {
+                f"https://morestar.asobisystem.com/live_information/detail/{n}"
+                for n in (48831, 48832, 48833)
+            }
+            and title.startswith("MORE STAR 1st TOUR 2027〈")
+            and "https://morestar.asobisystem.com/news/detail/98312\n受付期間:〜12/22(火)23:59まで" in text
+            and all(venue in text for venue in ("DIAMOND HALL", "なんばHatch", "豊洲PIT"))):
+        return [], None, "index-only"
+    # This shared calendar detail identifies MATES by its Japanese hashtag,
+    # not by the generic KAWAII LAB. heading.
+    if (candidate.url == IF_MATES_ONLY_SCHEDULE_URL
+            and title == "iF Vol.1@duo music exchange"
+            and "#カワラボメイツ" in text
+            and not any(group.casefold() in text.casefold() for group in parser.GROUPS)):
+        return [], None, "irrelevant"
     if candidate.url in MERRY_KAWAII_RETAIL_ARTICLES:
         return [], None, "irrelevant"
     non_sale_title_hints = (

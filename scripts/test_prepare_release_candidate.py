@@ -350,6 +350,24 @@ class PrepareReleaseCandidateTests(unittest.TestCase):
         self.assertEqual(1, report["invalidLawsonAdmissionBandPreviousRowsRemoved"])
         self.assertEqual(1, report["invalidLawsonAdmissionBandPublicRowsRemoved"])
 
+    def test_first_tour_retention_drops_only_the_fabricated_mirror_window(self):
+        url = "https://morestar.asobisystem.com/live_information/detail/48831"
+        fake = {
+            "id": "mirror", "group": "MORE STAR", "title": "MORE STAR 1st TOUR 2027〈愛知公演〉",
+            "sourceType": "auto", "sourceChannel": "official-continuous", "url": url,
+            "eventDate": "2027-06-22", "venue": "DIAMOND HALL", "ticketType": "FC先行",
+            "applyStart": "2027-12-22T23:59", "applyEnd": "2028-06-22",
+        }
+        verified = {**fake, "id": "official", "applyStart": "2026-12-14T19:00",
+                    "applyEnd": "2026-12-22T23:59"}
+        self.assertFalse(prep.is_false_more_star_first_tour_window(verified))
+        out, report = prep.prepare({"events": [fake]},
+                                   {"events": [fake, verified], "publicEvents": [fake, verified]},
+                                   self.NOW)
+        self.assertEqual(["official"], [row["id"] for row in out["events"]])
+        self.assertNotIn("mirror", [row["id"] for row in out["publicEvents"]])
+        self.assertEqual(["mirror"], report["falseMoreStarFirstTourWindowIdsExcluded"])
+
     def test_verified_out_of_scope_source_is_not_restored_by_retention(self):
         url = "https://kawaiilab.asobisystem.com/live_information/detail/47302"
         old = {
