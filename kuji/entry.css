@@ -1,0 +1,9 @@
+/* FAN TOOLS */
+#play .kuji-entry { background: #e1f3ff; color: #092453 }
+.kuji-entry .genba-label { color: #07569c; font-size: 14px }
+.kuji-entry .genba-cta { color: white; background: #045dea }
+#play .kuji-entry:is(:hover,:focus-visible) .genba-cta { background: #092453 }
+@media (min-width:1161px) and (max-width:1450px) {
+  .home header { padding-inline: 2.25%; gap: 1vw }
+  .home header nav { gap: 1.1vw }
+}
