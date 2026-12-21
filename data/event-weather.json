@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "horizonDays": 7,
-  "generatedAt": "2026-12-21T23:02+09:00",
+  "generatedAt": "2026-12-22T04:54+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -26,10 +26,10 @@
       "precision": "mesh5km",
       "label": "晴れ",
       "max": 11.0,
-      "min": 1.0,
+      "min": 11.0,
       "pop": "0",
       "popLabel": "18〜00時",
-      "issuedAt": "2026-12-21T17:00:00+09:00",
+      "issuedAt": "2026-12-22T05:00:00+09:00",
       "meshTime": "18:00",
       "meshTempBand": "5〜9℃",
       "coordinates": {
@@ -78,6 +78,23 @@
           "label": "晴れ",
           "validAt": "2026-12-23T00:00+09:00",
           "temp": 5
+        }
+      ],
+      "hourlyRain": [
+        {
+          "time": "17:00",
+          "rain": false,
+          "validAt": "2026-12-22T17:00+09:00"
+        },
+        {
+          "time": "18:00",
+          "rain": false,
+          "validAt": "2026-12-22T18:00+09:00"
+        },
+        {
+          "time": "19:00",
+          "rain": false,
+          "validAt": "2026-12-22T19:00+09:00"
         }
       ]
     },
@@ -164,20 +181,25 @@
     }
   ],
   "stats": {
-    "occurrencesInRange": 15,
-    "uniqueVenueDates": 6,
+    "occurrencesInRange": 16,
+    "uniqueVenueDates": 7,
     "weatherEntries": 5,
     "meshEntries": 1,
-    "failures": 1,
+    "failures": 2,
     "meshTimelineEntries": 1,
     "meshExactTempSlots": 7,
-    "hourlyRainEntries": 0
+    "hourlyRainEntries": 1
   },
   "failures": [
     {
       "date": "2026-12-22",
       "venue": "オンライン（SUKISUKI）",
       "reason": "都道府県を解決できません"
+    },
+    {
+      "date": "2026-12-29",
+      "venue": "長崎県 ハウステンボス ウォーターガーデン",
+      "reason": "開催日の予報がまだありません"
     }
   ]
 }
