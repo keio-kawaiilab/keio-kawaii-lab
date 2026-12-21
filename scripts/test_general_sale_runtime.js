@@ -55,7 +55,12 @@ async function main(){
     }
     const card=cards.find(c=>c.includes(row.offer.url.replace(/&/g,'&amp;'))&&c.includes('開演 '+row.startTime));
     assert(card,'missing rendered sale '+row.id);
-    assert(card.includes((sale.event||sale).applicationStatus==='sold_out'?'予定枚数終了':'受付中'));
+    // The calendar's clock and applyStart are JST wall times. An observation
+    // made before the advertised start must still show the published link as upcoming.
+    const observedJst=observedMoment.slice(0,16);
+    const startJst=String(sale.applyStart||'').slice(0,16);
+    const expected=startJst&&observedJst<startJst?'受付予定':'受付中';
+    assert(card.includes(expected),'wrong sale status for '+row.id+' at '+observedJst+': '+expected);
    }
   }
  }
