@@ -568,9 +568,14 @@ document.addEventListener('change',e=>{
  }
 });
 document.addEventListener('input',e=>{if(e.target.id==='custom')estimate()});
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
  const target=e.target.closest('[data-go]');if(!target||target.disabled)return;
  const [action,part]=target.dataset.go.split('-'),n=+part;
+ const current=++navigation;
+ if(['suki','cd','mypage'].includes(action)){
+  await (action==='mypage'?Promise.all(feeds):feeds[Number(action==='cd')]);
+  if(current!==navigation)return;
+ }
  if(!['sound','open','draw','auto','chase'].includes(action))sound();
  if(dlg.open&&['home','suki','cd','mypage'].includes(action))dlg.close();
  switch(action){
@@ -623,5 +628,68 @@ document.addEventListener('click',e=>{
  case 'erase':db=empty();group=0;tab='history';persist();dlg.close();header();myPage();break
  }
 });
+// The two feeds contain only newly published games. Keep the built-in games
+// playable even when a request times out or an individual record is damaged.
+function acceptsGame(v,cd){
+ const int=(n,max)=>Number.isInteger(n)&&n>=1&&n<=max;
+ const safe=(s,max)=>typeof s==='string'&&s.trim().length>0&&s.length<=max&&!/[<>&"'\x00-\x1f\x7f]/u.test(s);
+ const list=(a,max)=>Array.isArray(a)&&int(a.length,max)&&new Set(a).size===a.length;
+ const validDate=s=>{
+  if(typeof s!=='string'||!/^20\d\d-\d\d-\d\d \d\d:\d\d$/.test(s))return false;
+  const t=Date.parse(s.replace(' ','T')+'Z');
+  return Number.isFinite(t)&&new Date(t).toISOString().slice(0,16).replace('T',' ')===s
+ };
+ if(!v||v.missing||v.state||!int(v.id,999999999)||!groups.includes(v.group)||!safe(v.title,75)||!int(v.price,100000)||
+    !list(v.names,30)||!v.names.every(n=>safe(n,24)&&!/[\s・]/.test(n))||
+    !Array.isArray(v.prizes)||!list(v.prizes.map(p=>p?.grade),30))return false;
+ const allowed=['id','group','title','names','prizes','price',...(cd?
+   ['hall','date','sources','unit','multi','cap','total','participation','note']:
+   ['start','end','shippingFee','shippingEvery','bonus'])];
+ if(Object.keys(v).some(k=>!allowed.includes(k)))return false;
+ let total=0;
+ for(const p of v.prizes){
+  if(Object.keys(p).some(k=>!['grade','label','variants',...(cd?['count','each']:['rate'])].includes(k)))return false;
+  if(!safe(p.grade,10)||!safe(p.label,64))return false;
+  const a=p.variants;
+  if(a!=='common'&&a!=='members'&&!(list(a,200)&&a.every(x=>safe(x,48))))return false;
+  if(cd){
+   if(!int(p.count,1000000)||p.each!==undefined&&(!int(p.each,1000000)||a==='common'||p.each*(a==='members'?v.names:a).length!==p.count))return false;
+   total+=p.count
+  }else{
+   const r=Math.round(p.rate*100);
+   if(typeof p.rate!=='number'||!int(r,10000)||Math.abs(p.rate*100-r)>1e-8)return false;
+   total+=r
+  }
+ }
+ if(cd)return typeof v.date==='string'&&validDate(v.date+' 00:00')&&v.date>='2026-12-14'&&safe(v.hall,60)&&
+  (v.note===undefined||safe(v.note,100))&&v.participation==='postcard'&&['cd','amount'].includes(v.unit)&&
+  int(v.multi,30)&&(v.cap===null||int(v.cap,500))&&(v.total===null||int(v.total,1000000)&&v.total>=v.multi)&&total<=(v.total??1000000)&&
+  list(v.sources,4)&&v.sources.every(u=>typeof u==='string'&&/^https:\/\/(?:kawaiilab|fruitszipper|candytune|sweetsteady|cutiestreet|morestar)\.asobisystem\.com\/news\/detail\/[1-9]\d{0,9}\/?$/.test(u));
+ return total===10000&&validDate(v.start)&&validDate(v.end)&&v.start<v.end&&int(v.shippingEvery,10000)&&
+  (v.shippingFee===0||int(v.shippingFee,100000))&&v.bonus&&typeof v.bonus==='object'&&!Array.isArray(v.bonus)&&
+  Object.entries(v.bonus).every(([k,s])=>/^(?:[1-9]\d?|100)$/.test(k)&&safe(s,64))
+}
+async function loadGames(cd){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),3500);
+ try{
+  const response=await fetch((cd?'cd':'kuji')+'.json',{cache:'no-cache',signal:controller.signal});
+  if(!response.ok)return;
+  const rows=await response.json();
+  if(!Array.isArray(rows))return;
+  const ids=new Set(cd?[]:editions.map(e=>Number(e.url.split('/').pop()))),events=new Set();
+  for(const v of rows){
+   if(!acceptsGame(v,cd)||ids.has(v.id))continue;
+   if(cd){
+    const key=v.group+'|'+v.date;
+    if(events.has(key))continue;
+    events.add(key);addLive(v)
+   }else addEdition(v);
+   ids.add(v.id)
+  }
+ }catch{ /* Offline: the original lineup remains available. */ }
+ finally{clearTimeout(timeout)}
+}
+let navigation=0;
+const feeds=[loadGames(false),loadGames(true)];
 header();
 home();
