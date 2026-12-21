@@ -130,6 +130,9 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             self.assertEqual("2026-12-20T23:59", annual["applyEnd"])
             paid, = [o for o in event["offers"] if o["ticketType"] == "FC有料会員先行（年会費・月会費）"]
             self.assertEqual(("2026-12-21T12:00", "2026-12-23T23:59"), (paid["applyStart"], paid["applyEnd"]))
+            self.assertEqual("https://fruitszipper.asobisystem.com/news/detail/99831", paid["url"])
+            self.assertEqual(paid["url"], paid["applicationWindowSource"])
+            self.assertEqual(paid["url"], paid["deadlineSource"])
         self.assertEqual(3, len(next(e for e in public if e["eventDate"] == "2027-01-16")["offers"]))
 
     def test_okuda_general_sale_with_verified_deadline_survives_refresh(self):

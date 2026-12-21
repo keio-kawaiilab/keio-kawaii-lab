@@ -7491,8 +7491,8 @@ def _reconcile_fruits_new_year_2027(
     for day, (opened, starts, _) in slots.items():
         schedule = details(day)
         for suffix, label, begin, end in windows:
-            url = annual if suffix == "annual-fc" else schedule
-            sources = [annual, schedule] if suffix == "annual-fc" else [schedule, paid_news]
+            url = annual if suffix == "annual-fc" else paid_news
+            sources = [annual, schedule] if suffix == "annual-fc" else [paid_news, schedule]
             out.append({
                 "id": f"fruits-oshogatsu-2027-{day[-2:]}-{suffix}", "group": group,
                 "title": title, "eventTitle": title, "eventDate": day, "venue": venue,
@@ -7501,7 +7501,8 @@ def _reconcile_fruits_new_year_2027(
                 "eventScope": "kawaii-lab", "ticketType": label, "ticketProvider": "official",
                 "url": url, "urls": sources, "officialScheduleUrl": schedule,
                 "sourceType": "official-ticket", "primarySource": "official",
-                "sourceChannel": "known-official-correction", "sourcePublishedAt": "2026-12-19",
+                "sourceChannel": "known-official-correction",
+                "sourcePublishedAt": "2026-12-19" if suffix == "annual-fc" else "2026-12-21",
                 "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
                 "applicationWindowVerified": True, "applicationWindowSource": url,
                 "deadlineVerified": True, "deadlineSource": url, "applicationDisplayMode": "band",
