@@ -6,6 +6,46 @@ from audit_discovery_publication import _verified_replacement_represented, audit
 
 
 class DiscoveryPublicationTest(unittest.TestCase):
+    def test_paid_new_year_notice_uses_labelled_period_not_publication_date(self):
+        from datetime import datetime
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        import continuous_official_discovery as discovery
+
+        url = "https://fruitszipper.asobisystem.com/news/detail/99831"
+        response = SimpleNamespace(url=url, raise_for_status=lambda: None, text="""<div class="section--detail">
+        <h1>「お正月ZIPPER！2027」Day1/Day2＠LaLa arena TOKYO-BAY開催決定！FRUITS ZIPPER OFFICIAL FANCLUB会員先行開始！</h1>
+        <p>2026.12.21</p><p>Day1/Day2＠LaLa arena TOKYO-BAY開催決定！</p>
+        <p>FRUITS ZIPPER OFFICIAL FANCLUB年会費コース会員・月会費コース会員を対象としたチケット先行受付は12月21日(月)12:00から開始。</p>
+        <p>日程：2027年1月16日(土)<br>時間：OPEN 15:30 / START 17:30</p>
+        <p>日程：2027年1月17日(日)<br>時間：OPEN 14:00 / START 16:00</p>
+        <p>会場：LaLa arena TOKYO-BAY</p>
+        <p>＜FRUITS ZIPPER OFFICIAL FANCLUB有料会員先行受付＞<br>
+        受付期間：2026年12月21日(月)12:00～2026年12月23日(水)23:59</p></div>""")
+        with patch.object(discovery, "datetime") as clock, patch.object(
+            discovery.requests.Session, "get", return_value=response,
+        ):
+            clock.now.return_value = datetime(2026, 12, 21, 13)
+            candidate = discovery.parser.Candidate("FRUITS ZIPPER", "", url)
+            rows, review, status = discovery.read_candidate(candidate, {"events": []}, {})
+        self.assertEqual(("parsed", None), (status, review))
+        self.assertEqual(
+            [(day, time, "2026-12-21T12:00", "2026-12-23T23:59")
+             for day, time in [("2027-01-16", "17:30"), ("2027-01-17", "16:00")]],
+            [(r["eventDate"], r["startTime"], r["applyStart"], r["applyEnd"]) for r in rows],
+        )
+        public = [{"group": r["group"], "eventDate": r["eventDate"], "startTime": r["startTime"],
+                   "offers": [{**r, "ticketType": "FC有料会員先行（年会費・月会費）"}]} for r in rows]
+        state = {"observations": [{"expectedOffers": rows}]}
+        def missing(events):
+            return audit(state, {"publicEvents": events}, today=date(2026, 12, 21))["missingOffers"]
+        self.assertEqual([], missing(public))
+        self.assertEqual(1, len(missing(public[:1])))
+        for changes in ({"deadlineSource": "https://example.com"}, {"deadlineVerified": False},
+                        {"applyEnd": "2026-12-23T21:00"}):
+            bad = {**public[1], "offers": [{**public[1]["offers"][0], **changes}]}
+            self.assertEqual(1, len(missing([public[0], bad])))
+
     def test_fruits_new_year_generic_matches_only_the_verified_same_day_window(self):
         day = "2027-01-17"
         url = "https://fruitszipper.asobisystem.com/live_information/detail/48901"

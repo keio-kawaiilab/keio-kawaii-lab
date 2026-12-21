@@ -863,10 +863,23 @@ def verified_unlabeled_window_rows(candidate, title, text, existing):
     if not published:
         return []
     year = int(published[:4])
-    window = unlabeled_ticket_window(text, year) or standalone_ticket_window(text, year)
+    lines = [parser.normalize_space(line) for line in text.splitlines() if parser.normalize_space(line)]
+    if candidate.url == "https://fruitszipper.asobisystem.com/news/detail/99831":
+        # The header's publication date and prose announcing the start can
+        # look like a range to the cross-line fallback. Only the explicitly
+        # labelled period under this article's paid FC heading is a sale.
+        windows = {
+            period
+            for index, line in enumerate(lines[:-1])
+            if re.fullmatch(r"<FRUITS ZIPPER OFFICIAL FANCLUB有料会員先行受付>", line)
+            and parser.WINDOW_LABEL_RE.match(lines[index + 1])
+            for period in parser.extract_windows(lines[index + 1], year)
+        }
+        window = next(iter(windows)) if len(windows) == 1 else None
+    else:
+        window = unlabeled_ticket_window(text, year) or standalone_ticket_window(text, year)
     if not window:
         return []
-    lines = [parser.normalize_space(line) for line in text.splitlines() if parser.normalize_space(line)]
     occurrences = parser.extract_event_occurrences(lines, title, published)
     if not occurrences:
         return []
@@ -882,7 +895,8 @@ def verified_unlabeled_window_rows(candidate, title, text, existing):
         group = infer_central_group(title, text, candidate.url, existing)
         if not group:
             return []
-    ticket_type = parser.extract_ticket_type(title, text)
+    ticket_type = ("FC先行" if candidate.url == "https://fruitszipper.asobisystem.com/news/detail/99831"
+                   else parser.extract_ticket_type(title, text))
     # The heading and its labelled window, not eligibility mentioned in
     # boilerplate, identify the actual annual-course round.
     for index, line in enumerate(lines[:-1]):

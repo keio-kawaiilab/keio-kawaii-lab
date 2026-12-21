@@ -147,6 +147,10 @@ def _same_ticket_kind(expected, offer, entity):
                 expected_url == day_url and expected.get("ticketType") == "チケット受付"
                 and offer.get("ticketType") == "FC有料会員先行（年会費・月会費）"
             ) or (
+                expected_url == "https://fruitszipper.asobisystem.com/news/detail/99831"
+                and expected.get("ticketType") in {"FC先行", "FRUITS ZIPPER FC先行"}
+                and offer.get("ticketType") == "FC有料会員先行（年会費・月会費）"
+            ) or (
                 expected_url == annual_news and expected.get("ticketType") == "FC先行"
                 and offer.get("ticketType") == "年会費コース会員先行"
             ))):
