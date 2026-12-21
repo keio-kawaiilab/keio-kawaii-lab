@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-21T11:06:08.928053+09:00",
-  "candidateUpdatedAt": "2026-12-21T11:06:08+09:00",
-  "previousEventCount": 259,
-  "candidateEventCount": 255,
-  "protectedPreviousCount": 196,
+  "generatedAt": "2026-12-21T11:39:49.783169+09:00",
+  "candidateUpdatedAt": "2026-12-21T11:39:49+09:00",
+  "previousEventCount": 252,
+  "candidateEventCount": 257,
+  "protectedPreviousCount": 189,
   "errorCount": 0,
-  "warningCount": 25,
+  "warningCount": 26,
   "errors": [],
   "warnings": [
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
@@ -32,10 +32,11 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
-    "ended playguide row removed: FRUITS ZIPPER / KAWAII LAB. 5th ANNIVERSARY TOUR / プレリザーブ",
-    "ended playguide row removed: FRUITS ZIPPER / KAWAII LAB. 5th ANNIVERSARY TOUR / プレイガイド最速先行"
+    "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売",
+    "performance dates added for url:https://fruitszipper.asobisystem.com/live_information/detail/48900 [FRUITS ZIPPER]: 2027-01-17",
+    "performance dates added for url:https://fruitszipper.asobisystem.com/live_information/detail/48901 [FRUITS ZIPPER]: 2027-01-16"
   ],
-  "candidateSha256": "54d0096c25c05e483979604817be1652608697201a745ce66d5e7fdc99f24bfb",
+  "candidateSha256": "92ced32b1406a638d85591a33ebd0e5eaf6326e1300537504a120f37be35e600",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48514",
@@ -214,7 +215,7 @@
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 2,
+  "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
     {
