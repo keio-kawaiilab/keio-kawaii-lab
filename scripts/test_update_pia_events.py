@@ -77,6 +77,24 @@ class PiaParserTests(unittest.TestCase):
         self.assertEqual("2026-12-25T18:00", final["resultDate"])
         self.assertEqual("18:00頃から順次", final["resultDeliveryNotice"])
 
+    def test_lottery_result_timestamp_never_extends_pia_application(self):
+        page = ("先行抽選 抽選受付中 受付期間 2026/12/21(月) 昼12:00～"
+                "2027/1/5(火) 23:59 結果発表開始日時 2027/1/13(水) 18:00頃から順次")
+        self.assertEqual(("2026-12-21T12:00", "2027-01-05T23:59"),
+                         p.detail_sale_window_from_text(page))
+        listing = "抽選受付中 ～2027/1/5(火) 23:59 結果発表開始日時 2027/1/13(水) 18:00"
+        self.assertEqual((None, "2027-01-05T23:59"), p.sale_window(listing))
+        no_window = "抽選受付中 結果発表開始日時 2027/1/13(水) 18:00"
+        self.assertEqual((None, None), p.detail_sale_window_from_text(no_window))
+        self.assertEqual((None, None), p.sale_window(no_window))
+        bundle = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028"
+        lot = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=58655"
+        verified = p.verified_bundle_window({"url": lot, "urls": [bundle]})
+        self.assertEqual(("2027-01-05T23:59", "2027-01-13T18:00"),
+                         (verified["applyEnd"], verified["resultDate"]))
+        self.assertIsNone(p.verified_bundle_window({"url": lot.replace("58655", "58656"),
+                                                    "urls": [bundle]}))
+
     def test_result_phase_is_not_active(self):
         context = "プレリザーブ 2026/8/29(土) ～ 2026/12/9(水) 抽選結果発表前2026/8/11(火) 20:00 詳細はこちら"
         self.assertIsNone(p.availability_status(context))

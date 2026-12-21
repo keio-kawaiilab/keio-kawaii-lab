@@ -149,6 +149,12 @@ VERIFIED_EVENT_PAGE_OVERRIDES = {
                 "ticketType": "プレリザーブ", "applyStart": "2026-12-02T12:00",
                 "applyEnd": "2026-12-17T23:59", "resultDate": "2026-12-24T18:00",
             },
+            "58655": {
+                "ticketType": "2次プレリザーブ", "applyStart": "2026-12-21T12:00",
+                "applyEnd": "2027-01-05T23:59", "resultDate": "2027-01-13T18:00",
+                "windowEvidenceUrl": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
+                "resultDeliveryNotice": "18:00頃から順次",
+            },
         },
     },
     "2639364": {
@@ -189,7 +195,7 @@ STATUS_HINTS = (*ACTIVE_HINTS, *UPCOMING_HINTS, *ENDED_HINTS)
 DATE_RE = re.compile(
     r"(20\d{2})/(\d{1,2})/(\d{1,2})"
     r"(?:\([^)]*\))?"
-    r"(?:\s*(\d{1,2}):(\d{2}))?"
+    r"(?:\s*昼?\s*(\d{1,2}):(\d{2}))?"
 )
 
 
@@ -357,7 +363,19 @@ def _range_from_tail(tail: str) -> tuple[str | None, str | None]:
     return first, None
 
 
+RESULT_SECTION_RE = re.compile(
+    r"抽選結果発表|結果発表|当落発表|当選発表"
+)
+
+
+def before_result_section(text: str) -> str:
+    # Pia lottery pages can put the result timestamp immediately after the
+    # application period. It is never evidence for an application deadline.
+    return RESULT_SECTION_RE.split(text, maxsplit=1)[0]
+
+
 def sale_window(context: str) -> tuple[str | None, str | None]:
+    context = before_result_section(context)
     for token in ("まもなく抽選受付", "近日抽選受付", "まもなく受付", "まもなく発売"):
         pos = context.find(token)
         if pos >= 0:
@@ -382,7 +400,22 @@ def sale_window(context: str) -> tuple[str | None, str | None]:
 
 
 def detail_sale_window_from_text(value: str) -> tuple[str | None, str | None]:
-    text = norm(value)
+    text = before_result_section(norm(value))
+
+    # Prefer an explicitly labeled two-ended application window over status
+    # snippets. The snippets may show a deadline before a separate opening.
+    for token in ("受付期間", "申込期間", "販売期間", "発売期間"):
+        for label in re.finditer(token, text):
+            tail = text[label.end():label.end() + 520].lstrip(" :")
+            first = DATE_RE.match(tail)
+            if not first or first.group(4) is None:
+                continue
+            separator = re.match(r"\s*[~〜～–—-]\s*", tail[first.end():])
+            second = DATE_RE.match(tail, first.end() + separator.end()) if separator else None
+            if second and second.group(4) is not None:
+                start, end = to_iso(first), to_iso(second)
+                if start <= end:
+                    return start, end
 
     first_day = text.find("本日発売初日")
     if first_day >= 0:
