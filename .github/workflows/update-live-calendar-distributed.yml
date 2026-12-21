@@ -31,6 +31,8 @@ on:
       - "scripts/test_enrich_event_metadata.py"
       - "scripts/reapply_calendar_observations.py"
       - "scripts/audit_discovery_publication.py"
+      - "scripts/audit_ticket_collection_continuity.py"
+      - "scripts/test_audit_ticket_collection_continuity.py"
       - "scripts/audit_public_schedule_coverage.py"
       - "scripts/test_audit_public_schedule_coverage.py"
       - "scripts/fix_schedule_shell.py"

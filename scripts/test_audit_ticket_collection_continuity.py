@@ -9,8 +9,8 @@ import audit_ticket_collection_continuity as audit
 class TicketCollectionContinuityTests(unittest.TestCase):
     def test_playguide_excludes_early_closure_but_keeps_genuine_scrape_miss(self):
         ticket = {"group": "KAWAII LAB.合同", "ticketProvider": "pia",
-                  "ticketType": "一般発売", "eventDate": "2026-12-13",
-                  "applyEnd": "2026-12-12T23:59", "sourceStale": True}
+                 "ticketType": "一般発売", "eventDate": "2026-12-13",
+                 "applyEnd": "2026-12-12T23:59", "sourceStale": True}
         statuses = ("sold_out", "sold-out", "closed", "ended", "cancelled", "open", None)
         raw = [{**ticket, "applicationStatus": status, "url": f"https://t.pia.jp/{index}"}
                for index, status in enumerate(statuses)]
@@ -18,6 +18,26 @@ class TicketCollectionContinuityTests(unittest.TestCase):
         self.assertEqual(["https://t.pia.jp/5", "https://t.pia.jp/6"], [r["url"] for r in rows])
         self.assertTrue(all(r["sourceStale"] for r in rows))
         self.assertTrue(all(r["applyEnd"] == "2026-12-12T23:59" for r in raw))
+
+    def test_same_day_timed_deadline_stops_counting_after_cutoff(self):
+        url = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46654&bundleCd=b2670825"
+        late = {"group": "FRUITS ZIPPER", "ticketProvider": "pia",
+                "ticketType": "最終先行", "eventDate": "2027-01-23",
+                "applyEnd": "2026-12-22T01:00", "sourceStale": True, "url": url }
+        for h, m, sec, count in [(0, 59, 59, 1), (1, 0, 0, 1), (1, 0, 1, 0), (12, 0, 0, 0)]:
+            with self.subTest(hour=h, minute=m, second=sec):
+                stamp = datetime(2026, 12, 22, h, m, sec, tzinfo=audit.JST)
+                rows = audit.active_playguide_rows({"events": [late]}, stamp)
+                self.assertEqual(count, len(rows))
+        self.assertTrue(late["sourceStale"])
+        self.assertEqual("2026-12-22T01:00", late["applyEnd"])
+
+    def test_day_only_deadlines_and_offset_times_keep_their_meaning(self):
+        stamp = datetime(2026, 12, 22, 1, 1, tzinfo=audit.JST)
+        row = {"ticketType": "予約"}
+        self.assertTrue(audit.is_active({**row, "applyEnd": "2026-12-22"}, stamp))
+        self.assertFalse(audit.is_active({**row, "applyEnd": "2026-12-21T16:00:00+00:00"}, stamp))
+        self.assertTrue(audit.is_active({**row, "applyEnd": "2026-12-21T16:10:00+00:00"}, stamp))
 
     def test_access_denial_is_not_retried_and_preserves_status(self):
         for status in (401, 403):

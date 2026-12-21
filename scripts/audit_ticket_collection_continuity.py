@@ -120,14 +120,26 @@ def is_ticket_row(event: dict) -> bool:
     return clean(event.get("ticketType")) not in {"", "現在受付なし"} and bool(event.get("applyStart") or event.get("applyEnd"))
 
 
-def is_active(event: dict, today: date) -> bool:
-    end = parse_day(event.get("applyEnd"))
-    # A seller may close an allotment before its advertised deadline.
-    # Keep that deadline in the archive, but don't count the closed lot as a
-    # live scrape miss; never infer closure from sourceStale alone.
+def is_active(event: dict, as_of: date | datetime) -> bool:
+    # Seller closure is independent of the advertised window. Preserve the
+    # original deadline/history and never infer closure from sourceStale.
     status = clean(event.get("applicationStatus")).lower().replace("-", "_")
-    return bool(status not in {"closed", "ended", "sold_out", "cancelled", "canceled"}
-                and end and end >= today and is_ticket_row(event))
+    if status in {"closed", "ended", "sold_out", "cancelled", "canceled"} or not is_ticket_row(event):
+        return False
+    raw = clean(event.get("applyEnd"))
+    day = parse_day(raw)
+    if not isinstance(as_of, datetime):
+        return bool(day and day >= as_of)
+    now = as_of.replace(tzinfo=JST) if as_of.tzinfo is None else as_of.astimezone(JST)
+    if len(raw) == 10:
+        # A date-only deadline remains counted for its full advertised day.
+        return bool(day and day >= now.date())
+    try:
+        end = datetime.fromisoformat(raw)
+    except ValueError:
+        return bool(day and day >= now.date())
+    end = end.replace(tzinfo=JST) if end.tzinfo is None else end.astimezone(JST)
+    return end >= now
 
 
 def source_endpoints(registry: dict) -> list[dict]:
@@ -287,10 +299,10 @@ def flow_coverage(live: dict, history: dict, today: date) -> dict:
     }
 
 
-def active_playguide_rows(live: dict, today: date) -> list[dict]:
+def active_playguide_rows(live: dict, as_of: date | datetime) -> list[dict]:
     rows: list[dict] = []
     for event in live.get("events") or []:
-        if not isinstance(event, dict) or not is_active(event, today):
+        if not isinstance(event, dict) or not is_active(event, as_of):
             continue
         provider = clean(event.get("ticketProvider") or event.get("primarySource") or event.get("sourceType")).lower()
         if provider not in PLAYGUIDE_KEYS:
@@ -403,7 +415,7 @@ def build_report(*, deep_links: bool = False) -> dict:
     history_decreased = previous_history_entries > 0 and history_entries < previous_history_entries
     archive_gaps = live_history_gaps(live, history, registry)
     flow = flow_coverage(live, history, today)
-    active_rows = active_playguide_rows(live, today)
+    active_rows = active_playguide_rows(live, now)
     stale_active_pia = [row for row in active_rows if row["provider"] == "pia" and row.get("sourceStale")]
     active_counts = Counter(f"{x['provider']}:{x['group']}" for x in active_rows)
     link_failures, rate_limits = audit_history_links(history, today) if deep_links else ([], [])
