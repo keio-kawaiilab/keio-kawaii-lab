@@ -28,7 +28,9 @@ permissions:
 
 concurrency:
   group: calendar-schedule-relay
-  cancel-in-progress: true
+  # A cron/manual check must not cancel a delayed fallback and then stand down.
+  # Only a new chained wake (or this file's push) may replace an older timer.
+  cancel-in-progress: ${{ github.event_name == 'push' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || (github.event_name == 'workflow_dispatch' && inputs.chained) }}
 
 jobs:
   recover-missed-schedule:
@@ -39,7 +41,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Delay chained fallback toward the next 15-minute slot
-        if: github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.chained)
+        if: github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.chained)
         run: sleep 540
 
       - name: Dispatch calendar only when the primary scheduler is stale
