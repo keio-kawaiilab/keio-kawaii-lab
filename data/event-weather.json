@@ -1,7 +1,7 @@
 {
   "date": "2026-12-22",
   "horizonDays": 7,
-  "generatedAt": "2026-12-22T11:22+09:00",
+  "generatedAt": "2026-12-22T13:57+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -13,11 +13,12 @@
       "venueKey": "ヒューリックホール東京",
       "eventIds": [
         "0e37c233a0daefa0",
-        "2dedf62251bc1c20",
+        "2db082cda22141a5",
         "b2ec837d96a0ba87",
         "d4afc1ac7d6ec758",
         "known-more-star-8th-20261222-pia-general",
         "known-more-star-8th-20261222-pia-presale",
+        "known-more-star-8th-kawaii-lab-fc-20261222",
         "more-star-8th-20261222-venue-merchandise"
       ],
       "areaCode": "130010",
@@ -59,18 +60,6 @@
           "label": "晴れ",
           "validAt": "2026-12-23T00:00+09:00",
           "temp": 6
-        }
-      ],
-      "hourlyRain": [
-        {
-          "time": "18:00",
-          "rain": false,
-          "validAt": "2026-12-22T18:00+09:00"
-        },
-        {
-          "time": "19:00",
-          "rain": false,
-          "validAt": "2026-12-22T19:00+09:00"
         }
       ]
     },
@@ -177,14 +166,14 @@
     }
   ],
   "stats": {
-    "occurrencesInRange": 15,
+    "occurrencesInRange": 16,
     "uniqueVenueDates": 7,
     "weatherEntries": 6,
     "meshEntries": 1,
     "failures": 1,
     "meshTimelineEntries": 1,
     "meshExactTempSlots": 4,
-    "hourlyRainEntries": 1
+    "hourlyRainEntries": 0
   },
   "failures": [
     {
