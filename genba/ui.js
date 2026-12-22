@@ -148,7 +148,7 @@ function venueList(){
  $('region').onchange=$('kind').onchange=$('search').oninput=search;search()
 }
 function help(){
- openInfo('遊び方','<p>全国'+venues.length+'会場から、好きな現場をひとつ思い浮かべてね。会場名を入力する必要はないよ。</p><p>探偵ねこの質問に5択で答えよう。迷ったら「たぶんそう」や「わからない」でOK。答えに合わせて次の質問が変わるよ。</p><p>予想が外れたら「違うよ」で再捜査。正解したら「なんでわかったの？」で答え合わせ。記念チケットも作れるよ！</p><p>「有力候補」は今の回答によく合う会場数。途中から数はひみつ。押し間違えたら「回答履歴」で戻れます。</p><button data-act="list" class="flat gold">対応会場を確認</button><p class="hint">制作　'+link(club,'慶應 KAWAII LAB.同好会')+'<br>非公式のファン企画です。会場の分類・表記はゲーム用です。各グループや会場との公式な関係はありません。<br>回答はこのタブで一時保存します。効果音の設定は端末に残ります。シェアや外部サイトを開く操作で、各サービスに移動します。<br>参考　'+link(club+'venues.html','会場ガイド')+' ／ '+link('https://live-ensei.com/venues/','ライブ宿ノート')+'</p>');
+ openInfo('遊び方','<p>全国'+venues.length+'会場から、好きな現場をひとつ思い浮かべてね。会場名を入力する必要はないよ。</p><p>探偵ねこの質問に5択で答えよう。迷ったら「たぶんそう」や「わからない」でOK。答えに合わせて次の質問が変わるよ。</p><p>予想が外れたら「違うよ」で再捜査。正解したら「なんでわかったの？」で答え合わせ。記念チケットも作れるよ！</p><p>「有力候補」は今の回答によく合う会場数。途中から数はひみつ。押し間違えたら「回答履歴」で戻れます。</p><button data-act="list" class="flat gold">対応会場を確認</button><p class="hint">制作　'+link(club,'慶應 横浜KAWAII LAB.同好会')+'<br>非公式のファン企画です。会場の分類・表記はゲーム用です。各グループや会場との公式な関係はありません。<br>回答はこのタブで一時保存します。効果音の設定は端末に残ります。シェアや外部サイトを開く操作で、各サービスに移動します。<br>参考　'+link(club+'venues.html','会場ガイド')+' ／ '+link('https://live-ensei.com/venues/','ライブ宿ノート')+'</p>');
 }
 function notify(msg){$('notice').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',2200)}
 $('help').onclick=help;$('close').onclick=()=>modal.close();

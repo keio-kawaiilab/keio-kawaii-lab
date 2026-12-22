@@ -21,7 +21,7 @@ function ticketArt(v,n,misses){
  }
  rect(123,140,264,59,ink,10);
  print('会場アキネーター',255,171,29,240,gold,'center');
- print('慶應 KAWAII LAB.同好会',789,171,24,415,ink,'right');
+ print('慶應 横浜KAWAII LAB.同好会',789,171,24,415,ink,'right');
  box(124,221,665,4,ink);
  print('私の現場、当てられた！',125,265,29,650,'#5944a9');
  const name=v.n;

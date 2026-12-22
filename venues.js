@@ -18,7 +18,7 @@
       renewalStyle.addEventListener("load",function(){
         var header=document.createElement("header");
         header.className="vg-header";
-        header.innerHTML='<div class="vg-head-inner"><div><b>KAWAII LAB.同好会</b><small>慶應義塾大学登録学生団体</small></div><div class="vg-head-actions"><a class="vg-head-link" href="schedule.html">LIVE・チケット</a><a class="vg-head-link" href="index.html">公式サイト</a></div></div>';
+        header.innerHTML='<div class="vg-head-inner"><div><b>横浜KAWAII LAB.同好会</b><small>慶應義塾大学登録学生団体</small></div><div class="vg-head-actions"><a class="vg-head-link" href="schedule.html">LIVE・チケット</a><a class="vg-head-link" href="index.html">公式サイト</a></div></div>';
         legacyHeader.replaceWith(header);
         panel.insertBefore(regionBlock,typeFilters);
         document.body.classList.add("venue-renewal");

@@ -231,7 +231,7 @@
 
   function updateMetadata(venue){
     var description=venue.name+"のアクセス・住所・規模・掲載中の公演をまとめたライブ会場ガイドです。";
-    document.title=venue.name+"｜会場ガイド｜KAWAII LAB.同好会";
+    document.title=venue.name+"｜会場ガイド｜横浜KAWAII LAB.同好会";
     var meta=document.querySelector('meta[name="description"]');
     if(meta)meta.content=description;
     var ogTitle=document.getElementById("venue-og-title");

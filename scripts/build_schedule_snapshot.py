@@ -59,7 +59,7 @@ SCHEDULE_NAV_STYLE = """
 .card.benefit-card{background-color:#fff9fc}
 .card.release-card .special-info,.card.benefit-card .special-info{background:rgba(246,247,251,.96)}
 """
-SCHEDULE_NAV_HTML = '<div class="schedule-head-actions"><a class="schedule-home-link schedule-venue-link" href="./venues.html">📍 会場ガイド</a><a class="schedule-home-link" href="./index.html" aria-label="慶應KAWAII LAB.同好会公式サイトへ戻る">← 同好会公式サイトへ戻る</a></div>'
+SCHEDULE_NAV_HTML = '<div class="schedule-head-actions"><a class="schedule-home-link schedule-venue-link" href="./venues.html">📍 会場ガイド</a><a class="schedule-home-link" href="./index.html" aria-label="慶應横浜KAWAII LAB.同好会公式サイトへ戻る">← 同好会公式サイトへ戻る</a></div>'
 
 
 def esc(value: object) -> str:
