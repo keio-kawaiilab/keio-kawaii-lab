@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T07:59:38+09:00",
+  "checkedAt": "2026-12-23T08:12:36+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-21T06:56:30+09:00",
     "scannedPages": {
@@ -3706,7 +3706,9 @@
       "url": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643526&rlsCd=001",
       "urls": [
         "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643526&rlsCd=001",
-        "https://sweetsteady.asobisystem.com/live_information/detail/47116"
+        "https://sweetsteady.asobisystem.com/live_information/detail/47116",
+        "https://red-hot.ne.jp/play/detail.php?pid=py28907",
+        "https://t.pia.jp/pia/event/event.do?eventCd=2643526"
       ],
       "officialScheduleUrl": "https://sweetsteady.asobisystem.com/live_information/detail/47116",
       "sourceType": "pia",
@@ -3718,7 +3720,8 @@
       "applicationWindowSource": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643526&rlsCd=001",
       "deadlineVerified": true,
       "deadlineSource": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643526&rlsCd=001",
-      "applicationStartVerified": true
+      "applicationStartVerified": true,
+      "historyPreserved": true
     },
     {
       "id": "okuda-birthday-pia2",
@@ -12547,11 +12550,11 @@
   },
   "playguideFailures": [],
   "promoterGeneralSaleDiagnostics": {
-    "checkedAt": "2026-12-23T07:58:57+09:00",
+    "checkedAt": "2026-12-23T08:12:35+09:00",
     "knownPerformancesChecked": 54,
     "generalSalesObserved": 4,
-    "generalSalesAdded": 2,
-    "generalSalesEnriched": 2,
+    "generalSalesAdded": 0,
+    "generalSalesEnriched": 1,
     "duplicatePromoterGeneralSalesRemoved": 0,
     "mismatchedPromoterRowsRemoved": 0,
     "failures": []
@@ -24717,7 +24720,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-23T07:59:38+09:00",
+  "updatedAt": "2026-12-23T08:12:36+09:00",
   "specialEventNormalization": {
     "sourceSpecialRows": 6,
     "canonicalSpecialEvents": 6,
@@ -24733,7 +24736,24 @@
     "duplicateEventIdsDisambiguated": 0,
     "duplicateEventIdRepairs": [],
     "onlinePlaceholderOccurrencesMerged": 0,
-    "fiveverDatedScheduleSourcesAttached": 0
+    "fiveverDatedScheduleSourcesAttached": 0,
+    "publicEvents": {
+      "sourceSpecialRows": 6,
+      "canonicalSpecialEvents": 6,
+      "rowsCollapsed": 0,
+      "releaseEventEntities": 3,
+      "largeBenefitEntities": 3,
+      "onlineBenefitEntities": 8,
+      "onlineSaleRowsCollapsed": 0,
+      "alreadyCanonicalRows": 6,
+      "internalScheduleRowsCollapsed": 0,
+      "duplicateEventIdCollisions": 0,
+      "duplicateEventRowsCollapsed": 0,
+      "duplicateEventIdsDisambiguated": 0,
+      "duplicateEventIdRepairs": [],
+      "onlinePlaceholderOccurrencesMerged": 0,
+      "fiveverDatedScheduleSourcesAttached": 0
+    }
   },
   "publicEvents": [
     {
@@ -26036,7 +26056,6 @@
       "startTime": "18:00",
       "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
       "urls": [
-        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
         "https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175",
         "https://eplus.jp/sf/detail/4639060001-P0030001P021001",
         "https://hearts-as-one.jp/",
@@ -26048,6 +26067,7 @@
         "https://fruitszipper.asobisystem.com/live_information/detail/46305",
         "https://candytune.asobisystem.com/live_information/detail/46043",
         "https://sweetsteady.asobisystem.com/live_information/detail/47118",
+        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
         "https://hearts-as-one.jp/news/66/",
         "https://w.pia.jp/t/cc2027-soluna/",
         "https://t.pia.jp/pia/event/event.do?eventCd=2690954",
@@ -26237,6 +26257,9 @@
           "primarySource": "pia"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "0345c01bda9df7ef",
         "09417bdbfe1618ab",
@@ -26250,14 +26273,20 @@
         "known-disaster-relief-20270119-pia-second-special"
       ],
       "mergedPublicEventIds": [
-        "performance-external-disaster-relief-concert-2027-2027-01-19-18-00"
+        "0345c01bda9df7ef",
+        "09417bdbfe1618ab",
+        "41b2f8b660fdb7b6",
+        "550df856e6a89e0a",
+        "6b0ecd14c4088e04",
+        "8aade57487be9a36",
+        "ae436fcfc24874c2",
+        "d35905d3d5b3f017",
+        "known-disaster-relief-20270119-pia-general",
+        "known-disaster-relief-20270119-pia-second-special"
       ],
       "eventTitle": "災害支援基金コンサート",
       "displayTitle": "災害支援基金コンサート",
-      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館"
     },
     {
       "id": "performance-external-fruits-zipper-annx-yokohama-2027-2027-01-23-16-30",
@@ -26269,12 +26298,12 @@
       "startTime": "16:30",
       "url": "https://event.1242.com/events/fzannx/",
       "urls": [
-        "https://event.1242.com/events/fzannx/",
         "https://w.pia.jp/t/fruitszipper-annx/",
         "https://fruitszipper.asobisystem.com/news/detail/88520",
         "https://fruitszipper.asobisystem.com/live_information/detail/44470",
         "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=36115",
-        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825"
+        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
+        "https://event.1242.com/events/fzannx/"
       ],
       "sourceType": "derived",
       "sourcePublishedAt": "2026-09-01",
@@ -26332,19 +26361,20 @@
           "primarySource": "pia"
         }
       ],
+      "ticketType": "3次先行",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "64e109f5224038c6",
         "cf4bfd6609a0fbb5"
       ],
       "mergedPublicEventIds": [
-        "performance-external-fruits-zipper-annx-yokohama-2027-2027-01-23-16-30"
+        "64e109f5224038c6",
+        "cf4bfd6609a0fbb5"
       ],
       "eventTitle": "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ",
       "displayTitle": "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ",
-      "performanceKey": "external|fruits-zipper-annx-yokohama-2027|2027-01-23|16:30|横浜アリーナ",
-      "ticketType": "3次先行",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|fruits-zipper-annx-yokohama-2027|2027-01-23|16:30|横浜アリーナ"
     },
     {
       "id": "known-candy-nhk-takasaki-20270124",
@@ -26925,21 +26955,22 @@
           "sourceObservedAt": "2026-12-23T07:54:31+09:00"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "0ad20fb66edd6283",
         "81bdc847c388b8aa"
       ],
       "mergedPublicEventIds": [
-        "performance-external-hbc-idolfes-winter-2027-2027-02-11-17-00-zeppsapporo"
+        "0ad20fb66edd6283",
+        "81bdc847c388b8aa"
       ],
       "displayTitle": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter in Zepp Sapporo",
       "participants": [
         "MORE STAR"
       ],
-      "performanceKey": "external|hbc-idolfes-winter-2027|2027-02-11|17:00|zeppsapporo",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|hbc-idolfes-winter-2027|2027-02-11|17:00|zeppsapporo"
     },
     {
       "id": "special-784f8ce6c30d6f32",
@@ -27101,6 +27132,9 @@
           "sourceObservedAt": "2026-12-23T07:54:31+09:00"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "231c5771526f79bf",
         "4ff05ae7bdc0a7f0",
@@ -27108,16 +27142,16 @@
         "98b9c588eb2f64b1"
       ],
       "mergedPublicEventIds": [
-        "performance-external-uniharu-live-2027-2027-02-27-11-15"
+        "231c5771526f79bf",
+        "4ff05ae7bdc0a7f0",
+        "913b977ea8b5ddca",
+        "98b9c588eb2f64b1"
       ],
       "displayTitle": "ユニ春！ライブ 2027 CUTIE STREET",
       "participants": [
         "CUTIE STREET"
       ],
-      "performanceKey": "external|uniharu-live-2027|2027-02-27|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|uniharu-live-2027|2027-02-27|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場"
     },
     {
       "id": "performance-external-uniharu-live-2027-2027-02-28-11-15",
@@ -27227,6 +27261,9 @@
           "sourceObservedAt": "2026-12-23T07:54:31+09:00"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "0769a3469ffc8c25",
         "0a7541f8e16a513a",
@@ -27234,16 +27271,16 @@
         "c2f047191cafb9c0"
       ],
       "mergedPublicEventIds": [
-        "performance-external-uniharu-live-2027-2027-02-28-11-15"
+        "0769a3469ffc8c25",
+        "0a7541f8e16a513a",
+        "a3c7b38bb859d81c",
+        "c2f047191cafb9c0"
       ],
       "displayTitle": "ユニ春！ライブ 2027 CANDY TUNE",
       "participants": [
         "CANDY TUNE"
       ],
-      "performanceKey": "external|uniharu-live-2027|2027-02-28|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|uniharu-live-2027|2027-02-28|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場"
     },
     {
       "id": "ec1327fbb94d2918",
@@ -28191,17 +28228,17 @@
       "organizer": "ぴあふぇす実行委員会",
       "externalEventFamily": "piafes-okinawa-2027-day-one",
       "eventEndDate": "2027-04-17",
+      "ticketType": "最速先行（抽選）",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "known-piafes-okinawa-day-one-20270417"
       ],
       "mergedPublicEventIds": [
-        "performance-external-piafes-okinawa-2027-day-one-2027-04-17-14-00-aec"
+        "known-piafes-okinawa-day-one-20270417"
       ],
       "displayTitle": "ぴあふぇす in OKINAWA 2027 ～琉球海遊祭～",
-      "performanceKey": "external|piafes-okinawa-2027-day-one|2027-04-17|14:00|aecオープンエアーシアターぎのわん",
-      "ticketType": "最速先行（抽選）",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|piafes-okinawa-2027-day-one|2027-04-17|14:00|aecオープンエアーシアターぎのわん"
     },
     {
       "id": "de805917a4cb14c5",
@@ -34239,6 +34276,8 @@
         "https://sweetsteady.asobisystem.com/live_information/detail/47116",
         "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=42817",
         "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643526&rlsCd=001",
+        "https://red-hot.ne.jp/play/detail.php?pid=py28907",
+        "https://t.pia.jp/pia/event/event.do?eventCd=2643526",
         "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46031",
         "https://sweetsteady.asobisystem.com/news/detail/94087"
       ],
@@ -34343,7 +34382,9 @@
           "url": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643526&rlsCd=001",
           "urls": [
             "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643526&rlsCd=001",
-            "https://sweetsteady.asobisystem.com/live_information/detail/47116"
+            "https://sweetsteady.asobisystem.com/live_information/detail/47116",
+            "https://red-hot.ne.jp/play/detail.php?pid=py28907",
+            "https://t.pia.jp/pia/event/event.do?eventCd=2643526"
           ],
           "ticketType": "一般発売",
           "ticketProvider": "pia",
