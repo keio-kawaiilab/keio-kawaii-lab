@@ -63,6 +63,28 @@ class ScheduleScopeTests(unittest.TestCase):
         self.assertEqual(HOSTED, infer_event_scope(event))
         self.assertEqual(HOSTED, apply_event_scope(event)["eventScope"])
 
+    def test_official_fruits_stadium_tour_overrides_stale_external_scope(self):
+        from schedule_scope import apply_event_scope
+        for day, schedule_id in (
+            ("2027-06-12", 47569), ("2027-06-13", 47570),
+            ("2027-07-10", 47571), ("2027-07-11", 47572),
+        ):
+            event = {
+                "id": f"stadium-{day}",
+                "group": "FRUITS ZIPPER",
+                "eventTitle": "5周年スタジアムツアー",
+                "eventDate": day,
+                "eventScope": EXTERNAL,
+                "url": f"https://fruitszipper.asobisystem.com/live_information/detail/{schedule_id}",
+                "applicationStatus": "none",
+                "ticketType": "現在受付なし",
+            }
+            self.assertEqual(HOSTED, infer_event_scope(event))
+            self.assertEqual({**event, "eventScope": HOSTED}, apply_event_scope(event))
+            self.assertEqual(EXTERNAL, infer_event_scope({**event, "group": "OTHER"}))
+            self.assertEqual(EXTERNAL, infer_event_scope({**event, "url": "https://example.com"}))
+            self.assertEqual(EXTERNAL, infer_event_scope({**event, "eventDate": "2027-07-12"}))
+
     def test_external_appearances(self):
         for title in (
             "ROCK IN JAPAN FESTIVAL 2026",
