@@ -191,6 +191,13 @@ def extract_ticket_type(title: str, text: str) -> str:
         ("リセール", "リセール"),
         ("当日券", "当日券"),
     )
+    # A named presale in the heading outranks incidental references to
+    # resale in admission rules. Preserve specific headings such as FC.
+    for needle, label in patterns:
+        if needle in title:
+            return label
+    if re.search(r"最速先行(?:受付|抽選|販売|開始|[！!\s]|$)", title):
+        return "最速先行"
     for needle, label in patterns:
         if needle in corpus:
             return label

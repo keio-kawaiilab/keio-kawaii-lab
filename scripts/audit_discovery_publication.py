@@ -34,6 +34,25 @@ def _verified_replacement_represented(expected, public):
             for entity in public for offer in (entity.get("offers") or [])
         )
 
+    osaka_article = "https://fruitszipper.asobisystem.com/news/detail/100234"
+    osaka_lot = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=28460"
+    if (expected.get("url") == osaka_article and expected.get("group") == "FRUITS ZIPPER"
+            and expected.get("eventDate") == "2027-04-27"
+            and expected.get("ticketType") in {"リセール", "最速先行"}
+            and expected.get("applyStart") == "2026-12-22T12:00"
+            and expected.get("applyEnd") in {None, "", "2027-01-05T23:59"}):
+        return any(
+            row.get("eventDate") == "2027-04-27" and row.get("startTime") == "17:00"
+            and row.get("eventScope") == "external" and row.get("venue") == "大阪府 大阪城ホール"
+            and {"FRUITS ZIPPER", "CUTIE STREET"}.issubset(row.get("participants") or [])
+            and osaka_article in [row.get("url"), *(row.get("urls") or [])]
+            and offer.get("url") == offer.get("deadlineSource") == osaka_lot
+            and offer.get("ticketType") == "最速先行（オフィシャル抽選）"
+            and offer.get("applicationWindowVerified") is True and offer.get("deadlineVerified") is True
+            and offer.get("applyStart") == "2026-12-22T12:00" and offer.get("applyEnd") == "2027-01-05T23:59"
+            for row in public for offer in (row.get("offers") or [])
+        )
+
     audience_source = "https://kawaiilab.asobisystem.com/news/detail/98556"
     if (expected.get("url") == audience_source
             and expected.get("group") == "KAWAII LAB.合同"

@@ -4552,3 +4552,32 @@ class SsuggoiLovezDayTicketTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OsakaExpoScheduleTests(unittest.TestCase):
+    def test_same_external_performance_keeps_only_exact_first_lottery_and_later_rounds(self):
+        from apply_known_schedule_corrections import _reconcile_asobiexpo_osaka_2027
+        from update_live_events import extract_ticket_type
+        self.assertEqual(extract_ticket_type("チケット最速先行受付開始！", "リセールで購入した方も..."), "最速先行")
+        show = {"eventDate": "2027-04-27", "venue": "大阪府 大阪城ホール", "title": "ASOBIEXPO OSAKA 2027"}
+        wrong = {**show, "group":"FRUITS ZIPPER", "ticketType":"リセール", "applyStart":"2026-12-22T12:00",
+                 "url":"https://fruitszipper.asobisystem.com/news/detail/100234", "eventScope":"kawaii-lab"}
+        cutie = {**show, "group":"CUTIE STREET", "url":"https://cutiestreet.asobisystem.com/live_information/detail/48969"}
+        later = {**show, "ticketType":"一般発売", "applyStart":"2027-02-01T10:00", "url":"https://example.com/later"}
+        other = {**show,"eventDate":"2027-04-28"}
+        rows, n = _reconcile_asobiexpo_osaka_2027([wrong, cutie, later, other])
+        self.assertEqual((len(rows),n), (2,1))
+        self.assertIn(other, rows)
+        event = rows[-1]
+        self.assertEqual(event["eventScope"], "external")
+        self.assertEqual(event["participants"], ["FRUITS ZIPPER", "CUTIE STREET"])
+        self.assertEqual(event["offers"][0]["applyEnd"], "2027-01-05T23:59")
+        self.assertEqual(event["offers"][0]["resultDate"], "2027-01-07T18:00")
+        self.assertIn("lotRlsCd=28460", event["offers"][0]["url"])
+        self.assertEqual([o["ticketType"] for o in event["offers"]], ["最速先行（オフィシャル抽選）", "一般発売"])
+        self.assertEqual(_reconcile_asobiexpo_osaka_2027(rows), (rows,0))
+        from audit_discovery_publication import _verified_replacement_represented
+        self.assertTrue(_verified_replacement_represented(wrong, [event]))
+        wrong_deadline = {**wrong, "applyEnd": "2027-01-09T23:59"}
+        self.assertFalse(_verified_replacement_represented(wrong_deadline, [event]))
+

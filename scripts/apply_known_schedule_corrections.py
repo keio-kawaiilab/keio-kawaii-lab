@@ -6890,6 +6890,7 @@ def apply_known_corrections(
         out, include_missing=include_missing_verified
     )
 
+    out, report["asobiexpoOsakaReconciled"] = _reconcile_asobiexpo_osaka_2027(out)
     out, report["irc2027SpringReconciled"] = _upsert_irc_2027_spring(out, include_missing=include_missing_verified)
     out, report["central27SweetDayOneReconciled"] = _upsert_central27_sweet_day_one(
         out, include_missing=include_missing_verified
@@ -6977,6 +6978,81 @@ def _upsert_central27_sweet_day_one(events: list[dict], *, include_missing: bool
     if old == [row]:
         return events, 0
     return [r for r in events if r not in old] + [row], 1
+
+
+def _reconcile_asobiexpo_osaka_2027(events: list[dict]) -> tuple[list[dict], int]:
+    """One external April 27 performance, with Pia's exact first lottery."""
+    day, ident = "2027-04-27", "de805917a4cb14c5"
+    title, venue = "ASOBIEXPO OSAKA 2027", "大阪府 大阪城ホール"
+    organizer = "https://asobiexpo.com/osaka2027"
+    fruits = "https://fruitszipper.asobisystem.com/news/detail/100234"
+    cutie = "https://cutiestreet.asobisystem.com/live_information/detail/48969"
+    seller = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=28460"
+    seller_links = {seller, "https://w.pia.jp/t/asobiexpo-osaka2027/",
+                    "https://t.pia.jp/pia/event/event.do?eventCd=2693200"}
+    start, end = "2026-12-22T12:00", "2027-01-05T23:59"
+
+    def same_show(row):
+        if _day(row) != day or any(d != day for d in (row.get("eventDates") or [])):
+            return False
+        name = unicodedata.normalize("NFKC", str(row.get("eventTitle") or row.get("title") or "")).upper()
+        return row.get("id") == ident or bool({fruits, cutie, organizer, *seller_links}.intersection(_urls(row))) or (
+            bool(re.search(r"ASOBIEXPO\s*OSAKA\s*2027", name)) and "大阪城ホール" in str(row.get("venue") or ""))
+    old = [row for row in events if same_show(row)]
+    if not old:
+        return events, 0
+    first = {
+        "sourceRowId": "asobiexpo-osaka-2027-pia-28460",
+        "provider": "pia", "ticketProvider": "pia",
+        "ticketType": "最速先行（オフィシャル抽選）", "url": seller,
+        "urls": [seller, organizer, fruits, cutie],
+        "sourceType": "official", "primarySource": "official", "sourceChannel": "known-official-correction",
+        "sourcePublishedAt": "2026-12-22", "applyStart": start, "applyEnd": end,
+        "resultDate": "2027-01-07T18:00", "resultDateSource": seller,
+        "applicationStartVerified": True, "applicationWindowVerified": True,
+        "applicationWindowSource": seller, "deadlineVerified": True, "deadlineSource": seller,
+    }
+    offers = [first]
+    for row in old:
+        existing = row.get("offers") or ([row] if row.get("applyStart") or row.get("applyEnd") else [])
+        for offer in existing:
+            if not isinstance(offer, dict):
+                continue
+            url = str(offer.get("url") or "")
+            typ = str(offer.get("ticketType") or "")
+            opening, deadline = offer.get("applyStart"), offer.get("applyEnd")
+            same_pia_lot = re.search(r"(?:[?&])lotRlsCd=28460(?:&|$)", url)
+            false_article_resale = url in {fruits, cutie, organizer} and opening == start and typ in {
+                "リセール", "最速先行", "チケット受付",
+            }
+            same_pia_window = url in seller_links and opening == start and deadline == end
+            if same_pia_lot or false_article_resale or same_pia_window or offer.get("sourceRowId") == first["sourceRowId"]:
+                if offer.get("applicationStatus") in {"sold_out", "closed", "ended"} and (same_pia_lot or same_pia_window):
+                    first["applicationStatus"] = offer["applicationStatus"]
+                continue
+            if offer not in offers:
+                offers.append(offer if offer is not row else {
+                    k: v for k, v in offer.items() if k in {"url", "urls", "applyStart", "applyEnd",
+                    "resultDate", "resultDateSource", "paymentEnd", "ticketType", "provider", "ticketProvider",
+                    "sourceType", "sourceChannel", "primarySource", "applicationStatus", "applicationWindowSource",
+                    "deadlineVerified", "deadlineSource", "applicationWindowVerified"}
+                })
+    prior = next((row for row in old if row.get("id") == ident), {})
+    row = {**prior,
+        "id": ident, "group": "KAWAII LAB.合同", "participants": ["FRUITS ZIPPER", "CUTIE STREET"],
+        "title": title, "eventTitle": title, "eventDate": day, "eventDates": [day], "eventCount": 1,
+        "venue": venue, "openTime": "15:00", "startTime": "17:00",
+        "schedule": [{"date": day, "venue": venue, "openTime": "15:00", "startTime": "17:00"}],
+        "eventScope": "external", "eventScopeSourceUrl": organizer,
+        "sourceType": "official-schedule", "primarySource": "official", "sourceChannel": "known-official-correction",
+        "ticketType": "現在受付なし", "applicationStatus": "none",
+        "url": organizer, "urls": list(dict.fromkeys([organizer, fruits, cutie, *[u for r in old for u in _urls(r)]])),
+        "officialScheduleUrl": cutie, "entityType": "performance",
+        "performanceEntityVersion": 1, "applicationDisplayMode": "offers", "offers": offers,
+    }
+    if old == [row]:
+        return events, 0
+    return [r for r in events if not same_show(r)] + [row], 1
 
 
 def _upsert_irc_2027_spring(events: list[dict], *, include_missing: bool) -> tuple[list[dict], int]:
