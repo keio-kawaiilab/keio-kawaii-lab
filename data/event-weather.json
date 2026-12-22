@@ -1,7 +1,7 @@
 {
   "date": "2026-12-22",
   "horizonDays": 7,
-  "generatedAt": "2026-12-22T08:55+09:00",
+  "generatedAt": "2026-12-22T11:22+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -13,12 +13,11 @@
       "venueKey": "ヒューリックホール東京",
       "eventIds": [
         "0e37c233a0daefa0",
-        "2db082cda22141a5",
+        "2dedf62251bc1c20",
         "b2ec837d96a0ba87",
         "d4afc1ac7d6ec758",
         "known-more-star-8th-20261222-pia-general",
         "known-more-star-8th-20261222-pia-presale",
-        "known-more-star-8th-kawaii-lab-fc-20261222",
         "more-star-8th-20261222-venue-merchandise"
       ],
       "areaCode": "130010",
@@ -29,7 +28,7 @@
       "min": 11.0,
       "pop": "0",
       "popLabel": "18〜00時",
-      "issuedAt": "2026-12-22T08:00:00+09:00",
+      "issuedAt": "2026-12-22T11:00:00+09:00",
       "meshTime": "18:00",
       "meshTempBand": "5〜9℃",
       "coordinates": {
@@ -37,18 +36,6 @@
         "lon": 139.762802
       },
       "meshTimeline": [
-        {
-          "time": "09:00",
-          "label": "晴れ",
-          "validAt": "2026-12-22T09:00+09:00",
-          "temp": 4
-        },
-        {
-          "time": "12:00",
-          "label": "晴れ",
-          "validAt": "2026-12-22T12:00+09:00",
-          "temp": 9
-        },
         {
           "time": "15:00",
           "label": "晴れ",
@@ -71,15 +58,10 @@
           "time": "24:00",
           "label": "晴れ",
           "validAt": "2026-12-23T00:00+09:00",
-          "temp": 5
+          "temp": 6
         }
       ],
       "hourlyRain": [
-        {
-          "time": "17:00",
-          "rain": false,
-          "validAt": "2026-12-22T17:00+09:00"
-        },
         {
           "time": "18:00",
           "rain": false,
@@ -105,9 +87,9 @@
       "label": "くもり一時雨",
       "max": 15.0,
       "min": 10.0,
-      "pop": "70",
+      "pop": "60",
       "popLabel": "1日",
-      "issuedAt": "2026-12-21T17:00:00+09:00",
+      "issuedAt": "2026-12-22T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -124,11 +106,11 @@
       "areaName": "東京地方",
       "precision": "area",
       "label": "くもり",
-      "max": 13.0,
-      "min": 4.0,
+      "max": 10.0,
+      "min": 3.0,
       "pop": "40",
       "popLabel": "1日",
-      "issuedAt": "2026-12-21T17:00:00+09:00",
+      "issuedAt": "2026-12-22T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -144,11 +126,11 @@
       "areaName": "千葉県",
       "precision": "area",
       "label": "くもり",
-      "max": 14.0,
+      "max": 13.0,
       "min": 5.0,
       "pop": "40",
       "popLabel": "1日",
-      "issuedAt": "2026-12-21T17:00:00+09:00",
+      "issuedAt": "2026-12-22T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -166,22 +148,42 @@
       "label": "くもり時々晴れ",
       "max": 10.0,
       "min": 3.0,
+      "pop": "20",
+      "popLabel": "1日",
+      "issuedAt": "2026-12-22T11:00:00+09:00",
+      "meshTime": null,
+      "meshTempBand": null,
+      "coordinates": null
+    },
+    {
+      "date": "2026-12-29",
+      "venue": "長崎県 ハウステンボス ウォーターガーデン",
+      "venueKey": "ハウステンボスウォーターガーデン",
+      "eventIds": [
+        "f8cefca28866e3d0"
+      ],
+      "areaCode": "420010",
+      "areaName": "南部・北部・五島",
+      "precision": "area",
+      "label": "くもり時々晴れ",
+      "max": 12.0,
+      "min": 6.0,
       "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2026-12-21T17:00:00+09:00",
+      "issuedAt": "2026-12-22T11:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
     }
   ],
   "stats": {
-    "occurrencesInRange": 16,
+    "occurrencesInRange": 15,
     "uniqueVenueDates": 7,
-    "weatherEntries": 5,
+    "weatherEntries": 6,
     "meshEntries": 1,
-    "failures": 2,
+    "failures": 1,
     "meshTimelineEntries": 1,
-    "meshExactTempSlots": 6,
+    "meshExactTempSlots": 4,
     "hourlyRainEntries": 1
   },
   "failures": [
@@ -189,11 +191,6 @@
       "date": "2026-12-22",
       "venue": "オンライン（SUKISUKI）",
       "reason": "都道府県を解決できません"
-    },
-    {
-      "date": "2026-12-29",
-      "venue": "長崎県 ハウステンボス ウォーターガーデン",
-      "reason": "開催日の予報がまだありません"
     }
   ]
 }
