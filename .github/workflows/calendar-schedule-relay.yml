@@ -15,6 +15,12 @@ on:
     types:
       - completed
   workflow_dispatch:
+    inputs:
+      chained:
+        description: "Delayed fallback after a successful distributed refresh"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   actions: write
@@ -33,7 +39,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Delay chained fallback toward the next 15-minute slot
-        if: github.event_name == 'workflow_run'
+        if: github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.chained)
         run: sleep 540
 
       - name: Dispatch calendar only when the primary scheduler is stale
