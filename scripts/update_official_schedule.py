@@ -245,6 +245,13 @@ def collect(session: requests.Session, today: date) -> tuple[list[OfficialRow], 
     return rows, status
 
 
+def online_birthday_member(title: object) -> str:
+    """Use the named member, not the shared online event family, as identity."""
+    key = event_key(title)
+    match = re.search(r"([ぁ-んァ-ヶ一-龠]{2,16})生誕(?:記念)?オンライン(?:特典会|サイン会)", key)
+    return match.group(1) if match else ""
+
+
 def match_existing(row: OfficialRow, events: list[dict]) -> dict | None:
     key = event_key(row.title)
     candidates = [
@@ -289,7 +296,12 @@ def match_existing(row: OfficialRow, events: list[dict]) -> dict | None:
     if selected:
         return selected
     family = event_family(row.title)
-    same_family = [event for event in candidates if family and event_family(event.get("eventTitle") or event.get("title")) == family]
+    member = online_birthday_member(row.title) if family == "online" else ""
+    same_family = [
+        event for event in candidates
+        if family and event_family(event.get("eventTitle") or event.get("title")) == family
+        and (family != "online" or online_birthday_member(event.get("eventTitle") or event.get("title")) == member)
+    ]
     selected = best(same_family)
     if selected:
         return selected
@@ -520,6 +532,7 @@ def propagate_official_schedule_urls(events: list[dict], rows: list[OfficialRow]
                 and row.event_scope != EXTERNAL
                 and row.group in event_groups
                 and event_family(row.title) == family
+                and (family != "online" or online_birthday_member(row.title) == online_birthday_member(title))
             ]
         urls = list(dict.fromkeys(row.url for row in candidates if row.url))
         if len(urls) != 1:

@@ -4973,6 +4973,45 @@ def _attach_countdown_japan_2627_resale(events: list[dict]) -> int:
     return n
 
 
+def _reconcile_cutie_dec22_online_birthday_sources(events: list[dict]) -> int:
+    """Separate the official Sano and Itakura pages using verified product IDs."""
+    base = "https://cutiestreet.asobisystem.com/live_information/detail/"
+    mapping = {"6500000006322": "48770", "6500000006323": "48770",
+               "6500000006324": "48771", "6500000006325": "48771"}
+    official = {base + suffix for suffix in mapping.values()}
+
+    def source_for(url):
+        parts = urlsplit(str(url or ""))
+        match = re.fullmatch(r"/goods/(\d+)/?", parts.path)
+        if match and parts.hostname in {"sukisuki-shop.com", "api.sukisuki-shop.com"}:
+            return mapping.get(match.group(1))
+        return None
+
+    changed = 0
+    for row in events:
+        if row.get("group") != "CUTIE STREET" or _day(row) != "2026-12-22":
+            continue
+        offers = [offer for offer in row.get("offers", []) if isinstance(offer, dict)]
+        matches = {key for item in [row, *offers] if (key := source_for(item.get("url")))}
+        if not matches:
+            matches = {key for url in row.get("urls", []) if (key := source_for(url))}
+        if len(matches) != 1:
+            continue
+        right = base + next(iter(matches))
+        before = deepcopy(row)
+        row["urls"] = [right, *[url for url in _urls(row) if url not in official]]
+        if offers or row.get("url") in official:
+            row["url"] = right
+        row["officialScheduleUrl"] = right
+        for offer in offers:
+            # Offer URL remains the sale link; correct the citation only.
+            if source_for(offer.get("url")) != right.rsplit("/", 1)[-1]:
+                continue
+            offer["urls"] = [*[url for url in _urls(offer) if url not in official], right]
+        changed += row != before
+    return changed
+
+
 def apply_known_corrections(
     events: Iterable[dict], *, include_missing_verified: bool = False
 ) -> tuple[list[dict], dict]:
@@ -6859,6 +6898,7 @@ def apply_known_corrections(
     out, removed, removed_ids = _dedupe_ticket_rows(out)
     report["semanticTicketDuplicatesRemoved"] = removed
     report["semanticTicketDuplicateIds"] = removed_ids
+    report["cutieDec22OnlineBirthdaySourcesFixed"] = _reconcile_cutie_dec22_online_birthday_sources(out)
     return out, report
 
 
