@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-22T23:29:42.502078+09:00",
-  "candidateUpdatedAt": "2026-12-22T23:29:42+09:00",
+  "generatedAt": "2026-12-22T23:45:13.449775+09:00",
+  "candidateUpdatedAt": "2026-12-22T23:45:13+09:00",
   "previousEventCount": 254,
   "candidateEventCount": 255,
   "protectedPreviousCount": 192,
@@ -33,7 +33,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
     "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "27abccd90e2a61a37d1681250059e821085563b49b46b9d5273c49641b4c95e8",
+  "candidateSha256": "3457e1d0912349892ca7e6afc097901454cc42cdd31b0650b19bf67703668ea5",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48514",
@@ -328,7 +328,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 65,
+  "quarantineCount": 66,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
@@ -352,6 +352,11 @@
     },
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
+      "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "result date is before application deadline: SWEET STEADY / SWEET STEADY 3rd ANNIVERSARY LIVE / プレリザーブ",
       "action": "restored previous row",
       "restoredPreviousRows": 1
     },
