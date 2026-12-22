@@ -68,12 +68,34 @@ def is_verified_more_star_first_tour(event: dict) -> bool:
                in MORE_STAR_FIRST_TOUR_SOURCES for url in urls)
 
 
+# NEWS 96457 confirms FRUITS ZIPPER's own four-show 5th anniversary stadium
+# tour (Kobe June 12–13, Tokyo July 10–11), not an external festival.
+FRUITS_STADIUM_SOURCES = {
+    "https://fruitszipper.asobisystem.com/news/detail/96457",
+    *(f"https://fruitszipper.asobisystem.com/live_information/detail/{id_}"
+      for id_ in (47569, 47570, 47571, 47572)),
+}
+FRUITS_STADIUM_DAYS = {"2027-06-12", "2027-06-13", "2027-07-10", "2027-07-11"}
+
+
+def is_verified_fruits_stadium_tour(event: dict) -> bool:
+    if event.get("group") != "FRUITS ZIPPER" or not re.search(r"5周年スタジアムツアー", normalized_text(event)):
+        return False
+    if str(event.get("eventDate") or "")[:10] not in FRUITS_STADIUM_DAYS:
+        return False
+    urls = (event.get("url"), event.get("officialScheduleUrl"),
+            *(event.get("urls") or []))
+    return any(str(url or "").split("?", 1)[0].split("#", 1)[0].rstrip("/")
+               in FRUITS_STADIUM_SOURCES for url in urls)
+
+
 def infer_event_scope(event: dict) -> str:
     """Classify conservatively: unknown appearances stay out of the default view."""
     # The official KAWAII LAB. 5th tour is hosted, even when stale data says external.
     text = normalized_text(event)
     if (FIFTH_TOUR_RE.search(text) or LAB_FC_FREE_LIVE_RE.search(text)
-            or is_verified_more_star_first_tour(event)):
+            or is_verified_more_star_first_tour(event)
+            or is_verified_fruits_stadium_tour(event)):
         return HOSTED
 
     explicit = str(event.get("eventScope") or "").strip().lower()
@@ -101,6 +123,7 @@ def apply_event_scope(event: dict, *, overwrite: bool = False) -> dict:
     if (overwrite or str(out.get("eventScope") or "").lower() not in VALID_SCOPES
             or FIFTH_TOUR_RE.search(normalized_text(out))
             or LAB_FC_FREE_LIVE_RE.search(normalized_text(out))
-            or is_verified_more_star_first_tour(out)):
+            or is_verified_more_star_first_tour(out)
+            or is_verified_fruits_stadium_tour(out)):
         out["eventScope"] = infer_event_scope({key: value for key, value in out.items() if key != "eventScope"})
     return out
