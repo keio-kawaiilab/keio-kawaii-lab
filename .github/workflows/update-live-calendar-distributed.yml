@@ -698,6 +698,27 @@ jobs:
             gh issue close "$existing" --repo "$GITHUB_REPOSITORY" --comment "全取得元の正常完了を確認しました。"
           fi
 
+  arm-schedule-relay:
+    # Some dispatch-triggered runs have no subsequent workflow_run relay event.
+    # Explicitly arm the existing delayed relay as a fallback, not another
+    # collector. Its concurrency group, active-run check and age guard remain
+    # authoritative when the native cron or workflow_run event also arrives.
+    needs: [prepare, merge-publish, report-source-health]
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && needs.prepare.result == 'success' && needs.prepare.outputs.frozen != 'true' && needs.merge-publish.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Arm the existing delayed calendar relay
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh workflow run calendar-schedule-relay.yml --repo "$GITHUB_REPOSITORY" --ref main -f chained=true
+
   report-failure:
     needs: [prepare, collect-core, collect-playguide, collect-sukisuki, collect-special, merge-publish]
     if: always() && (needs.prepare.result == 'failure' || needs.merge-publish.result == 'failure')
