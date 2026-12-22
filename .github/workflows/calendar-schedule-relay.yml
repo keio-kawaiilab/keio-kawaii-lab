@@ -48,6 +48,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
+          CHAINED_DELAYED: ${{ github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.chained) }}
         shell: bash
         run: |
           set -euo pipefail
@@ -84,7 +85,12 @@ jobs:
              official_epoch="$(date -u -d "$official_at" +%s 2>/dev/null)"; then
             data_age="$((now - checked_epoch))"
             official_age="$((now - official_epoch))"
-            if [ "$data_age" -lt 480 ] && [ "$official_age" -le 1500 ]; then
+            # A delayed chain must advance the official scan, not merely the
+            # calendar timestamp: unrelated history/hardening writes can make
+            # checkedAt recent without collecting a single new official item.
+            official_limit=1500
+            if [ "$CHAINED_DELAYED" = "true" ]; then official_limit=479; fi
+            if [ "$data_age" -lt 480 ] && [ "$official_age" -le "$official_limit" ]; then
               echo "Calendar check is ${data_age}s old and official collection ${official_age}s old; relay stands down."
               exit 0
             fi
