@@ -272,6 +272,9 @@ ONLINE_BENEFIT_ENDS = (
     ("MORE STAR", "2026-12-18", "新井心菜", "2026-12-18T21:02:58"),
     # Official CANDY TUNE stream (both halves): youtube.com/watch?v=mgo7qXnd3yM.
     ("CANDY TUNE", "2026-12-19", "CANDY TUNE クリスマス オンライン特典会", "2026-12-19T21:46:35"),
+    # CUTIE STREET official end post 2135306796554461203 and df-E-0V5bwQ
+    # liveBroadcastDetails: actual stream ended 09:27:41 UTC on December 22.
+    ("CUTIE STREET", "2026-12-22", "佐野愛花", "2026-12-22T18:27:41"),
 )
 ONLINE_BENEFIT_TITLE = "オンライン[ 　]*(?:特典会|サイン会|サイン配信)|オン特"
 
