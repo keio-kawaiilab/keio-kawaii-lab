@@ -275,6 +275,9 @@ ONLINE_BENEFIT_ENDS = (
     # CUTIE STREET official end post 2135306796554461203 and df-E-0V5bwQ
     # liveBroadcastDetails: actual stream ended 09:27:41 UTC on December 22.
     ("CUTIE STREET", "2026-12-22", "佐野愛花", "2026-12-22T18:27:41"),
+    # Official CUTIE STREET end post 2135336080392204752 links 78-L-E69_A8.
+    # The verified stream endTimestamp is 11:24:20 UTC (20:24:20 JST).
+    ("CUTIE STREET", "2026-12-22", "板倉可奈", "2026-12-22T20:24:20"),
 )
 ONLINE_BENEFIT_TITLE = "オンライン[ 　]*(?:特典会|サイン会|サイン配信)|オン特"
 
