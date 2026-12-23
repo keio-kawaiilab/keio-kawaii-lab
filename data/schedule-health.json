@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-23T15:51:46.676817+09:00",
-  "candidateUpdatedAt": "2026-12-23T15:51:46+09:00",
-  "previousEventCount": 251,
+  "generatedAt": "2026-12-23T16:07:48.267020+09:00",
+  "candidateUpdatedAt": "2026-12-23T16:07:47+09:00",
+  "previousEventCount": 246,
   "candidateEventCount": 246,
-  "protectedPreviousCount": 190,
+  "protectedPreviousCount": 185,
   "errorCount": 0,
-  "warningCount": 24,
+  "warningCount": 23,
   "errors": [],
   "warnings": [
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -31,10 +31,9 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
-    "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売",
-    "Pia shared bundle performance rows were rebucketed; official schedule coverage remains authoritative: future performance dates disappeared for url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028: 2027-01-31, 2027-02-13, 2027-02-14, 2027-02-20, 2027-02-21, 2027-03-20, 2027-03-21, 2027-04-03"
+    "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "53d2d7c8d8d8e47a1a7a9e1396423f2523705d220d573453a2d7931d412b11cc",
+  "candidateSha256": "b4acbba1102c6f3168d7289504a5282aa8b28c36ee2018787a4fe4b8c654849b",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48514",
@@ -120,9 +119,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/93737",
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
     "url:https://t.pia.jp/",
-    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
-    "url:https://t.pia.jp/pia/event/event.do?eventCd=2640601",
-    "url:https://t.pia.jp/pia/event/event.do?eventCd=2643527",
+    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://w.pia.jp/t/charityconcert2027/",
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
   ],
@@ -206,7 +203,7 @@
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 1,
+  "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
     {
@@ -334,7 +331,7 @@
     },
     {
       "error": "result date is before application deadline: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 最終先行",
-      "action": "withheld new/ambiguous row",
+      "action": "restored previous row",
       "restoredPreviousRows": 1
     },
     {
