@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "horizonDays": 7,
-  "generatedAt": "2026-12-23T18:01+09:00",
+  "generatedAt": "2026-12-24T05:36+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -16,16 +16,63 @@
       ],
       "areaCode": "120010",
       "areaName": "北西部",
-      "precision": "area",
-      "label": "くもり 時々 雨",
-      "max": null,
-      "min": null,
-      "pop": null,
-      "popLabel": "",
-      "issuedAt": "2026-12-23T17:00:00+09:00",
-      "meshTime": null,
-      "meshTempBand": null,
-      "coordinates": null
+      "precision": "mesh5km",
+      "label": "雨",
+      "max": 8.0,
+      "min": 7.0,
+      "pop": "90",
+      "popLabel": "12〜18時",
+      "issuedAt": "2026-12-24T05:00:00+09:00",
+      "meshTime": "18:00",
+      "meshTempBand": "5〜9℃",
+      "coordinates": {
+        "lat": 35.647194,
+        "lon": 140.034561
+      },
+      "meshTimeline": [
+        {
+          "time": "06:00",
+          "label": "くもり",
+          "validAt": "2026-12-25T06:00+09:00",
+          "temp": 8
+        },
+        {
+          "time": "09:00",
+          "label": "雨",
+          "validAt": "2026-12-25T09:00+09:00",
+          "temp": 7
+        },
+        {
+          "time": "12:00",
+          "label": "雨",
+          "validAt": "2026-12-25T12:00+09:00",
+          "temp": 7
+        },
+        {
+          "time": "15:00",
+          "label": "雨",
+          "validAt": "2026-12-25T15:00+09:00",
+          "temp": 7
+        },
+        {
+          "time": "18:00",
+          "label": "雨",
+          "validAt": "2026-12-25T18:00+09:00",
+          "temp": 6
+        },
+        {
+          "time": "21:00",
+          "label": "くもり",
+          "validAt": "2026-12-25T21:00+09:00",
+          "temp": 7
+        },
+        {
+          "time": "24:00",
+          "label": "くもり",
+          "validAt": "2026-12-26T00:00+09:00",
+          "temp": 7
+        }
+      ]
     },
     {
       "date": "2026-12-26",
@@ -133,10 +180,10 @@
     "occurrencesInRange": 7,
     "uniqueVenueDates": 6,
     "weatherEntries": 6,
-    "meshEntries": 0,
+    "meshEntries": 1,
     "failures": 0,
-    "meshTimelineEntries": 0,
-    "meshExactTempSlots": 0,
+    "meshTimelineEntries": 1,
+    "meshExactTempSlots": 7,
     "hourlyRainEntries": 0
   },
   "failures": []
