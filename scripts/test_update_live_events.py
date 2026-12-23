@@ -135,6 +135,28 @@ class ParserTests(unittest.TestCase):
         )
         self.assertIsNone(u.extract_application_url(soup))
 
+    def test_uniharu_fc_application_link_beats_lawson_faq(self):
+        for host, article, feature in (
+            ("candytune", "98076", "e986a23a46f91c62bb3141596256945f"),
+            ("cutiestreet", "98077", "71f1414b746ab6cdfcbc948993ad78cd"),
+        ):
+            source = f"https://{host}.asobisystem.com/news/detail/{article}"
+            target = f"https://{host}.asobisystem.com/feature/{feature}?_normalbrowse_=1"
+            soup = BeautifulSoup(
+                f'<a href="https://faq.l-tike.com/">問い合わせ</a>'
+                f'<a href="{target}">お申込みはこちら</a>', "html.parser",
+            )
+            self.assertEqual(u.extract_application_url(soup, source, "FC先行"), target)
+            self.assertIsNone(u.extract_application_url(soup, source, "一般発売"))
+
+    def test_fc_feature_must_be_same_site_and_unambiguous(self):
+        source = "https://candytune.asobisystem.com/news/detail/98076"
+        soup = BeautifulSoup(
+            '<a href="https://cutiestreet.asobisystem.com/feature/71f1414b746ab6cdfcbc948993ad78cd">お申込みはこちら</a>'
+            '<a href="https://faq.l-tike.com/">問い合わせ</a>', "html.parser",
+        )
+        self.assertIsNone(u.extract_application_url(soup, source, "FC先行"))
+
     def test_official_pia_reception_link_is_used(self):
         soup = BeautifulSoup(
             '<a href="https://w.pia.jp/t/charityconcert2027/">お申し込みはこちら</a>',
