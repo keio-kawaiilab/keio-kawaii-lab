@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-24T01:00:48.065592+09:00",
-  "candidateUpdatedAt": "2026-12-24T01:00:47+09:00",
-  "previousEventCount": 252,
-  "candidateEventCount": 255,
-  "protectedPreviousCount": 191,
+  "generatedAt": "2026-12-24T01:16:08.354435+09:00",
+  "candidateUpdatedAt": "2026-12-24T01:16:07+09:00",
+  "previousEventCount": 256,
+  "candidateEventCount": 256,
+  "protectedPreviousCount": 195,
   "errorCount": 0,
-  "warningCount": 24,
+  "warningCount": 23,
   "errors": [],
   "warnings": [
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
@@ -31,10 +31,9 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
-    "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売",
-    "ended playguide row removed: SWEET STEADY / SWEET STEADY 3rd ANNIVERSARY LIVE / プレリザーブ"
+    "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "b8c83d95a415acdb29df3cbb2d426dda10367f341cfcc0b4a8ed01e8fa0223b3",
+  "candidateSha256": "9618884ccf79292d4ef7de5b24f47b1b8c1b07d1a46ba31b4ef8fa2086d28918",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -132,6 +131,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
     "url:https://sweetsteady.asobisystem.com/news/detail/98308",
     "url:https://sweetsteady.asobisystem.com/news/detail/98310",
+    "url:https://t.pia.jp/",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://w.pia.jp/t/charityconcert2027/",
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
@@ -229,7 +229,7 @@
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 1,
+  "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
     {
@@ -357,7 +357,7 @@
     },
     {
       "error": "result date is before application deadline: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 最終先行",
-      "action": "withheld new/ambiguous row",
+      "action": "restored previous row",
       "restoredPreviousRows": 1
     },
     {
@@ -368,11 +368,6 @@
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
       "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "result date is before application deadline: SWEET STEADY / SWEET STEADY 3rd ANNIVERSARY LIVE / プレリザーブ",
-      "action": "withheld new/ambiguous row",
       "restoredPreviousRows": 1
     },
     {
@@ -474,6 +469,11 @@
       "error": "future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46323 [CUTIE STREET]: 2027-04-04",
       "action": "restored previous rows for url:https://cutiestreet.asobisystem.com/live_information/detail/46323",
       "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/feature/ff68d03625ae5f1986e3bf78252dbc3a?_normalbrowse_=1 [FRUITS ZIPPER]: 2027-01-16",
+      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/feature/ff68d03625ae5f1986e3bf78252dbc3a?_normalbrowse_=1",
+      "restoredPreviousRows": 3
     },
     {
       "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46295 [FRUITS ZIPPER]: 2027-01-30",
