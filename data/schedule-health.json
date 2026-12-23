@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-24T01:16:08.354435+09:00",
-  "candidateUpdatedAt": "2026-12-24T01:16:07+09:00",
+  "generatedAt": "2026-12-24T01:31:44.259405+09:00",
+  "candidateUpdatedAt": "2026-12-24T01:31:43+09:00",
   "previousEventCount": 256,
-  "candidateEventCount": 256,
+  "candidateEventCount": 252,
   "protectedPreviousCount": 195,
   "errorCount": 0,
   "warningCount": 23,
@@ -31,9 +31,9 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
-    "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
+    "ended playguide row removed: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 3次先行"
   ],
-  "candidateSha256": "9618884ccf79292d4ef7de5b24f47b1b8c1b07d1a46ba31b4ef8fa2086d28918",
+  "candidateSha256": "f0035f252159a0ea1db2786237992386c8a68347c421eaff55d1d5e57310bd0f",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -131,7 +131,6 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
     "url:https://sweetsteady.asobisystem.com/news/detail/98308",
     "url:https://sweetsteady.asobisystem.com/news/detail/98310",
-    "url:https://t.pia.jp/",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://w.pia.jp/t/charityconcert2027/",
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
@@ -229,7 +228,7 @@
     "url:https://x.com/FRUITS_ZIPPER/status/2130588305423208770"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 0,
+  "downgradedFalsePositiveCount": 1,
   "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
     {
@@ -346,17 +345,17 @@
   "quarantineCount": 62,
   "quarantineActions": [
     {
+      "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 〜 A Dream Fantasista 〜 / 一般発売",
+      "action": "withheld new/ambiguous row",
+      "restoredPreviousRows": 1
+    },
+    {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
       "action": "restored previous row",
       "restoredPreviousRows": 1
     },
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "result date is before application deadline: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 最終先行",
       "action": "restored previous row",
       "restoredPreviousRows": 1
     },
