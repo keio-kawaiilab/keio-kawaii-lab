@@ -1,7 +1,7 @@
 {
   "date": "2026-12-23",
   "horizonDays": 7,
-  "generatedAt": "2026-12-23T05:47+09:00",
+  "generatedAt": "2026-12-23T18:01+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -15,14 +15,14 @@
         "music-station-super-live-20261225-kawaiilab"
       ],
       "areaCode": "120010",
-      "areaName": "千葉県",
+      "areaName": "北西部",
       "precision": "area",
-      "label": "くもり一時雨",
-      "max": 15.0,
-      "min": 10.0,
-      "pop": "60",
-      "popLabel": "1日",
-      "issuedAt": "2026-12-22T17:00:00+09:00",
+      "label": "くもり 時々 雨",
+      "max": null,
+      "min": null,
+      "pop": null,
+      "popLabel": "",
+      "issuedAt": "2026-12-23T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -43,7 +43,7 @@
       "min": 3.0,
       "pop": "40",
       "popLabel": "1日",
-      "issuedAt": "2026-12-22T17:00:00+09:00",
+      "issuedAt": "2026-12-23T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -63,7 +63,7 @@
       "min": 5.0,
       "pop": "40",
       "popLabel": "1日",
-      "issuedAt": "2026-12-22T17:00:00+09:00",
+      "issuedAt": "2026-12-23T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -79,11 +79,11 @@
       "areaName": "千葉県",
       "precision": "area",
       "label": "くもり時々晴れ",
-      "max": 10.0,
-      "min": 3.0,
-      "pop": "20",
+      "max": 9.0,
+      "min": 2.0,
+      "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2026-12-22T17:00:00+09:00",
+      "issuedAt": "2026-12-23T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -99,11 +99,31 @@
       "areaName": "南部・北部・五島",
       "precision": "area",
       "label": "くもり時々晴れ",
-      "max": 12.0,
+      "max": 11.0,
       "min": 6.0,
       "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2026-12-22T17:00:00+09:00",
+      "issuedAt": "2026-12-23T17:00:00+09:00",
+      "meshTime": null,
+      "meshTempBand": null,
+      "coordinates": null
+    },
+    {
+      "date": "2026-12-30",
+      "venue": "東京都 新国立劇場 中劇場",
+      "venueKey": "新国立劇場中劇場",
+      "eventIds": [
+        "japan-record-awards-68-20261230"
+      ],
+      "areaCode": "130010",
+      "areaName": "東京地方",
+      "precision": "area",
+      "label": "晴れ時々くもり",
+      "max": 11.0,
+      "min": 3.0,
+      "pop": "20",
+      "popLabel": "1日",
+      "issuedAt": "2026-12-23T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -112,18 +132,12 @@
   "stats": {
     "occurrencesInRange": 7,
     "uniqueVenueDates": 6,
-    "weatherEntries": 5,
+    "weatherEntries": 6,
     "meshEntries": 0,
-    "failures": 1,
+    "failures": 0,
     "meshTimelineEntries": 0,
     "meshExactTempSlots": 0,
     "hourlyRainEntries": 0
   },
-  "failures": [
-    {
-      "date": "2026-12-30",
-      "venue": "東京都 新国立劇場 中劇場",
-      "reason": "開催日の予報がまだありません"
-    }
-  ]
+  "failures": []
 }
