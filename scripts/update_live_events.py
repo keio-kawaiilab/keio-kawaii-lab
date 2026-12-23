@@ -241,14 +241,32 @@ def extract_target_participants(text: str, event_date: str) -> list[str]:
     return max(candidates, key=len, default=[])
 
 
-def extract_application_url(soup: BeautifulSoup) -> str | None:
+def extract_application_url(soup: BeautifulSoup, source_url: str = "", ticket_type: str = "") -> str | None:
     """Pick a linked official ticket seller while excluding help/contact URLs."""
+    # An explicitly labelled same-site FC feature is the actual gated application
+    # entry. Do not mistake a seller's support FAQ for the preceding FC form.
+    source_host = urlparse(source_url).hostname
+    official_hosts = {urlparse(base).hostname for base in GROUPS.values()} | {"kawaiilab.asobisystem.com"}
+    if "FC" in ticket_type and source_host in official_hosts:
+        features = set()
+        for anchor in soup.find_all("a", href=True):
+            href = urljoin(source_url, str(anchor["href"]).strip())
+            parsed = urlparse(href)
+            label = re.sub(r"\s+", "", anchor.get_text(strip=True))
+            if (parsed.scheme == "https" and parsed.hostname == source_host
+                    and re.fullmatch(r"/feature/[a-f0-9]{32}/?", parsed.path)
+                    and re.fullmatch(r"(?:チケット)?お?申[し]?込[み]?はこちら[！!＞>]*", label)):
+                features.add(href)
+        if len(features) == 1:
+            return next(iter(features))
     allowed_hosts = ("pia.jp", "l-tike.com", "eplus.jp", "sukisuki-shop.com")
     for anchor in soup.find_all("a", href=True):
         href = urljoin("https://example.invalid/", str(anchor.get("href") or "").strip())
         parsed = urlparse(href)
         host = parsed.netloc.lower()
         path = parsed.path.lower()
+        if host.split(".")[0] in {"faq", "help", "support", "contact"}:
+            continue
         if any(host == allowed or host.endswith("." + allowed) for allowed in allowed_hosts):
             if not any(marker in path for marker in ("/help", "/guide", "/faq", "/contact", "/info/")):
                 return href
@@ -376,8 +394,8 @@ def parse_candidate(session: requests.Session, candidate: Candidate) -> tuple[li
 
     window = windows[0]
     occurrences = extract_event_occurrences(lines, candidate.title, article_date)
-    application_url = extract_application_url(soup)
     ticket_type = extract_ticket_type(candidate.title, text)
+    application_url = extract_application_url(soup, candidate.url, ticket_type)
     apply_year = int(window[0][:4])
     result_date = extract_labeled_date(text, RESULT_LABELS, apply_year)
     payment_end = extract_labeled_date(text, PAYMENT_LABELS, apply_year)
