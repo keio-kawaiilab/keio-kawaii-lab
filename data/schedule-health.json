@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-26T00:16:44.269339+09:00",
-  "candidateUpdatedAt": "2026-12-26T00:16:43+09:00",
-  "previousEventCount": 274,
+  "generatedAt": "2026-12-26T00:31:56.909232+09:00",
+  "candidateUpdatedAt": "2026-12-26T00:31:56+09:00",
+  "previousEventCount": 273,
   "candidateEventCount": 273,
   "protectedPreviousCount": 216,
   "errorCount": 0,
-  "warningCount": 79,
+  "warningCount": 80,
   "errors": [],
   "warnings": [
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 〜 A Dream Fantasista 〜 / 一般発売",
@@ -35,6 +35,7 @@
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46321 [CUTIE STREET]: 2027-03-21",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46322 [CUTIE STREET]: 2027-04-03",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46323 [CUTIE STREET]: 2027-04-04",
+    "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://fruitszipper.asobisystem.com/feature/ff68d03625ae5f1986e3bf78252dbc3a?_normalbrowse_=1 [FRUITS ZIPPER]: 2027-01-16",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46295 [FRUITS ZIPPER]: 2027-01-30",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46296 [FRUITS ZIPPER]: 2027-01-31",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46297 [FRUITS ZIPPER]: 2027-02-13",
@@ -89,7 +90,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
     "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "5eafe9c2d969724cb43bfaf593594c2620d251c0c682cb12fb5fdb94dc803a97",
+  "candidateSha256": "8a9c09145a38299feb9a90cbd0861a41e72d80a7aac02de005cf132b831fb4ff",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -404,7 +405,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 56,
+  "quarantineCount": 57,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 〜 A Dream Fantasista 〜 / 一般発売",
@@ -535,6 +536,11 @@
       "error": "future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46323 [CUTIE STREET]: 2027-04-04",
       "action": "restored previous rows for url:https://cutiestreet.asobisystem.com/live_information/detail/46323",
       "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/feature/ff68d03625ae5f1986e3bf78252dbc3a?_normalbrowse_=1 [FRUITS ZIPPER]: 2027-01-16",
+      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/feature/ff68d03625ae5f1986e3bf78252dbc3a?_normalbrowse_=1",
+      "restoredPreviousRows": 3
     },
     {
       "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46295 [FRUITS ZIPPER]: 2027-01-30",
