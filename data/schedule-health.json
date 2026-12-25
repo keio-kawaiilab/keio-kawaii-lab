@@ -1,15 +1,14 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-25T22:11:13.348874+09:00",
-  "candidateUpdatedAt": "2026-12-25T22:11:12+09:00",
-  "previousEventCount": 278,
-  "candidateEventCount": 274,
-  "protectedPreviousCount": 219,
+  "generatedAt": "2026-12-25T22:27:03.784388+09:00",
+  "candidateUpdatedAt": "2026-12-25T22:27:03+09:00",
+  "previousEventCount": 274,
+  "candidateEventCount": 278,
+  "protectedPreviousCount": 215,
   "errorCount": 0,
-  "warningCount": 86,
+  "warningCount": 83,
   "errors": [],
   "warnings": [
-    "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 〜 A Dream Fantasista 〜 / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
@@ -92,11 +91,9 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
-    "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売",
-    "ended playguide row removed: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 最終先行",
-    "ended playguide row removed: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 3次先行"
+    "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "a8e7d7cacc0c37d738fc97122815306fab0acf957eb2cabd4635c4c4a5f24905",
+  "candidateSha256": "0dc657b328640099a4050d459dbfda24aa0a99a54fd1966fda0114596830479b",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -296,7 +293,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/98310"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 2,
+  "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
     {
@@ -410,13 +407,8 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 61,
+  "quarantineCount": 60,
   "quarantineActions": [
-    {
-      "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 〜 A Dream Fantasista 〜 / 一般発売",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
       "action": "restored previous row",
@@ -746,9 +738,9 @@
         "date": "2027-01-18",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47117",
         "candidateIds": [
+          "bdc6a120f10bb97a",
           "otoi-birthday-pia",
           "otoi-birthday-pia2",
-          "bdc6a120f10bb97a",
           "0537ab26ae27e19c"
         ]
       }
