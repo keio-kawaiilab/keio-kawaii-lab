@@ -1,17 +1,15 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-25T09:18:08.620049+09:00",
-  "candidateUpdatedAt": "2026-12-25T09:18:08+09:00",
-  "previousEventCount": 198,
+  "generatedAt": "2026-12-25T09:19:32.217490+09:00",
+  "candidateUpdatedAt": "2026-12-25T09:19:31+09:00",
+  "previousEventCount": 193,
   "candidateEventCount": 193,
-  "protectedPreviousCount": 139,
+  "protectedPreviousCount": 134,
   "errorCount": 0,
-  "warningCount": 26,
+  "warningCount": 24,
   "errors": [],
   "warnings": [
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
-    "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for id:f943443f8978a6de: 2027-01-17",
-    "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/48900 [FRUITS ZIPPER]: 2027-01-17",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
@@ -36,7 +34,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "Pia listing published without deadline: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "c03f0e4b4df07e284009c224d0c5498e9055e1a95ff55d30c1478741c56c0d92",
+  "candidateSha256": "28486e73a85c76a864650680b579c405fe9ffc7a5f71463e683e204befb742bc",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48514",
@@ -119,10 +117,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/93737",
     "url:https://sweetsteady.asobisystem.com/news/detail/96557",
     "url:https://t.pia.jp/",
-    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
-    "url:https://t.pia.jp/pia/event/event.do?eventCd=2640601",
-    "url:https://t.pia.jp/pia/event/event.do?eventCd=2643527",
     "url:https://t.pia.jp/pia/event/event.do?eventCd=2690200",
     "url:https://w.pia.jp/t/charityconcert2027/"
   ],
@@ -317,22 +312,12 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 3,
+  "quarantineCount": 1,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
       "action": "restored previous row",
       "restoredPreviousRows": 1
-    },
-    {
-      "error": "future performance dates disappeared for id:f943443f8978a6de: 2027-01-17",
-      "action": "restored previous rows for id:f943443f8978a6de",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/48900 [FRUITS ZIPPER]: 2027-01-17",
-      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/live_information/detail/48900",
-      "restoredPreviousRows": 2
     }
   ],
   "rowFailuresCanBlockRelease": false,
