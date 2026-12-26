@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-26T20:22:45.599592+09:00",
-  "candidateUpdatedAt": "2026-12-26T20:22:45+09:00",
+  "generatedAt": "2026-12-26T20:38:22.527182+09:00",
+  "candidateUpdatedAt": "2026-12-26T20:38:22+09:00",
   "previousEventCount": 277,
   "candidateEventCount": 277,
   "protectedPreviousCount": 220,
@@ -34,7 +34,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: missing or invalid eventScope: FRUITS ZIPPER / KAWAII LAB. 5th ANNIVERSARY TOUR / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: missing or invalid eventScope: FRUITS ZIPPER / KAWAII LAB. 5th ANNIVERSARY TOUR / プレイガイド最速先行"
   ],
-  "candidateSha256": "b67aa4caf0caf627e20ee78ded64488353a4cde8dec6b7c35547e29da3de7d89",
+  "candidateSha256": "2993070dd9618cff27e39ea33defb797f190a0c1e47989b94390ca91bf401e04",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1",
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
@@ -363,7 +363,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 63,
+  "quarantineCount": 62,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
@@ -383,11 +383,6 @@
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
       "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:7bfcdc36460298ad: 2027-01-06T23:59 -> 2026-12-19T10:00 (manual review required)",
-      "action": "restored previous rows for id:7bfcdc36460298ad",
       "restoredPreviousRows": 1
     },
     {
@@ -698,10 +693,10 @@
         "date": "2027-01-07",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47116",
         "candidateIds": [
+          "7bfcdc36460298ad",
           "okuda-birthday-pia",
           "okuda-birthday-pia-general",
           "okuda-birthday-pia2",
-          "7bfcdc36460298ad",
           "49c09ee458101255"
         ]
       },
