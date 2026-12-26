@@ -2931,6 +2931,29 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([], retained[0]["offers"])
         self.assertEqual(0, attach([], datetime.fromisoformat("2026-12-26T00:00+09:00")))
 
+    def test_secret_code_ppv_survives_aged_out_venue_and_preserves_distinct_dates(self):
+        from apply_known_schedule_corrections import _attach_fruits_secret_code_tokyo_ppv as attach
+        other = dict(group="FRUITS ZIPPER", title="Secret Code", eventDate="2026-11-14")
+        venue = dict(group="FRUITS ZIPPER", title="Secret Code", eventDate="2026-11-15",
+                     ticketType="会場当日券")
+        events = [other.copy(), venue.copy()]
+        self.assertEqual(1, attach(events, as_of="2026-12-26T15:00"))
+        self.assertEqual([other, venue], events[:2])
+        offer = events[2]
+        self.assertEqual("https://www.mellow-fan.com/ppv/Secret_Code", offer["url"])
+        self.assertEqual(("2026-11-15", "16:00", "17:30"),
+                         (offer["eventDate"], offer["openTime"], offer["startTime"]))
+        self.assertEqual(("2026-12-23T21:00", "2027-01-24T20:00", "2027-01-24T23:59"),
+                         (offer["applyStart"], offer["applyEnd"], offer["archiveViewEnd"]))
+        from performance_entities import build_public_events
+        from build_schedule_snapshot import current_offer_rows, parse_moment
+        public, _ = build_public_events([offer])
+        self.assertEqual(1, len(public))
+        self.assertEqual(1, len(current_offer_rows(public[0], parse_moment("2026-12-26T15:00"))))
+        self.assertEqual([], current_offer_rows(public[0], parse_moment("2027-01-24T20:01")))
+        self.assertEqual(0, attach(events, as_of="2027-01-24T20:00"))
+        self.assertEqual(0, attach([], as_of="2027-01-24T20:01"))
+
     def test_snow_sparkle_ppv_is_only_tokyo_and_keeps_separate_purchase_and_viewing_cutoffs(self):
         from apply_known_schedule_corrections import _attach_sweet_snow_sparkle_tokyo_ppv as attach
         seller = "https://www.mellow-fan.com/ppv/Snow_Sparkle"

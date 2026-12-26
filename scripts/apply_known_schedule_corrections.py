@@ -4562,6 +4562,26 @@ def _attach_candy_circus_final_ppv(events: list[dict], *, as_of: str | None = No
     )
 
 
+def _attach_fruits_secret_code_tokyo_ppv(events: list[dict], *, as_of: str | None = None) -> int:
+    # Social-only archive announcement arrived after the venue occurrence aged
+    # out of the schedule. The exact seller purchase and viewing windows differ.
+    checked_at = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
+    if checked_at[:16] > "2027-01-24T20:00":
+        return 0
+    return _attach_verified_ppv(
+        events, ident="fruits-secret-code-tokyo-20261115-ppv", group="FRUITS ZIPPER", day="2026-11-15",
+        title="FRUITS ZIPPER JAPAN TOUR 2026 - AUTUMN - Secret Code",
+        title_marker="Secret Code", venue="東京都 東京ガーデンシアター", opened="16:00", starts="17:30",
+        artist_schedule="https://fruitszipper.asobisystem.com/feature/2026tour_autumn",
+        announcement="https://x.com/KAWAIILAB_OR/status/2136069403254890708",
+        seller="https://www.mellow-fan.com/ppv/Secret_Code",
+        buy_start="2026-12-23T21:00", buy_end="2027-01-24T20:00", view_end="2027-01-24T23:59",
+        ticket_label="PPV視聴券（通常3,500円・対象サブスク会員Web 3,000円／アーカイブ視聴は1/24 23:59まで）",
+        related_sources=("https://fruitszipper.asobisystem.com/feature/2026tour_autumn",),
+        allow_missing_anchor=True,
+    )
+
+
 def _attach_sweet_snow_sparkle_tokyo_ppv(events: list[dict], *, as_of: str | None = None,
                                         allow_missing_anchor: bool = False) -> int:
     # Preserve the seller-confirmed Tokyo finale after the venue ticket ages out.
@@ -7752,6 +7772,7 @@ def apply_payload(payload: dict) -> tuple[dict, dict]:
     report["murakawaBirthdayPpvAdded"] = _attach_murakawa_birthday_ppv(events)
     report["sweetSnowSparkleTokyoPpvAdded"] = _attach_sweet_snow_sparkle_tokyo_ppv(events, allow_missing_anchor=True)
     report["candyCircusFinalPpvAdded"] = _attach_candy_circus_final_ppv(events)
+    report["fruitsSecretCodeTokyoPpvAdded"] = _attach_fruits_secret_code_tokyo_ppv(events)
     report["moreStarAnniversaryPpvAdded"] = _attach_more_star_anniversary_ppv(events)
     report["shiraishiOnlineBenefitViewingAttached"] = _attach_shiraishi_online_benefit_viewing(events)
     report["dec20OnlineBenefitTimesReconciled"] = _reconcile_dec20_online_benefit_times(events)
