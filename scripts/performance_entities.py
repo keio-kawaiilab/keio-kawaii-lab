@@ -983,7 +983,10 @@ def _reconcile_verified_candy_fourth_anniversary(event: dict[str, Any]) -> None:
     if (not occurrences or title not in _text(event.get("eventTitle") or event.get("title"))
             or any(row["date"] not in facts for row in occurrences)):
         return
-    if news not in urls and not (
+    seller_event = "https://t.pia.jp/pia/event/event.do?eventCd=2691045"
+    seller_lot = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=24656"
+    verified_seller = {seller_event, seller_lot} <= set(urls)
+    if news not in urls and not verified_seller and not (
         len(occurrences) == 1 and facts[occurrences[0]["date"]][0] in urls
     ):
         return

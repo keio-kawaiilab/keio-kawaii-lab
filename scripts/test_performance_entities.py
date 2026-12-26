@@ -13,6 +13,31 @@ from normalize_external_event_public_view import normalize_public_events
 
 
 class PerformanceEntitiesTest(unittest.TestCase):
+    def test_candy_fourth_pia_premium_bundle_joins_each_official_show(self):
+        title = "CANDY TUNE 4th ANNIVERSARY LIVE 2027"
+        news = "https://candytune.asobisystem.com/news/detail/98744"
+        page = "https://t.pia.jp/pia/event/event.do?eventCd=2691045"
+        lot = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=24656"
+        days = ["2027-06-26", "2027-06-27"]
+        official = [dict(id=day, group="CANDY TUNE", title=title, eventDate=day,
+                         eventScope="kawaii-lab", venue="埼玉県 GMOアリーナさいたま（さいたまスーパーアリーナ）",
+                         sourceType="official", url=news, ticketType="FC先行",
+                         applyStart="2026-12-09T20:00", applyEnd="2026-12-21T23:59")
+                    for day in days]
+        pia = dict(id="premium", group="CANDY TUNE", title=title, eventDate=days[0], eventDates=days,
+                   schedule=[dict(date=day, venue="GMOアリーナさいたま") for day in days],
+                   sourceType="pia", url=lot, urls=[lot, page], ticketType="いち早プレリザーブ",
+                   applyStart="2026-12-26T12:00", applyEnd="2027-01-24T23:59",
+                   resultDate="2027-01-29T20:00")
+        public, _ = build_public_events([*official, pia])
+        self.assertEqual(2, len(public))
+        self.assertEqual(days, [e["eventDate"] for e in public])
+        self.assertEqual(["17:00", "16:00"], [e["startTime"] for e in public])
+        for event in public:
+            self.assertEqual(2, len(event["offers"]))
+            premium, = [o for o in event["offers"] if o["url"] == lot]
+            self.assertEqual("2027-01-24T23:59", premium["applyEnd"])
+
     def test_fruits_stadium_annual_course_one_reception_per_show(self):
         from performance_entities import _collapse_fruits_stadium_annual_reception as collapse
         news = "https://fruitszipper.asobisystem.com/news/detail/100377"

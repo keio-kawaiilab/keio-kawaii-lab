@@ -5,6 +5,29 @@ import update_pia_events as p
 
 
 class PiaParserTests(unittest.TestCase):
+    def test_candy_fourth_pia_premium_lottery_seeded_and_keeps_both_dates(self):
+        from types import SimpleNamespace
+        page = "https://t.pia.jp/pia/event/event.do?eventCd=2691045"
+        lot = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=24656"
+        title = "CANDY TUNE 4th ANNIVERSARY LIVE 2027"
+        self.assertIn((page, title), p.SEEDED_EVENT_PAGES["CANDY TUNE"])
+        existing = [dict(group="CANDY TUNE", title=title, eventDate=day, venue="GMOアリーナさいたま",
+                         openTime=doors, startTime=start)
+                    for day, doors, start in (("2027-06-26", "15:00", "17:00"), ("2027-06-27", "14:00", "16:00"))]
+        class Session:
+            def get(self, url, **kwargs):
+                assert url == page
+                return SimpleNamespace(text=f'<ul><li><p>先行 プレミアム ■CANDY TUNE（埼玉） '
+                    f'2027/6/26(土) ～ 2027/6/27(日) GMOアリーナさいたま 抽選受付中 ～2027/1/24(日) 23:59</p>'
+                    f'<a href="{lot}">詳細はこちら</a></li></ul>', raise_for_status=lambda: None)
+        row, = p.parse_event_page(Session(), "CANDY TUNE", page, title, existing, date(2026, 12, 26))
+        self.assertEqual(["2027-06-26", "2027-06-27"], row["eventDates"])
+        self.assertEqual(["17:00", "16:00"], [x["startTime"] for x in row["schedule"]])
+        self.assertEqual(("いち早プレリザーブ", "2026-12-26T12:00", "2027-01-24T23:59",
+                          "2027-01-29T20:00", "open", lot),
+                         tuple(row[k] for k in ("ticketType", "applyStart", "applyEnd", "resultDate", "applicationStatus", "url")))
+        self.assertIsNone(p.verified_offer_override(p.verified_event_page_override(page), lot.replace("24656", "24657")))
+
     def test_ticket_type(self):
         self.assertEqual(p.ticket_type("先行 プレリザーブ 抽選受付中"), "プレリザーブ")
         self.assertEqual(p.ticket_type("CUTIE STREET 3次プレリザーブ"), "3次プレリザーブ")

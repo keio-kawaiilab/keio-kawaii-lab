@@ -46,6 +46,7 @@ SEEDED_EVENT_PAGES = {
     ],
     "CUTIE STREET": [("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669981", "CUTIE STREET JAPAN ARENA TOUR 2026 -AUTUMN-")],
     "CANDY TUNE": [
+        ("https://t.pia.jp/pia/event/event.do?eventCd=2691045", "CANDY TUNE 4th ANNIVERSARY LIVE 2027"),
         ("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669827", "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -"),
         ("https://t.pia.jp/pia/event/event.do?eventCd=2628180", "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -"),
     ],
@@ -67,6 +68,20 @@ SEEDED_EVENT_PAGES = {
 }
 
 VERIFIED_EVENT_PAGE_OVERRIDES = {
+    "2691045": {
+        "title": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
+        "detailOffers": {
+            # Official CANDY TUNE X announced this Pia premium draw.
+            # The exact detail page separately identifies both performances,
+            # the complete acceptance period and result announcement.
+            "24656": {
+                "ticketType": "いち早プレリザーブ", "applyStart": "2026-12-26T12:00",
+                "applyEnd": "2027-01-24T23:59", "resultDate": "2027-01-29T20:00",
+                "windowEvidenceUrl": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=24656",
+                "resultDeliveryNotice": "20:00頃から順次",
+            },
+        },
+    },
     "b2670825": {
         "title": ANNX_YOKOHAMA_TITLE,
         "detailOffers": {
