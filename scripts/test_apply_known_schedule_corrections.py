@@ -1246,7 +1246,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         rows, _ = apply_known_corrections([wrong], include_missing_verified=True)
         age, irc = [r for r in rows if r.get("eventDate") == day]
         self.assertEqual(("KAWAII LAB.合同", "18:00", age_url), (age["group"], age["startTime"], age["officialScheduleUrl"]))
-        self.assertEqual(["CANDY TUNE", "SWEET STEADY"], age["participants"])
+        self.assertEqual(["CANDY TUNE", "SWEET STEADY", "MORE STAR"], age["participants"])
         self.assertNotIn(irc_url, age["urls"])
         self.assertEqual(2, len(age["offers"]))
         self.assertIn(irc_url, irc["urls"])
@@ -1574,7 +1574,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertNotIn("applyStart", event)
         self.assertNotIn("applyEnd", event)
         self.assertEqual("https://2027.agestock.jp/", event["url"])
-        self.assertEqual(["CANDY TUNE", "SWEET STEADY"], event["participants"])
+        self.assertEqual(["CANDY TUNE", "SWEET STEADY", "MORE STAR"], event["participants"])
         offer, second = event["offers"]
         self.assertEqual(("2026-12-25T20:00", "2027-01-31T23:59", "pia"),
                          (second["applyStart"], second["applyEnd"], second["ticketProvider"]))
@@ -1583,7 +1583,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         from build_schedule_snapshot import current_offer_rows, parse_moment
         public, _ = build_public_events([event])
         self.assertEqual(1, len(public))
-        self.assertEqual(["CANDY TUNE", "SWEET STEADY"], public[0]["participants"])
+        self.assertEqual(["CANDY TUNE", "SWEET STEADY", "MORE STAR"], public[0]["participants"])
         self.assertEqual([second["url"]], [o["url"] for o, status in current_offer_rows(public[0], parse_moment("2026-12-26T16:00"))])
 
         self.assertEqual(("2026-12-12T12:00", "2026-12-20T23:59", "pia"),
@@ -1595,7 +1595,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(rows, apply_known_corrections(rows, include_missing_verified=True)[0])
         official = {**event, "id": "seller", "title": "ＡＧＥＳＴＯＣＫ ２０２７", "eventTitle": None,
                     "url": "https://t.pia.jp/example", "urls": [], "applyStart": "2026-12-20T18:00"}
-        different = {**official, "id": "other-artist", "group": "MORE STAR", "participants": ["MORE STAR"]}
+        different = {**official, "id": "other-artist", "group": "CUTIE STREET", "participants": ["CUTIE STREET"]}
         self.assertIn(event, apply_known_corrections([event, different], include_missing_verified=True)[0])
         corrected, _ = apply_known_corrections([*rows, official], include_missing_verified=True)
         actual, = [r for r in corrected if r.get("eventDate") == event["eventDate"] and r.get("group") == "KAWAII LAB.合同" and r.get("id") == "seller"]
@@ -1632,14 +1632,20 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         native = dict(id="native", group="CANDY TUNE", title="AGESTOCK2027", eventDate=day,
                       url=seller, sourceType="pia", ticketType="ぴあ先行", applicationStatus="open",
                       applyStart="2026-12-25T20:00", applyEnd="2027-01-05")
-        rows, _ = apply_known_corrections([anchor, native], include_missing_verified=True)
+        mirror = dict(id="more-star-mirror", group="MORE STAR", title="AGESTOCK2027", eventDate=day,
+                      url="https://morestar.asobisystem.com/live_information/detail/99999",
+                      sourceType="official-schedule", ticketType="現在受付なし",
+                      openTime="17:00", startTime="18:00", applicationStatus="none")
+        rows, _ = apply_known_corrections([anchor, native, mirror], include_missing_verified=True)
         public, _ = build_public_events(rows)
         age, = [r for r in public if "AGESTOCK2027" in r.get("title", "")]
         irc, = [r for r in public if "IDOL RUNWAY COLLECTION" in r.get("title", "")]
-        self.assertEqual(["CANDY TUNE", "SWEET STEADY"], age["participants"])
+        self.assertEqual(["CANDY TUNE", "SWEET STEADY", "MORE STAR"], age["participants"])
         self.assertEqual(["FRUITS ZIPPER", "CUTIE STREET"], irc["participants"])
         self.assertEqual(("18:00", "12:00"), (age["startTime"], irc["startTime"]))
         self.assertEqual(2, len(age["offers"]))
+        self.assertIn(mirror["url"], age["urls"])
+        self.assertIn("https://x.com/MORE_STAR_/status/2136779063985402178", age["urls"])
         offer, = [o for o in age["offers"] if o["url"] == seller]
         self.assertEqual(("2027-01-31T23:59", "open"), (offer["applyEnd"], offer["applicationStatus"]))
         again, _ = apply_known_corrections(rows, include_missing_verified=True)

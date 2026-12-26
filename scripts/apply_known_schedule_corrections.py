@@ -2567,13 +2567,14 @@ def _attach_agestock_first_round_notice(events: list[dict]) -> int:
     artist = "https://candytune.asobisystem.com/live_information/detail/48449"
     organizer = "https://2027.agestock.jp/"
     post = "https://x.com/_AGESTOCK/status/2130981031557877937"
+    more_star_post = "https://x.com/MORE_STAR_/status/2136779063985402178"
     redirect = "https://w.pia.jp/t/agestock2027/"
     seller = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643878&rlsCd=002"
     listing = "https://t.pia.jp/pia/event/event.do?eventCd=2643878"
     ident = "known-agestock-first-sale-20261212"
     day = "2027-03-07"
     begin, end = "2026-12-12T12:00", "2026-12-20T23:59"
-    matches = [r for r in events if r.get("group") in {"CANDY TUNE", "SWEET STEADY", "KAWAII LAB.合同"} and _day(r) == day
+    matches = [r for r in events if r.get("group") in {"CANDY TUNE", "SWEET STEADY", "MORE STAR", "KAWAII LAB.合同"} and _day(r) == day
                and (artist in _urls(r) or "AGESTOCK2027" in re.sub(
                    r"\s+", "", unicodedata.normalize("NFKC", str(r.get("eventTitle") or r.get("title") or ""))).upper())]
     def same_round(offer):
@@ -2594,13 +2595,12 @@ def _attach_agestock_first_round_notice(events: list[dict]) -> int:
     changed = 0
     for row in matches:
         before = deepcopy(row)
-        # Organizer added SWEET STEADY to the very same evening performance.
-        # Keep both participating groups in one external card, not the separate
-        # daytime Idol Runway Collection at the same venue.
+        # Organizer confirmed SWEET STEADY and then MORE STAR for the same
+        # evening performance. Keep the three target groups separate from IRC.
         row["group"] = "KAWAII LAB.合同"
-        row["participants"] = ["CANDY TUNE", "SWEET STEADY"]
+        row["participants"] = ["CANDY TUNE", "SWEET STEADY", "MORE STAR"]
         row["eventScope"] = "external"
-        row["urls"] = list(dict.fromkeys([*_urls(row), organizer]))
+        row["urls"] = list(dict.fromkeys([*_urls(row), organizer, more_star_post]))
         # A newly discovered Pia row has no artist schedule after the group
         # identity becomes joint; fill verified occurrence facts before merge.
         for key, value in (("venue", "東京都 国立代々木競技場 第一体育館"),
@@ -2619,7 +2619,7 @@ def _attach_agestock_first_round_notice(events: list[dict]) -> int:
                 if isinstance(slot, dict) and slot.get("date") == day else slot
                 for slot in slots
             ]
-            row["urls"] = list(dict.fromkeys([*_urls(row), organizer]))
+            row["urls"] = list(dict.fromkeys([*_urls(row), organizer, more_star_post]))
             if not has_native:
                 prior = next((o for o in row.get("offers") or [] if isinstance(o, dict)
                               and o.get("sourceRowId") == ident and same_round(o)), {})
@@ -2652,7 +2652,7 @@ def _attach_agestock_second_round(events: list[dict]) -> int:
     ident = "known-agestock-second-sale-20261225"
     begin, end = "2026-12-25T20:00", "2027-01-31T23:59"
     matches = [r for r in events if _day(r) == day and r.get("group") == "KAWAII LAB.合同"
-               and r.get("participants") == ["CANDY TUNE", "SWEET STEADY"]
+               and r.get("participants") == ["CANDY TUNE", "SWEET STEADY", "MORE STAR"]
                and (artist in _urls(r) or organizer in _urls(r))]
     if not matches:
         return 0
@@ -2709,6 +2709,21 @@ def _attach_agestock_second_round(events: list[dict]) -> int:
             r.update(url=organizer, sourceType="official-schedule", primarySource="official",
                      ticketType="現在受付なし", applicationStatus="none")
         target.update(entityType="performance", applicationDisplayMode="offers", performanceEntityVersion=1)
+    # A subsequent artist announcement may appear as a separate schedule-only
+    # row. Fold verified same-evening mirrors, but preserve any actual sale
+    # row (including unknown rounds) for the normal reconciliation flow.
+    for r in list(matches):
+        if r is target or r not in events:
+            continue
+        if (r.get("startTime") != "18:00"
+                or _offer_from_event(r) is not None
+                or r.get("sourceType") != "official-schedule"):
+            continue
+        if r.get("offers"):
+            continue
+        target["urls"] = list(dict.fromkeys([*_urls(target), *_urls(r)]))
+        events.remove(r)
+        removed += 1
     # Rebuilding the first-round fallback may move it behind the second.
     # Keep generated rounds in stable chronological order on repeated runs.
     for r in matches:
