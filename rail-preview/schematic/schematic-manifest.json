@@ -1,0 +1,266 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-25T12:55:19.114Z",
+  "layoutMethod": "octilinear_hybrid",
+  "renderer": "canvas2d",
+  "totalCoveredStations": 9032,
+  "totalActiveLines": 595,
+  "totalBytes": 819625,
+  "regions": [
+    {
+      "id": "national",
+      "name": "全国（新幹線・主要幹線）",
+      "shortName": "全国",
+      "file": "schematic-national.json",
+      "bytes": 25762,
+      "stationCount": 307,
+      "edgeCount": 427,
+      "lineCount": 43,
+      "bounds": [
+        -404,
+        -596,
+        544,
+        436
+      ],
+      "defaultView": [
+        0,
+        0,
+        0.58
+      ],
+      "metrics": {
+        "nodeCount": 307,
+        "edgeCount": 427,
+        "renderedOctilinearPct": 100,
+        "directOctilinearPct": 52.9,
+        "minSpacingViolations": 133,
+        "edgeCrossings": 44,
+        "parallelOverlapCount": 0,
+        "tier01LabelCollisions": 68
+      }
+    },
+    {
+      "id": "kanto",
+      "name": "首都圏・関東",
+      "shortName": "首都圏",
+      "file": "schematic-kanto.json",
+      "bytes": 176271,
+      "stationCount": 2280,
+      "edgeCount": 2633,
+      "lineCount": 174,
+      "bounds": [
+        -872,
+        -1016,
+        804,
+        700
+      ],
+      "defaultView": [
+        0,
+        0,
+        0.88
+      ],
+      "metrics": {
+        "nodeCount": 2280,
+        "edgeCount": 2633,
+        "renderedOctilinearPct": 100,
+        "directOctilinearPct": 49.6,
+        "minSpacingViolations": 2033,
+        "edgeCrossings": 464,
+        "parallelOverlapCount": 0,
+        "tier01LabelCollisions": 32
+      }
+    },
+    {
+      "id": "kansai",
+      "name": "関西（京阪神・近畿）",
+      "shortName": "関西",
+      "file": "schematic-kansai.json",
+      "bytes": 124738,
+      "stationCount": 1687,
+      "edgeCount": 1780,
+      "lineCount": 147,
+      "bounds": [
+        -812,
+        -764,
+        700,
+        816
+      ],
+      "defaultView": [
+        0,
+        0,
+        0.86
+      ],
+      "metrics": {
+        "nodeCount": 1687,
+        "edgeCount": 1780,
+        "renderedOctilinearPct": 100,
+        "directOctilinearPct": 52.2,
+        "minSpacingViolations": 1878,
+        "edgeCrossings": 209,
+        "parallelOverlapCount": 0,
+        "tier01LabelCollisions": 21
+      }
+    },
+    {
+      "id": "chukyo",
+      "name": "中京・中部・北陸",
+      "shortName": "中京・中部",
+      "file": "schematic-chukyo.json",
+      "bytes": 218488,
+      "stationCount": 2921,
+      "edgeCount": 3076,
+      "lineCount": 220,
+      "bounds": [
+        -616,
+        -1284,
+        1176,
+        776
+      ],
+      "defaultView": [
+        0,
+        0,
+        0.82
+      ],
+      "metrics": {
+        "nodeCount": 2921,
+        "edgeCount": 3076,
+        "renderedOctilinearPct": 100,
+        "directOctilinearPct": 49.3,
+        "minSpacingViolations": 6074,
+        "edgeCrossings": 549,
+        "parallelOverlapCount": 0,
+        "tier01LabelCollisions": 58
+      }
+    },
+    {
+      "id": "hokkaido-tohoku",
+      "name": "北海道・東北",
+      "shortName": "北海道・東北",
+      "file": "schematic-hokkaido-tohoku.json",
+      "bytes": 97051,
+      "stationCount": 1406,
+      "edgeCount": 1457,
+      "lineCount": 73,
+      "bounds": [
+        -224,
+        -1524,
+        632,
+        -168
+      ],
+      "defaultView": [
+        0,
+        -180,
+        0.72
+      ],
+      "metrics": {
+        "nodeCount": 1406,
+        "edgeCount": 1457,
+        "renderedOctilinearPct": 100,
+        "directOctilinearPct": 54,
+        "minSpacingViolations": 4336,
+        "edgeCrossings": 243,
+        "parallelOverlapCount": 0,
+        "tier01LabelCollisions": 23
+      }
+    },
+    {
+      "id": "chugoku-shikoku",
+      "name": "中国・四国",
+      "shortName": "中国・四国",
+      "file": "schematic-chugoku-shikoku.json",
+      "bytes": 100622,
+      "stationCount": 1493,
+      "edgeCount": 1533,
+      "lineCount": 87,
+      "bounds": [
+        -1024,
+        -464,
+        192,
+        588
+      ],
+      "defaultView": [
+        0,
+        0,
+        0.85
+      ],
+      "metrics": {
+        "nodeCount": 1493,
+        "edgeCount": 1533,
+        "renderedOctilinearPct": 100,
+        "directOctilinearPct": 56.1,
+        "minSpacingViolations": 1986,
+        "edgeCrossings": 107,
+        "parallelOverlapCount": 0,
+        "tier01LabelCollisions": 22
+      }
+    },
+    {
+      "id": "kyushu-okinawa",
+      "name": "九州・沖縄",
+      "shortName": "九州・沖縄",
+      "file": "schematic-kyushu-okinawa.json",
+      "bytes": 76693,
+      "stationCount": 1137,
+      "edgeCount": 1179,
+      "lineCount": 71,
+      "bounds": [
+        -392,
+        -572,
+        476,
+        468
+      ],
+      "defaultView": [
+        0,
+        -140,
+        0.9
+      ],
+      "metrics": {
+        "nodeCount": 1137,
+        "edgeCount": 1179,
+        "renderedOctilinearPct": 100,
+        "directOctilinearPct": 55.3,
+        "minSpacingViolations": 1516,
+        "edgeCrossings": 71,
+        "parallelOverlapCount": 0,
+        "tier01LabelCollisions": 12
+      }
+    }
+  ],
+  "regionBboxes": {
+    "kanto": {
+      "minLat": 34.85,
+      "maxLat": 37.2,
+      "minLon": 138.3,
+      "maxLon": 141.05
+    },
+    "kansai": {
+      "minLat": 33.4,
+      "maxLat": 35.8,
+      "minLon": 134.25,
+      "maxLon": 136.5
+    },
+    "chukyo": {
+      "minLat": 33.8,
+      "maxLat": 38.65,
+      "minLon": 136.18,
+      "maxLon": 139.65
+    },
+    "hokkaido-tohoku": {
+      "minLat": 36.8,
+      "maxLat": 45.6,
+      "minLon": 139.2,
+      "maxLon": 145.9
+    },
+    "chugoku-shikoku": {
+      "minLat": 32.7,
+      "maxLat": 35.75,
+      "minLon": 130.8,
+      "maxLon": 134.8
+    },
+    "kyushu-okinawa": {
+      "minLat": 26,
+      "maxLat": 34.25,
+      "minLon": 127.4,
+      "maxLon": 132.25
+    }
+  }
+}

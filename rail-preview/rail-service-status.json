@@ -1,0 +1,3329 @@
+{
+ "schemaVersion": "1.2",
+ "generatedAt": "2026-12-25T20:30:23+09:00",
+ "ttlMinutes": 15,
+ "online": false,
+ "summary": {
+  "totalOperators": 176,
+  "stateCounts": {
+   "long_term_suspended": 4,
+   "not_provided": 282
+  }
+ },
+ "operators": {
+  "IRいしかわ鉄道": {
+   "operator": "IRいしかわ鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.ishikawa-railway.jp/",
+   "odptAvailable": false,
+   "lineCount": 1,
+   "matchedLines": 1
+  },
+  "JR東海交通事業": {
+   "operator": "JR東海交通事業",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://tkj-i.co.jp/",
+   "lineCount": 1
+  },
+  "WILLER　TRAINS": {
+   "operator": "WILLER　TRAINS",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://trains.willer.co.jp/",
+   "lineCount": 2
+  },
+  "アイジーアールいわて銀河鉄道": {
+   "operator": "アイジーアールいわて銀河鉄道",
+   "region": "東北",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "js_or_unparsed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://igr.jp/",
+   "odptAvailable": false,
+   "lineCount": 1,
+   "matchedLines": 0
+  },
+  "あいの風とやま鉄道": {
+   "operator": "あいの風とやま鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "js_or_unparsed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://trafficinfo.ainokaze.co.jp/",
+   "odptAvailable": false,
+   "lineCount": 1,
+   "matchedLines": 0
+  },
+  "アルピコ交通": {
+   "operator": "アルピコ交通",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.alpico.co.jp/",
+   "lineCount": 1
+  },
+  "いすみ鉄道": {
+   "operator": "いすみ鉄道",
+   "region": "関東",
+   "active": false,
+   "coverageTier": "inactive_operator",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "えちごトキめき鉄道": {
+   "operator": "えちごトキめき鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.echigo-tokimeki.co.jp/traininfo/",
+   "odptAvailable": false,
+   "lineCount": 2,
+   "matchedLines": 2
+  },
+  "えちぜん鉄道": {
+   "operator": "えちぜん鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.echizen-tetudo.co.jp/",
+   "lineCount": 2
+  },
+  "くま川鉄道": {
+   "operator": "くま川鉄道",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://kumagawa-rail.com/",
+   "lineCount": 1
+  },
+  "こうべ未来都市機構": {
+   "operator": "こうべ未来都市機構",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://koberope.jp/",
+   "lineCount": 1
+  },
+  "しなの鉄道": {
+   "operator": "しなの鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.shinanorailway.co.jp/",
+   "odptAvailable": false,
+   "lineCount": 2,
+   "matchedLines": 2
+  },
+  "とさでん交通": {
+   "operator": "とさでん交通",
+   "region": "中国・四国",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.tosaden.co.jp/",
+   "lineCount": 4
+  },
+  "のと鉄道": {
+   "operator": "のと鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://nototetsu.jp/",
+   "lineCount": 1
+  },
+  "ハピラインふくい": {
+   "operator": "ハピラインふくい",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "js_or_unparsed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.hapi-line.co.jp/traffic/",
+   "odptAvailable": false,
+   "lineCount": 1,
+   "matchedLines": 0
+  },
+  "ひたちなか海浜鉄道": {
+   "operator": "ひたちなか海浜鉄道",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.hitachinaka-rail.co.jp/",
+   "lineCount": 1
+  },
+  "ゆりかもめ": {
+   "operator": "ゆりかもめ",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "js_or_unparsed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.yurikamome.co.jp/",
+   "odptAvailable": true,
+   "lineCount": 1,
+   "matchedLines": 0
+  },
+  "ラクテンチ": {
+   "operator": "ラクテンチ",
+   "region": "全国・その他",
+   "active": false,
+   "coverageTier": "inactive_operator",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "わたらせ渓谷鐵道": {
+   "operator": "わたらせ渓谷鐵道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "阿佐海岸鉄道": {
+   "operator": "阿佐海岸鉄道",
+   "region": "中国・四国",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://asatetu.com/",
+   "lineCount": 1
+  },
+  "阿武隈急行": {
+   "operator": "阿武隈急行",
+   "region": "東北",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.abukyu.co.jp/",
+   "lineCount": 1
+  },
+  "愛知環状鉄道": {
+   "operator": "愛知環状鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.aikanrailway.co.jp/",
+   "lineCount": 1
+  },
+  "愛知高速交通": {
+   "operator": "愛知高速交通",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.linimo.jp/",
+   "lineCount": 1
+  },
+  "鞍馬寺": {
+   "operator": "鞍馬寺",
+   "region": "全国・その他",
+   "active": false,
+   "coverageTier": "inactive_operator",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.kuramadera.or.jp/",
+   "lineCount": 1
+  },
+  "伊賀鉄道": {
+   "operator": "伊賀鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.igatetsu.co.jp/",
+   "lineCount": 1
+  },
+  "伊勢鉄道": {
+   "operator": "伊勢鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://isetetu.co.jp/",
+   "lineCount": 1
+  },
+  "伊豆急行": {
+   "operator": "伊豆急行",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.izukyu.co.jp/",
+   "lineCount": 1
+  },
+  "伊豆箱根鉄道": {
+   "operator": "伊豆箱根鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.izuhakone.co.jp/",
+   "lineCount": 2
+  },
+  "伊予鉄道": {
+   "operator": "伊予鉄道",
+   "region": "中国・四国",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.iyotetsu.co.jp/",
+   "odptAvailable": false,
+   "lineCount": 9,
+   "matchedLines": 9
+  },
+  "井原鉄道": {
+   "operator": "井原鉄道",
+   "region": "中国・四国",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.ibara-railway.co.jp/",
+   "lineCount": 1
+  },
+  "一畑電車": {
+   "operator": "一畑電車",
+   "region": "中国・四国",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://railway.ichibata.co.jp/",
+   "lineCount": 2
+  },
+  "一般財団法人青函トンネル記念館": {
+   "operator": "一般財団法人青函トンネル記念館",
+   "region": "全国・その他",
+   "active": false,
+   "coverageTier": "inactive_operator",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "一般社団法人札幌市交通事業振興公社": {
+   "operator": "一般社団法人札幌市交通事業振興公社",
+   "region": "北海道",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.stsp.or.jp/",
+   "lineCount": 4
+  },
+  "宇都宮ライトレール": {
+   "operator": "宇都宮ライトレール",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.miyarail.co.jp/",
+   "lineCount": 1
+  },
+  "叡山電鉄": {
+   "operator": "叡山電鉄",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://eizandensha.co.jp/",
+   "lineCount": 2
+  },
+  "遠州鉄道": {
+   "operator": "遠州鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "横浜シーサイドライン": {
+   "operator": "横浜シーサイドライン",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.seasideline.co.jp/",
+   "lineCount": 1
+  },
+  "横浜高速鉄道": {
+   "operator": "横浜高速鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.mm21railway.co.jp/",
+   "odptAvailable": true,
+   "lineCount": 1,
+   "matchedLines": 1
+  },
+  "横浜市": {
+   "operator": "横浜市",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "fetch_failed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.city.yokohama.lg.jp/kotsu/sub/unkou/",
+   "odptAvailable": true,
+   "lineCount": 3,
+   "matchedLines": 0
+  },
+  "岡山電気軌道": {
+   "operator": "岡山電気軌道",
+   "region": "中国・四国",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://okayama-kido.co.jp/",
+   "lineCount": 2
+  },
+  "沖縄都市モノレール": {
+   "operator": "沖縄都市モノレール",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "js_or_unparsed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.yui-rail.co.jp/",
+   "odptAvailable": false,
+   "lineCount": 1,
+   "matchedLines": 0
+  },
+  "会津鉄道": {
+   "operator": "会津鉄道",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.tobu.co.jp/",
+   "lineCount": 1
+  },
+  "岳南電車": {
+   "operator": "岳南電車",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "甘木鉄道": {
+   "operator": "甘木鉄道",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://wwwtb.mlit.go.jp/",
+   "lineCount": 1
+  },
+  "関東鉄道": {
+   "operator": "関東鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.kantetsu.co.jp/",
+   "lineCount": 2
+  },
+  "紀州鉄道": {
+   "operator": "紀州鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://kitetsu.jp/",
+   "lineCount": 1
+  },
+  "京王電鉄": {
+   "operator": "京王電鉄",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.keio.co.jp/unkou/unkou_pc.html",
+   "odptAvailable": true,
+   "lineCount": 6,
+   "matchedLines": 2
+  },
+  "京阪電気鉄道": {
+   "operator": "京阪電気鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.keihan.co.jp/traffic/traintraffic/",
+   "odptAvailable": false,
+   "lineCount": 8,
+   "matchedLines": 8
+  },
+  "京成電鉄": {
+   "operator": "京成電鉄",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.keisei.co.jp/traininfo/index.php",
+   "odptAvailable": true,
+   "lineCount": 8,
+   "matchedLines": 3
+  },
+  "京都市": {
+   "operator": "京都市",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "fetch_failed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.city.kyoto.lg.jp/kotsu/page/0000008949.html",
+   "odptAvailable": false,
+   "lineCount": 2,
+   "matchedLines": 0
+  },
+  "京浜急行電鉄": {
+   "operator": "京浜急行電鉄",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "js_or_unparsed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://unkou.keikyu.co.jp/",
+   "odptAvailable": true,
+   "lineCount": 5,
+   "matchedLines": 0
+  },
+  "京福電気鉄道": {
+   "operator": "京福電気鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.keifuku.co.jp/",
+   "lineCount": 3
+  },
+  "錦川鉄道": {
+   "operator": "錦川鉄道",
+   "region": "中国・四国",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://seiryusen.nishikigawa.com/",
+   "lineCount": 1
+  },
+  "近畿日本鉄道": {
+   "operator": "近畿日本鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.kintetsu.jp/unkou/unkou.html",
+   "odptAvailable": false,
+   "lineCount": 23,
+   "matchedLines": 23
+  },
+  "近江鉄道": {
+   "operator": "近江鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.ohmitetudo.co.jp/",
+   "lineCount": 3
+  },
+  "九州旅客鉄道": {
+   "operator": "九州旅客鉄道",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "fetch_failed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.jrkyushu.co.jp/trains/info/",
+   "odptAvailable": false,
+   "lineCount": 23,
+   "matchedLines": 0
+  },
+  "熊本市": {
+   "operator": "熊本市",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.kotsu-kumamoto.jp/",
+   "lineCount": 5
+  },
+  "熊本電気鉄道": {
+   "operator": "熊本電気鉄道",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.kumamotodentetsu.co.jp/",
+   "lineCount": 2
+  },
+  "御岳登山鉄道": {
+   "operator": "御岳登山鉄道",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.mitaketozan.co.jp/",
+   "lineCount": 1
+  },
+  "広島高速交通": {
+   "operator": "広島高速交通",
+   "region": "中国・四国",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.astramline.co.jp/",
+   "odptAvailable": false,
+   "lineCount": 1,
+   "matchedLines": 1
+  },
+  "広島電鉄": {
+   "operator": "広島電鉄",
+   "region": "中国・四国",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "js_or_unparsed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.hiroden.co.jp/traffic/info/",
+   "odptAvailable": false,
+   "lineCount": 7,
+   "matchedLines": 0
+  },
+  "弘南鉄道": {
+   "operator": "弘南鉄道",
+   "region": "東北",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 2
+  },
+  "江ノ島電鉄": {
+   "operator": "江ノ島電鉄",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.enoden.co.jp/",
+   "odptAvailable": false,
+   "lineCount": 1,
+   "matchedLines": 1
+  },
+  "高松琴平電気鉄道": {
+   "operator": "高松琴平電気鉄道",
+   "region": "中国・四国",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.kotoden.co.jp/publichtm/i-mode/unkou/densya.htm",
+   "odptAvailable": false,
+   "lineCount": 3,
+   "matchedLines": 3
+  },
+  "高尾登山電鉄": {
+   "operator": "高尾登山電鉄",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.takaotozan.co.jp/",
+   "lineCount": 1
+  },
+  "黒部峡谷鉄道": {
+   "operator": "黒部峡谷鉄道",
+   "region": "中部・北陸",
+   "active": false,
+   "coverageTier": "inactive_operator",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.kurotetu.co.jp/",
+   "lineCount": 1
+  },
+  "嵯峨野観光鉄道": {
+   "operator": "嵯峨野観光鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.sagano-kanko.co.jp/",
+   "lineCount": 1
+  },
+  "阪急電鉄": {
+   "operator": "阪急電鉄",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.hankyu.co.jp/railinfo/",
+   "odptAvailable": false,
+   "lineCount": 10,
+   "matchedLines": 10
+  },
+  "阪堺電気軌道": {
+   "operator": "阪堺電気軌道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.hankai.co.jp/",
+   "lineCount": 2
+  },
+  "阪神電気鉄道": {
+   "operator": "阪神電気鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://rail.hanshin.co.jp/railinfo/",
+   "odptAvailable": false,
+   "lineCount": 4,
+   "matchedLines": 4
+  },
+  "埼玉高速鉄道": {
+   "operator": "埼玉高速鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.s-rail.co.jp/",
+   "odptAvailable": false,
+   "lineCount": 1,
+   "matchedLines": 1
+  },
+  "埼玉新都市交通": {
+   "operator": "埼玉新都市交通",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.new-shuttle.jp/",
+   "lineCount": 1
+  },
+  "札幌市": {
+   "operator": "札幌市",
+   "region": "北海道",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "fetch_failed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.city.sapporo.jp/st/unkou/index.html",
+   "odptAvailable": false,
+   "lineCount": 3,
+   "matchedLines": 0
+  },
+  "皿倉登山鉄道": {
+   "operator": "皿倉登山鉄道",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.sarakurayama-cablecar.co.jp/",
+   "lineCount": 1
+  },
+  "三岐鉄道": {
+   "operator": "三岐鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://sangirail.co.jp/",
+   "lineCount": 3
+  },
+  "三陸鉄道": {
+   "operator": "三陸鉄道",
+   "region": "東北",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.sanrikutetsudou.com/",
+   "lineCount": 3
+  },
+  "山形鉄道": {
+   "operator": "山形鉄道",
+   "region": "東北",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://flower-liner.jp/",
+   "lineCount": 1
+  },
+  "山万": {
+   "operator": "山万",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://town.yukarigaoka.jp/",
+   "lineCount": 1
+  },
+  "山陽電気鉄道": {
+   "operator": "山陽電気鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.sanyo-railway.co.jp/",
+   "lineCount": 2
+  },
+  "四国ケーブル": {
+   "operator": "四国ケーブル",
+   "region": "中国・四国",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.shikoku-cable.co.jp/",
+   "lineCount": 1
+  },
+  "四国旅客鉄道": {
+   "operator": "四国旅客鉄道",
+   "region": "中国・四国",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.jr-shikoku.co.jp/info/",
+   "odptAvailable": false,
+   "lineCount": 9,
+   "matchedLines": 1
+  },
+  "四日市あすなろう鉄道": {
+   "operator": "四日市あすなろう鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://yar.co.jp/",
+   "lineCount": 2
+  },
+  "鹿児島市": {
+   "operator": "鹿児島市",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.kotsu-city-kagoshima.jp/",
+   "lineCount": 4
+  },
+  "鹿島臨海鉄道": {
+   "operator": "鹿島臨海鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.rintetsu.co.jp/",
+   "lineCount": 1
+  },
+  "芝山鉄道": {
+   "operator": "芝山鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.sibatetu.co.jp/",
+   "lineCount": 1
+  },
+  "若桜鉄道": {
+   "operator": "若桜鉄道",
+   "region": "中国・四国",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://wakatetsu.co.jp/",
+   "lineCount": 1
+  },
+  "首都圏新都市鉄道": {
+   "operator": "首都圏新都市鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.mir.co.jp/info/",
+   "odptAvailable": true,
+   "lineCount": 1,
+   "matchedLines": 1
+  },
+  "秋田内陸縦貫鉄道": {
+   "operator": "秋田内陸縦貫鉄道",
+   "region": "東北",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.akita-nairiku.com/",
+   "lineCount": 1
+  },
+  "十国峠": {
+   "operator": "十国峠",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.jukkoku-cable.jp/",
+   "lineCount": 1
+  },
+  "小田急電鉄": {
+   "operator": "小田急電鉄",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "js_or_unparsed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.odakyu.jp/cgi-bin/user/emg/emergency_bbs.pl",
+   "odptAvailable": true,
+   "lineCount": 3,
+   "matchedLines": 0
+  },
+  "小田急箱根": {
+   "operator": "小田急箱根",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.odakyu.jp/",
+   "lineCount": 2
+  },
+  "小湊鐵道": {
+   "operator": "小湊鐵道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.kominato.co.jp/",
+   "lineCount": 1
+  },
+  "松浦鉄道": {
+   "operator": "松浦鉄道",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://wwwtb.mlit.go.jp/",
+   "lineCount": 1
+  },
+  "湘南モノレール": {
+   "operator": "湘南モノレール",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.shonan-monorail.co.jp/",
+   "lineCount": 1
+  },
+  "上信電鉄": {
+   "operator": "上信電鉄",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "上田電鉄": {
+   "operator": "上田電鉄",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.uedadentetsu.com/",
+   "lineCount": 1
+  },
+  "上毛電気鉄道": {
+   "operator": "上毛電気鉄道",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://jomorailway.com/",
+   "lineCount": 1
+  },
+  "信楽高原鐵道": {
+   "operator": "信楽高原鐵道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://koka-skr.co.jp/",
+   "lineCount": 1
+  },
+  "真岡鐵道": {
+   "operator": "真岡鐵道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "神戸市": {
+   "operator": "神戸市",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://kotsu.city.kobe.lg.jp/operation/train_operation/",
+   "odptAvailable": false,
+   "lineCount": 5,
+   "matchedLines": 4
+  },
+  "神戸新交通": {
+   "operator": "神戸新交通",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.knt-liner.co.jp/",
+   "odptAvailable": false,
+   "lineCount": 2,
+   "matchedLines": 2
+  },
+  "神戸電鉄": {
+   "operator": "神戸電鉄",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.shintetsu.co.jp/",
+   "lineCount": 5
+  },
+  "神戸六甲鉄道": {
+   "operator": "神戸六甲鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.rokkocable.com/",
+   "lineCount": 1
+  },
+  "水間鉄道": {
+   "operator": "水間鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "水島臨海鉄道": {
+   "operator": "水島臨海鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.mizurin.co.jp/",
+   "lineCount": 1
+  },
+  "西日本鉄道": {
+   "operator": "西日本鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.nishitetsu.jp/train/",
+   "odptAvailable": false,
+   "lineCount": 4,
+   "matchedLines": 4
+  },
+  "西日本旅客鉄道": {
+   "operator": "西日本旅客鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://trafficinfo.westjr.co.jp/list.html",
+   "odptAvailable": false,
+   "lineCount": 51,
+   "matchedLines": 51
+  },
+  "西武鉄道": {
+   "operator": "西武鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.seiburailway.jp/railwayinfo/",
+   "odptAvailable": true,
+   "lineCount": 12,
+   "matchedLines": 12
+  },
+  "青い森鉄道": {
+   "operator": "青い森鉄道",
+   "region": "東北",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://aoimorirailway.com/",
+   "odptAvailable": false,
+   "lineCount": 1,
+   "matchedLines": 1
+  },
+  "静岡鉄道": {
+   "operator": "静岡鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "仙台空港鉄道": {
+   "operator": "仙台空港鉄道",
+   "region": "東北",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "仙台市": {
+   "operator": "仙台市",
+   "region": "東北",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.kotsu.city.sendai.jp/unkou/index.html",
+   "odptAvailable": false,
+   "lineCount": 2,
+   "matchedLines": 2
+  },
+  "千葉都市モノレール": {
+   "operator": "千葉都市モノレール",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://chiba-monorail.co.jp/",
+   "lineCount": 2
+  },
+  "相模鉄道": {
+   "operator": "相模鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "js_or_unparsed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.sotetsu.co.jp/train/status/",
+   "odptAvailable": true,
+   "lineCount": 3,
+   "matchedLines": 0
+  },
+  "多摩都市モノレール": {
+   "operator": "多摩都市モノレール",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.tama-monorail.co.jp/operation/",
+   "odptAvailable": true,
+   "lineCount": 1,
+   "matchedLines": 1
+  },
+  "大井川鐵道": {
+   "operator": "大井川鐵道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 2
+  },
+  "大阪モノレール": {
+   "operator": "大阪モノレール",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.osaka-monorail.co.jp/",
+   "lineCount": 2
+  },
+  "大阪市高速電気軌道": {
+   "operator": "大阪市高速電気軌道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://subway.osakametro.co.jp/guide/subway_information.php",
+   "odptAvailable": false,
+   "lineCount": 9,
+   "matchedLines": 9
+  },
+  "大山観光電鉄": {
+   "operator": "大山観光電鉄",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.ooyama-cable.co.jp/",
+   "lineCount": 1
+  },
+  "樽見鉄道": {
+   "operator": "樽見鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "丹後海陸交通": {
+   "operator": "丹後海陸交通",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.tankai.jp/",
+   "lineCount": 1
+  },
+  "智頭急行": {
+   "operator": "智頭急行",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.chizukyu.co.jp/",
+   "lineCount": 1
+  },
+  "筑波観光鉄道": {
+   "operator": "筑波観光鉄道",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://mt-tsukuba.com/",
+   "lineCount": 1
+  },
+  "筑豊電気鉄道": {
+   "operator": "筑豊電気鉄道",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.chikutetsu.co.jp/",
+   "lineCount": 1
+  },
+  "秩父鉄道": {
+   "operator": "秩父鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "銚子電気鉄道": {
+   "operator": "銚子電気鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.choshi-dentetsu.jp/",
+   "lineCount": 1
+  },
+  "長崎電気軌道": {
+   "operator": "長崎電気軌道",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.naga-den.com/",
+   "lineCount": 5
+  },
+  "長野電鉄": {
+   "operator": "長野電鉄",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.nagaden-net.co.jp/",
+   "lineCount": 1
+  },
+  "長良川鉄道": {
+   "operator": "長良川鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "津軽鉄道": {
+   "operator": "津軽鉄道",
+   "region": "東北",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://tsutetsu.com/",
+   "lineCount": 1
+  },
+  "天竜浜名湖鉄道": {
+   "operator": "天竜浜名湖鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "土佐くろしお鉄道": {
+   "operator": "土佐くろしお鉄道",
+   "region": "中国・四国",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 3
+  },
+  "島原鉄道": {
+   "operator": "島原鉄道",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://wwwtb.mlit.go.jp/",
+   "lineCount": 1
+  },
+  "東海旅客鉄道": {
+   "operator": "東海旅客鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "js_or_unparsed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://traininfo.jr-central.co.jp/",
+   "odptAvailable": false,
+   "lineCount": 13,
+   "matchedLines": 0
+  },
+  "東急電鉄": {
+   "operator": "東急電鉄",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.tokyu.co.jp/unten2/unten.html",
+   "odptAvailable": true,
+   "lineCount": 9,
+   "matchedLines": 9
+  },
+  "東京モノレール": {
+   "operator": "東京モノレール",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.tokyo-monorail.co.jp/",
+   "odptAvailable": false,
+   "lineCount": 1,
+   "matchedLines": 1
+  },
+  "東京地下鉄": {
+   "operator": "東京地下鉄",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "js_or_unparsed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.tokyometro.jp/unkou/index.html",
+   "odptAvailable": true,
+   "lineCount": 10,
+   "matchedLines": 0
+  },
+  "東京都": {
+   "operator": "東京都",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.kotsu.metro.tokyo.jp/subway/schedule/index.html",
+   "odptAvailable": true,
+   "lineCount": 6,
+   "matchedLines": 3
+  },
+  "東京臨海高速鉄道": {
+   "operator": "東京臨海高速鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://service.twr.co.jp/rinkai/public/information?lang=ja",
+   "odptAvailable": true,
+   "lineCount": 1,
+   "matchedLines": 1
+  },
+  "東日本旅客鉄道": {
+   "operator": "東日本旅客鉄道",
+   "region": "東北",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://traininfo.jreast.co.jp/train_info/service.aspx",
+   "odptAvailable": true,
+   "lineCount": 70,
+   "matchedLines": 70
+  },
+  "東武鉄道": {
+   "operator": "東武鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "fetch_failed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.tobu.co.jp/railway/service/",
+   "odptAvailable": true,
+   "lineCount": 12,
+   "matchedLines": 0
+  },
+  "東葉高速鉄道": {
+   "operator": "東葉高速鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.toyokosoku.co.jp/",
+   "odptAvailable": false,
+   "lineCount": 1,
+   "matchedLines": 1
+  },
+  "道南いさりび鉄道": {
+   "operator": "道南いさりび鉄道",
+   "region": "北海道",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "南阿蘇鉄道": {
+   "operator": "南阿蘇鉄道",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://wwwtb.mlit.go.jp/",
+   "lineCount": 1
+  },
+  "南海電気鉄道": {
+   "operator": "南海電気鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.traffic.nankai.co.jp/railinfo/01.html",
+   "odptAvailable": false,
+   "lineCount": 9,
+   "matchedLines": 4
+  },
+  "能勢電鉄": {
+   "operator": "能勢電鉄",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://noseden.hankyu.co.jp/",
+   "lineCount": 2
+  },
+  "函館市": {
+   "operator": "函館市",
+   "region": "北海道",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.astramline.co.jp/",
+   "lineCount": 4
+  },
+  "比叡山鉄道": {
+   "operator": "比叡山鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://sakamoto-cable.jp/",
+   "lineCount": 1
+  },
+  "肥薩おれんじ鉄道": {
+   "operator": "肥薩おれんじ鉄道",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://wwwtb.mlit.go.jp/",
+   "lineCount": 1
+  },
+  "富山地方鉄道": {
+   "operator": "富山地方鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.chitetsu.co.jp/",
+   "lineCount": 10
+  },
+  "富士山麓電気鉄道": {
+   "operator": "富士山麓電気鉄道",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.fujikyu-railway.jp/",
+   "lineCount": 2
+  },
+  "舞浜リゾートライン": {
+   "operator": "舞浜リゾートライン",
+   "region": "全国・その他",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.mrc.olc.co.jp/",
+   "lineCount": 1
+  },
+  "福井鉄道": {
+   "operator": "福井鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://fukutetsu.jp/traininfo.php",
+   "odptAvailable": false,
+   "lineCount": 1,
+   "matchedLines": 1
+  },
+  "福岡市": {
+   "operator": "福岡市",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "js_or_unparsed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://subway.city.fukuoka.lg.jp/unkou/",
+   "odptAvailable": false,
+   "lineCount": 3,
+   "matchedLines": 0
+  },
+  "福島交通": {
+   "operator": "福島交通",
+   "region": "東北",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://ii-den.jp/",
+   "lineCount": 1
+  },
+  "平成筑豊鉄道": {
+   "operator": "平成筑豊鉄道",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://wwwtb.mlit.go.jp/",
+   "lineCount": 4
+  },
+  "豊橋鉄道": {
+   "operator": "豊橋鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.toyotetsu.com/",
+   "lineCount": 2
+  },
+  "北越急行": {
+   "operator": "北越急行",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "北海道旅客鉄道": {
+   "operator": "北海道旅客鉄道",
+   "region": "北海道",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www3.jrhokkaido.co.jp/webunkou/",
+   "odptAvailable": false,
+   "lineCount": 14,
+   "matchedLines": 13
+  },
+  "北九州高速鉄道": {
+   "operator": "北九州高速鉄道",
+   "region": "九州・沖縄",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.kitakyushu-monorail.co.jp/",
+   "lineCount": 1
+  },
+  "北条鉄道": {
+   "operator": "北条鉄道",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.hojorailway.jp/",
+   "lineCount": 1
+  },
+  "北総鉄道": {
+   "operator": "北総鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.hokuso-railway.co.jp/",
+   "odptAvailable": false,
+   "lineCount": 1,
+   "matchedLines": 1
+  },
+  "北大阪急行電鉄": {
+   "operator": "北大阪急行電鉄",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.kita-kyu.co.jp/",
+   "lineCount": 1
+  },
+  "北陸鉄道": {
+   "operator": "北陸鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 2
+  },
+  "万葉線": {
+   "operator": "万葉線",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.manyosen.co.jp/",
+   "lineCount": 2
+  },
+  "名古屋ガイドウェイバス": {
+   "operator": "名古屋ガイドウェイバス",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.guideway.co.jp/",
+   "lineCount": 1
+  },
+  "名古屋市": {
+   "operator": "名古屋市",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "fetch_failed",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://www.kotsu.city.nagoya.jp/jp/pc/SUBWAY/unkou.html",
+   "odptAvailable": false,
+   "lineCount": 7,
+   "matchedLines": 0
+  },
+  "名古屋鉄道": {
+   "operator": "名古屋鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "realtime_official",
+   "fetchState": "ok",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "officialWebUrl": "https://top.meitetsu.co.jp/em/",
+   "odptAvailable": false,
+   "lineCount": 20,
+   "matchedLines": 20
+  },
+  "名古屋臨海高速鉄道": {
+   "operator": "名古屋臨海高速鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.aonamiline.co.jp/",
+   "lineCount": 1
+  },
+  "明知鉄道": {
+   "operator": "明知鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "野岩鉄道": {
+   "operator": "野岩鉄道",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.yagan.co.jp/",
+   "lineCount": 1
+  },
+  "由利高原鉄道": {
+   "operator": "由利高原鉄道",
+   "region": "東北",
+   "active": true,
+   "coverageTier": "official_site_unstructured",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.obako5.com/",
+   "lineCount": 1
+  },
+  "養老鉄道": {
+   "operator": "養老鉄道",
+   "region": "中部・北陸",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "立山黒部貫光": {
+   "operator": "立山黒部貫光",
+   "region": "中部・北陸",
+   "active": false,
+   "coverageTier": "inactive_operator",
+   "fetchState": "not_provided",
+   "officialWebUrl": "https://www.alpen-route.com/",
+   "lineCount": 1
+  },
+  "流鉄": {
+   "operator": "流鉄",
+   "region": "関東",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  },
+  "和歌山電鐵": {
+   "operator": "和歌山電鐵",
+   "region": "関西",
+   "active": true,
+   "coverageTier": "not_provided",
+   "fetchState": "not_provided",
+   "officialWebUrl": null,
+   "lineCount": 1
+  }
+ },
+ "lines": {
+  "IRいしかわ鉄道/IRいしかわ鉄道線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:23+09:00"
+  },
+  "えちごトキめき鉄道/妙高はねうまライン": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:25+09:00"
+  },
+  "えちごトキめき鉄道/日本海ひすいライン": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:25+09:00"
+  },
+  "しなの鉄道/しなの鉄道線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:25+09:00"
+  },
+  "しなの鉄道/北しなの線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:25+09:00"
+  },
+  "伊予鉄道/城北線": {
+   "state": "not_provided",
+   "region": "中国・四国",
+   "fetchedAt": "2026-12-25T20:30:26+09:00"
+  },
+  "伊予鉄道/城南線": {
+   "state": "not_provided",
+   "region": "中国・四国",
+   "fetchedAt": "2026-12-25T20:30:26+09:00"
+  },
+  "伊予鉄道/大手町線": {
+   "state": "not_provided",
+   "region": "中国・四国",
+   "fetchedAt": "2026-12-25T20:30:26+09:00"
+  },
+  "伊予鉄道/本町線": {
+   "state": "not_provided",
+   "region": "中国・四国",
+   "fetchedAt": "2026-12-25T20:30:26+09:00"
+  },
+  "伊予鉄道/横河原線": {
+   "state": "not_provided",
+   "region": "中国・四国",
+   "fetchedAt": "2026-12-25T20:30:26+09:00"
+  },
+  "伊予鉄道/花園線": {
+   "state": "not_provided",
+   "region": "中国・四国",
+   "fetchedAt": "2026-12-25T20:30:26+09:00"
+  },
+  "伊予鉄道/連絡線": {
+   "state": "not_provided",
+   "region": "中国・四国",
+   "fetchedAt": "2026-12-25T20:30:26+09:00"
+  },
+  "伊予鉄道/郡中線": {
+   "state": "not_provided",
+   "region": "中国・四国",
+   "fetchedAt": "2026-12-25T20:30:26+09:00"
+  },
+  "伊予鉄道/高浜線": {
+   "state": "not_provided",
+   "region": "中国・四国",
+   "fetchedAt": "2026-12-25T20:30:26+09:00"
+  },
+  "横浜高速鉄道/みなとみらい21線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:26+09:00",
+   "sourceUrl": "https://www.mm21railway.co.jp/",
+   "fetchState": "ok"
+  },
+  "京王電鉄/井の頭線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:27+09:00"
+  },
+  "京王電鉄/京王線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:27+09:00"
+  },
+  "京阪電気鉄道/中之島線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "京阪電気鉄道/交野線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "京阪電気鉄道/京津線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "京阪電気鉄道/京阪本線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "京阪電気鉄道/宇治線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "京阪電気鉄道/石山坂本線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "京阪電気鉄道/鋼索線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "京阪電気鉄道/鴨東線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "京成電鉄/本線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:28+09:00",
+   "sourceUrl": "https://www.keisei.co.jp/traininfo/index.php",
+   "fetchState": "ok"
+  },
+  "京成電鉄/押上線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:28+09:00",
+   "sourceUrl": "https://www.keisei.co.jp/traininfo/index.php",
+   "fetchState": "ok"
+  },
+  "京成電鉄/成田空港線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:28+09:00",
+   "sourceUrl": "https://www.keisei.co.jp/traininfo/index.php",
+   "fetchState": "ok"
+  },
+  "近畿日本鉄道/けいはんな線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/京都線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/信貴線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/南大阪線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/吉野線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/名古屋線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/大阪線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/天理線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/奈良線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/山田線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/御所線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/志摩線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/橿原線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/湯の山線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/生駒線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/生駒鋼索線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/田原本線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/西信貴鋼索線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/道明寺線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/鈴鹿線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/長野線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/難波線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "近畿日本鉄道/鳥羽線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "九州旅客鉄道/肥薩線": {
+   "state": "long_term_suspended",
+   "region": "全国・その他",
+   "sections": [
+    {
+     "fromName": "八代",
+     "toName": "吉松",
+     "fromId": "009872",
+     "toId": "009944",
+     "sectionId": "九州旅客鉄道/肥薩線:009872-009944"
+    }
+   ],
+   "staticHold": true,
+   "updatedAt": "2026-12-25T20:30:23+09:00",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "sourceUrl": "https://www.jrkyushu.co.jp/trains/info/inc/info_mid.html",
+   "fetchState": "static_verified"
+  },
+  "広島高速交通/広島新交通1号線": {
+   "state": "not_provided",
+   "region": "中国・四国",
+   "fetchedAt": "2026-12-25T20:30:28+09:00"
+  },
+  "江ノ島電鉄/江ノ島電鉄線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:29+09:00"
+  },
+  "高松琴平電気鉄道/志度線": {
+   "state": "not_provided",
+   "region": "中国・四国",
+   "fetchedAt": "2026-12-25T20:30:30+09:00"
+  },
+  "高松琴平電気鉄道/琴平線": {
+   "state": "not_provided",
+   "region": "中国・四国",
+   "fetchedAt": "2026-12-25T20:30:30+09:00"
+  },
+  "高松琴平電気鉄道/長尾線": {
+   "state": "not_provided",
+   "region": "中国・四国",
+   "fetchedAt": "2026-12-25T20:30:30+09:00"
+  },
+  "阪急電鉄/神戸線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:30+09:00"
+  },
+  "阪急電鉄/今津線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:30+09:00"
+  },
+  "阪急電鉄/伊丹線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:30+09:00"
+  },
+  "阪急電鉄/甲陽線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:30+09:00"
+  },
+  "阪急電鉄/神戸高速線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:30+09:00"
+  },
+  "阪急電鉄/宝塚線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:30+09:00"
+  },
+  "阪急電鉄/箕面線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:30+09:00"
+  },
+  "阪急電鉄/京都線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:30+09:00"
+  },
+  "阪急電鉄/千里線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:30+09:00"
+  },
+  "阪急電鉄/嵐山線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:30+09:00"
+  },
+  "阪神電気鉄道/本線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:31+09:00"
+  },
+  "阪神電気鉄道/武庫川線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:31+09:00"
+  },
+  "阪神電気鉄道/神戸高速線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:31+09:00"
+  },
+  "阪神電気鉄道/阪神なんば線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:31+09:00"
+  },
+  "埼玉高速鉄道/埼玉高速鉄道線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:31+09:00"
+  },
+  "四国旅客鉄道/予土線": {
+   "state": "not_provided",
+   "region": "中国・四国",
+   "fetchedAt": "2026-12-25T20:30:31+09:00",
+   "sourceUrl": "https://www.jr-shikoku.co.jp/info/",
+   "fetchState": "ok"
+  },
+  "首都圏新都市鉄道/常磐新線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:31+09:00"
+  },
+  "神戸市/北神線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:33+09:00"
+  },
+  "神戸市/山手線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:33+09:00"
+  },
+  "神戸市/西神延伸線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:33+09:00"
+  },
+  "神戸市/西神線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:33+09:00"
+  },
+  "神戸新交通/ポートアイランド線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:33+09:00"
+  },
+  "神戸新交通/六甲アイランド線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:33+09:00"
+  },
+  "西日本鉄道/天神大牟田線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:33+09:00"
+  },
+  "西日本鉄道/太宰府線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:33+09:00"
+  },
+  "西日本鉄道/甘木線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:33+09:00"
+  },
+  "西日本鉄道/貝塚線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:33+09:00"
+  },
+  "西日本旅客鉄道/東海道線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:33+09:00",
+   "sourceUrl": "https://trafficinfo.westjr.co.jp/kinki.html",
+   "fetchState": "ok"
+  },
+  "西日本旅客鉄道/JR東西線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/おおさか東線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/七尾線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/伯備線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/加古川線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/北陸新幹線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/北陸線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/博多南線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/可部線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/吉備線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/呉線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/和歌山線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/因美線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/城端線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/境線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/大糸線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/大阪環状線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/奈良線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/姫新線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/宇部線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/宇野線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/小浜線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/小野田線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/山口線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:38+09:00",
+   "sourceUrl": "https://trafficinfo.westjr.co.jp/chugoku.html",
+   "fetchState": "ok"
+  },
+  "西日本旅客鉄道/山陰線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:39+09:00",
+   "sourceUrl": "https://trafficinfo.westjr.co.jp/chugoku.html",
+   "fetchState": "ok"
+  },
+  "西日本旅客鉄道/山陽新幹線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/山陽線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/岩徳線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/播但線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/木次線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/本四備讃線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/桜井線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/桜島線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/氷見線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/津山線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/湖西線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/片町線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/福塩線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/福知山線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/紀勢線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/美祢線": {
+   "state": "long_term_suspended",
+   "region": "全国・その他",
+   "sections": [
+    {
+     "fromName": "厚狭",
+     "toName": "長門市",
+     "fromId": "008524",
+     "toId": "008112",
+     "sectionId": "西日本旅客鉄道/美祢線:008524-008112"
+    }
+   ],
+   "staticHold": true,
+   "updatedAt": "2026-12-25T20:30:23+09:00",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "sourceUrl": "https://www.westjr.co.jp/press/article/2026/03/25/260319_00_press_Mineline.pdf#page=2",
+   "fetchState": "static_verified"
+  },
+  "西日本旅客鉄道/舞鶴線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/芸備線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/草津線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/赤穂線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/越美北線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/関西空港線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/関西線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/阪和線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西日本旅客鉄道/高山線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:35+09:00"
+  },
+  "西武鉄道/池袋線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:41+09:00",
+   "sourceUrl": "https://www.seiburailway.jp/railwayinfo/",
+   "fetchState": "ok"
+  },
+  "西武鉄道/西武有楽町線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:41+09:00",
+   "sourceUrl": "https://www.seiburailway.jp/railwayinfo/",
+   "fetchState": "ok"
+  },
+  "西武鉄道/国分寺線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:41+09:00"
+  },
+  "西武鉄道/多摩川線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:41+09:00"
+  },
+  "西武鉄道/多摩湖線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:41+09:00"
+  },
+  "西武鉄道/山口線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:41+09:00"
+  },
+  "西武鉄道/拝島線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:41+09:00"
+  },
+  "西武鉄道/新宿線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:41+09:00"
+  },
+  "西武鉄道/狭山線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:41+09:00"
+  },
+  "西武鉄道/西武園線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:41+09:00"
+  },
+  "西武鉄道/西武秩父線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:41+09:00"
+  },
+  "西武鉄道/豊島線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:41+09:00"
+  },
+  "青い森鉄道/青い森鉄道線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:41+09:00"
+  },
+  "仙台市/南北線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:42+09:00"
+  },
+  "仙台市/東西線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:42+09:00"
+  },
+  "多摩都市モノレール/多摩都市モノレール線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:43+09:00"
+  },
+  "大阪市高速電気軌道/1号線(御堂筋線)": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:43+09:00"
+  },
+  "大阪市高速電気軌道/2号線(谷町線)": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:43+09:00"
+  },
+  "大阪市高速電気軌道/3号線(四つ橋線)": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:43+09:00"
+  },
+  "大阪市高速電気軌道/4号線(中央線)": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:43+09:00"
+  },
+  "大阪市高速電気軌道/5号線(千日前線)": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:43+09:00"
+  },
+  "大阪市高速電気軌道/6号線(堺筋線)": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:43+09:00"
+  },
+  "大阪市高速電気軌道/7号線(長堀鶴見緑地線)": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:43+09:00"
+  },
+  "大阪市高速電気軌道/8号線(今里筋線)": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:43+09:00"
+  },
+  "大阪市高速電気軌道/南港ポートタウン線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:43+09:00"
+  },
+  "東急電鉄/東横線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:45+09:00",
+   "sourceUrl": "https://www.tokyu.co.jp/unten2/unten.html",
+   "fetchState": "ok"
+  },
+  "東急電鉄/目黒線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:45+09:00"
+  },
+  "東急電鉄/田園都市線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:45+09:00"
+  },
+  "東急電鉄/大井町線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:45+09:00"
+  },
+  "東急電鉄/池上線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:45+09:00"
+  },
+  "東急電鉄/東急多摩川線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:45+09:00"
+  },
+  "東急電鉄/こどもの国線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:45+09:00"
+  },
+  "東急電鉄/世田谷線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:45+09:00"
+  },
+  "東急電鉄/東急新横浜線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:45+09:00"
+  },
+  "東京モノレール/東京モノレール羽田空港線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:45+09:00"
+  },
+  "東京都/12号線大江戸線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:45+09:00"
+  },
+  "東京都/日暮里・舎人ライナー": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:45+09:00"
+  },
+  "東京都/1号線浅草線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:45+09:00",
+   "sourceUrl": "https://www.kotsu.metro.tokyo.jp/subway/schedule/index.html",
+   "fetchState": "ok"
+  },
+  "東京臨海高速鉄道/臨海副都心線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:45+09:00"
+  },
+  "東日本旅客鉄道/東北線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/東海道線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:46+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/kanto.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/横須賀線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:46+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/kanto.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/高崎線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:46+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/kanto.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/横浜線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:46+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/kanto.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/武蔵野線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/信越線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:46+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/kanto.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/中央線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:46+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/kanto.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/総武線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/五日市線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/青梅線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:46+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/kanto.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/常磐線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/上越新幹線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/上越線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:51+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/shinetsu.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/両毛線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/久留里線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/五能線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/京葉線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/仙山線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/仙石線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/伊東線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/八戸線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/八高線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/内房線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/北上線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/北陸新幹線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/南武線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/只見線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/吾妻線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/埼京線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/外房線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/大湊線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/大糸線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/大船渡線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/奥羽線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/小海線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/山手線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/山田線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/川越線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/左沢線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/弥彦線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/成田線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/日光線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/東北新幹線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/東金線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/根岸線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/気仙沼線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/水戸線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/水郡線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/津軽線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/烏山線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/田沢湖線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/男鹿線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/白新線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:51+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/shinetsu.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/相模線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/石巻線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/磐越東線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/磐越西線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/篠ノ井線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/米坂線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/羽越線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/花輪線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/赤羽線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/越後線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/釜石線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/陸羽東線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:49+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/tohoku.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/陸羽西線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/飯山線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:51+09:00",
+   "sourceUrl": "https://traininfo.jreast.co.jp/train_info/shinetsu.aspx",
+   "fetchState": "ok"
+  },
+  "東日本旅客鉄道/鶴見線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東日本旅客鉄道/鹿島線": {
+   "state": "not_provided",
+   "region": "東北",
+   "fetchedAt": "2026-12-25T20:30:48+09:00"
+  },
+  "東葉高速鉄道/東葉高速線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:51+09:00"
+  },
+  "南海電気鉄道/南海本線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:52+09:00"
+  },
+  "南海電気鉄道/空港線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:52+09:00"
+  },
+  "南海電気鉄道/高野線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:52+09:00"
+  },
+  "南海電気鉄道/泉北線": {
+   "state": "not_provided",
+   "region": "関西",
+   "fetchedAt": "2026-12-25T20:30:52+09:00"
+  },
+  "福井鉄道/福武線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:30:52+09:00"
+  },
+  "北海道旅客鉄道/千歳線": {
+   "state": "not_provided",
+   "region": "北海道",
+   "fetchedAt": "2026-12-25T20:30:53+09:00"
+  },
+  "北海道旅客鉄道/函館線": {
+   "state": "not_provided",
+   "region": "北海道",
+   "fetchedAt": "2026-12-25T20:30:53+09:00"
+  },
+  "北海道旅客鉄道/札沼線": {
+   "state": "not_provided",
+   "region": "北海道",
+   "fetchedAt": "2026-12-25T20:30:53+09:00"
+  },
+  "北海道旅客鉄道/石勝線": {
+   "state": "not_provided",
+   "region": "北海道",
+   "fetchedAt": "2026-12-25T20:30:53+09:00"
+  },
+  "北海道旅客鉄道/室蘭線": {
+   "state": "not_provided",
+   "region": "北海道",
+   "fetchedAt": "2026-12-25T20:30:53+09:00"
+  },
+  "北海道旅客鉄道/根室線": {
+   "state": "not_provided",
+   "region": "北海道",
+   "fetchedAt": "2026-12-25T20:30:59+09:00",
+   "sourceUrl": "https://www3.jrhokkaido.co.jp/webunkou/",
+   "fetchState": "ok"
+  },
+  "北海道旅客鉄道/日高線": {
+   "state": "not_provided",
+   "region": "北海道",
+   "fetchedAt": "2026-12-25T20:30:53+09:00"
+  },
+  "北海道旅客鉄道/宗谷線": {
+   "state": "not_provided",
+   "region": "北海道",
+   "fetchedAt": "2026-12-25T20:30:58+09:00",
+   "sourceUrl": "https://www3.jrhokkaido.co.jp/webunkou/",
+   "fetchState": "ok"
+  },
+  "北海道旅客鉄道/石北線": {
+   "state": "not_provided",
+   "region": "北海道",
+   "fetchedAt": "2026-12-25T20:30:53+09:00"
+  },
+  "北海道旅客鉄道/富良野線": {
+   "state": "not_provided",
+   "region": "北海道",
+   "fetchedAt": "2026-12-25T20:30:53+09:00"
+  },
+  "北海道旅客鉄道/留萌線": {
+   "state": "not_provided",
+   "region": "北海道",
+   "fetchedAt": "2026-12-25T20:30:53+09:00"
+  },
+  "北海道旅客鉄道/釧網線": {
+   "state": "not_provided",
+   "region": "北海道",
+   "fetchedAt": "2026-12-25T20:30:53+09:00"
+  },
+  "北海道旅客鉄道/北海道新幹線": {
+   "state": "not_provided",
+   "region": "北海道",
+   "fetchedAt": "2026-12-25T20:30:53+09:00"
+  },
+  "北総鉄道/北総線": {
+   "state": "not_provided",
+   "region": "関東",
+   "fetchedAt": "2026-12-25T20:30:59+09:00",
+   "sourceUrl": "https://www.hokuso-railway.co.jp/",
+   "fetchState": "ok"
+  },
+  "名古屋鉄道/三河線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/各務原線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/名古屋本線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/小牧線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/尾西線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/常滑線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/広見線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/河和線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/津島線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/瀬戸線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/犬山線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/知多新線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/空港線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/竹鼻線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/築港線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/羽島線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/蒲郡線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/西尾線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/豊川線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "名古屋鉄道/豊田線": {
+   "state": "not_provided",
+   "region": "中部・北陸",
+   "fetchedAt": "2026-12-25T20:31:00+09:00"
+  },
+  "大井川鐵道/大井川本線": {
+   "state": "long_term_suspended",
+   "region": "全国・その他",
+   "sections": [
+    {
+     "fromName": "川根温泉笹間渡",
+     "toName": "千頭",
+     "fromId": "006158",
+     "toId": "005670",
+     "sectionId": "大井川鐵道/大井川本線:006158-005670"
+    }
+   ],
+   "staticHold": true,
+   "updatedAt": "2026-12-25T20:30:23+09:00",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "sourceUrl": "https://daitetsu.jp/",
+   "fetchState": "static_verified"
+  },
+  "小湊鐵道/小湊鐵道線": {
+   "state": "long_term_suspended",
+   "region": "全国・その他",
+   "sections": [
+    {
+     "fromName": "高滝",
+     "toName": "上総中野",
+     "fromId": "004963",
+     "toId": "005238",
+     "sectionId": "小湊鐵道/小湊鐵道線:004963-005238"
+    }
+   ],
+   "staticHold": true,
+   "updatedAt": "2026-12-25T20:30:23+09:00",
+   "fetchedAt": "2026-12-25T20:30:23+09:00",
+   "sourceUrl": "https://www.kominato.co.jp/",
+   "fetchState": "static_verified"
+  }
+ },
+ "snapshotOnly": true
+}
