@@ -28,6 +28,16 @@ class PiaParserTests(unittest.TestCase):
                          tuple(row[k] for k in ("ticketType", "applyStart", "applyEnd", "resultDate", "applicationStatus", "url")))
         self.assertIsNone(p.verified_offer_override(p.verified_event_page_override(page), lot.replace("24656", "24657")))
 
+    def test_agestock_seed_and_explicit_sale_deadline_ignore_shipping_dates(self):
+        page = "https://t.pia.jp/pia/event/event.do?eventCd=2643878"
+        title = "AGESTOCK2027 in 国立代々木競技場 第一体育館 supported by TGC CAMPUS"
+        self.assertIn((page, title), p.SEEDED_EVENT_PAGES["CANDY TUNE"])
+        self.assertEqual(("2026-12-25T20:00", "2027-01-31T23:59"),
+                         p.detail_sale_window_from_text(
+                             "販売期間中 ～2027/1/31(日) 23:59 発売開始 2026/12/25(金) 20:00～ "
+                             "予定枚数終了しだい発売終了となります。年末年始サービス休止 "
+                             "2026/12/16(水)～2027/1/5(火)：配送でのお引き取りはできません。"))
+
     def test_ticket_type(self):
         self.assertEqual(p.ticket_type("先行 プレリザーブ 抽選受付中"), "プレリザーブ")
         self.assertEqual(p.ticket_type("CUTIE STREET 3次プレリザーブ"), "3次プレリザーブ")

@@ -47,6 +47,7 @@ SEEDED_EVENT_PAGES = {
     "CUTIE STREET": [("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669981", "CUTIE STREET JAPAN ARENA TOUR 2026 -AUTUMN-")],
     "CANDY TUNE": [
         ("https://t.pia.jp/pia/event/event.do?eventCd=2691045", "CANDY TUNE 4th ANNIVERSARY LIVE 2027"),
+        ("https://t.pia.jp/pia/event/event.do?eventCd=2643878", "AGESTOCK2027 in 国立代々木競技場 第一体育館 supported by TGC CAMPUS"),
         ("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669827", "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -"),
         ("https://t.pia.jp/pia/event/event.do?eventCd=2628180", "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -"),
     ],
@@ -455,6 +456,20 @@ def detail_sale_window_from_text(value: str) -> tuple[str | None, str | None]:
         if pos < 0:
             continue
         tail = text[pos:pos + 700]
+        # When the status itself shows a tilde-prefixed deadline, its
+        # explicit timestamp is authoritative. Later shipping/service
+        # suspension dates and issuance notices are not sale endpoints.
+        status_head = tail[len(status_token):].lstrip()
+        tilde = re.match(r"[~〜～]\s*", status_head)
+        explicit_end = DATE_RE.match(status_head, tilde.end()) if tilde else None
+        explicit_start_label = re.search(r"発売開始\s*", status_head[:180])
+        explicit_start = (DATE_RE.match(status_head, explicit_start_label.end())
+                          if explicit_start_label else None)
+        if (explicit_end and explicit_end.group(4) is not None
+                and explicit_start and explicit_start.group(4) is not None):
+            start, end = to_iso(explicit_start), to_iso(explicit_end)
+            if start <= end:
+                return start, end
         date_matches = list(DATE_RE.finditer(tail[len(status_token):]))
         start_pos = tail.find("発売開始")
         start_match = DATE_RE.search(tail[start_pos + len("発売開始"):]) if start_pos >= 0 else None

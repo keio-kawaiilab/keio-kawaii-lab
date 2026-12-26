@@ -1245,10 +1245,10 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                      officialScheduleUrl=irc_url)
         rows, _ = apply_known_corrections([wrong], include_missing_verified=True)
         age, irc = [r for r in rows if r.get("eventDate") == day]
-        self.assertEqual(("CANDY TUNE", "18:00", age_url), (age["group"], age["startTime"], age["officialScheduleUrl"]))
-        self.assertEqual(["CANDY TUNE"], age["participants"])
+        self.assertEqual(("KAWAII LAB.合同", "18:00", age_url), (age["group"], age["startTime"], age["officialScheduleUrl"]))
+        self.assertEqual(["CANDY TUNE", "SWEET STEADY"], age["participants"])
         self.assertNotIn(irc_url, age["urls"])
-        self.assertEqual(1, len(age["offers"]))
+        self.assertEqual(2, len(age["offers"]))
         self.assertIn(irc_url, irc["urls"])
 
     def test_candy_host_admission_preserves_days_and_nonoverlapping_windows(self):
@@ -1568,13 +1568,24 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(1, report["candyAgestock2027Added"])
         self.assertEqual(("2027-03-07", "東京都 国立代々木競技場 第一体育館", "17:00", "18:00"),
                          (event["eventDate"], event["venue"], event["openTime"], event["startTime"]))
-        self.assertEqual(("CANDY TUNE", "external", "offers", "none"),
+        self.assertEqual(("KAWAII LAB.合同", "external", "offers", "none"),
                          (event["group"], event["eventScope"], event["applicationDisplayMode"],
                           event["applicationStatus"]))
         self.assertNotIn("applyStart", event)
         self.assertNotIn("applyEnd", event)
         self.assertEqual("https://2027.agestock.jp/", event["url"])
-        offer, = event["offers"]
+        self.assertEqual(["CANDY TUNE", "SWEET STEADY"], event["participants"])
+        offer, second = event["offers"]
+        self.assertEqual(("2026-12-25T20:00", "2027-01-31T23:59", "pia"),
+                         (second["applyStart"], second["applyEnd"], second["ticketProvider"]))
+        self.assertEqual("https://t.pia.jp/pia/ticketInformation.do?eventCd=2643878&rlsCd=003", second["url"])
+        from performance_entities import build_public_events
+        from build_schedule_snapshot import current_offer_rows, parse_moment
+        public, _ = build_public_events([event])
+        self.assertEqual(1, len(public))
+        self.assertEqual(["CANDY TUNE", "SWEET STEADY"], public[0]["participants"])
+        self.assertEqual([second["url"]], [o["url"] for o, status in current_offer_rows(public[0], parse_moment("2026-12-26T16:00"))])
+
         self.assertEqual(("2026-12-12T12:00", "2026-12-20T23:59", "pia"),
                          (offer["applyStart"], offer["applyEnd"], offer["ticketProvider"]))
         self.assertEqual("https://t.pia.jp/pia/ticketInformation.do?eventCd=2643878&rlsCd=002", offer["url"])
@@ -1584,12 +1595,12 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(rows, apply_known_corrections(rows, include_missing_verified=True)[0])
         official = {**event, "id": "seller", "title": "ＡＧＥＳＴＯＣＫ ２０２７", "eventTitle": None,
                     "url": "https://t.pia.jp/example", "urls": [], "applyStart": "2026-12-20T18:00"}
-        different = {**official, "id": "other-artist", "group": "MORE STAR"}
+        different = {**official, "id": "other-artist", "group": "MORE STAR", "participants": ["MORE STAR"]}
         self.assertIn(event, apply_known_corrections([event, different], include_missing_verified=True)[0])
         corrected, _ = apply_known_corrections([*rows, official], include_missing_verified=True)
-        actual, = [r for r in corrected if r.get("eventDate") == event["eventDate"] and r.get("group") == "CANDY TUNE"]
+        actual, = [r for r in corrected if r.get("eventDate") == event["eventDate"] and r.get("group") == "KAWAII LAB.合同" and r.get("id") == "seller"]
         self.assertEqual(official["id"], actual["id"])
-        self.assertEqual([offer], actual["offers"])
+        self.assertEqual([offer, second], actual["offers"])
         artist = {**event, "id": "artist", "url": "https://candytune.asobisystem.com/live_information/detail/48449",
                   "openTime": None, "startTime": None, "schedule": [{"date": event["eventDate"], "venue": event["venue"]}]}
         legacy_notice = {**offer, "url": event["url"], "applicationDisplayMode": "notice-only"}
@@ -1599,12 +1610,40 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         artist["offers"] = [legacy_notice, native, upgrade]
         corrected, _ = apply_known_corrections([artist])
         updated = next(r for r in corrected if r["id"] == "artist")
-        self.assertEqual([native, upgrade], updated["offers"])
+        self.assertEqual([native, upgrade, second], updated["offers"])
         other_round = {**offer, "sourceRowId": "different-allotment", "url": offer["url"].replace("002", "003")}
         corrected, _ = apply_known_corrections([{**artist, "offers": [legacy_notice, other_round]}])
         updated = next(r for r in corrected if r["id"] == "artist")
-        self.assertEqual([other_round, offer], updated["offers"])
+        self.assertEqual(2, len(updated["offers"]))
+        by_url = {o["url"]: o for o in updated["offers"]}
+        self.assertEqual(offer, by_url[offer["url"]])
+        self.assertEqual(second["applyEnd"], by_url[second["url"]]["applyEnd"])
+        self.assertEqual(second["applyStart"], by_url[second["url"]]["applyStart"])
         self.assertEqual(("17:00", "18:00"), (updated["schedule"][0]["openTime"], updated["schedule"][0]["startTime"]))
+
+    def test_agestock_native_second_sale_merges_with_formed_card_and_preserves_irc(self):
+        from performance_entities import build_public_events
+        day = "2027-03-07"
+        artist = "https://candytune.asobisystem.com/live_information/detail/48449"
+        seller = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643878&rlsCd=003"
+        anchor = dict(id="artist", group="CANDY TUNE", title="AGESTOCK2027", eventDate=day,
+                      venue="東京都 国立代々木競技場 第一体育館", url=artist, sourceType="official-schedule",
+                      ticketType="現在受付なし", applicationStatus="none")
+        native = dict(id="native", group="CANDY TUNE", title="AGESTOCK2027", eventDate=day,
+                      url=seller, sourceType="pia", ticketType="ぴあ先行", applicationStatus="open",
+                      applyStart="2026-12-25T20:00", applyEnd="2027-01-05")
+        rows, _ = apply_known_corrections([anchor, native], include_missing_verified=True)
+        public, _ = build_public_events(rows)
+        age, = [r for r in public if "AGESTOCK2027" in r.get("title", "")]
+        irc, = [r for r in public if "IDOL RUNWAY COLLECTION" in r.get("title", "")]
+        self.assertEqual(["CANDY TUNE", "SWEET STEADY"], age["participants"])
+        self.assertEqual(["FRUITS ZIPPER", "CUTIE STREET"], irc["participants"])
+        self.assertEqual(("18:00", "12:00"), (age["startTime"], irc["startTime"]))
+        self.assertEqual(2, len(age["offers"]))
+        offer, = [o for o in age["offers"] if o["url"] == seller]
+        self.assertEqual(("2027-01-31T23:59", "open"), (offer["applyEnd"], offer["applicationStatus"]))
+        again, _ = apply_known_corrections(rows, include_missing_verified=True)
+        self.assertEqual(rows, again)
 
     def test_fifth_tour_pia_repair_scopes_stale_rows_to_exact_application(self):
         base = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd="

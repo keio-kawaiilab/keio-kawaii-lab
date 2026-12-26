@@ -2573,7 +2573,7 @@ def _attach_agestock_first_round_notice(events: list[dict]) -> int:
     ident = "known-agestock-first-sale-20261212"
     day = "2027-03-07"
     begin, end = "2026-12-12T12:00", "2026-12-20T23:59"
-    matches = [r for r in events if r.get("group") == "CANDY TUNE" and _day(r) == day
+    matches = [r for r in events if r.get("group") in {"CANDY TUNE", "SWEET STEADY", "KAWAII LAB.合同"} and _day(r) == day
                and (artist in _urls(r) or "AGESTOCK2027" in re.sub(
                    r"\s+", "", unicodedata.normalize("NFKC", str(r.get("eventTitle") or r.get("title") or ""))).upper())]
     def same_round(offer):
@@ -2594,6 +2594,19 @@ def _attach_agestock_first_round_notice(events: list[dict]) -> int:
     changed = 0
     for row in matches:
         before = deepcopy(row)
+        # Organizer added SWEET STEADY to the very same evening performance.
+        # Keep both participating groups in one external card, not the separate
+        # daytime Idol Runway Collection at the same venue.
+        row["group"] = "KAWAII LAB.合同"
+        row["participants"] = ["CANDY TUNE", "SWEET STEADY"]
+        row["eventScope"] = "external"
+        row["urls"] = list(dict.fromkeys([*_urls(row), organizer]))
+        # A newly discovered Pia row has no artist schedule after the group
+        # identity becomes joint; fill verified occurrence facts before merge.
+        for key, value in (("venue", "東京都 国立代々木競技場 第一体育館"),
+                           ("openTime", "17:00"), ("startTime", "18:00")):
+            if not row.get(key):
+                row[key] = value
         offers = [o for o in row.get("offers") or [] if not isinstance(o, dict) or o.get("sourceRowId") != ident]
         if row is target:
             # Fill missing values, rather than overwriting any future artist update.
@@ -2626,6 +2639,87 @@ def _attach_agestock_first_round_notice(events: list[dict]) -> int:
                 row.update(entityType="performance", applicationDisplayMode="offers", performanceEntityVersion=1)
         changed += row != before
     return changed
+
+
+def _attach_agestock_second_round(events: list[dict]) -> int:
+    """Organizer and exact Pia sales page agree on the second first-come round."""
+    day = "2027-03-07"
+    artist = "https://candytune.asobisystem.com/live_information/detail/48449"
+    organizer = "https://2027.agestock.jp/"
+    redirect = "https://w.pia.jp/t/agestock2027/"
+    seller = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643878&rlsCd=003"
+    listing = "https://t.pia.jp/pia/event/event.do?eventCd=2643878"
+    ident = "known-agestock-second-sale-20261225"
+    begin, end = "2026-12-25T20:00", "2027-01-31T23:59"
+    matches = [r for r in events if _day(r) == day and r.get("group") == "KAWAII LAB.合同"
+               and r.get("participants") == ["CANDY TUNE", "SWEET STEADY"]
+               and (artist in _urls(r) or organizer in _urls(r))]
+    if not matches:
+        return 0
+    target = next((r for r in matches if r.get("url") == artist), matches[0])
+    def same_round(offer):
+        url = str(offer.get("url") or "").replace("&amp;", "&")
+        return (url == seller or url in {redirect, listing}
+                and (offer.get("applyStart"), offer.get("applyEnd")) == (begin, end))
+    facts = dict(provider="pia", ticketProvider="pia", ticketType="二次先行販売（先着・3,000円）",
+                 url=seller, applyStart=begin, applyEnd=end, applicationStartVerified=True,
+                 applicationWindowVerified=True, applicationWindowSource=organizer,
+                 deadlineVerified=True, deadlineSource=seller, sourceType="pia", primarySource="pia")
+    before = deepcopy(matches)
+    native = []
+    for r in matches:
+        for o in [r, *(r.get("offers") or [])]:
+            if isinstance(o, dict) and same_round(o):
+                native.append(o)
+                o.update(facts)
+                o["urls"] = list(dict.fromkeys([seller, redirect, organizer, *_urls(o)]))
+    if not native:
+        target["offers"] = [*(target.get("offers") or []), dict(
+            facts, sourceRowId=ident, urls=[seller, redirect, organizer])]
+        target.update(entityType="performance", applicationDisplayMode="offers", performanceEntityVersion=1)
+    # Native Pia discovery can emit a flat sales row beside the already
+    # formed official performance card. The public model treats formed
+    # cards as authoritative, so fold the exact flat release into its
+    # offers first, rather than leaving two same-occurrence cards.
+    from performance_entities import _offer_from_event, TOP_LEVEL_TICKET_FIELDS
+    flat = [r for r in matches if r.get("url") in {
+        seller, "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643878&rlsCd=002"}]
+    removed = 0
+    for r in flat:
+        offer = _offer_from_event(r)
+        if not offer:
+            continue
+        offer["applicationStartVerified"] = bool(r.get("applicationStartVerified"))
+        prior = next((o for o in target.get("offers") or [] if isinstance(o, dict)
+                      and o.get("url") == offer["url"]), None)
+        if prior is None:
+            target["offers"] = [*(target.get("offers") or []), offer]
+        else:
+            prior.update(offer)
+        if r is not target:
+            for extra in r.get("offers") or []:
+                if extra not in target["offers"]:
+                    target["offers"].append(deepcopy(extra))
+            events.remove(r)
+            removed += 1
+        else:
+            for field in TOP_LEVEL_TICKET_FIELDS | {"provider", "applicationStartVerified",
+                                                    "resultDateSource", "resultDeliveryNotice"}:
+                r.pop(field, None)
+            r.update(url=organizer, sourceType="official-schedule", primarySource="official",
+                     ticketType="現在受付なし", applicationStatus="none")
+        target.update(entityType="performance", applicationDisplayMode="offers", performanceEntityVersion=1)
+    # Rebuilding the first-round fallback may move it behind the second.
+    # Keep generated rounds in stable chronological order on repeated runs.
+    for r in matches:
+        offers = r.get("offers") or []
+        indices = [i for i, o in enumerate(offers) if isinstance(o, dict)
+                   and o.get("url") in {seller, "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643878&rlsCd=002"}]
+        if len(indices) == 2:
+            ordered = sorted((offers[i] for i in indices), key=lambda o: o["applyStart"])
+            for i, offer in zip(indices, ordered):
+                offers[i] = offer
+    return removed + sum(old != new for old, new in zip(before, matches))
 
 
 def _attach_hawaii_2027_and_ponta_notices(events: list[dict]) -> tuple[int, int]:
@@ -6904,6 +6998,7 @@ def apply_known_corrections(
     report["japanJamFirstRoundAttached"] = _attach_japan_jam_first_round(out)
     report["sweetTokyoDecember18CounterNoticed"] = _attach_sweet_tokyo_counter_20261218(out)
     report["candyAgestockFirstRoundAnnounced"] = _attach_agestock_first_round_notice(out)
+    report["agestockSecondRoundAnnounced"] = _attach_agestock_second_round(out)
     report["hawaii2027GeneralNoticed"], report["pontaSweetAudioNoticed"] = _attach_hawaii_2027_and_ponta_notices(out)
 
     out, report["piafesOkinawaDayOneReconciled"] = _upsert_piafes_okinawa_day_one(
