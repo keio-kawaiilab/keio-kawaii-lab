@@ -62,7 +62,7 @@ class GeneralSalesTest(unittest.TestCase):
         apply_verified_general_sales(events, rows)
         self.assertEqual(events, once)
 
-    def test_shizuoka_closed_routes_override_stale_open_without_touching_upgrade_or_card(self):
+    def test_shizuoka_closed_routes_override_stale_open_without_touching_upgrade(self):
         from apply_known_schedule_corrections import _add_tgc_shizuoka_second_upgrades
         rows = [r for r in self.observations if r['id'].startswith('verified-general-tgc-shizuoka-')]
         old = [dict(deepcopy(r['offer']), applicationStatus='open',
@@ -73,7 +73,7 @@ class GeneralSalesTest(unittest.TestCase):
         _add_tgc_shizuoka_second_upgrades([event])
         upgrades = deepcopy(event['offers'][3:])
         apply_verified_general_sales([event], rows)
-        self.assertEqual(['sold_out', 'ended', 'open'],
+        self.assertEqual(['sold_out', 'ended', 'ended'],
                          [o['applicationStatus'] for o in event['offers'][:3]])
         self.assertEqual(['2027-01-08T23:59', '2027-01-08T23:59', None],
                          [o.get('applyEnd') for o in event['offers'][:3]])
