@@ -1,7 +1,7 @@
 {
   "date": "2026-12-26",
   "horizonDays": 7,
-  "generatedAt": "2026-12-26T09:31+09:00",
+  "generatedAt": "2026-12-26T17:59+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -19,42 +19,18 @@
       "areaName": "東京地方",
       "precision": "mesh5km",
       "label": "くもり",
-      "max": 8.0,
-      "min": 8.0,
+      "max": null,
+      "min": null,
       "pop": "20",
-      "popLabel": "12〜18時",
-      "issuedAt": "2026-12-26T05:00:00+09:00",
-      "meshTime": "15:00",
-      "meshTempBand": "5〜9℃",
+      "popLabel": "18〜00時",
+      "issuedAt": "2026-12-26T17:00:00+09:00",
+      "meshTime": "21:00",
+      "meshTempBand": "0〜4℃",
       "coordinates": {
         "lat": 35.619396,
         "lon": 139.778839
       },
       "meshTimeline": [
-        {
-          "time": "09:00",
-          "label": "晴れ",
-          "validAt": "2026-12-26T09:00+09:00",
-          "temp": 7
-        },
-        {
-          "time": "12:00",
-          "label": "晴れ",
-          "validAt": "2026-12-26T12:00+09:00",
-          "temp": 8
-        },
-        {
-          "time": "15:00",
-          "label": "くもり",
-          "validAt": "2026-12-26T15:00+09:00",
-          "temp": 6
-        },
-        {
-          "time": "18:00",
-          "label": "くもり",
-          "validAt": "2026-12-26T18:00+09:00",
-          "temp": 5
-        },
         {
           "time": "21:00",
           "label": "くもり",
@@ -70,24 +46,24 @@
       ],
       "hourlyRain": [
         {
-          "time": "17:00",
-          "rain": false,
-          "validAt": "2026-12-26T17:00+09:00"
+          "time": "14:30",
+          "rain": true,
+          "validAt": "2026-12-26T14:30+09:00"
         },
         {
-          "time": "18:00",
-          "rain": false,
-          "validAt": "2026-12-26T18:00+09:00"
+          "time": "15:30",
+          "rain": true,
+          "validAt": "2026-12-26T15:30+09:00"
         },
         {
-          "time": "19:00",
-          "rain": false,
-          "validAt": "2026-12-26T19:00+09:00"
+          "time": "16:30",
+          "rain": true,
+          "validAt": "2026-12-26T16:30+09:00"
         },
         {
-          "time": "20:00",
-          "rain": false,
-          "validAt": "2026-12-26T20:00+09:00"
+          "time": "17:30",
+          "rain": true,
+          "validAt": "2026-12-26T17:30+09:00"
         }
       ]
     },
@@ -101,43 +77,19 @@
       "areaCode": "120010",
       "areaName": "北西部",
       "precision": "mesh5km",
-      "label": "晴れ",
-      "max": 9.0,
-      "min": 9.0,
-      "pop": "10",
-      "popLabel": "12〜18時",
-      "issuedAt": "2026-12-26T05:00:00+09:00",
-      "meshTime": "12:00",
-      "meshTempBand": "5〜9℃",
+      "label": "くもり",
+      "max": null,
+      "min": null,
+      "pop": "20",
+      "popLabel": "18〜00時",
+      "issuedAt": "2026-12-26T17:00:00+09:00",
+      "meshTime": "21:00",
+      "meshTempBand": "0〜4℃",
       "coordinates": {
         "lat": 35.647194,
         "lon": 140.034561
       },
       "meshTimeline": [
-        {
-          "time": "09:00",
-          "label": "晴れ",
-          "validAt": "2026-12-26T09:00+09:00",
-          "temp": 7
-        },
-        {
-          "time": "12:00",
-          "label": "晴れ",
-          "validAt": "2026-12-26T12:00+09:00",
-          "temp": 8
-        },
-        {
-          "time": "15:00",
-          "label": "くもり",
-          "validAt": "2026-12-26T15:00+09:00",
-          "temp": 6
-        },
-        {
-          "time": "18:00",
-          "label": "くもり",
-          "validAt": "2026-12-26T18:00+09:00",
-          "temp": 4
-        },
         {
           "time": "21:00",
           "label": "くもり",
@@ -149,6 +101,23 @@
           "label": "くもり",
           "validAt": "2026-12-27T00:00+09:00",
           "temp": 3
+        }
+      ],
+      "hourlyRain": [
+        {
+          "time": "11:00",
+          "rain": true,
+          "validAt": "2026-12-26T11:00+09:00"
+        },
+        {
+          "time": "12:00",
+          "rain": true,
+          "validAt": "2026-12-26T12:00+09:00"
+        },
+        {
+          "time": "13:00",
+          "rain": true,
+          "validAt": "2026-12-26T13:00+09:00"
         }
       ]
     },
@@ -163,11 +132,11 @@
       "areaName": "北西部",
       "precision": "mesh5km",
       "label": "晴れ",
-      "max": 9.0,
+      "max": 8.0,
       "min": 2.0,
       "pop": "0",
       "popLabel": "12〜18時",
-      "issuedAt": "2026-12-26T05:00:00+09:00",
+      "issuedAt": "2026-12-26T17:00:00+09:00",
       "meshTime": "12:00",
       "meshTempBand": "5〜9℃",
       "coordinates": {
@@ -185,7 +154,7 @@
           "time": "09:00",
           "label": "晴れ",
           "validAt": "2026-12-27T09:00+09:00",
-          "temp": 3
+          "temp": 4
         },
         {
           "time": "12:00",
@@ -197,7 +166,7 @@
           "time": "15:00",
           "label": "晴れ",
           "validAt": "2026-12-27T15:00+09:00",
-          "temp": 7
+          "temp": 8
         },
         {
           "time": "18:00",
@@ -231,10 +200,10 @@
       "precision": "area",
       "label": "くもり",
       "max": 12.0,
-      "min": 6.0,
+      "min": 5.0,
       "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2026-12-25T17:00:00+09:00",
+      "issuedAt": "2026-12-26T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -250,11 +219,11 @@
       "areaName": "東京地方",
       "precision": "area",
       "label": "晴れ時々くもり",
-      "max": 12.0,
+      "max": 10.0,
       "min": 3.0,
-      "pop": "20",
+      "pop": "10",
       "popLabel": "1日",
-      "issuedAt": "2026-12-25T17:00:00+09:00",
+      "issuedAt": "2026-12-26T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
@@ -267,8 +236,8 @@
     "meshEntries": 3,
     "failures": 0,
     "meshTimelineEntries": 3,
-    "meshExactTempSlots": 19,
-    "hourlyRainEntries": 1
+    "meshExactTempSlots": 11,
+    "hourlyRainEntries": 2
   },
   "failures": []
 }
