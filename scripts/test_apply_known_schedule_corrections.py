@@ -1341,10 +1341,14 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             self.assertTrue(event_matches_entry(joint, entry))
             self.assertFalse(event_matches_entry(joint, {**entry, "date": "2027-04-18"}))
         self.assertNotIn("applyEnd", joint)
-        offer, = joint["offers"]
+        offer, second = joint["offers"]
         self.assertEqual(("2026-12-10T18:00", "2026-12-21T23:59", "2026-12-23T18:00"),
                          (offer["applyStart"], offer["applyEnd"], offer["resultDate"]))
+        self.assertTrue(second["url"].endswith("lotRlsCd=18620"))
+        self.assertEqual(("2026-12-25T18:00", "2027-01-18T23:59", "2027-01-20T18:00"),
+                         (second["applyStart"], second["applyEnd"], second["resultDate"]))
         self.assertEqual((rows, 0), fix(rows, include_missing=True))
+        second["applicationStatus"] = "ended"
         next_offer = dict(url="https://example.com", applyStart="2026-12-26T12:00")
         joint["offers"].append(next_offer)
         self.assertEqual((rows, 0), fix(rows, include_missing=True))

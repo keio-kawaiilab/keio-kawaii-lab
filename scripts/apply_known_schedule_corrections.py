@@ -7167,11 +7167,16 @@ def _upsert_piafes_okinawa_day_one(events: list[dict], *, include_missing: bool)
     status = next((o["applicationStatus"] for r in old for o in [r, *(r.get("offers") or [])]
                    if isinstance(o, dict) and lottery in _urls(o)
                    and o.get("applicationStatus") in {"sold_out", "ended", "closed"}), None)
+    next_lottery = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=18620"
+    official_tickets = "https://piafes.com/okinawa/tickets/"
+    next_status = next((o["applicationStatus"] for r in scoped for o in [r, *(r.get("offers") or [])]
+                        if isinstance(o, dict) and next_lottery in _urls(o)
+                        and o.get("applicationStatus") in {"sold_out", "ended", "closed"}), None)
     other_offers = []
     for original in old:
         for item in original.get("offers") or []:
-            if (isinstance(item, dict) and item.get("sourceRowId") != ident + "-pia-56544"
-                    and item.get("url") != lottery and item not in other_offers):
+            if (isinstance(item, dict) and item.get("sourceRowId") not in {ident + "-pia-56544", ident + "-pia-18620"}
+                    and item.get("url") not in {lottery, next_lottery} and item not in other_offers):
                 other_offers.append(item)
     offer = {
         "sourceRowId": ident + "-pia-56544", "provider": "pia", "ticketProvider": "pia",
@@ -7183,6 +7188,17 @@ def _upsert_piafes_okinawa_day_one(events: list[dict], *, include_missing: bool)
         "deadlineVerified": True, "deadlineSource": lottery,
         **({"applicationStatus": status} if status else {}),
     }
+    next_offer = {
+        "sourceRowId": ident + "-pia-18620", "provider": "pia", "ticketProvider": "pia",
+        "ticketType": "オフィシャル先行（抽選）", "url": next_lottery,
+        "urls": [next_lottery, bundle, official_tickets],
+        "sourceType": "pia", "primarySource": "pia", "sourceChannel": "known-official-correction",
+        "sourcePublishedAt": "2026-12-25", "applyStart": "2026-12-25T18:00", "applyEnd": "2027-01-18T23:59",
+        "resultDate": "2027-01-20T18:00", "resultDateSource": next_lottery,
+        "applicationStartVerified": True, "applicationWindowVerified": True, "applicationWindowSource": official_tickets,
+        "deadlineVerified": True, "deadlineSource": next_lottery,
+        **({"applicationStatus": next_status} if next_status else {}),
+    }
     row = {
         "id": ident, "group": "KAWAII LAB.合同", "participants": ["FRUITS ZIPPER", "CUTIE STREET"],
         "title": title, "eventTitle": title, "eventDate": day, "eventDates": [day], "eventCount": 1,
@@ -7192,7 +7208,7 @@ def _upsert_piafes_okinawa_day_one(events: list[dict], *, include_missing: bool)
         "sourceType": "official-schedule", "primarySource": "official", "sourceChannel": "known-official-correction",
         "sourcePublishedAt": "2026-12-10", "ticketType": "現在受付なし",
         "url": homepage, "urls": [homepage, release, *artist_schedules], "entityType": "performance",
-        "performanceEntityVersion": 1, "applicationDisplayMode": "offers", "offers": [offer, *other_offers],
+        "performanceEntityVersion": 1, "applicationDisplayMode": "offers", "offers": [offer, next_offer, *other_offers],
     }
     if old == [row]:
         return events, 0
