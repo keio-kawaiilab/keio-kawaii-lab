@@ -186,6 +186,21 @@ def _same_ticket_kind(expected, offer, entity):
             and offer.get("applicationWindowVerified") is True and offer.get("deadlineVerified") is True):
         return True
 
+    # NEWS 100377 is one annual-course-only stadium lottery, with the
+    # official article and its exact direct FC application as alternate links.
+    if (expected_url == "https://fruitszipper.asobisystem.com/news/detail/100377"
+            and expected.get("group") == "FRUITS ZIPPER"
+            and expected.get("eventDate") in {"2027-06-12", "2027-06-13", "2027-07-10", "2027-07-11"}
+            and expected.get("ticketType") in {"FC先行", "年会費コース会員先行"}
+            and offer.get("ticketType") == "年会費コース会員先行（同行者も年会費コース）"
+            and offer.get("provider") == "official"
+            and offer.get("url") == "https://fruitszipper.asobisystem.com/feature/299a402094c20d8fc70a07150cc2b08e?_normalbrowse_=1"
+            and expected_url in source_urls
+            and offer.get("applicationWindowSource") == offer.get("deadlineSource") == expected_url
+            and offer.get("applicationWindowVerified") is True and offer.get("deadlineVerified") is True
+            and (offer.get("applyStart"), offer.get("applyEnd")) == ("2026-12-25T12:00", "2027-02-01T23:59")):
+        return True
+
     # An already-collected CANDY 4th anniversary observation can carry the
     # former generic FC label during rollout. Keep checking both dates and
     # both endpoints against that exact verified annual-course offer.

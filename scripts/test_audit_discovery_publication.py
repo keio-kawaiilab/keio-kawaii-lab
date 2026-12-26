@@ -6,6 +6,29 @@ from audit_discovery_publication import _verified_replacement_represented, audit
 
 
 class DiscoveryPublicationTest(unittest.TestCase):
+    def test_fruits_stadium_verified_annual_offer_matches_only_exact_source_and_window(self):
+        news = "https://fruitszipper.asobisystem.com/news/detail/100377"
+        direct = "https://fruitszipper.asobisystem.com/feature/299a402094c20d8fc70a07150cc2b08e?_normalbrowse_=1"
+        expected = dict(group="FRUITS ZIPPER", eventDate="2027-06-12", startTime="18:00",
+                        url=news, ticketType="年会費コース会員先行",
+                        applyStart="2026-12-25T12:00", applyEnd="2027-02-01T23:59")
+        offer = dict(provider="official", url=direct, urls=[news, direct],
+                     ticketType="年会費コース会員先行（同行者も年会費コース）",
+                     applyStart=expected["applyStart"], applyEnd=expected["applyEnd"],
+                     applicationWindowSource=news, deadlineSource=news,
+                     applicationWindowVerified=True, deadlineVerified=True)
+        state = dict(observations=[dict(expectedOffers=[expected])])
+        entity = dict(group="FRUITS ZIPPER", eventDate=expected["eventDate"], startTime="18:00",
+                      offers=[offer])
+        today = date(2026, 12, 26)
+        self.assertEqual([], audit(state, dict(publicEvents=[entity]), today=today)["missingOffers"])
+        for mismatch in (dict(url="https://example.com"), dict(applyEnd="2027-02-02T23:59"),
+                         dict(applicationWindowVerified=False), dict(deadlineSource="https://example.com")):
+            changed = dict(entity, offers=[dict(offer, **mismatch)])
+            self.assertEqual([expected], audit(state, dict(publicEvents=[changed]), today=today)["missingOffers"])
+        self.assertEqual([expected], audit(state, dict(publicEvents=[dict(entity, startTime="17:30")]),
+                                           today=today)["missingOffers"])
+
     def test_paid_new_year_notice_uses_labelled_period_not_publication_date(self):
         from datetime import datetime
         from types import SimpleNamespace
