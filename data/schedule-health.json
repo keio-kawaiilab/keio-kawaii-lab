@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-26T22:24:18.916154+09:00",
-  "candidateUpdatedAt": "2026-12-26T22:24:18+09:00",
+  "generatedAt": "2026-12-26T22:32:04.716128+09:00",
+  "candidateUpdatedAt": "2026-12-26T22:32:04+09:00",
   "previousEventCount": 271,
   "candidateEventCount": 271,
   "protectedPreviousCount": 214,
@@ -32,7 +32,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "cebf1e01b12479585482785ed40e4b5e4063acbed4d756db7c711ad49ab69fac",
+  "candidateSha256": "9305bf0bd8c82ac9e03dca4f4b1dfb52d2b8a8fbb02850c83c9766f2e8965088",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48514",
@@ -343,7 +343,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 57,
+  "quarantineCount": 58,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
@@ -363,6 +363,11 @@
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
       "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "deadline moved earlier for id:7bfcdc36460298ad: 2027-01-06T23:59 -> 2026-12-19T10:00 (manual review required)",
+      "action": "restored previous rows for id:7bfcdc36460298ad",
       "restoredPreviousRows": 1
     },
     {
@@ -648,7 +653,7 @@
         "date": "2027-01-18",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47117",
         "candidateIds": [
-          "e6cfb6018b2d951e",
+          "5edbeb1e9b16eb2f",
           "otoi-birthday-pia",
           "otoi-birthday-pia2",
           "8735111cb81fc8fc",
