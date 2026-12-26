@@ -38,6 +38,52 @@ class PerformanceEntitiesTest(unittest.TestCase):
             premium, = [o for o in event["offers"] if o["url"] == lot]
             self.assertEqual("2027-01-24T23:59", premium["applyEnd"])
 
+    def test_candy_fourth_new_group_and_central_fc_join_existing_shows(self):
+        title = "CANDY TUNE 4th ANNIVERSARY LIVE 2027"
+        days = ("2027-06-26", "2027-06-27")
+        group_news = "https://candytune.asobisystem.com/news/detail/100379"
+        central_news = "https://kawaiilab.asobisystem.com/news/detail/100385"
+        annual = "https://candytune.asobisystem.com/news/detail/98744"
+        pia = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=24656"
+        bundle = "https://t.pia.jp/pia/event/event.do?eventCd=2691045"
+        rows = []
+        for day, start, opened in zip(days, ("17:00", "16:00"), ("15:00", "14:00")):
+            common = dict(group="CANDY TUNE", eventTitle=title, eventDate=day,
+                          eventScope="kawaii-lab", primarySource="official",
+                          openTime=opened, startTime=start)
+            rows.append(dict(common, id=day+"-annual", title=title, url=annual,
+                             venue="埼玉県 GMOアリーナさいたま（さいたまスーパーアリーナ）",
+                             ticketType="年会費コース会員先行", applyStart="2026-12-09T20:00",
+                             applyEnd="2026-12-21T23:59", applicationWindowVerified=True,
+                             deadlineVerified=True))
+            rows.append(dict(common, id=day+"-pia", title=title, url=pia, urls=[pia,bundle],
+                             venue="GMOアリーナさいたま", primarySource="pia",
+                             ticketType="いち早プレリザーブ", applyStart="2026-12-26T12:00",
+                             applyEnd="2027-01-24T23:59"))
+            for url, kind, end in ((group_news, "CANDY TUNE FC先行", "2027-01-07T23:59"),
+                                   (central_news, "KAWAII LAB. FC先行", "2027-01-14T23:59")):
+                rows.append(dict(common, id=day+url, title=title+"＠GMOアリーナさいたま 開催決定",
+                                 venue="GMOアリーナさいたま", url=url,
+                                 ticketType=kind, applyStart="2026-12-26T18:00",
+                                 applyEnd=end, applicationWindowVerified=True, deadlineVerified=True))
+        before = deepcopy(rows)
+        public, _ = build_public_events(rows)
+        self.assertEqual(rows, before)
+        self.assertEqual(2, len(public))
+        self.assertEqual(list(days), [r["eventDate"] for r in public])
+        self.assertEqual(2, len({r["id"] for r in public}))
+        for result in public:
+            self.assertEqual(4, len(result["offers"]))
+            by_url = {o["url"]: o for o in result["offers"]}
+            self.assertEqual("2027-01-07T23:59", by_url[group_news]["applyEnd"])
+            self.assertEqual("2027-01-14T23:59", by_url[central_news]["applyEnd"])
+            self.assertEqual("2027-01-24T23:59", by_url[pia]["applyEnd"])
+            self.assertEqual("2026-12-21T23:59", by_url[annual]["applyEnd"])
+        unrelated = dict(rows[-1], url="https://example.com/unrelated",
+                         group="SWEET STEADY", title="別公演", eventTitle="別公演")
+        output, _ = build_public_events(rows+[unrelated])
+        self.assertEqual(3, len(output))
+
     def test_fruits_stadium_annual_course_one_reception_per_show(self):
         from performance_entities import _collapse_fruits_stadium_annual_reception as collapse
         news = "https://fruitszipper.asobisystem.com/news/detail/100377"

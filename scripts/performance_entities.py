@@ -972,6 +972,11 @@ def _reconcile_verified_candy_fourth_anniversary(event: dict[str, Any]) -> None:
     if event.get("group") != "CANDY TUNE":
         return
     news = "https://candytune.asobisystem.com/news/detail/98744"
+    verified_articles = {
+        news,
+        "https://candytune.asobisystem.com/news/detail/100379",
+        "https://kawaiilab.asobisystem.com/news/detail/100385",
+    }
     schedule_root = "https://candytune.asobisystem.com/live_information/detail/"
     facts = {
         "2027-06-26": (schedule_root + "48513", "15:00", "17:00"),
@@ -986,7 +991,7 @@ def _reconcile_verified_candy_fourth_anniversary(event: dict[str, Any]) -> None:
     seller_event = "https://t.pia.jp/pia/event/event.do?eventCd=2691045"
     seller_lot = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=24656"
     verified_seller = {seller_event, seller_lot} <= set(urls)
-    if news not in urls and not verified_seller and not (
+    if not verified_articles.intersection(urls) and not verified_seller and not (
         len(occurrences) == 1 and facts[occurrences[0]["date"]][0] in urls
     ):
         return
@@ -997,7 +1002,8 @@ def _reconcile_verified_candy_fourth_anniversary(event: dict[str, Any]) -> None:
                  schedule=normalized, openTime=normalized[0]["openTime"],
                  startTime=normalized[0]["startTime"], eventScope=HOSTED)
     event["performanceFactSources"] = _unique_strings(
-        [*(event.get("performanceFactSources") or []), news]
+        [*(event.get("performanceFactSources") or []), news,
+         *(url for url in urls if url in verified_articles)]
     )
 
 
