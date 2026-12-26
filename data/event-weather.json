@@ -1,126 +1,12 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "horizonDays": 7,
-  "generatedAt": "2026-12-26T17:59+09:00",
+  "generatedAt": "2026-12-27T04:23+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
   },
   "entries": [
-    {
-      "date": "2026-12-26",
-      "venue": "お台場特設会場(フジテレビ湾岸スタジオ)",
-      "venueKey": "お台場特設会場フジテレビ湾岸スタジオ",
-      "eventIds": [
-        "990c7370b1772d29",
-        "f573c6b91aa404c2"
-      ],
-      "areaCode": "130010",
-      "areaName": "東京地方",
-      "precision": "mesh5km",
-      "label": "くもり",
-      "max": null,
-      "min": null,
-      "pop": "20",
-      "popLabel": "18〜00時",
-      "issuedAt": "2026-12-26T17:00:00+09:00",
-      "meshTime": "21:00",
-      "meshTempBand": "0〜4℃",
-      "coordinates": {
-        "lat": 35.619396,
-        "lon": 139.778839
-      },
-      "meshTimeline": [
-        {
-          "time": "21:00",
-          "label": "くもり",
-          "validAt": "2026-12-26T21:00+09:00",
-          "temp": 4
-        },
-        {
-          "time": "24:00",
-          "label": "晴れ",
-          "validAt": "2026-12-27T00:00+09:00",
-          "temp": 3
-        }
-      ],
-      "hourlyRain": [
-        {
-          "time": "14:30",
-          "rain": true,
-          "validAt": "2026-12-26T14:30+09:00"
-        },
-        {
-          "time": "15:30",
-          "rain": true,
-          "validAt": "2026-12-26T15:30+09:00"
-        },
-        {
-          "time": "16:30",
-          "rain": true,
-          "validAt": "2026-12-26T16:30+09:00"
-        },
-        {
-          "time": "17:30",
-          "rain": true,
-          "validAt": "2026-12-26T17:30+09:00"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-26",
-      "venue": "千葉県 幕張メッセ国際展示場1〜11ホール",
-      "venueKey": "幕張メッセ国際展示場1〜11ホール",
-      "eventIds": [
-        "9c0b5c0e71a48ccc"
-      ],
-      "areaCode": "120010",
-      "areaName": "北西部",
-      "precision": "mesh5km",
-      "label": "くもり",
-      "max": null,
-      "min": null,
-      "pop": "20",
-      "popLabel": "18〜00時",
-      "issuedAt": "2026-12-26T17:00:00+09:00",
-      "meshTime": "21:00",
-      "meshTempBand": "0〜4℃",
-      "coordinates": {
-        "lat": 35.647194,
-        "lon": 140.034561
-      },
-      "meshTimeline": [
-        {
-          "time": "21:00",
-          "label": "くもり",
-          "validAt": "2026-12-26T21:00+09:00",
-          "temp": 4
-        },
-        {
-          "time": "24:00",
-          "label": "くもり",
-          "validAt": "2026-12-27T00:00+09:00",
-          "temp": 3
-        }
-      ],
-      "hourlyRain": [
-        {
-          "time": "11:00",
-          "rain": true,
-          "validAt": "2026-12-26T11:00+09:00"
-        },
-        {
-          "time": "12:00",
-          "rain": true,
-          "validAt": "2026-12-26T12:00+09:00"
-        },
-        {
-          "time": "13:00",
-          "rain": true,
-          "validAt": "2026-12-26T13:00+09:00"
-        }
-      ]
-    },
     {
       "date": "2026-12-27",
       "venue": "千葉県 幕張メッセ国際展示場1〜11ホール・イベントホール",
@@ -186,6 +72,23 @@
           "validAt": "2026-12-28T00:00+09:00",
           "temp": 6
         }
+      ],
+      "hourlyRain": [
+        {
+          "time": "11:00",
+          "rain": false,
+          "validAt": "2026-12-27T11:00+09:00"
+        },
+        {
+          "time": "12:00",
+          "rain": false,
+          "validAt": "2026-12-27T12:00+09:00"
+        },
+        {
+          "time": "13:00",
+          "rain": false,
+          "validAt": "2026-12-27T13:00+09:00"
+        }
       ]
     },
     {
@@ -230,14 +133,14 @@
     }
   ],
   "stats": {
-    "occurrencesInRange": 6,
-    "uniqueVenueDates": 5,
-    "weatherEntries": 5,
-    "meshEntries": 3,
+    "occurrencesInRange": 3,
+    "uniqueVenueDates": 3,
+    "weatherEntries": 3,
+    "meshEntries": 1,
     "failures": 0,
-    "meshTimelineEntries": 3,
-    "meshExactTempSlots": 11,
-    "hourlyRainEntries": 2
+    "meshTimelineEntries": 1,
+    "meshExactTempSlots": 7,
+    "hourlyRainEntries": 1
   },
   "failures": []
 }
