@@ -13,6 +13,25 @@ from normalize_external_event_public_view import normalize_public_events
 
 
 class PerformanceEntitiesTest(unittest.TestCase):
+    def test_fruits_stadium_annual_course_one_reception_per_show(self):
+        from performance_entities import _collapse_fruits_stadium_annual_reception as collapse
+        news = "https://fruitszipper.asobisystem.com/news/detail/100377"
+        direct = "https://fruitszipper.asobisystem.com/feature/299a402094c20d8fc70a07150cc2b08e?_normalbrowse_=1"
+        period = dict(provider="official", applyStart="2026-12-25T12:00", applyEnd="2027-02-01T23:59")
+        generic = dict(period, ticketType="FC先行", url=direct, urls=[direct, news])
+        annual = dict(period, ticketType="年会費コース会員先行", url=news, urls=[news], applicationWindowVerified=True)
+        different = dict(period, ticketType="FC先行", url="https://example.com/other", urls=[news])
+        for day in ("2027-06-12", "2027-06-13", "2027-07-10", "2027-07-11"):
+            offers = collapse([generic, annual, different], "FRUITS ZIPPER", day)
+            self.assertEqual(2, len(offers))
+            self.assertEqual(different, offers[0])
+            self.assertEqual(direct, offers[1]["url"])
+            self.assertEqual("年会費コース会員先行（同行者も年会費コース）", offers[1]["ticketType"])
+            self.assertTrue(offers[1]["deadlineVerified"])
+            self.assertEqual(offers, collapse(offers, "FRUITS ZIPPER", day))
+        self.assertEqual([generic, annual], collapse([generic, annual], "FRUITS ZIPPER", "2027-06-14"))
+        self.assertEqual([generic, annual], collapse([generic, annual], "CANDY TUNE", "2027-06-12"))
+
     def test_more_star_dated_tour_mirrors_keep_distinct_venues_and_reject_copied_window(self):
         from performance_entities import _reconcile_verified_more_star_first_tour
 

@@ -679,6 +679,41 @@ def _collapse_same_reception_aliases(offers: list[dict[str, Any]]) -> list[dict[
     return collapsed
 
 
+def _collapse_fruits_stadium_annual_reception(
+    offers: list[dict[str, Any]], group: Any, day: str,
+) -> list[dict[str, Any]]:
+    """NEWS 100377 describes one annual-course lottery across four shows."""
+    news = "https://fruitszipper.asobisystem.com/news/detail/100377"
+    direct = "https://fruitszipper.asobisystem.com/feature/299a402094c20d8fc70a07150cc2b08e?_normalbrowse_=1"
+    label = "年会費コース会員先行（同行者も年会費コース）"
+    if group != "FRUITS ZIPPER" or day not in {"2027-06-12", "2027-06-13", "2027-07-10", "2027-07-11"}:
+        return offers
+    matches = [offer for offer in offers if (
+        offer.get("provider") == "official" and offer.get("url") in {news, direct}
+        and news in _event_urls(offer)
+        and offer.get("ticketType") in {"FC先行", "年会費コース会員先行", label}
+        and (offer.get("applyStart"), offer.get("applyEnd")) == ("2026-12-25T12:00", "2027-02-01T23:59")
+    )]
+    if not matches:
+        return offers
+    preferred = max(matches, key=lambda offer: (
+        offer.get("url") == direct, offer.get("applicationWindowVerified") is True,
+        sum(v not in (None, "", [], {}) for v in offer.values()),
+    ))
+    merged = deepcopy(preferred)
+    for offer in matches:
+        for field, value in offer.items():
+            if merged.get(field) in (None, "", [], {}) and value not in (None, "", [], {}):
+                merged[field] = deepcopy(value)
+        if offer.get("applicationStatus") in {"sold_out", "ended", "closed"}:
+            merged["applicationStatus"] = offer["applicationStatus"]
+    merged.update(url=direct, ticketType=label, applicationStartVerified=True,
+                  applicationWindowVerified=True, applicationWindowSource=news,
+                  deadlineVerified=True, deadlineSource=news)
+    merged["urls"] = _unique_strings([direct, news, *(url for offer in matches for url in _event_urls(offer))])
+    return [offer for offer in offers if offer not in matches] + [merged]
+
+
 def _collapse_candy_fourth_annual_reception(
     offers: list[dict[str, Any]], group: Any, title: Any, day: str,
 ) -> list[dict[str, Any]]:
@@ -830,6 +865,7 @@ def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]
                 offers.append(offer)
                 seen_offers.add(marker)
 
+    offers = _collapse_fruits_stadium_annual_reception(offers, base.get("group"), day)
     offers = _collapse_candy_fourth_annual_reception(
         offers, base.get("group"), base.get("eventTitle") or base.get("title"), day)
     offers = _collapse_same_reception_aliases(offers)
