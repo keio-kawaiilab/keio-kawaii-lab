@@ -1,8 +1,8 @@
 'use strict';
-const STATIC_VERSION='v1-ab9736e6';
+const STATIC_VERSION='v1-55436a2d';
 const base=new URL('./',self.location.href);
 const prefix='keio-rail-preview:'+base.pathname+':';
-const cacheKey=prefix+STATIC_VERSION+':1ca214c8e9c6';
+const cacheKey=prefix+STATIC_VERSION+':9ddb1c00f5c4';
 const assets=["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./schematic/schematic-manifest.json", "./schematic/schematic-national.json", "./schematic/schematic-chugoku-shikoku.json", "./schematic/schematic-chukyo.json", "./schematic/schematic-hokkaido-tohoku.json", "./schematic/schematic-kansai.json", "./schematic/schematic-kanto.json", "./schematic/schematic-kyushu-okinawa.json"];
 const urls=new Set(assets.map(p=>new URL(p,base).href));
 const here=url=>url.origin===base.origin && url.pathname.startsWith(base.pathname);

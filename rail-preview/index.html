@@ -13,7 +13,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <meta name="application-name" content="全国 乗換案内">
-<meta name="rail-release" content="R47 v1-ab9736e6">
+<meta name="rail-release" content="R47 v1-55436a2d">
 <title>全国 乗換案内</title>
 <style>
 :root{
@@ -4769,6 +4769,12 @@ function usefulCandidates(candidates,o={}){
      if(a.key===b.key&&a.i<b.i)return true;
    }
    if(b.c.passFare||a.c.passFare||a.c.limited||a.c.serviceStatus?.hasDisruption)return false;
+   // Keep meaningful walking savings, especially for users selecting walk,
+   // but avoid an hour on an extra loop merely to avoid a concourse.
+   // The full list, venue entrances, passes and constrained modes stay intact.
+   if(['changes','time','ic','ticket'].includes(o.sort)&&!o.maxWalkMinutes&&!o.maxWalkMeters&&
+      detour&&a.n<=b.n&&comparable&&saving<=0&&!a.back&&!a.revisit&&
+      a.w<=15&&gain>=Math.max(30,5*Math.max(0,a.w-b.w)))return true;
    if(o.sort!=='walk'&&o.sort!=='balance'&&o.sort!=='distance'&&a.n<=b.n&&a.w<=b.w+3&&comparable&&
       saving<=-100&&gain>=12&&b.d>a.d*1.25)return true;
    if(comparable&&saving<=10&&a.n<=b.n&&gain>=Math.max(20,.35*a.t)&&a.w<=b.w+1)return true;
