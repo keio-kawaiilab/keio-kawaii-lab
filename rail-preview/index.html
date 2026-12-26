@@ -13,7 +13,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <meta name="application-name" content="全国 乗換案内">
-<meta name="rail-release" content="R45 v1-97198648">
+<meta name="rail-release" content="R46 v1-0cbaf1b9">
 <title>全国 乗換案内</title>
 <style>
 :root{
@@ -554,20 +554,11 @@ body:has(#filterPanel[open]),body:has(.pk-modal:not([hidden])){overflow:hidden}
 .pk-sheet{max-height:100%}
 .pk-row{min-height:50px}
 #results{min-width:0}
-.r44-board{display:flex;gap:6px;padding:3px 12px 12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:12px;align-items:stretch}
-.r44-col{color:var(--ink);background:white;border:1px solid #dae3ef;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1 0 105px;scroll-snap-align:start;border-radius:12px;min-width:0;padding:8px 4px;line-height:1.45;font-size:.85rem;font-variant-numeric:tabular-nums}
-.r44-col.is-picked,.route-card.is-picked{background:#f1f7ff;border-color:var(--brand);box-shadow:0 0 0 1px var(--brand);outline:none}
 .r44-index{display:inline-flex;align-items:center;gap:3px;min-height:24px}
 .r44-index strong,.r44-index b{width:20px;line-height:20px;font-weight:750;border-radius:6px;color:#fff;text-align:center;font-size:.76rem}
 .r44-index strong{font-size:.87rem;background:#173968;line-height:24px;width:24px;margin-right:2px}
 .r44-easy{background:#006b62}.r44-cheap{background:#ac5100}.r44-fast{background:#275aca}
-.r44-time{font-size:1.02rem}.r44-cost{font-weight:700}.r44-change{color:#485b76;font-size:.81rem}
-.r44-chain{display:flex;flex-direction:column;align-items:center;flex:1;width:100%;margin-top:4px}
-.r44-track{position:relative;display:flex;flex:1;min-height:37px;align-items:center;justify-content:center;isolation:isolate}
-.r44-track:before{content:'';position:absolute;top:0;bottom:0;width:5px;border-radius:4px;background:var(--track);z-index:-1}
-.r44-track .line-badge{font-size:.77rem;min-width:26px;min-height:26px;background-color:#fff}
-.r44-via{font-size:.8rem;font-weight:750;max-width:100%;overflow-wrap:anywhere;padding:1px 0}
-.r44-alert,.r44-caution{color:#9a420d}
+.r44-caution{color:#9a420d}
 .list-wrap{padding:3px 12px 10px}
 .route-card-list{scroll-margin:76px 0 120px;padding:12px}
 .rc-time{font-size:1.14rem}.rc-lines .rc-line-chip{font-size:.86rem}.rc-foot .rc-detail-cue{font-size:.82rem}.tl-time-col{font-variant-numeric:tabular-nums}.tl-time-col span{max-width:100%;white-space:normal}
@@ -27115,27 +27106,133 @@ function routeTransfers(c){
  return out;
 }
 function renderVisualBoard(candidates,awards){
- return '<div class="r44-board" aria-label="経路比較">'+candidates.map((c,i)=>{
-   const legs=rideChain(c),fare=c.passFare?.additional||c.fare;
-   const ticket=awards.medium==='ticket'||fare.ic.status==='unavailable';
-   const money=(ticket?'きっぷ ':'IC ')+price(ticket?fare.ticket:fare.ic);
-   const labels=legs.map((s,k)=>{
-     const change=k&&s.idx>0&&!c.boardingGuidance?.legs?.[s.idx]?.isContinuationLeg;
-     return (k?'<span class="r44-via">'+(change?station(s.from):'直通')+'</span>':'')+
-       '<span class="r44-track" style="--track:'+s.vis.color+'">'+lineBadgeHtml(s.vis,'sm')+'</span>';
-   }).join('');
-   return '<button type="button" class="r44-col" data-jump="'+i+'" aria-controls="path'+i+'" aria-label="経路'+(i+1)+' '+esc(legs.map(x=>x.vis.name).join('、'))+'">'+
-    '<span class="r44-index"><strong>'+(i+1)+'</strong>'+awardIcons(c,awards)+'</span>'+
-    '<strong class="r44-time">'+(Number.isFinite(c.duration?.totalMinutes)?'約'+Math.round(c.duration.totalMinutes)+'分':'未確認')+'</strong>'+
-    '<span class="r44-cost">'+(c.passFare?'定期 ':'')+money+'</span>'+
-    '<span class="r44-change">'+(c.transfers?'乗換 '+c.transfers+'回':'乗換なし')+'</span>'+
-    '<span class="r44-chain">'+labels+'</span>'+
-    (c.stop?'<span class="r44-via">'+station(c.stop.id)+'</span>':'')+
-    (c.fare.extraFee?'<span class="r44-alert">追加料金未確認</span>':c.fare.isReference||c.freshness==='review_due'?'<span class="r44-alert">参考額</span>':'')+
-    (c.serviceStatus?.hasDisruption?'<span class="r44-alert">運行注意</span>':'')+
-    '</button>';
- }).join('')+'</div>';
+
+ // Pre-parse each candidate's visual tokens so ALL columns share ONE true proportional time scale!
+ // - Individual colored bars strictly reflect each leg's estimated ride duration (leg.minutes).
+ // - Overall capsule heights strictly reflect each route's total duration (totalMinutes), so faster
+ //   routes visibly end higher and slower routes extend lower!
+ const parsed=candidates.map(c=>{
+   const dur=c.duration,sList=passengerSteps(c);
+   const tokens=[];
+   let rideCount=0,typeTagCount=0,trLabelCount=0,walkCount=0,sumRideMins=0;
+   for(let i=0;i<sList.length;i++){
+     const s=sList[i];
+     if(s.kind!=='ride')continue;
+     const vis=s.vis;
+     const legMins=Math.max(1,Number(s.minutes)||5);
+     sumRideMins+=legMins;rideCount++;
+     const warn=s.parts.some(part=>lineHasDisruption(c,part.line));
+     const tShort=shortTypeBadgeText(s.type);
+     if(tShort)typeTagCount++;
+     const isPaid=Boolean(s.chargeClass||s.line.includes('新幹線'));
+     const isFast=!isPaid&&/特急|快特|急行|快速|準急|ライナー/.test(s.type||'');
+     const nxt=sList[i+1];
+     const isThroughNext=nxt?.kind==='stay'||(nxt?.kind==='ride'&&nxt.from===s.to);
+     const tok={type:'ride',line:s.line,vis,legMins,warn,tShort,isPaid,isFast,isThroughNext,nextColor:vis.color,after:null};
+     if(isThroughNext){
+       const nextRide=nxt.kind==='stay'?sList[i+2]:nxt;
+       if(nextRide?.kind==='ride')tok.nextColor=nextRide.vis.color;
+       if(nxt.kind==='stay')i++;
+     }else if(nxt&&nxt.kind!=='venueWalk'){
+       if(nxt.kind==='change'){
+         tok.after={kind:'st',name:name(s.to)};trLabelCount++;i++;
+       }else if(nxt.kind==='walk'){
+         const afterWalk=sList[i+2];
+         const hasPaired=afterWalk?.kind==='change'&&afterWalk.at===nxt.to;
+         const mins=nxt.minutes??nxt.transferInfo?.walkMinutes??null;
+         const sameStation=name(nxt.from)===name(nxt.to);
+         if(sameStation){
+           tok.after={kind:'st',name:name(s.to)};trLabelCount++;
+         }else{
+           tok.after={kind:'walk2',a:name(nxt.from),b:name(nxt.to),mins};trLabelCount+=2;walkCount++;
+         }
+         i+=hasPaired?2:1;
+       }
+     }
+     tokens.push(tok);
+   }
+   const totalMins=Number.isFinite(dur?.totalMinutes)&&dur.totalMinutes>0?dur.totalMinutes:Math.max(10,sumRideMins);
+   // Safe minimum pixel footprint for fixed items (padding + badges + type tags + transfer labels + circle) + comfortable bars
+   const fixedH=20+(rideCount*36)+(typeTagCount*20)+(trLabelCount*28)+(walkCount*18)+66;
+   const minNeededH=fixedH+Math.max(rideCount*16,Math.min(130,Math.round(sumRideMins*1.6)));
+   return {c,tokens,rideCount,sumRideMins:Math.max(1,sumRideMins),totalMins,fixedH,minNeededH};
+ });
+
+ // Compute ONE shared vertical time scale across all columns:
+ //   targetH(i) = baseH + (totalMins(i) - minT) * extraPxPerMin
+ // Choosing baseH = max_i(minNeededH(i) - (totalMins(i) - minT) * extraPxPerMin) guarantees:
+ //   1. Shorter routes visually end higher and slower routes extend lower on the exact same scale.
+ //   2. Dense multi-leg columns NEVER overflow or squash bars, and direct flex-grow on .col-seg-bar
+ //      allocates 100% of remaining vertical space in exact leg.minutes ratio with zero empty gap!
+ const validTotals=parsed.map(p=>p.totalMins);
+ const baseMinT=Math.min(...validTotals);
+ const baseMaxT=Math.max(...validTotals);
+ const spanT=baseMaxT-baseMinT;
+ const extraPxPerMin=spanT<=0?0:spanT<=10?7.5:spanT<=25?6.2:spanT<=50?4.2:Math.max(1.6,Math.min(3.4,190/spanT));
+ const rawBaseH=Math.max(190,...parsed.map(p=>Math.ceil(p.minNeededH-(p.totalMins-baseMinT)*extraPxPerMin)));
+ const rawMaxH=rawBaseH+Math.round(spanT*extraPxPerMin);
+ const scaleDown=rawMaxH>560?(560/rawMaxH):1;
+ const effBaseH=Math.round(rawBaseH*scaleDown);
+ const effExtraPx=extraPxPerMin*scaleDown;
+
+ const cols=parsed.map((item,idx)=>{
+   const {c,tokens,totalMins}=item;
+   const dur=c.duration,fare=c.fare,pf=c.passFare;
+   const targetCapsuleH=effBaseH+Math.round((totalMins-baseMinT)*effExtraPx);
+
+   const flow=[];
+   for(let ti=0;ti<tokens.length;ti++){
+     const t=tokens[ti];
+     const flexW=Math.max(1,Math.round(t.legMins*10));
+     const barTitle=esc(t.vis.name)+' 約'+Math.round(t.legMins)+'分';
+     flow.push(
+       '<div class="col-badge-wrap">'+lineBadgeHtml(t.vis,'md')+(t.warn?'<span class="col-warn-tri" title="運行支障あり">'+WARN_MINI_SVG+'</span>':'')+'</div>'+
+       (t.tShort?'<span class="col-type-tag'+(t.isPaid?' is-paid':t.isFast?' is-fast':'')+'">'+esc(t.tShort)+'</span>':'')
+     );
+     if(t.isThroughNext){
+       flow.push('<div class="col-seg-bar is-through" data-leg-mins="'+Math.round(t.legMins)+'" title="'+barTitle+'" style="flex:'+flexW+' 1 0px;background:linear-gradient(155deg,'+t.vis.color+' 0%,'+t.vis.color+' 48%,'+t.nextColor+' 52%,'+t.nextColor+' 100%)"></div>');
+     }else{
+       flow.push('<div class="col-seg-bar" data-leg-mins="'+Math.round(t.legMins)+'" title="'+barTitle+'" style="flex:'+flexW+' 1 0px;background:'+t.vis.color+'"></div>');
+       if(t.after?.kind==='st'){
+         flow.push('<div class="col-transfer-st">'+esc(t.after.name)+'</div>');
+       }else if(t.after?.kind==='walk2'){
+         flow.push('<div class="col-transfer-st">'+esc(t.after.a)+'</div>');
+         flow.push('<div class="col-walk-mini num">'+WALK_SVG+(t.after.mins!=null?Math.round(t.after.mins):'')+'</div>');
+         flow.push('<div class="col-transfer-st">'+esc(t.after.b)+'</div>');
+       }
+     }
+   }
+
+   const marks=[];
+   if(awards.fastest.has(c))marks.push('<span class="col-mark is-fast" title="推定時間が最短">早</span>');
+   if(c===awards.easy)marks.push('<span class="col-mark is-easy" title="乗換少の優先順で先頭">楽</span>');
+   if(awards.lowest.has(c))marks.push('<span class="col-mark is-cheap" title="確認済みの'+(awards.medium==='ticket'?'きっぷ':'IC')+'運賃で最安">安</span>');
+
+   const priceHtml=pf
+     ?'<span class="col-pass-chip">定期</span><div class="col-price is-pass num">'+(pf.additional.ic.yen!=null?'+'+pf.additional.ic.yen.toLocaleString('ja-JP')+'円':price(pf.additional.ic))+'</div><div class="col-price-sub num">通常 '+price(pf.regular.ic)+'</div>'
+     :fare.ic.status==='unavailable'
+       ?'<div class="col-price num">'+price(fare.ticket)+'</div><div class="col-price-sub">きっぷ総額<br>IC残額不可</div>'
+       :'<div class="col-price num">'+price(fare.ic)+'</div><div class="col-price-sub num">きっぷ '+price(fare.ticket)+'</div>';
+
+   const rangeTxt=dur&&Number.isFinite(dur.minMinutes)&&Number.isFinite(dur.maxMinutes)&&Math.round(dur.minMinutes)!==Math.round(dur.maxMinutes)
+     ?(Math.round(dur.minMinutes)+'〜'+Math.round(dur.maxMinutes)+'分'):'';
+
+   return '<article class="route-card route-col" data-rank="'+idx+'" tabindex="0" role="button" aria-label="経路'+(idx+1)+'の詳細を開く">'+
+     '<div class="route-summary">'+(c.stop?'<b>'+accessCaption(c)+'</b>':'')+esc(routeWalkNote(c))+'</div>'+
+     '<div class="col-dur num">'+esc(formatDurationCompact(dur))+'</div>'+
+     '<div class="col-range num">'+esc(rangeTxt||'目安')+'</div>'+
+     '<div class="col-rule"></div>'+
+     '<div class="col-capsule" style="min-height:'+targetCapsuleH+'px" data-total-mins="'+Math.round(totalMins)+'">'+
+       flow.join('')+
+       '<div class="col-tr-circle"><small>乗換</small><b class="num">'+esc(c.transfers)+'回</b></div>'+
+     '</div>'+
+     '<div class="col-foot">'+priceHtml+fareReason(fare)+'<div class="col-marks">'+marks.join('')+'</div></div>'+
+   '</article>';
+ }).join('');
+
+ return '<div class="board-wrap"><div class="board-scroll">'+cols+'</div></div>';
 }
+
 function renderRouteCardList(c,idx,awards){
  const fare=c.fare,dur=c.duration,pf=c.passFare,ss=c.serviceStatus;
  const rides=rideChain(c);
@@ -27786,19 +27883,13 @@ function render(r,{from,to,o,inbound,v}){
    esc(name(walkLink.from))+' → '+esc(name(walkLink.to))+'　'+(walkLink.minutes?'推定約'+walkLink.minutes+'分':'徒歩時間未確認')+
    ' ／ '+(walkLink.walkMeters?'約'+walkLink.walkMeters+'m':'徒歩距離未確認')+(walkLink.footInfo?' ／ '+esc(walkLink.footInfo.exit)+(walkLink.footInfo.high?'。余裕をみて'+walkLink.footInfo.high+'分程度':'')+'。ホーム移動は含みません。':walkLink.exit?' ／ '+esc(walkLink.exit):'')+'</p>駅外の経路・当日の通行状況は現地でご確認ください。'+links([walkLink.source])+'</section>':'';
  const panel=stationAccessPanel(r,lastVenueInfo,inbound,awards,o.sort);
- $('results').innerHTML=passNoticeHtml+cmpHtml+local+board+panel+(walkLink?.preferred?foot+bodyHtml:bodyHtml+foot);
+ $('results').innerHTML=passNoticeHtml+cmpHtml+local+(walkLink?.preferred?foot:'')+board+bodyHtml+panel+(walkLink?.preferred?'':foot);
  for(const btn of $('results').querySelectorAll('button[data-route]'))btn.onclick=()=>openRouteDetail(Number(btn.dataset.route));
  if($('accessReverse'))$('accessReverse').onclick=()=>{$('swap').click();$('form').requestSubmit();};
- for(const btn of $('results').querySelectorAll('[data-jump]'))btn.onclick=()=>{
-   const card=$('path'+btn.dataset.jump);
-   document.querySelectorAll('#results .is-picked').forEach(x=>x.classList.remove('is-picked'));
-   card.classList.add('is-picked');btn.classList.add('is-picked');
-   card.focus({preventScroll:true});card.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
- };
  for(const card of $('results').querySelectorAll('.route-card[data-rank]')){
    const idx=Number(card.dataset.rank);
    card.onclick=ev=>{if(ev.target.closest('.map-focus-btn,.cmp-pick,input'))return;openRouteDetail(idx);};
-   card.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openRouteDetail(idx);}};
+   card.onkeydown=ev=>{if(ev.target!==card)return;if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openRouteDetail(idx);}};
  }
  for(const cb of $('results').querySelectorAll('.cmp-check')){
    cb.onchange=()=>{
