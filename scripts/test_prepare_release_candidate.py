@@ -21,9 +21,13 @@ class PrepareReleaseCandidateTests(unittest.TestCase):
         event, = [r for r in rows if r["eventDate"] == "2027-04-17"]
         self.assertEqual(["FRUITS ZIPPER", "CUTIE STREET"], event["participants"])
         self.assertIn(shadow["url"], event["urls"])
-        self.assertEqual(1, len(event["offers"]))
-        self.assertTrue(event["offers"][0]["url"].endswith("56544"))
-        self.assertEqual("2026-12-21T23:59", event["offers"][0]["applyEnd"])
+        self.assertEqual(2, len(event["offers"]))
+        offers = {o["url"].rsplit("=", 1)[-1]: o for o in event["offers"]}
+        self.assertEqual({"56544", "18620"}, set(offers))
+        self.assertEqual("2026-12-21T23:59", offers["56544"]["applyEnd"])
+        self.assertEqual(("2026-12-25T18:00", "2027-01-18T23:59", "2027-01-20T18:00"),
+                         (offers["18620"]["applyStart"], offers["18620"]["applyEnd"],
+                          offers["18620"]["resultDate"]))
         self.assertIn(day_two, rows)
 
     def test_yui_publication_upgrades_collector_generic_fc_round(self):
