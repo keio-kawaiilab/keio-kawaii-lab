@@ -13,7 +13,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <meta name="application-name" content="全国 乗換案内">
-<meta name="rail-release" content="R52 v1-e75d59dc">
+<meta name="rail-release" content="R53 v1-4b794ea9">
 <title>全国 乗換案内</title>
 <style>
 :root{
@@ -329,10 +329,6 @@ a:hover{text-decoration:underline}
 .tl-boardable-brief.is-continuing,.bg-unit{font-weight:700;color:var(--brand-dark)}
 .bg-unit{font-size:.8rem;padding:6px 0}
 .bg-direction-only{font-size:.72rem;color:var(--ink-2);margin-top:4px}
-.bg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;background:#eef2f7;border-radius:8px;margin:6px 0 8px}
-.bg-tab-btn{border:none;background:transparent;padding:5px 2px;border-radius:6px;font-size:.74rem;font-weight:700;color:var(--ink-2);min-height:40px;min-width:0}
-.bg-tab-btn:focus-visible{outline:2px solid var(--brand-dark)}
-.bg-tab-btn.is-active{background:var(--surface);color:var(--brand-dark);box-shadow:var(--shadow-sm)}
 .bg-panel{padding:2px 0 6px;display:flex;flex-direction:column;gap:7px;font-size:.8rem;overflow-wrap:anywhere}
 .bg-train-row{display:flex;align-items:flex-start;gap:7px;padding:7px 9px;border-radius:8px;background:var(--surface-sub);border:1px solid var(--line)}
 .bg-train-head .sub-meta{white-space:normal;overflow:visible}
@@ -558,7 +554,7 @@ body:has(#filterPanel[open]),body:has(.pk-modal:not([hidden])){overflow:hidden}
 .r44-index strong,.r44-index b{width:20px;line-height:20px;font-weight:750;border-radius:6px;color:#fff;text-align:center;font-size:.76rem}
 .r44-index strong{font-size:.87rem;background:#173968;line-height:24px;width:24px;margin-right:2px}
 .r44-easy{background:#006b62}.r44-cheap{background:#ac5100}.r44-fast{background:#275aca}
-.r44-caution{color:#9a420d}
+
 .list-wrap{padding:3px 12px 10px}
 .route-card-list{scroll-margin:76px 0 120px;padding:12px}
 .rc-time{font-size:1.14rem}.rc-lines .rc-line-chip{font-size:.86rem}.rc-foot .rc-detail-cue{font-size:.82rem}.tl-time-col{font-variant-numeric:tabular-nums}.tl-time-col span{max-width:100%;white-space:normal}
@@ -569,14 +565,16 @@ body:has(#filterPanel[open]),body:has(.pk-modal:not([hidden])){overflow:hidden}
 .rc-foot-actions .map-focus-btn,.cmp-pick{min-height:36px}
 .tl-station{padding-top:12px;padding-bottom:12px}
 .tl-content-col .tl-line-name{font-size:1rem}
-.r44-guide{margin:9px 0 7px;font-size:.91rem;line-height:1.55}
-.r44-guide>div{margin-top:6px;display:grid;gap:3px}
-.r44-guide strong{font-size:.78rem;letter-spacing:.02em;color:#50647d}
-.r44-guide .tl-mini-type{font-size:.85rem;display:inline-block;padding:1px 6px}
-.r44-guide span{font-weight:700;line-break:strict}
-.r44-guide p{margin:4px 0;color:#68501e;font-size:.8rem}
-.r44-guide .r44-caution{font-size:.84rem;background:#fff7ea;padding:6px 8px;border-radius:7px}
-.r44-guide .r44-caution strong{color:inherit}
+.r44-guide{display:grid;gap:7px;margin:9px 0 7px;line-height:1.45}
+.r44-guide dl{display:grid;gap:3px;margin:0;padding:7px 10px;border:1px solid var(--line);border-radius:9px;min-width:0}
+.r44-guide dt,.bg-train-head>b,.bg-dest-chips>b{font-size:.8rem;font-weight:700;color:var(--ink-2)}
+.r44-guide dd{margin:0;font-size:.97rem;font-weight:750;overflow-wrap:anywhere;line-break:strict}
+.r44-guide .ride-types{background:var(--surface-sub)}
+.r44-guide .ride-destinations{background:var(--surface);border-color:var(--line-strong)}
+.r44-guide .tl-mini-type{font-size:.91rem;display:inline-block;padding:1px 6px;background:var(--surface);border:1px solid var(--line)}
+.r44-guide p{margin:0;color:#68501e;font-size:.8rem}
+.bg-dest-chips{align-items:baseline}
+
 #routeServiceKey{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:.84rem;font-weight:700;margin-top:6px}
 #routeServiceKey span{display:inline-flex;gap:4px;align-items:center}
 @media(max-height:710px){
@@ -28561,7 +28559,7 @@ function boardingDisplay(step,g){
  const selected=g?.selected;
  const headline=selected?.headsign||step.headsign||
    (selected?.confirmed&&selected.dests?.length?selected.dests.map(formatDestName).join('・'):'');
- if(!selected)return {headline:'行先未確認',rows:[],types:[],warnings:[],unverified:true};
+ if(!selected)return {headline:'',rows:[],unverified:true};
 
  if(g.observed){
    const data=g.observed;
@@ -28570,27 +28568,20 @@ function boardingDisplay(step,g){
      const match=item.type===selected.type||local(item.type)&&local(selected.type);
      return {...item,type:match?selected.type:item.type,role:match?'selected':'boardable',confirmed:true};
    });
-   const warnings=[];
-   for(const [tag,items,note] of [['通過注意',data.passing,'通過'],['途中乗換必要',data.short,'途中止まり']]){
-     if(items.length)warnings.push({tag,cls:note==='通過'?'pass':'trn',items:items.flatMap(x=>x.dests.map(d=>x.type+' '+formatDestName(d)+'（'+note+'）'))});
-   }
-   if(data.branch?.length)warnings.unshift({tag:'行先・分岐注意',cls:'brn',
-     items:data.branch.map(r=>r.type+' '+r.dests.map(formatDestName).join('・')+'（'+r.note+'）')});
-   if(g.viaWarnings?.length)warnings.push({tag:'同じ行先の経由違い',items:g.viaWarnings,cls:'brn'});
    const ordered=rows.sort((a,b)=>Number(b.role==='selected')-Number(a.role==='selected'));
    const types=ordered.map(r=>r.type);
    if(!types.includes(selected.type)){
      // A useful alternative was observed, but the selected type is not
      // supported by that timetable. Do not borrow its terminal.
-     return {headline:g.unit.toName+'方面',rows:ordered,types,warnings,observed:true,checkBand:true};
+     return {headline:g.unit.toName+'方面',rows:ordered,observed:true,checkBand:true};
    }
-   return {headline:selected.headsign?.includes('方面')?selected.headsign:g.unit.toName+'方面',rows:ordered,types,warnings,observed:true};
+   return {headline:selected.headsign?.includes('方面')?selected.headsign:g.unit.toName+'方面',rows:ordered,observed:true};
  }
- const rows=[],seen=new Set(),destKeys=new Set();
+ const rows=[],seen=new Set();
  const pair=(type,d)=>type+'|'+boardingDestKey(d);
  const reserve=(type,d)=>{
    if(!d||seen.has(pair(type,d)))return false;
-   seen.add(pair(type,d));destKeys.add(boardingDestKey(d));return true;
+   seen.add(pair(type,d));return true;
  };
  const selectedDests=headline?[headline]:[];
  // The guide canonicalizes some names for matching (e.g. 各駅停車→普通).
@@ -28609,37 +28600,11 @@ function boardingDisplay(step,g){
      if(dests.length)rows.push({...item,role,dests,...(item.service&&!item.terminalExample&&/方面/.test(item.headsign||'')?{terminals:[]}:{} )});
    }
  }
- const warnings=[];
- const warn=(cls,tag,items)=>{
-   if(items.length)warnings.push({cls,tag,items:[...new Set(items)]});
- };
- const remaining=item=>(item.dests||[]).filter(d=>!seen.has(pair(item.type,d)));
- const train=(item,dests)=>item.type+(item.passAs?'→'+item.passAs:'')+' '+dests.map(formatDestName).join('・');
- const passes=[];
- for(const item of g.passCaution||[]){
-   const dests=remaining(item);
-   if(dests.length)passes.push(train(item,dests)+'（'+(item.note||g.alightName+'駅を通過')+'）');
- }
- warn('pass','通過注意',passes);
- warn('brn','行先・分岐注意',(g.destCaution||[]).filter(x=>x.dest&&!destKeys.has(boardingDestKey(x.dest)))
-   .map(x=>(x.type&&x.type!=='分岐方面列車'?x.type+' ':'')+formatDestName(x.dest)+
-     '（'+(x.reason||x.branchAt+'から'+x.branchLineLabel+'へ分岐')+'）'));
- const turns=[];
- for(const item of g.transferEnRoute?.shortTurns||[]){
-   const dests=remaining(item);
-   if(dests.length)turns.push(train(item,dests)+'（'+(item.note||item.terminalName||'途中で乗換')+'）');
- }
- warn('trn','途中乗換必要',turns);
- warn('brn','同じ行先の経由違い',g.viaWarnings||[]);
- warn('trn','緩急接続案',(g.transferEnRoute?.expressToLocal||[]).map(x=>x.note).filter(Boolean));
- warn('opp','別方面注意',(g.oppositeDir||[]).filter(d=>!destKeys.has(boardingDestKey(d)))
-   .map(d=>/方面|回り|行き?$/.test(d)?d:d+'方面'));
- return {headline,rows,types:[...new Set(rows.map(x=>x.type))],warnings};
+ return {headline,rows};
 }
 
 function renderBoardableBriefTypes(display,g){
- if(display.unverified)return '<div class="tl-boardable-brief is-unknown">種別・行先は発車標で確認</div>';
- if(g.isContinuationLeg)return '<div class="tl-boardable-brief is-continuing">'+esc(g.unit?.toName?g.unit.toName+'まで乗換なし':'そのまま乗車')+'</div>';
+ if(g?.isContinuationLeg)return '<div class="tl-boardable-brief is-continuing">'+esc(g.unit?.toName?g.unit.toName+'まで乗換なし':'そのまま乗車')+'</div>';
  const safe=display.rows.filter(x=>!x.suspendedThrough&&(!x.paid||x.role==='selected'));
  const byType=new Map();
  for(const row of safe){
@@ -28655,17 +28620,18 @@ function renderBoardableBriefTypes(display,g){
  const limited=byType.size>1&&[...byType.values()].some(s=>s.size!==terms.length);
  const loop=display.headline?.match(/^(内回り|外回り|右回り|左回り|循環)/)?.[1];
  const note=[limited?([...byType.values()].some(x=>!x.size)?'一部の種別は終着駅未確認':'種別により行先が異なります'):'',display.checkBand?'選択種別の運転は未確認':safe.some(x=>x.dayBand||x.limited)?'時間帯に注意':''].filter(Boolean).join(' ・ ');
- const warns=display.warnings.filter(x=>!['別方面注意','緩急接続案'].includes(x.tag));
- const warn=warns.flatMap(x=>x.items.map(y=>y.replace(/（.*$/,'')+'（'+(x.tag==='途中乗換必要'?'途中止まり':x.tag==='通過注意'?'通過':x.tag==='行先・分岐注意'?'分岐':'経由違い')+'）'));
- return '<div class="r44-guide"><div><strong>乗れる種別</strong><span>'+[...byType.keys()].map(t=>'<b class="tl-mini-type">'+esc(t)+'</b>').join(' ')+'</span></div>'+
-  '<div><strong>乗れる行先'+(terms.length&&safe.some(x=>x.terminalExample)?'（例）':'')+'</strong><span>'+esc(terms.length?terms.join('・'):loop||'終着駅未確認')+'</span></div>'+
-  (note?'<p>'+esc(note)+'</p>':'')+
-  (warn.length?'<div class="r44-caution"><strong>乗れない例</strong><span>'+esc(warn.slice(0,2).join('、'))+'</span></div>':'')+'</div>';
+ const typeChips=[...byType.keys()].map(t=>'<b class="tl-mini-type">'+esc(t)+'</b>').join(' ');
+ const example=terms.length&&safe.some(x=>x.terminalExample);
+ return '<div class="r44-guide">'+
+   '<dl class="ride-types"><dt>乗れる種別</dt><dd>'+(typeChips||'未確認')+'</dd></dl>'+
+   '<dl class="ride-destinations"><dt>乗れる行先'+(example?'（例）':'')+'</dt><dd>'+
+     esc(terms.length?terms.join('・'):loop||'終着駅未確認')+'</dd></dl>'+
+   (note?'<p>'+esc(note)+'</p>':'')+'</div>';
 }
-function renderBoardingTabbedPanel(display,g,legIdx){
- if(display.unverified)return '<details class="tl-disclosure" data-board-guide="1"><summary>乗れる種別・行先（未確認）</summary>'+
-   '<p>この乗車区間の種別と行先を確認できません。乗車前に駅の発車標をご確認ください。</p></details>';
- const {rows,types,warnings}=display;
+function renderBoardingConditions(display,g){
+ if(display.unverified)return '';
+ const rows=display.rows.filter(item=>!item.suspendedThrough);
+ if(!rows.length)return '';
  const unit=g.unit;
  const scope=unit?.fromName&&unit?.toName?'<div class="bg-unit">'+esc(unit.fromName)+' → '+esc(unit.toName)+
    (g.isContinuationLeg?'（直通・乗換不要）':'')+'</div>':'';
@@ -28685,29 +28651,18 @@ function renderBoardingTabbedPanel(display,g,legIdx){
       esc(active&&!display.observed?d:(item.destLabels?.[d]||formatDestName(d)))+'</span>').join('');
    return '<div class="bg-train-row is-'+cls+'" data-role="'+item.role+'">'+
      '<span class="bg-tag bg-'+cls+'">'+badge+'</span><div class="bg-train-meta">'+
-     '<div class="bg-train-head"><span>'+esc(item.type)+'</span>'+
+     '<div class="bg-train-head"><b>種別</b><span>'+esc(item.type)+'</span>'+
        (item.dayBand?'<span class="sub-meta">'+esc(item.dayBand)+'</span>':'')+
        (charge?'<span class="sub-meta">'+esc(charge)+'</span>':'')+
-       (item.suspendedThrough?'<span class="sub-meta">直通中止の影響あり</span>':'')+
-     '</div><div class="bg-dest-chips">'+dests+'</div>'+
+     '</div><div class="bg-dest-chips"><b>行先</b>'+(dests||'未確認')+'</div>'+
      (active&&item.note?'<div class="bg-direction-only">'+esc(item.note)+'</div>':'')+
      (active&&!item.confirmed?'<div class="bg-direction-only">終着駅は発車標で確認</div>':'')+
      '</div></div>';
  }).join('');
- const cautions=warnings.map(w=>'<div class="bg-row"><span class="bg-tag bg-'+w.cls+'">'+esc(w.tag)+
-   '</span><span>'+w.items.map(esc).join(' ／ ')+'</span></div>').join('');
- const gid='bgTab'+legIdx;
- const tab=(id,label,active)=>'<button type="button" class="bg-tab-btn'+(active?' is-active':'')+'" data-bgtab="'+gid+
-   '" data-pane="'+id+'" id="'+gid+id+'" role="tab" tabindex="'+(active?0:-1)+'" aria-controls="'+gid+id+'Panel" aria-selected="'+active+'">'+label+'</button>';
- const panel=(id,body)=>'<div class="bg-panel" data-bgpane="'+gid+'" data-kind="'+id+'"'+
-   (cautions?' role="tabpanel" id="'+gid+id+'Panel" aria-labelledby="'+gid+id+'"':'')+(id==='ride'?'':' hidden')+'>'+body+'</div>';
- const caption=g.isContinuationLeg?'直通の詳細':'種別ごとの行先';
- return '<details class="tl-disclosure" data-board-guide="1"><summary><span>'+caption+'（'+types.length+'種別）'+
-   (cautions?'<span class="bg-caution-pill">注意</span>':'')+'</span></summary>'+scope+detail+
-   '<p class="sub-meta">'+esc(g.observed?.source||'通常の運行例')+'</p>'+
-   (cautions?'<div class="bg-tabs" role="tablist" aria-label="乗車案内">'+
-     tab('ride',g.isContinuationLeg?'直通列車':'乗れる列車',true)+tab('warn','注意・乗れない',false)+'</div>':'')+
-   panel('ride',cards)+(cautions?panel('warn',cautions):'')+'</details>';
+ const caption=g.isContinuationLeg?'直通の詳細':'列車ごとの運転条件';
+ return '<details class="tl-disclosure" data-board-guide="1"><summary><span>'+caption+'</span></summary>'+
+   scope+detail+'<p class="sub-meta">'+esc(g.observed?.source||'通常の運行例')+'</p>'+
+   '<div class="bg-panel">'+cards+'</div></details>';
 }
 
 // === Disruption & Furikae Card ===
@@ -29111,7 +29066,7 @@ function renderRideLeg(step,candidate,legDur,legGuide,isThroughNext,legIdx){
      section+renderBoardableBriefTypes(display,legGuide)+
      passTag+throughNote+
      [...new Set(step.parts.map((p,k)=>renderLegDisruptionCard(p,candidate,candidate.boardingGuidance?.legs?.[legIdx+k])))].join('')+
-     renderBoardingTabbedPanel(display,legGuide,legIdx)+
+     renderBoardingConditions(display,legGuide)+
      stopsHtml+
    '</div>'+
  '</div>';
@@ -29283,25 +29238,6 @@ function openRouteDetail(rankIdx){
    });
  };
  for(const btn of $('detailBody').querySelectorAll('[data-open-station]'))btn.onclick=()=>openStationProfile(btn.dataset.openStation);
- // Bind inner boarding tabs ("乗れる列車" / "注意・乗れない")
- for(const tb of $('detailBody').querySelectorAll('[data-bgtab]')){
-   tb.onkeydown=e=>{
-     if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
-     e.preventDefault();
-     const group=tb.parentElement.querySelectorAll('[role=tab]');
-     const next=e.key==='Home'?group[0]:e.key==='End'?group[group.length-1]:[...group].find(b=>b!==tb);
-     if(next){next.focus();next.click();}
-   };
-   tb.onclick=()=>{
-     const gid=tb.dataset.bgtab,kind=tb.dataset.pane;
-     for(const b of $('detailBody').querySelectorAll('[data-bgtab="'+gid+'"]')){
-       const act=b===tb;b.classList.toggle('is-active',act);b.tabIndex=act?0:-1;b.setAttribute('aria-selected',String(act));
-     }
-     for(const p of $('detailBody').querySelectorAll('[data-bgpane="'+gid+'"]')){
-       p.hidden=p.dataset.kind!==kind;
-     }
-   };
- }
  if($('detailFootMapBtn'))$('detailFootMapBtn').onclick=()=>highlightCandidateOnMap(rankIdx,true);
  if($('detailFootShareBtn'))$('detailFootShareBtn').onclick=()=>copyShareUrl();
  bindAlternatives($('detailBody'),c);
