@@ -242,6 +242,11 @@ footer nav {
 .nowrap {
   white-space: nowrap;
 }
+@media (min-width: 1161px) and (max-width: 1450px) {
+  header { padding-inline: 2%; gap: 1vw; }
+  header nav { gap: 1.1vw; font-size: 13px; }
+  header > a:last-of-type { padding-inline: 16px; gap: 10px; }
+}
 @media (max-width: 1160px) {
   header nav,
   header .social {

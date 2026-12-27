@@ -279,8 +279,19 @@
   var eventsRequest=fetch("./data/live-events.json",{cache:"no-store"})
     .then(function(response){if(!response.ok)throw new Error("events");return response.json();})
     .catch(function(){return{events:embedded||[]};});
+  var guideRequest = fetch("./data/venues.json",{cache:"no-store"}).then(function(response){
+    if(!response.ok)throw new Error("venues");
+    return response.json();
+  });
+  // The timetable is regenerated. Enhance its venue links independently of disruption data.
+  var cards = document.getElementById("cards");
+  if (cards) {
+    Promise.all([guideRequest, import("./rail-links.js")]).then(function(values) {
+      values[1].addScheduleRoutes(cards, values[0].venues || []);
+    }).catch(function() { /* Retain the original venue links if the guide is unavailable. */ });
+  }
   Promise.all([
-    fetch("./data/venues.json",{cache:"no-store"}).then(function(response){if(!response.ok)throw new Error("venues");return response.json();}),
+    guideRequest,
     fetch("./data/train-status.json",{cache:"no-store"}).then(function(response){if(!response.ok)throw new Error("status");return response.json();}),
     eventsRequest
   ]).then(function(values){

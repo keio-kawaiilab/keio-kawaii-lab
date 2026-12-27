@@ -357,6 +357,15 @@
       root.innerHTML='<div class="venue-empty"><strong>会場が見つかりません。</strong><br><a href="venues.html">会場一覧から選んでください。</a></div>';
       return;
     }
+    if (venue && !venue.archive) {
+      import("./rail-links.js").then(function(rail) {
+        var actions = root.querySelector(".venue-detail-actions");
+        var route = rail.routeLink(venue, "ここまでの乗換案内", "venue-action");
+        if (!actions || !route) return;
+        actions.insertBefore(route, actions.querySelector(".secondary"));
+        if (actions.childElementCount % 2) route.style.gridColumn = "1 / -1";
+      }).catch(function() { /* Keep the map and access details available offline. */ });
+    }
     venue=venue||fallbackVenue(requested);
     render(venue,(Array.isArray(values[1].publicEvents)?values[1].publicEvents:values[1].events||[]),all,values[0].updatedAt||"");
   }).catch(function(){
