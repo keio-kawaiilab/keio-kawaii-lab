@@ -13,7 +13,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <meta name="application-name" content="全国 乗換案内">
-<meta name="rail-release" content="R67 v1-da3609e1">
+<meta name="rail-release" content="R67 v1-d8050e1d">
 <title>全国 乗換案内</title>
 <style>
 :root{
@@ -692,6 +692,15 @@ body:has(#tabSearch:not([hidden]) > #searchPane:not([hidden])){
   #form{align-content:safe center}
   #form .home-tile-bar{padding-bottom:0}
   #searchPane .club-home{min-height:36px}
+}
+/* Scale gaps with the usable search area, excluding safe insets and navigation. */
+@container home (min-height:491px){
+  #form{--search-gap:clamp(6px,5cqh - 19px,16px)}
+  .hero-mid-bar{margin-block:var(--search-gap)}
+  .hero-via-inline{margin-bottom:var(--search-gap)}
+  .hero-time-row{margin-block:calc(var(--search-gap) + 2px)}
+  #form .home-hero{padding-bottom:0}
+  #form .home-tile-bar{padding-top:calc(var(--search-gap) + 10px)}
 }
 </style>
 

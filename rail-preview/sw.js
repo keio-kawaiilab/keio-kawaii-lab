@@ -1,5 +1,5 @@
 'use strict';
-const STATIC_VERSION='v1-da3609e1';
+const STATIC_VERSION='v1-d8050e1d';
 const base=new URL('./',self.location.href);
 const prefix='keio-rail-preview:'+base.pathname+':';
 const cacheKey=prefix+STATIC_VERSION+':4dec6d45c3ff';
