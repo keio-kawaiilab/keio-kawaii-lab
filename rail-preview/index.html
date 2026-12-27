@@ -13,7 +13,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <meta name="application-name" content="全国 乗換案内">
-<meta name="rail-release" content="R63 v1-d3ad79d4">
+<meta name="rail-release" content="R64 v1-6354f57b">
 <title>全国 乗換案内</title>
 <style>
 :root{
@@ -5232,7 +5232,21 @@ function usefulCandidates(candidates,o={}){
  }
  const frontier=rows.filter(b=>!rows.some(a=>better(a,b)));
  const visible=competitiveChoices55(rows,frontier,o).map(x=>x.c);
- return visible.length?visible:candidates;
+ if(!visible.length)return candidates;
+ // Keep a representative of every venue access station. Other entrances
+ // can only dominate an option when even the outdoor walk is no longer.
+ if(!visible.some(c=>c.stop)||o.roundTrip||o.applyPasses&&o.commuterPasses?.length)return visible;
+ const offered=new Set(visible),represented=new Set();
+ const access=rows.filter(r=>offered.has(r.c));
+ return access.filter(b=>{
+   if(!represented.has(b.stop)){represented.add(b.stop);return true;}
+   const walk=b.c.stop?.minutes;
+   if(b.c.inbound||!Number.isFinite(walk)||b.c.stop.review||b.ic==null||b.ticket==null)return true;
+   return !access.some(a=>a.stop!==b.stop&&!a.c.inbound&&!a.c.stop?.review&&
+     Number.isFinite(a.c.stop?.minutes)&&a.c.stop.minutes<=walk&&
+     !a.c.limited&&!a.c.serviceStatus?.hasDisruption&&a.ic!=null&&a.ticket!=null&&
+     a.ic<=b.ic&&a.ticket<=b.ticket&&a.w<=b.w&&a.n<=b.n&&a.t<b.t);
+ }).map(r=>r.c);
 }
 
 return {passengerVisual,passengerSteps,withoutRedundantTransfers,usefulCandidates};})();
@@ -11222,8 +11236,12 @@ function assessDetours(routes,options){
   return detours;
 }
 
-// Inspect the already ranked routes before applying the display limit.
-// Only the small shortlist needs full boarding advice, witnesses and UI data.
+// The search budget and explicit API limits are independent of UI cardinality.
+// Reuse the existing comparison pool; never extend the search to fill a list.
+function previewChoices(options){
+  return options.previewAlternatives&&options.limit==null&&!options.corridor&&
+    !options._rescue&&!options._checkICAvailability&&!options._skipBoardingGuidance;
+}
 function selectPreview55(ranked,primary,options,statusIndex){
   const pool=new Set(ranked.slice(0,64));
   for(const c of primary)pool.add(c);
@@ -11235,22 +11253,19 @@ function selectPreview55(ranked,primary,options,statusIndex){
     if(statusIndex)annotateCandidateWithStatus(view,statusIndex,options);
     source.set(view,c);
   }
-  const clean=withoutRedundantTransfers([...source.keys()],options);
+  // All rows already satisfy the same waypoint. Compare only within
+  // that constrained pool. Expanded results may also use longer routes,
+  // but should not turn into a dump of every internal train variant.
+  const comparison=options.via||options.includeDetours
+    ?{...options,via:null,includeDetours:false,hideLargeDetours:!options.includeDetours&&options.hideLargeDetours}
+    :options;
+  const clean=withoutRedundantTransfers([...source.keys()],comparison);
   const eligible=new Set(clean.map(x=>source.get(x)));
-  const filtered=usefulCandidates(clean,options).map(x=>source.get(x));
-  // Preserve the original witnesses for alternate entrances, direct trains
-  // and operator-specific guidance. Only replace a hidden, lower-ranked
-  // option when an actual useful alternative was found.
-  const chosen=new Set(primary.filter(c=>eligible.has(c)));
-  for(const c of filtered){
-    if(chosen.has(c))continue;
-    if(chosen.size>=5){
-      const replace=[...chosen].reverse().find(x=>x!==primary[0]&&x.transfers>0&&!filtered.includes(x));
-      if(!replace)break;
-      chosen.delete(replace);
-    }
-    chosen.add(c);
-  }
+  const filtered=usefulCandidates(clean,comparison).map(x=>source.get(x));
+  // Keep protected witnesses and every useful alternative in rank order.
+  // The client repeats the quality comparison after final fees and walks.
+  const chosen=new Set(options.via&&!options.includeDetours?[]:primary.filter(c=>eligible.has(c)));
+  for(const c of filtered)chosen.add(c);
   return ranked.filter(c=>chosen.has(c));
 }
 // Keep the optimum fixed. Allocate the remaining slots across genuinely
@@ -11686,7 +11701,7 @@ function searchRoutes(net,from,to,options={}) {
   if(!found.size)return out;
   const ranked=compare([...found.values()],options.sort,options.balanceWeights,1);
   if(!ranked.length)return out;
-  out.candidates=ranked.slice(0,options.limit??5);
+  out.candidates=previewChoices(options)?ranked:ranked.slice(0,options.limit??5);
   out.error=null;out.rescued=true;
   out.warnings.push('逆方向の経路を手がかりに順方向で再確認した候補です。最適性は未確認です。');
   return out;
@@ -12793,8 +12808,7 @@ function enumerate(net,from,to,options,shared,witness) {
   }
   output.candidates=general&&!options.includeDetours?rankedRoutes.slice(0,options.limit??5):
     selectRoutes(rankedRoutes,options.limit??5,effectiveSort,options.includeDetours);
-  if(options.previewAlternatives&&horizon&&enough===5&&!options._rescue&&!options._checkICAvailability&&
-     rankedRoutes.length>1&&!options._skipBoardingGuidance){
+  if(previewChoices(options)&&rankedRoutes.length>1){
     const previous=output.candidates;
     output.candidates=selectPreview55(rankedRoutes,previous,options,statusIndex);
     if(previous.some(c=>!output.candidates.includes(c)))output.detoursHidden=true;
@@ -28577,7 +28591,7 @@ function searchVenue(net,origin,venue,inbound,options={}) {
         }
       }
     }
-    const result=searchRoutes(net,inbound?stop.id:origin,inbound?origin:stop.id,{...options,...args,limit:5,_session:session,_sharedBounds,...(passContext?{_passContext:passContext}:{}),...(statusIndex?{_statusIndex:statusIndex}:{})});
+    const result=searchRoutes(net,inbound?stop.id:origin,inbound?origin:stop.id,{...options,...args,_session:session,_sharedBounds,...(passContext?{_passContext:passContext}:{}),...(statusIndex?{_statusIndex:statusIndex}:{})});
     checks.push({stop,error:result.error,warnings:result.warnings,detoursHidden:result.detoursHidden,passNotices:result.passNotices});
     for(const c of result.candidates)all.push({...c,stop,inbound});
   }
@@ -28586,8 +28600,7 @@ function searchVenue(net,origin,venue,inbound,options={}) {
   for(const b of sharedInboundBounds.values())b.release?.();
   sharedInboundBounds.clear();
  }
- // Venue walking time is part of the objective. Evaluate it before
- // truncation so the best access station cannot disappear outside the top 5.
+ // Include the final walk before comparing routes to different entrances.
  for(const candidate of all){
    const stop=candidate.stop;
    if(stop.onward)continue;
@@ -28607,7 +28620,9 @@ function searchVenue(net,origin,venue,inbound,options={}) {
    if(!inbound&&stop.minutes==null)candidate.duration.cautions.push('駅から会場までの徒歩時間は未確認のため合計に含みません。');
  }
  const ranked=compare(all,effectiveSort,options.balanceWeights,1);
- const limit=nearby.length?4:5;
+ if(options.previewAlternatives&&options.limit==null)return {checks,candidates:ranked,nearby};
+ const limit=options.limit??(nearby.length?4:5);
+ if(limit===0)return {checks,candidates:[],nearby};
  const stops=new Set(),keep=new Set();
  for(const c of ranked){
    if(stops.has(c.stop.id))continue;
@@ -29831,6 +29846,13 @@ function openRouteDetail(rankIdx){
      return '<button type="button" class="detail-cand-pill'+(idx===rankIdx?' is-active':'')+'" data-detail-rank="'+idx+'">経路'+(idx+1)+(d?' '+esc(d):'')+'</button>';
    }).join('');
    for(const b of bar.querySelectorAll('[data-detail-rank]'))b.onclick=()=>openRouteDetail(Number(b.dataset.detailRank));
+   // The panel may still be hidden until the detail view is opened.
+   requestAnimationFrame(()=>{
+     const active=bar.querySelector('.is-active');
+     if(!active||bar.hidden||!bar.clientWidth)return;
+     const a=active.getBoundingClientRect(),b=bar.getBoundingClientRect();
+     if(a.left<b.left||a.right>b.right)bar.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+   });
  }
 
  const saveYen=s=>s?.status==='verified'?(s.yen>0?s.yen.toLocaleString('ja-JP')+'円お得':'0円'):price(s||{status:'unknown'});
