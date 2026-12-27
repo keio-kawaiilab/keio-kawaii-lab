@@ -13,7 +13,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <meta name="application-name" content="全国 乗換案内">
-<meta name="rail-release" content="R66 v1-dd7531ec">
+<meta name="rail-release" content="R67 v1-0796c6f9">
 <title>全国 乗換案内</title>
 <style>
 :root{
@@ -183,9 +183,12 @@ a:hover{text-decoration:underline}
 .col-head{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;width:100%;margin:0 0 9px;color:var(--ink);line-height:1.35}
 .col-dur{font-size:.97rem;font-weight:800;letter-spacing:-.035em;overflow-wrap:anywhere}
 .col-price{font-size:.89rem;line-height:1.35;overflow-wrap:anywhere}
-.col-price span,.col-price small{color:var(--ink-2);font-weight:600;font-size:.75rem}
+.col-price span{color:var(--ink-2);font-weight:600;font-size:.75rem}
 .col-price b{display:inline-block;font-weight:750}
-.col-price small{display:block;color:#92400e}
+.col-time{width:100%}
+.duration-range{display:block;font-size:.76rem;font-weight:500;color:var(--ink-2);line-height:1.35;letter-spacing:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.col-time .duration-range{margin-top:1px}
+.rc-left .duration-range{font-size:.8rem}
 .col-price.is-pass{color:var(--teal)}
 .col-changes{color:var(--ink-2);font-size:.82rem;font-weight:650}
 .col-rule{width:100%;height:2px;background:#cde0f5;margin-bottom:8px;border-radius:1px}
@@ -28852,8 +28855,19 @@ function formatDurationCompact(dur){
 }
 function formatDurationRangeSub(dur){
  if(!dur||!Number.isFinite(dur.minMinutes)||!Number.isFinite(dur.maxMinutes))return '';
- if(Math.round(dur.minMinutes)===Math.round(dur.maxMinutes))return '';
- return '目安 '+Math.round(dur.minMinutes)+'〜'+Math.round(dur.maxMinutes)+'分';
+ const lo=Math.round(dur.minMinutes),hi=Math.round(dur.maxMinutes);
+ return lo>=0&&hi>lo?lo+'〜'+hi+'分':'';
+}
+function rangeHtml(dur){
+ const range=formatDurationRangeSub(dur);
+ return range?'<small class="duration-range num">'+esc(range)+'</small>':'';
+}
+// Summaries keep a marker for a conditional quote. The underlying fare,
+// eligibility for "安" and the complete explanation in detail are unchanged.
+function summaryPrice(q,fare){
+ if(fare?.extraFee)return '総額未確認';
+ if(q?.status==='conditional')return Number.isFinite(q.withinYen)?q.withinYen.toLocaleString('ja-JP')+'円※':'未確認';
+ return price(q)+(fare?.isReference&&q?.status==='verified'&&Number.isFinite(q.yen)?'※':'');
 }
 function formatJstStamp(iso){
  if(!iso)return '時刻不明';
@@ -29382,14 +29396,14 @@ function stationAccessPanel(r,v,back,awards,sort){
    if(!walkingOnly.length&&picks.size>1&&awards.lowest.has(c)&&[...picks.values()].some(x=>x.c.fare[awards.medium].yen>f[awards.medium].yen))tags.push(awards.medium==='ic'?'候補内IC最安':'候補内きっぷ最安');
    const route=rideChain(c),leg=route.at(back?0:-1);
    const label=leg?.vis;
-   const fareText=c.passFare?'定期追加 IC '+price(c.passFare.additional.ic):'IC '+price(f.ic);
+   const fareText=c.passFare?'定期追加 IC '+summaryPrice(c.passFare.additional.ic,f):'IC '+summaryPrice(f.ic,f);
    const foot=back?'会場からの徒歩は別':s.onward?'駅から先は対象外':(s.exit?esc(s.exit)+' ・ ':'')+(minutes||esc(s.duration||'徒歩時間未確認'));
    rows.push('<button type="button" class="access-row'+(!i&&!walkingOnly.length?' access-lead':'')+'" data-route="'+i+'">'+
      '<span class="access-name">'+(label?lineBadgeHtml(label,'sm'):'')+station(s.id)+'駅</span>'+
-     '<strong class="access-total num">'+(minutes?'':back?'駅発 ':'駅まで ')+esc(formatDurationCompact(d))+'</strong>'+
+     '<strong class="access-total num">'+(minutes?'':back?'駅発 ':'駅まで ')+esc(formatDurationCompact(d))+rangeHtml(d)+'</strong>'+
      '<span class="access-sub">'+foot+'</span><span class="access-cost num">'+fareText+'</span>'+
-     '<span class="access-tags">'+(c.transfers?'<span>乗換'+c.transfers+'回</span>':'')+tags.map(t=>'<b>'+t+'</b>').join('')+(f.isReference?'<span>参考額</span>':'')+(c.serviceStatus?.hasDisruption?'<span>運行注意</span>':'')+'</span>'+
-     '<span class="access-ticket num">きっぷ '+price(f.ticket)+'</span><span class="access-go" aria-hidden="true">›</span></button>');
+     '<span class="access-tags">'+(c.transfers?'<span>乗換'+c.transfers+'回</span>':'')+tags.map(t=>'<b>'+t+'</b>').join('')+(c.serviceStatus?.hasDisruption?'<span>運行注意</span>':'')+'</span>'+
+     '<span class="access-ticket num">きっぷ '+summaryPrice(f.ticket,f)+'</span><span class="access-go" aria-hidden="true">›</span></button>');
    seen.add(s.id);
  }
  for(const s of r.nearby||[])seen.add(s.id);
@@ -29449,10 +29463,7 @@ function boardFare(c,medium,idx){
  const ticket=medium==='ticket'||quotes.ic?.status==='unavailable';
  const q=quotes[ticket?'ticket':'ic'];
  const label=pf?'定期追加':ticket?'きっぷ':'IC';
- const amount=fare.extraFee?'総額未確認':price(q).replace('（条件付）','');
- const qualifier=fare.extraFee?'':q?.status==='conditional'&&q.withinYen!=null?'条件付':fare.isReference?'参考':'';
- return '<div id="routeFare'+idx+'" class="col-price num'+(pf?' is-pass':'')+'"><span>'+label+'</span> <b>'+esc(amount)+'</b>'+
-   (qualifier?'<small>'+qualifier+'</small>':'')+'</div>';
+ return '<div id="routeFare'+idx+'" class="col-price num'+(pf?' is-pass':'')+'"><span>'+label+'</span> <b>'+esc(summaryPrice(q,fare))+'</b></div>';
 }
 
 function renderVisualBoard(candidates,awards){
@@ -29560,11 +29571,11 @@ function renderVisualBoard(candidates,awards){
 
    const endpoint=end?name(end):'';
    const description=['経路'+(idx+1),start?name(start)+'から':'',endpoint?endpoint+'まで':'',
-     formatDurationCompact(dur),'乗換'+c.transfers+'回','詳細を開く'].filter(Boolean).join('、');
+     formatDurationCompact(dur),formatDurationRangeSub(dur),'乗換'+c.transfers+'回','詳細を開く'].filter(Boolean).join('、');
    return '<article class="route-card route-col" data-rank="'+idx+'" tabindex="0" role="button" aria-label="'+esc(description)+'" aria-describedby="routeFare'+idx+(showAwards?' routeAwards'+idx:'')+'">'+
      (showAwards?'<div class="col-awards r44-index" id="routeAwards'+idx+'">'+awardIcons(c,awards)+'</div>':'')+
      '<div class="col-head">'+
-       '<div class="col-dur num">'+esc(formatDurationCompact(dur))+'</div>'+
+       '<div class="col-time"><div class="col-dur num">'+esc(formatDurationCompact(dur))+'</div>'+rangeHtml(dur)+'</div>'+
        boardFare(c,awards.medium,idx)+
        '<div class="col-changes num">乗換 '+esc(c.transfers)+'回</div>'+
      '</div>'+
@@ -29645,11 +29656,10 @@ function renderRouteCardList(c,idx,awards){
      '<span class="rc-line-chip">'+lineBadgeHtml(vis,'sm')+'<span>'+esc(product?vis.name+' '+product:vis.name)+'</span></span>';
  }).join('');
 
- const refTag=(fare.isReference)?' <span class="pass-badge pass-est">参考</span>':'';
  const icDisplay=pf
-   ?'<span class="rc-ic is-pass num">定期 '+price(pf.additional.ic)+'</span><span class="rc-ic-sub num">通常IC '+price(pf.regular.ic)+'</span>'
-   :fare.ic.status==='unavailable'?'<span class="rc-ic num">きっぷ '+price(fare.ticket)+refTag+'</span><span class="rc-ic-sub">IC残額不可</span>'
-   :'<span class="rc-ic num">IC '+price(fare.ic)+refTag+'</span><span class="rc-ic-sub num">きっぷ '+price(fare.ticket)+'</span>';
+   ?'<span class="rc-ic is-pass num">定期 '+summaryPrice(pf.additional.ic,fare)+'</span><span class="rc-ic-sub num">通常IC '+summaryPrice(pf.regular.ic,fare)+'</span>'
+   :fare.ic.status==='unavailable'?'<span class="rc-ic num">きっぷ '+summaryPrice(fare.ticket,fare)+'</span><span class="rc-ic-sub">IC残額不可</span>'
+   :'<span class="rc-ic num">IC '+summaryPrice(fare.ic,fare)+'</span><span class="rc-ic-sub num">きっぷ '+summaryPrice(fare.ticket,fare)+'</span>';
  const passPill=pf?.applied&&pf.savings?.ic?.yen>0
    ?'<div class="rc-pass-pill">定期適用で '+pf.savings.ic.yen.toLocaleString('ja-JP')+'円 お得</div>':'';
  const alertBar=ss?.hasDisruption
@@ -29662,13 +29672,13 @@ function renderRouteCardList(c,idx,awards){
    '<div class="rc-top">'+
      '<div class="rc-left">'+
        '<div class="rc-head-inline"><span class="r44-index"><strong>'+(idx+1)+'</strong>'+awardIcons(c,awards)+'</span><span class="rc-tr num">乗換 '+esc(c.transfers)+'回</span></div>'+
-       '<div class="rc-head-inline"><span class="rc-time num">'+esc(formatDurationCompact(dur))+'</span>'+'</div>'+
+       '<div class="rc-head-inline"><span class="rc-time num">'+esc(formatDurationCompact(dur))+'</span></div>'+rangeHtml(dur)+
      '</div>'+
      '<div class="rc-price">'+icDisplay+'</div>'+
    '</div>'+
    '<div class="rc-lines">'+chainHtml+'</div>'+
    '<div class="rc-via-sub">'+[accessCaption(c),c.transfers||c.stop?esc(routeWalkNote(c)):''].filter(Boolean).join(' ・ ')+'</div>'+
-   fareReason(fare)+viaSubHtml+passPill+alertBar+
+   viaSubHtml+passPill+alertBar+
    '<div class="rc-foot">'+
      '<span class="rc-detail-cue">詳細を見る ›</span>'+
      '<div class="rc-foot-actions">'+
@@ -29845,7 +29855,8 @@ function openRouteDetail(rankIdx){
  const topPrice=pf?'定期追加 IC '+price(pf.additional.ic):fare.ic.status==='unavailable'?'きっぷ '+price(fare.ticket):'IC '+price(fare.ic);
  $('detailTopSummary').textContent=formatDurationCompact(dur)+' ・ '+topPrice;
  
- $('detailTopSub').textContent=(c.stop?name(c.stop.id)+(c.inbound?'駅発・':'駅経由・'):'')+'乗換'+c.transfers+'回'+(c.freshness==='review_due'?'・参考':'');
+ const range=formatDurationRangeSub(dur);
+ $('detailTopSub').textContent=(range?range+' ・ ':'')+(c.stop?name(c.stop.id)+(c.inbound?'駅発・':'駅経由・'):'')+'乗換'+c.transfers+'回'+(c.freshness==='review_due'?'・参考':'');
 
  const bar=$('detailCandBar');
  if(bar){
@@ -30104,9 +30115,9 @@ function renderRouteCompareTable(){
  box.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><strong>複数経路の比較（'+picked.length+'件）</strong><button type="button" id="clearCompareBtn" class="chip-btn">クリア</button></div>'+
    '<table class="cmp-table"><thead><tr><th>項目</th>'+picked.map(x=>'<th>経路'+(x.idx+1)+'</th>').join('')+'</tr></thead><tbody>'+
    '<tr><th>路線</th>'+picked.map(x=>'<td>'+esc(routeLines(x.c))+'</td>').join('')+'</tr>'+
-   '<tr><th>IC / きっぷ</th>'+picked.map(x=>'<td class="num">IC '+esc(price(x.c.fare.ic))+'<br>きっぷ '+esc(price(x.c.fare.ticket))+'</td>').join('')+'</tr>'+
-   (hasPass?'<tr><th>定期追加</th>'+picked.map(x=>'<td class="num">'+(x.c.passFare?'IC '+esc(price(x.c.passFare.additional.ic)):'-')+'</td>').join('')+'</tr>':'')+
-   '<tr><th>所要目安</th>'+picked.map(x=>'<td class="num">'+esc(formatDurationCompact(x.c.duration))+'</td>').join('')+'</tr>'+
+   '<tr><th>IC / きっぷ</th>'+picked.map(x=>'<td class="num">IC '+esc(summaryPrice(x.c.fare.ic,x.c.fare))+'<br>きっぷ '+esc(summaryPrice(x.c.fare.ticket,x.c.fare))+'</td>').join('')+'</tr>'+
+   (hasPass?'<tr><th>定期追加</th>'+picked.map(x=>'<td class="num">'+(x.c.passFare?'IC '+esc(summaryPrice(x.c.passFare.additional.ic,x.c.fare)):'-')+'</td>').join('')+'</tr>':'')+
+   '<tr><th>所要目安</th>'+picked.map(x=>'<td class="num">'+esc(formatDurationCompact(x.c.duration))+rangeHtml(x.c.duration)+'</td>').join('')+'</tr>'+
    '<tr><th>乗換</th>'+picked.map(x=>'<td class="num">'+esc(x.c.transfers)+'回</td>').join('')+'</tr>'+
    '</tbody></table>';
  $('clearCompareBtn').onclick=()=>{selectedCompareRanks.clear();for(const cb of $('results').querySelectorAll('.cmp-check'))cb.checked=false;renderRouteCompareTable();};
@@ -30255,7 +30266,7 @@ function render(r,{from,to,o,inbound,v}){
  const full=r.candidates,normal=o.includeDetours?withoutRedundantTransfers(full,{...o,includeDetours:false}):usefulCandidates(full,o),more=normal.length<full.length;
  if(more)r={...r,candidates:normal};
  const checks=r.checks||[r],errors=checks.map(c=>c.error);
- const warning=[...new Set(checks.flatMap(c=>c.warnings).map(w=>w.startsWith('再確認期限（')?(r.candidates.some(x=>x.fare?.isReference)?'運賃に参考額を含みます。':'通常時の運行例です。'):w))].join(' ');
+ const warning=[...new Set(checks.flatMap(c=>c.warnings).filter(w=>!w.startsWith('再確認期限（')||!r.candidates.length).map(w=>w.startsWith('再確認期限（')?'通常時の運行例です。':w))].join(' ');
  let msg=r.candidates.length?'' :
    warning.includes('探索上限')?'探索上限までに経路を確認できませんでした。到達可否は未確定です。':
    errors.includes('invalid')?'出発駅と到着駅を別の駅にしてください。':
