@@ -1,8 +1,8 @@
 'use strict';
-const STATIC_VERSION='v1-1f160694';
+const STATIC_VERSION='v1-afe27f34';
 const base=new URL('./',self.location.href);
 const prefix='keio-rail-preview:'+base.pathname+':';
-const cacheKey=prefix+STATIC_VERSION+':4bb2e9746812';
+const cacheKey=prefix+STATIC_VERSION+':24da190f3594';
 const assets=["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./schematic/schematic-manifest.json", "./schematic/schematic-national.json", "./schematic/schematic-chugoku-shikoku.json", "./schematic/schematic-chukyo.json", "./schematic/schematic-hokkaido-tohoku.json", "./schematic/schematic-kansai.json", "./schematic/schematic-kanto.json", "./schematic/schematic-kyushu-okinawa.json"];
 const urls=new Set(assets.map(p=>new URL(p,base).href));
 const here=url=>url.origin===base.origin && url.pathname.startsWith(base.pathname);
@@ -15,7 +15,7 @@ self.addEventListener('install',event=>{
    // Activate only after both public entry points match this release.
    for(const path of ['./','./index.html']){
      const shell=await cache.match(new URL(path,base).href);
-     if(!shell||!(await shell.text()).includes('name="rail-release" content="R61 '+STATIC_VERSION+'"')){
+     if(!shell||!(await shell.text()).includes('name="rail-release" content="R62 '+STATIC_VERSION+'"')){
        await caches.delete(cacheKey);
        throw Error('Release mismatch');
      }
