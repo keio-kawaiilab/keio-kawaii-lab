@@ -320,8 +320,8 @@ def _lawson_admission_band_row(value: object) -> bool:
     """Reject museum admission bands that are not physical performances.
 
     Lawson artist pages expose each date-range inventory band (for example
-    ``12.19 ~ 12.29 ... ★一般発売:12/19~29 入場分``) through the same order
-    anchors as concerts.  The leading date is the first admission date for a
+    ``12.19 ~ 12.29 ... ★一般発売:12/19~29 入場分``) or a two-day band separated by ・
+    through the same order anchors as concerts.  The leading date is the first admission date for a
     ticket batch, not a performance date, and the text following it is not a
     venue.  Publishing those anchors creates duplicate exhibitions and can
     roll the inferred year forward on later batches.
@@ -329,7 +329,7 @@ def _lawson_admission_band_row(value: object) -> bool:
     text = norm(value)
     return bool(
         "入場分" in text
-        and re.search(r"\d{1,2}\.\d{2}\s*[～〜~-]\s*\d{1,2}\.\d{2}", text)
+        and re.search(r"\d{1,2}\.\d{2}\s*[～〜~・-]\s*\d{1,2}\.\d{2}", text)
         and re.search(r"★(?:一般発売|当日券)[:：]", text)
     )
 
@@ -338,7 +338,7 @@ def _malformed_lawson_admission_event(event: dict) -> bool:
     """Identify admission-band rows emitted by older collector versions."""
     provider = str(event.get("ticketProvider") or event.get("sourceType") or "").lower()
     venue = norm(event.get("venue"))
-    return provider == "lawson" and "入場分" in venue and venue.startswith("~")
+    return provider == "lawson" and "入場分" in venue and venue.startswith(("~", "・"))
 
 
 def _lawson_get(session: requests.Session, url: str):

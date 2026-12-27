@@ -69,7 +69,7 @@ def known_invalid_lawson_admission_band(event: dict) -> bool:
     if playguide_provider(event) != "lawson":
         return False
     venue = text(event.get("venue"))
-    return venue.startswith("~") and "入場分" in venue
+    return venue.startswith(("~", "・")) and "入場分" in venue
 
 
 def richness(event: dict) -> tuple[int, int, int, int]:

@@ -130,6 +130,9 @@ class PlayguideEventTests(unittest.TestCase):
                 <a href="/order/?gLcode=38282">
                   12.19 ~ 12.29 火曜日 東京都 hmv museum 渋谷 ★一般発売:12/19~29 入場分
                 </a>
+                <a href="/order/?gLcode=38280">
+                  12.28 ・ 12.29 火曜日 東京都 hmv museum 渋谷 ★当日券:12/19~29 入場分
+                </a>
                 """
                 return SimpleNamespace(text=html, raise_for_status=lambda: None)
 
@@ -142,6 +145,10 @@ class PlayguideEventTests(unittest.TestCase):
         self.assertTrue(playguides._malformed_lawson_admission_event({
             "ticketProvider": "lawson",
             "venue": "~ 01.21 木曜日 東京都 hmv museum 渋谷 ★当日券:1/11~21 入場分",
+        }))
+        self.assertTrue(playguides._malformed_lawson_admission_event({
+            "ticketProvider": "lawson",
+            "venue": "・ 12.29 火曜日 大阪府 hmv museum なんば ★当日券:12/19~29 入場分",
         }))
         self.assertFalse(playguides._malformed_lawson_admission_event({
             "ticketProvider": "lawson",

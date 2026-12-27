@@ -353,6 +353,17 @@ class PrepareReleaseCandidateTests(unittest.TestCase):
         self.assertEqual(1, report["invalidLawsonAdmissionBandCandidateRowsRemoved"])
         self.assertEqual(1, report["invalidLawsonAdmissionBandPreviousRowsRemoved"])
         self.assertEqual(1, report["invalidLawsonAdmissionBandPublicRowsRemoved"])
+        old_dot = {**old, "id": "lawson-dot-admission-band", "eventDate": "2026-12-28",
+                   "venue": "・ 12.29 火曜日 愛知県 hmv museum 栄 ★当日券:12/19~29 入場分"}
+        prepared, report = prep.prepare(
+            {"events": [old_dot]}, {"events": [old_dot], "publicEvents": [old_dot]}, self.NOW
+        )
+        self.assertEqual([], prepared["events"])
+        self.assertEqual([], prepared["publicEvents"])
+        self.assertEqual(1, report["invalidLawsonAdmissionBandCandidateRowsRemoved"])
+        self.assertEqual(1, report["invalidLawsonAdmissionBandPreviousRowsRemoved"])
+        self.assertEqual(1, report["invalidLawsonAdmissionBandPublicRowsRemoved"])
+
 
     def test_first_tour_retention_drops_only_the_fabricated_mirror_window(self):
         url = "https://morestar.asobisystem.com/live_information/detail/48831"
