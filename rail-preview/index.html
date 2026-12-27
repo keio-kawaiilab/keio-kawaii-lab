@@ -13,7 +13,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <meta name="application-name" content="全国 乗換案内">
-<meta name="rail-release" content="R67 v1-0796c6f9">
+<meta name="rail-release" content="R67 v1-da3609e1">
 <title>全国 乗換案内</title>
 <style>
 :root{
@@ -672,6 +672,27 @@ body:has(#tabSearch:not([hidden]) > #searchPane:not([hidden])){
   #nearestList .nearest-row{padding:2px 0}
   #form:has(#nearestList:not([hidden])) #nearestStatus{display:none}
 }
+/* Balance the station fields between the search tabs and the club link. */
+#form{overflow-y:auto;overscroll-behavior:contain}
+#form .home-hero{margin-top:auto;padding-top:8px;flex:none}
+#form .home-tile-bar{margin-bottom:auto;padding-bottom:8px}
+#searchPane .club-home{
+  display:inline-flex;align-self:center;align-items:center;justify-content:center;
+  gap:6px;flex:none;min-height:44px;padding:0 12px;margin-top:auto;
+  font-size:.85rem;font-weight:600;color:var(--brand);border-radius:8px
+}
+.club-home:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+@container home (max-height:490px){
+  #form .home-hero{padding-top:4px}
+  #form .home-tile-bar{padding-bottom:4px}
+  .hero-station-row{padding-block:2px}
+  .hero-time-row{margin:0}
+}
+@container home (min-width:500px) and (max-height:455px){
+  #form{align-content:safe center}
+  #form .home-tile-bar{padding-bottom:0}
+  #searchPane .club-home{min-height:36px}
+}
 </style>
 
 <div class="app-shell">
@@ -886,6 +907,10 @@ body:has(#tabSearch:not([hidden]) > #searchPane:not([hidden])){
      </button>
     </div>
    </form>
+   <a class="club-home" href="../">
+    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+    同好会公式サイトへ戻る
+   </a>
   </div>
 
   
