@@ -1,96 +1,12 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "horizonDays": 7,
-  "generatedAt": "2026-12-27T04:23+09:00",
+  "generatedAt": "2026-12-28T04:38+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
   },
   "entries": [
-    {
-      "date": "2026-12-27",
-      "venue": "千葉県 幕張メッセ国際展示場1〜11ホール・イベントホール",
-      "venueKey": "幕張メッセ国際展示場1〜11ホールイベントホール",
-      "eventIds": [
-        "da43f198690c39ef"
-      ],
-      "areaCode": "120010",
-      "areaName": "北西部",
-      "precision": "mesh5km",
-      "label": "晴れ",
-      "max": 8.0,
-      "min": 2.0,
-      "pop": "0",
-      "popLabel": "12〜18時",
-      "issuedAt": "2026-12-26T17:00:00+09:00",
-      "meshTime": "12:00",
-      "meshTempBand": "5〜9℃",
-      "coordinates": {
-        "lat": 35.647194,
-        "lon": 140.034561
-      },
-      "meshTimeline": [
-        {
-          "time": "06:00",
-          "label": "くもり",
-          "validAt": "2026-12-27T06:00+09:00",
-          "temp": 2
-        },
-        {
-          "time": "09:00",
-          "label": "晴れ",
-          "validAt": "2026-12-27T09:00+09:00",
-          "temp": 4
-        },
-        {
-          "time": "12:00",
-          "label": "晴れ",
-          "validAt": "2026-12-27T12:00+09:00",
-          "temp": 6
-        },
-        {
-          "time": "15:00",
-          "label": "晴れ",
-          "validAt": "2026-12-27T15:00+09:00",
-          "temp": 8
-        },
-        {
-          "time": "18:00",
-          "label": "晴れ",
-          "validAt": "2026-12-27T18:00+09:00",
-          "temp": 8
-        },
-        {
-          "time": "21:00",
-          "label": "晴れ",
-          "validAt": "2026-12-27T21:00+09:00",
-          "temp": 7
-        },
-        {
-          "time": "24:00",
-          "label": "晴れ",
-          "validAt": "2026-12-28T00:00+09:00",
-          "temp": 6
-        }
-      ],
-      "hourlyRain": [
-        {
-          "time": "11:00",
-          "rain": false,
-          "validAt": "2026-12-27T11:00+09:00"
-        },
-        {
-          "time": "12:00",
-          "rain": false,
-          "validAt": "2026-12-27T12:00+09:00"
-        },
-        {
-          "time": "13:00",
-          "rain": false,
-          "validAt": "2026-12-27T13:00+09:00"
-        }
-      ]
-    },
     {
       "date": "2026-12-29",
       "venue": "長崎県 ハウステンボス ウォーターガーデン",
@@ -99,17 +15,20 @@
         "f8cefca28866e3d0"
       ],
       "areaCode": "420010",
-      "areaName": "南部・北部・五島",
-      "precision": "area",
+      "areaName": "南部",
+      "precision": "mesh5km",
       "label": "くもり",
-      "max": 12.0,
-      "min": 5.0,
-      "pop": "30",
-      "popLabel": "1日",
-      "issuedAt": "2026-12-26T17:00:00+09:00",
-      "meshTime": null,
-      "meshTempBand": null,
-      "coordinates": null
+      "max": null,
+      "min": null,
+      "pop": null,
+      "popLabel": "",
+      "issuedAt": "2026-12-27T17:00:00+09:00",
+      "meshTime": "00:00",
+      "meshTempBand": "10〜14℃",
+      "coordinates": {
+        "lat": 33.080772,
+        "lon": 129.784363
+      }
     },
     {
       "date": "2026-12-30",
@@ -122,25 +41,25 @@
       "areaName": "東京地方",
       "precision": "area",
       "label": "晴れ時々くもり",
-      "max": 10.0,
+      "max": 11.0,
       "min": 3.0,
       "pop": "10",
       "popLabel": "1日",
-      "issuedAt": "2026-12-26T17:00:00+09:00",
+      "issuedAt": "2026-12-27T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
     }
   ],
   "stats": {
-    "occurrencesInRange": 3,
-    "uniqueVenueDates": 3,
-    "weatherEntries": 3,
+    "occurrencesInRange": 2,
+    "uniqueVenueDates": 2,
+    "weatherEntries": 2,
     "meshEntries": 1,
     "failures": 0,
-    "meshTimelineEntries": 1,
-    "meshExactTempSlots": 7,
-    "hourlyRainEntries": 1
+    "meshTimelineEntries": 0,
+    "meshExactTempSlots": 0,
+    "hourlyRainEntries": 0
   },
   "failures": []
 }
