@@ -13,7 +13,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <meta name="application-name" content="全国 乗換案内">
-<meta name="rail-release" content="R54 v1-4d6e7911">
+<meta name="rail-release" content="R55 v1-c22d3b32">
 <title>全国 乗換案内</title>
 <style>
 :root{
@@ -521,8 +521,8 @@ a:hover{text-decoration:underline}
 .tl-approach{font-size:.8rem;line-height:1.6;padding:4px 0;color:var(--ink-2)}
 @media(max-width:355px){.access-panel{margin:4px 6px 10px;padding:8px}.access-row{padding:10px 21px 10px 9px}.access-name,.access-total{font-size:.91rem}.access-ticket,.access-sub,.access-tags{font-size:.71rem}.access-go{right:6px}.access-cost{font-size:.79rem}}
 /* Phone search, comparison and timeline. Use the visual viewport when the IME is open. */
-#searchPane{min-height:calc(100dvh - var(--tabbar-h) - 12px - env(safe-area-inset-bottom,0px));padding:0 14px 8px}
-#form{width:100%;max-width:520px;margin:0 auto;flex:0 0 auto!important}
+#searchPane{padding:0 14px 8px}
+#form{width:100%;max-width:520px;margin:0 auto}
 .home-subnav{padding:3px 0 4px}
 .home-subnav button{min-height:44px}
 .home-hero{flex:none;padding:clamp(12px,4dvh,36px) 0 6px}
@@ -551,6 +551,20 @@ body:has(#filterPanel[open]),body:has(.pk-modal:not([hidden])){overflow:hidden}
 .pk-sheet{max-height:100%}
 .pk-row{min-height:50px}
 #results{min-width:0}
+.board-nav{display:flex;justify-content:center;align-items:center;gap:8px;margin:-4px 12px 0}
+.board-page{font-size:.87rem;font-weight:700;color:var(--ink);min-width:8em;text-align:center}
+.board-nav button{display:grid;place-items:center;width:46px;height:40px;padding:0;color:var(--brand);background:var(--brand-tint);border:0;border-radius:12px;cursor:pointer}
+.board-nav button:disabled{background:transparent;color:var(--line-strong);cursor:default}
+.board-nav svg{width:21px;height:21px;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.board-scroll{scroll-padding-inline:12px;overscroll-behavior-x:contain}
+.route-col .board-id{order:-2;color:var(--ink-2);font-weight:700;font-size:.8rem;line-height:1.35;margin-bottom:3px}
+.board-scroll:has(>:nth-child(5)) .route-col{flex-basis:clamp(92px,calc(28.8% - 8px),132px)}
+@media(max-width:417px){
+ .board-scroll:has(>:nth-child(4)) .route-col{flex-basis:max(92px,calc(28.8% - 8px))}
+}
+@media(max-width:359px){
+ .board-scroll:has(>:nth-child(4)) .route-col{flex-basis:calc(39% - 8px)}
+}
 .r44-index{display:inline-flex;align-items:center;gap:3px;min-height:24px}
 .r44-index strong,.r44-index b{width:20px;line-height:20px;font-weight:750;border-radius:6px;color:#fff;text-align:center;font-size:.76rem}
 .r44-index strong{font-size:.87rem;background:#173968;line-height:24px;width:24px;margin-right:2px}
@@ -587,6 +601,87 @@ body:has(#filterPanel[open]),body:has(.pk-modal:not([hidden])){overflow:hidden}
  .opt-tile-lbl{font-size:.73rem}.tl-leg{grid-template-columns:86px minmax(0,1fr);gap:5px;padding:12px 9px 10px 2px}
  .tl-rail-col{grid-template-columns:52px 30px;gap:3px}.tl-time-col{white-space:normal;overflow-wrap:anywhere}
  .rc-head-inline{gap:4px}.rc-tr{white-space:nowrap}.hero-pill-btn{padding:4px 9px}
+}
+/* One viewport for the search form. Release the page when another tab,
+   the results or a route detail becomes visible. */
+html:has(#tabSearch:not([hidden]) > #searchPane:not([hidden])){
+  height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none
+}
+body:has(#tabSearch:not([hidden]) > #searchPane:not([hidden])){
+  position:fixed;inset:0;height:100%;overflow:hidden;overscroll-behavior:none;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px)
+    calc(var(--tabbar-h) + 1px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)
+}
+.app-shell:has(#tabSearch:not([hidden]) > #searchPane:not([hidden])){
+  display:flex;flex-direction:column;height:100%;min-height:0
+}
+.app-shell:has(#tabSearch:not([hidden]) > #searchPane:not([hidden])) .banner-stack{
+  flex:none;max-height:clamp(42px,17dvh,94px);overflow:auto;overscroll-behavior:contain
+}
+.banner-stack:not(:has(> :not([hidden]))){display:none}
+#tabSearch:has(> #searchPane:not([hidden])){flex:1;min-height:0;container:home / size}
+#searchPane{height:100%;min-height:0}
+#searchPane .home-subnav{flex:none}
+#searchPane .home-drawer{min-height:0;overflow:auto;overscroll-behavior:contain}
+#searchPane .home-drawer:not([hidden]) ~ #form{display:none!important}
+#form{flex:1 1 auto!important;min-height:0}
+.home-hero{flex:0 1 auto;min-height:0;justify-content:flex-start}
+.home-hero > :not(#access,#nearestList){flex:none}
+.home-tile-bar{flex:none;margin-top:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+#nearestList,#access{min-height:0;overflow:auto;overscroll-behavior:contain}
+#searchPane .opt-tile{min-width:0}
+#searchPane .opt-tile-val{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@container home (max-height:530px){
+  .home-hero{padding:6px 0 0}
+  .hero-station-row{padding:4px 10px}
+  .hero-station-row .hero-input-wrap{display:flex;align-items:center}
+  .hero-kind-chip{flex:none;margin:0}
+  .hero-mid-bar,.hero-time-row{margin:2px 0}
+  .hero-via-inline{margin-bottom:4px}
+  .go-circle{height:46px}
+  .home-tile-bar{padding-top:6px}
+  .opt-tile{padding:4px 1px;gap:1px}
+}
+@container home (max-height:455px){
+  .hero-station-row{padding-block:2px}
+  .hero-go-wrap,.hero-time-row{display:inline-flex;width:50%;height:44px;margin:0}
+  .hero-go-wrap{margin-left:auto}
+  .hero-time-btn{padding-inline:3px;gap:4px}
+  .hero-time-row{align-self:flex-start;margin-bottom:-44px}
+  .go-circle{height:44px}
+  .opt-tile{min-height:44px;gap:0}
+  .opt-tile-ico{display:none}
+}
+@media (min-width:500px) and (max-height:420px){
+  body:has(#tabSearch:not([hidden]) > #searchPane:not([hidden])){--tabbar-h:48px}
+  .app-shell:has(#tabSearch:not([hidden]) > #searchPane:not([hidden])) .banner-stack{padding-top:0;max-height:42px}
+  .app-shell:has(#tabSearch:not([hidden]) > #searchPane:not([hidden])) .banner{padding:2px 6px;line-height:1.3}
+}
+@container home (min-width:500px) and (max-height:455px){
+  #searchPane{padding:0 8px 4px}
+  .home-subnav{padding:0}
+  .home-subnav button{min-height:40px}
+  #form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto auto auto auto;column-gap:12px;align-content:start;max-width:600px;padding-top:4px}
+  .home-hero{display:contents}
+  #fromBox,.hero-mid-bar,#viaInlineBox,#toRow{grid-column:1}
+  .hero-mid-bar{gap:4px}
+  .hero-pill-btn{padding-inline:8px}
+  .hero-go-wrap,.hero-time-row,.home-tile-bar,#searchHomeStatus{grid-column:2;width:100%;margin:0}
+  .hero-time-row{grid-row:1}
+  .hero-go-wrap{grid-row:2;align-self:center}
+  .home-tile-bar{grid-row:3 / span 2;align-self:start;gap:3px}
+  #fromBox{grid-row:1}
+  .hero-mid-bar{grid-row:2}
+  #toRow{grid-row:4}
+  #viaInlineBox{grid-row:3}
+  #nearestStatus,#nearestList,#access,#searchHomeStatus{grid-column:2;grid-row:4 / 6;margin:0;align-self:start;z-index:1;background:white}
+  #form:has(#nearestStatus:not([hidden]),#access:not([hidden]),#searchHomeStatus:not(:empty)){
+    grid-template-rows:auto auto auto auto minmax(0,1fr)
+  }
+  #nearestList,#access{max-height:100%;align-self:stretch;padding:0 5px}
+  #nearestList .nearest-row{padding:2px 0}
+  #form:has(#nearestList:not([hidden])) #nearestStatus{display:none}
 }
 </style>
 
@@ -4907,7 +5002,7 @@ function getLineVisual(lineId) {
 }
 
 return {friendlyLineName,getLineVisual};})();
-const {passengerVisual,passengerSteps,usefulCandidates}=(()=>{
+const {passengerVisual,passengerSteps,withoutRedundantTransfers,usefulCandidates}=(()=>{
 // Service identity belongs to a train, not to a fare section. Keep physical
 // IDs untouched, including in map matching, pass coverage and disruption checks.
 
@@ -4972,10 +5067,97 @@ function passengerSteps(c){
  }
  return out;
 }
+// A transfer between parallel services can produce a different fare-section
+// signature while traversing exactly the same stations. Only a real, eligible
+// journey from this search can witness a redundant change. In particular,
+// never extend a train by looking at track connectivity alone.
+function parallelTrace(c){
+ const steps=c.orderedSteps, fare=c.fare;
+ if(!steps?.length||!fare||c.passFare||c.limited||c.review||
+    fare.extraFee||fare.fixedFees?.length||c.serviceStatus?.hasDisruption||
+    !Number.isFinite(c.duration?.totalMinutes)||!Number.isFinite(c.duration?.breakdown?.totalWalkMinutes))return;
+ const path=[],cuts=[],walks=[];
+ let last,prior,stay=false;
+ for(const s of steps){
+   if(s.kind==='stay'){stay=true;continue;}
+   if(s.kind==='change'){
+     if(stay||!last?.stop||last.restriction==='board'||s.gate==='outside'||s.gate==='walk')return;
+     cuts.push(path.length);prior=null;continue;
+   }
+   if(s.kind==='walk'||s.kind==='venueWalk'){
+     walks.push([path.length,s.kind,s.from,s.to,s.gate,s.minutes]);continue;
+   }
+   if(s.kind!=='ride'||!s.calls?.length||s.chargeClass||!s.service)return;
+   if(prior&&(!stay||prior.service!==s.service||prior.to!==s.from))return;
+   if(!last)path.push(s.from);
+   else if(last.id!==s.from)return;
+   for(const x of s.calls)path.push(x.id);
+   last=s.calls.at(-1);
+   if(last.id!==s.to)return;
+   prior=s;stay=false;
+ }
+ if(stay||!last?.stop||last.restriction==='board'||cuts.length!==c.transfers)return;
+ // Record a shared station once, independently of how the rides were split.
+ const key=JSON.stringify([path,walks,c.stop?.id,c.stop?.exit,c.stop?.minutes,
+   fare.day,!!fare.isReference,fare.parts?.map(x=>x.domain)]);
+ return {c,key,cuts};
+}
+function withoutRedundantTransfers(candidates,o={}){
+ if(o.via||o.corridor||o.includeDetours||o.roundTrip||candidates.length<2||
+    o.applyPasses!==false&&o.commuterPasses?.length)return candidates;
+ const groups=new Map(),drop=new Set();
+ for(const c of candidates){
+   const row=parallelTrace(c);
+   if(!row)continue;
+   let peers=groups.get(row.key);
+   if(!peers)groups.set(row.key,peers=[]);
+   peers.push(row);
+ }
+ for(const peers of groups.values()){
+   if(peers.length<2)continue;
+   for(const {c:b,cuts} of peers){
+     if(!cuts.length)continue;
+     for(const {c:a,cuts:kept} of peers){
+       if(kept.length>=cuts.length||!kept.every(x=>cuts.includes(x))||
+          a.duration.totalMinutes>b.duration.totalMinutes||
+          a.duration.breakdown.totalWalkMinutes>b.duration.breakdown.totalWalkMinutes)continue;
+       // Old reference amounts can corroborate identical fare treatment;
+       // this does not change their status or promote them to current prices.
+       if(!['ic','ticket'].every(mode=>{
+         const x=a.fare[mode],y=b.fare[mode];
+         return x?.status==='verified'&&y?.status==='verified'&&Number.isFinite(x.yen)&&Number.isFinite(y.yen)&&
+           x.yen<=y.yen&&(!a.fare.isReference||x.yen===y.yen);
+       }))continue;
+       drop.add(b);break;
+     }
+   }
+ }
+ return drop.size?candidates.filter(c=>!drop.has(c)):candidates;
+}
+// A second line can be a useful substitute within the precision of the
+// estimated times. Only allow like-for-like trips: no extra transfer,
+// walking burden or ticket cost to fill vacant slots.
+function competitiveChoices55(rows,frontier,o){
+ if(!o.hideLargeDetours||!frontier.length||o.applyPasses&&o.commuterPasses?.length||
+    o.roundTrip||o.avoidSuspended||o.maxWalkMinutes!=null||o.maxWalkMeters!=null)return frontier;
+ const include=new Set(frontier);
+ const seen=new Set(frontier.map(row=>row.corridor));
+ for(const r of rows){
+   if(include.has(r)||!r.lines||seen.has(r.corridor)||r.revisit||r.back||
+      r.c.serviceStatus?.hasDisruption||r.c.passFare||r.c.limited||r.c.fare?.extraFee||r.access||r.shuttle)continue;
+   if(r.ic==null||r.ticket==null||!frontier.some(x=>x.stop===r.stop&&x.n===r.n&&x.w===r.w&&
+      x.ic===r.ic&&x.ticket===r.ticket&&r.t<=x.t+3&&r.d>0&&x.d>0&&r.d<=x.d*1.15))continue;
+   if(frontier.some(x=>x.stop===r.stop&&x.n<r.n&&x.t<=r.t&&x.w<=r.w&&
+      x.ic!=null&&x.ic<=r.ic&&x.ticket!=null&&x.ticket<=r.ticket))continue;
+   include.add(r);seen.add(r.corridor);
+ }
+ return rows.filter(r=>include.has(r));
+}
 // Compare complete alternatives only. An unknown price is never zero. Don't
 // suppress another venue entrance or a regular train on behalf of a limited run.
 function usefulCandidates(candidates,o={}){
  if(o.includeDetours||o.via||candidates.length<2)return candidates;
+ candidates=withoutRedundantTransfers(candidates,o);
  const rows=candidates.map((c,i)=>{
    const legs=passengerSteps(c).filter(x=>x.kind==='ride');
    const seen=new Set(),used=new Set();let revisit=false,back=false;
@@ -4993,7 +5175,11 @@ function usefulCandidates(candidates,o={}){
      return !c.fare.extraFee&&!c.fare.isReference&&c.freshness!=='review_due'&&f?.status==='verified'&&Number.isFinite(f.yen)?f.yen:null;
    };
    const key=legs.map(s=>[s.from,s.to,s.vis.name,s.type,s.chargeClass,s.calls.filter(x=>x.stop).map(x=>x.id).join('.')].join(':')).join('/');
-   return {c,i,key,revisit,back,stop:c.stop?.id,t:c.duration?.totalMinutes,w:c.duration?.breakdown?.totalWalkMinutes,n:c.transfers,d:c.meters,ic:price('ic'),ticket:price('ticket')};
+   const lineList=legs.map(x=>x.vis.name).filter((s,i,a)=>a[i-1]!==s);
+   const lines=lineList.join('|'),corridor=JSON.stringify([c.stop?.id,lines]);
+   const access=c.orderedSteps?.[0]?.kind==='walk'||c.orderedSteps?.at(-1)?.kind==='walk';
+   const shuttle=legs.some((s,j)=>legs[j-1]?.vis.name===s.vis.name&&s.type===legs[j-1].type);
+   return {c,i,key,lineList,lines,corridor,access,shuttle,revisit,back,stop:c.stop?.id,t:c.duration?.totalMinutes,w:c.duration?.breakdown?.totalWalkMinutes,n:c.transfers,d:c.meters,ic:price('ic'),ticket:price('ticket')};
  });
  function better(a,b){
    if(a===b||a.stop!==b.stop||a.c.limited&&!b.c.limited||a.c.serviceStatus?.hasDisruption&&!b.c.serviceStatus?.hasDisruption)return false;
@@ -5003,6 +5189,21 @@ function usefulCandidates(candidates,o={}){
    const saving=comparable?Math.max(...diff):Infinity;
    const detour=a.d>0&&b.d>1.65*a.d&&b.t>=a.t+Math.max(12,.28*a.t);
    const gain=b.t-a.t;
+   if(o.hideLargeDetours&&a.lines&&b.lines&&!a.c.passFare&&!b.c.passFare&&
+      (b.back||b.revisit)&&!a.back&&!a.revisit&&b.n>a.n&&a.w<=b.w&&gain>=-4&&
+      !a.c.limited&&!a.c.serviceStatus?.hasDisruption&&a.ic!=null&&a.ticket!=null&&
+      !diff.some(x=>x>0)&&o.sort!=='walk')return true;
+   if(o.hideLargeDetours&&a.lines&&b.lines&&!a.c.passFare&&!b.c.passFare&&
+      !a.c.limited&&!a.c.serviceStatus?.hasDisruption&&a.n<=b.n&&gain>=0){
+     // An incomplete quote is not a saving. Do not promote a worse trip
+     // needing an upgrade or a walk when it offers no other advantage.
+     const noSaving=!diff.some(x=>x>0)&&a.ticket!=null&&a.ic!=null;
+     if(noSaving&&a.w<=b.w&&(b.ticket==null||b.ic==null)&&
+        (gain>=6||a.n<b.n||a.w+3<=b.w))return true;
+     if(o.sort!=='walk'&&o.sort!=='distance'&&a.n<b.n&&a.w<=b.w+2&&gain>=20&&saving<=0)return true;
+     if(a.corridor===b.corridor&&a.n===b.n&&a.w<=b.w&&a.i<b.i&&
+        a.ic===b.ic&&a.ticket===b.ticket&&a.key===b.key)return true;
+   }
    if(a.n<=b.n&&a.w<=b.w&&gain>=0&&saving<=0){
      if(gain>0||a.n<b.n||a.w<b.w||diff.some(v=>v<0))return true;
      if(a.key===b.key&&a.i<b.i)return true;
@@ -5021,11 +5222,12 @@ function usefulCandidates(candidates,o={}){
       (b.back||b.revisit&&b.d>a.d*1.25||detour||b.w>=25&&b.w>a.w+15))return true;
    return false;
  }
- const visible=rows.filter(b=>!rows.some(a=>better(a,b))).map(x=>x.c);
+ const frontier=rows.filter(b=>!rows.some(a=>better(a,b)));
+ const visible=competitiveChoices55(rows,frontier,o).map(x=>x.c);
  return visible.length?visible:candidates;
 }
 
-return {passengerVisual,passengerSteps,usefulCandidates};})();
+return {passengerVisual,passengerSteps,withoutRedundantTransfers,usefulCandidates};})();
 const {STATUS_STYLES,resolveLineSectionEdgeIndices,resolveShortestChunkPath,matchCandidateToSchematic,mapServiceStatusToSchematic,prepareSchematicChunk,SchematicMapViewer,createSchematicViewer}=(()=>{
 
 // Interactive National Deformed Schematic Railway Map Viewer (Canvas 2D — Round 22).
@@ -9934,6 +10136,7 @@ const {key,ensureAllPatternIds,makeNetwork,gaps,railEndpoints,roundTrip,compare,
 
 
 
+
 const key=value=>String(value||'').normalize('NFKC').replace(/\s/g,'').replace(/駅$/,'').toLowerCase()
   .replace(/[ァ-ヶ]/g,s=>String.fromCharCode(s.charCodeAt(0)-96));
 function append(map,id,value) {
@@ -10809,6 +11012,37 @@ function assessDetours(routes,options){
   return detours;
 }
 
+// Inspect the already ranked routes before applying the display limit.
+// Only the small shortlist needs full boarding advice, witnesses and UI data.
+function selectPreview55(ranked,primary,options,statusIndex){
+  const pool=new Set(ranked.slice(0,64));
+  for(const c of primary)pool.add(c);
+  const source=new Map();
+  for(const c of pool){
+    const v=c.variants[0];
+    const {orderedSteps}=v.orderedSteps?v:materializeVariant({...v});
+    const view={...c,orderedSteps};
+    if(statusIndex)annotateCandidateWithStatus(view,statusIndex,options);
+    source.set(view,c);
+  }
+  const clean=withoutRedundantTransfers([...source.keys()],options);
+  const eligible=new Set(clean.map(x=>source.get(x)));
+  const filtered=usefulCandidates(clean,options).map(x=>source.get(x));
+  // Preserve the original witnesses for alternate entrances, direct trains
+  // and operator-specific guidance. Only replace a hidden, lower-ranked
+  // option when an actual useful alternative was found.
+  const chosen=new Set(primary.filter(c=>eligible.has(c)));
+  for(const c of filtered){
+    if(chosen.has(c))continue;
+    if(chosen.size>=5){
+      const replace=[...chosen].reverse().find(x=>x!==primary[0]&&x.transfers>0&&!filtered.includes(x));
+      if(!replace)break;
+      chosen.delete(replace);
+    }
+    chosen.add(c);
+  }
+  return ranked.filter(c=>chosen.has(c));
+}
 // Keep the optimum fixed. Allocate the remaining slots across genuinely
 // different corridors before filling with variants of the same ride.
 function selectRoutes(ranked,limit,sort,includeDetours){
@@ -12317,6 +12551,12 @@ function enumerate(net,from,to,options,shared,witness) {
   }
   output.candidates=general&&!options.includeDetours?rankedRoutes.slice(0,options.limit??5):
     selectRoutes(rankedRoutes,options.limit??5,effectiveSort,options.includeDetours);
+  if(options.previewAlternatives&&horizon&&enough===5&&!options._rescue&&!options._checkICAvailability&&
+     rankedRoutes.length>1&&!options._skipBoardingGuidance){
+    const previous=output.candidates;
+    output.candidates=selectPreview55(rankedRoutes,previous,options,statusIndex);
+    if(previous.some(c=>!output.candidates.includes(c)))output.detoursHidden=true;
+  }
   const groupsCount=all.length;
   const hadAny=all.length>0;
   groups.clear();
@@ -28160,7 +28400,8 @@ function checkedReturn(net,candidate,o){
 }
 function queryPreview(net,{from,to,v,inbound,o,reverseCandidate}){
  if(reverseCandidate)return checkedReturn(net,reverseCandidate,o);
- const result=v?searchVenue(net,from,v,inbound,o):searchRoutes(net,from,to,o);
+ const options={...o,previewAlternatives:true};
+ const result=v?searchVenue(net,from,v,inbound,options):searchRoutes(net,from,to,options);
  const checks=(result.checks||[result]).map(({stop,error,warnings,detoursHidden,passNotices})=>{
    const dest=stop?.id||to;
    const walkLink=!v&&result.walkLink;
@@ -28336,10 +28577,10 @@ function lineBadgeHtml(lineId,size='lg'){
    :'background:'+v.color+';color:'+(v.darkText?'#142033':'#ffffff')+';';
  return '<span class="line-badge sz-'+size+shapeCls+'" style="'+style+'" aria-hidden="true">'+esc(v.code)+'</span>';
 }
-function shortTypeBadgeText(typeName){
- const t=String(typeName||'');
- if(!t||/^(各駅停車|普通)$/.test(t))return '';
- return t.replace(/（.*）$/,'').replace('区間快速','区快').replace('通勤快速','通快').replace('通勤特急','通特').replace('快速急行','快急').replace('快速特急','快特').replace('空港急行','空急');
+// A paid product affects which ticket to buy. Ordinary routing variants
+// belong in the boarding guide only, not in a route's identity.
+function ticketedService(step){
+ return step.chargeClass||step.line.includes('新幹線')?step.type||'有料列車':'';
 }
 
 const certLabel={official:'公式標準',derived:'資料に基づく目安',statistical:'統計推定',provisional:'暫定推定',unknown:'未確認'};
@@ -28618,7 +28859,7 @@ function boardingDisplay(step,g){
  };
  const selectedDests=headline?[headline]:[];
  // The guide canonicalizes some names for matching (e.g. 各駅停車→普通).
- // Keep the operator-facing route type in the header and the selected card.
+ // Keep the operator-facing type in the list of available services.
  for(const d of [...selectedDests,...(selected.dests||[])]){
    reserve(selected.type,d);
    reserve(step.type,d);
@@ -28636,6 +28877,15 @@ function boardingDisplay(step,g){
  return {headline,rows};
 }
 
+// A stop ordinal belongs to the sampled stopping pattern. It cannot be
+// used as a universal alighting instruction for every boardable service.
+function stopDisclosure(display,count,through){
+ const rows=display.rows.filter(r=>!r.suspendedThrough&&(!r.paid||r.role==='selected'));
+ const selected=rows.find(r=>r.role==='selected'&&r.confirmed);
+ const example=selected?.type&&!display.checkBand?esc(selected.type)+'の例':'停車駅の例';
+ return '<summary class="tl-stops-count"><span>停車駅'+(through?' ・ そのまま乗車':'')+
+   '</span></summary><div class="tl-stops-list"><div class="tl-way">'+example+'（'+count+'駅）</div>';
+}
 function renderBoardableBriefTypes(display,g){
  if(g?.isContinuationLeg)return '<div class="tl-boardable-brief is-continuing">'+esc(g.unit?.toName?g.unit.toName+'まで乗換なし':'そのまま乗車')+'</div>';
  const safe=display.rows.filter(x=>!x.suspendedThrough&&(!x.paid||x.role==='selected'));
@@ -28650,52 +28900,27 @@ function renderBoardableBriefTypes(display,g){
    }
  }
  const terms=[...new Set([...byType.values()].flatMap(s=>[...s]))];
- const limited=byType.size>1&&[...byType.values()].some(s=>s.size!==terms.length);
+ // Identical lists need no decoration. When they differ, match the
+ // numbered type chips to their actual destinations without implying
+ // a cross-product, or adding another section the rider must open.
+ const types=[...byType.keys()];
+ const linked=types.length>1&&[...byType.values()].some(s=>s.size!==terms.length);
+ const mark=i=>i<20?String.fromCodePoint(0x2460+i):'('+(i+1)+')';
+ const typeChips=types.map((t,i)=>'<b class="tl-mini-type">'+(linked?mark(i)+' ':'')+esc(t)+'</b>').join(' ');
+ const groups=new Map();
+ for(const d of terms){
+   const members=linked?types.map((t,i)=>byType.get(t).has(d)?mark(i):'').join(''):'';
+   if(!groups.has(members))groups.set(members,[]);
+   groups.get(members).push(d);
+ }
  const loop=display.headline?.match(/^(内回り|外回り|右回り|左回り|循環)/)?.[1];
- const note=[limited?([...byType.values()].some(x=>!x.size)?'一部の種別は終着駅未確認':'種別により行先が異なります'):'',display.checkBand?'選択種別の運転は未確認':safe.some(x=>x.dayBand||x.limited)?'時間帯に注意':''].filter(Boolean).join(' ・ ');
- const typeChips=[...byType.keys()].map(t=>'<b class="tl-mini-type">'+esc(t)+'</b>').join(' ');
+ const destinations=terms.length?[...groups].map(([members,names])=>
+   (members?members+' ':'')+esc(names.join('・'))).join('<br>'):esc(loop||'終着駅未確認');
  const example=terms.length&&safe.some(x=>x.terminalExample);
  return '<div class="r44-guide">'+
    '<dl class="ride-types"><dt>乗れる種別</dt><dd>'+(typeChips||'未確認')+'</dd></dl>'+
    '<dl class="ride-destinations"><dt>乗れる行先'+(example?'（例）':'')+'</dt><dd>'+
-     esc(terms.length?terms.join('・'):loop||'終着駅未確認')+'</dd></dl>'+
-   (note?'<p>'+esc(note)+'</p>':'')+'</div>';
-}
-function renderBoardingConditions(display,g){
- if(display.unverified)return '';
- const rows=display.rows.filter(item=>!item.suspendedThrough);
- if(!rows.length)return '';
- const unit=g.unit;
- const scope=unit?.fromName&&unit?.toName?'<div class="bg-unit">'+esc(unit.fromName)+' → '+esc(unit.toName)+
-   (g.isContinuationLeg?'（直通・乗換不要）':'')+'</div>':'';
- const calls=g.callSummary;
- const detail=calls?'<div class="sub-meta">'+esc(g.lineLabel)+' ／ この区間の停車 '+calls.stops+'駅（乗車駅を除く）'+
-   (calls.passes.length?' ／ 通過 '+esc(calls.passes.slice(0,8).join('・'))+(calls.passes.length>8?' ほか':''):'')+
-   '</div>':'';
- const cards=rows.map(item=>{
-   const active=item.role==='selected';
-   const paid=item.paid||item.role==='paid';
-   const badge=active?(g.isContinuationLeg?'乗車中':'この経路'):item.terminalExample?'行先例':paid?'有料':item.dayBand?.includes('時間帯未確認')||!item.official?'要確認':item.role==='recommended'?'推奨':'乗車可';
-   const cls=active?'rec':paid?'paid':'brd';
-   const charge=item.partialReserved?'一般車は乗車券のみ':paid?(item.type==='S-TRAIN'?'座席指定券が必要':'追加料金が必要'):'';
-   // Deduplicate using the station name above, then show the original
-   // sign for this exact destination, including any 方面 or 経由 qualifier.
-   const dests=item.dests.map(d=>'<span class="bg-dest-chip">'+
-      esc(active&&!display.observed?d:(item.destLabels?.[d]||formatDestName(d)))+'</span>').join('');
-   return '<div class="bg-train-row is-'+cls+'" data-role="'+item.role+'">'+
-     '<span class="bg-tag bg-'+cls+'">'+badge+'</span><div class="bg-train-meta">'+
-     '<div class="bg-train-head"><b>種別</b><span>'+esc(item.type)+'</span>'+
-       (item.dayBand?'<span class="sub-meta">'+esc(item.dayBand)+'</span>':'')+
-       (charge?'<span class="sub-meta">'+esc(charge)+'</span>':'')+
-     '</div><div class="bg-dest-chips"><b>行先</b>'+(dests||'未確認')+'</div>'+
-     (active&&item.note?'<div class="bg-direction-only">'+esc(item.note)+'</div>':'')+
-     (active&&!item.confirmed?'<div class="bg-direction-only">終着駅は発車標で確認</div>':'')+
-     '</div></div>';
- }).join('');
- const caption=g.isContinuationLeg?'直通の詳細':'列車ごとの運転条件';
- return '<details class="tl-disclosure" data-board-guide="1"><summary><span>'+caption+'</span></summary>'+
-   scope+detail+'<p class="sub-meta">'+esc(g.observed?.source||'通常の運行例')+'</p>'+
-   '<div class="bg-panel">'+cards+'</div></details>';
+     destinations+'</dd></dl></div>';
 }
 
 // === Disruption & Furikae Card ===
@@ -28886,13 +29111,11 @@ function renderVisualBoard(candidates,awards){
      const legMins=Math.max(1,Number(s.minutes)||5);
      sumRideMins+=legMins;rideCount++;
      const warn=s.parts.some(part=>lineHasDisruption(c,part.line));
-     const tShort=shortTypeBadgeText(s.type);
+     const tShort=ticketedService(s);
      if(tShort)typeTagCount++;
-     const isPaid=Boolean(s.chargeClass||s.line.includes('新幹線'));
-     const isFast=!isPaid&&/特急|快特|急行|快速|準急|ライナー/.test(s.type||'');
      const nxt=sList[i+1];
      const isThroughNext=nxt?.kind==='stay'||(nxt?.kind==='ride'&&nxt.from===s.to);
-     const tok={type:'ride',line:s.line,vis,legMins,warn,tShort,isPaid,isFast,isThroughNext,nextColor:vis.color,after:null};
+     const tok={type:'ride',line:s.line,vis,legMins,warn,tShort,isThroughNext,nextColor:vis.color,after:null};
      if(isThroughNext){
        const nextRide=nxt.kind==='stay'?sList[i+2]:nxt;
        if(nextRide?.kind==='ride')tok.nextColor=nextRide.vis.color;
@@ -28951,7 +29174,7 @@ function renderVisualBoard(candidates,awards){
      const barTitle=esc(t.vis.name)+' 約'+Math.round(t.legMins)+'分';
      flow.push(
        '<div class="col-badge-wrap">'+lineBadgeHtml(t.vis,'md')+(t.warn?'<span class="col-warn-tri" title="運行支障あり">'+WARN_MINI_SVG+'</span>':'')+'</div>'+
-       (t.tShort?'<span class="col-type-tag'+(t.isPaid?' is-paid':t.isFast?' is-fast':'')+'">'+esc(t.tShort)+'</span>':'')
+       (t.tShort?'<span class="col-type-tag is-paid">'+esc(t.tShort)+'</span>':'')
      );
      if(t.isThroughNext){
        flow.push('<div class="col-seg-bar is-through" data-leg-mins="'+Math.round(t.legMins)+'" title="'+barTitle+'" style="flex:'+flexW+' 1 0px;background:linear-gradient(155deg,'+t.vis.color+' 0%,'+t.vis.color+' 48%,'+t.nextColor+' 52%,'+t.nextColor+' 100%)"></div>');
@@ -28982,7 +29205,7 @@ function renderVisualBoard(candidates,awards){
      ?(Math.round(dur.minMinutes)+'〜'+Math.round(dur.maxMinutes)+'分'):'';
 
    return '<article class="route-card route-col" data-rank="'+idx+'" tabindex="0" role="button" aria-label="経路'+(idx+1)+'の詳細を開く">'+
-     '<div class="route-summary">'+(c.stop?'<b>'+accessCaption(c)+'</b>':'')+esc(routeWalkNote(c))+'</div>'+
+     '<span class="board-id">経路'+(idx+1)+'</span><div class="route-summary">'+(c.stop?'<b>'+accessCaption(c)+'</b>':'')+esc(routeWalkNote(c))+'</div>'+
      '<div class="col-dur num">'+esc(formatDurationCompact(dur))+'</div>'+
      '<div class="col-range num">'+esc(rangeTxt||'目安')+'</div>'+
      '<div class="col-rule"></div>'+
@@ -28994,7 +29217,53 @@ function renderVisualBoard(candidates,awards){
    '</article>';
  }).join('');
 
- return '<div class="board-wrap"><div class="board-scroll">'+cols+'</div></div>';
+ const nav='<div class="board-nav" hidden><button type="button" class="board-prev" aria-controls="boardTracks" aria-label="前の経路を表示">'+
+   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>'+
+   '<span class="board-page num" aria-live="polite"></span>'+
+   '<button type="button" class="board-next" aria-controls="boardTracks" aria-label="次の経路を表示">'+
+   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>';
+ return '<div class="board-wrap">'+nav+'<div class="board-scroll" id="boardTracks">'+cols+'</div></div>';
+}
+
+// Fit whole columns plus a visible portion of the next one. A tap on the
+// arrow reveals the remaining routes; touching a column still opens detail.
+let boardSizeObserver;
+function connectRouteBoard(){
+ boardSizeObserver?.disconnect();
+ const track=$('boardTracks');
+ if(!track)return;
+ const nav=track.previousElementSibling,items=[...track.children];
+ const prev=nav.querySelector('.board-prev'),next=nav.querySelector('.board-next');
+ const page=nav.querySelector('.board-page');
+ function position(){
+   const rect=track.getBoundingClientRect();
+   if(!rect.width)return;
+   const end=track.scrollWidth-track.clientWidth;
+   nav.hidden=end<=1;
+   if(nav.hidden)return;
+   prev.disabled=track.scrollLeft<2;
+   next.disabled=track.scrollLeft>=end-2;
+   const shown=items.map((card,i)=>{
+     const {left,width}=card.getBoundingClientRect();
+     const mid=left+width/2;
+     return mid>rect.left&&mid<rect.right?i+1:0;
+   }).filter(Boolean);
+   const label=shown[0]+'〜'+shown.at(-1)+' / 全'+items.length+'経路';
+   if(page.textContent!==label)page.textContent=label;
+ }
+ function move(direction){
+   const step=items[1].offsetLeft-items[0].offsetLeft;
+   const count=Math.max(1,Math.floor((track.clientWidth-12)/step));
+   track.scrollBy({left:direction*count*step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }
+ prev.onclick=()=>move(-1);
+ next.onclick=()=>move(1);
+ track.addEventListener('scroll',position,{passive:true});
+ if(typeof ResizeObserver!=='undefined'){
+   boardSizeObserver=new ResizeObserver(position);
+   boardSizeObserver.observe(track);
+ }
+ position();
 }
 
 function renderRouteCardList(c,idx,awards){
@@ -29002,9 +29271,9 @@ function renderRouteCardList(c,idx,awards){
  const rides=rideChain(c);
  const chainHtml=rides.map((r,ri)=>{
    const vis=r.vis;
-   const type=/各駅停車|普通/.test(r.type||'')?'':' '+r.type;
+   const product=ticketedService(r);
    return (ri?'<span class="rc-arrow" aria-hidden="true">›</span>':'')+
-     '<span class="rc-line-chip">'+lineBadgeHtml(vis,'sm')+'<span>'+esc(vis.name+type)+'</span></span>';
+     '<span class="rc-line-chip">'+lineBadgeHtml(vis,'sm')+'<span>'+esc(product?vis.name+' '+product:vis.name)+'</span></span>';
  }).join('');
 
  const refTag=(fare.isReference)?' <span class="pass-badge pass-est">参考</span>':'';
@@ -29068,15 +29337,14 @@ function renderVenueBlock(venueName,role){
 function renderRideLeg(step,candidate,legDur,legGuide,isThroughNext,legIdx){
  const vis=step.vis||passengerVisual(step);
  const rideMins=legDur?.minutes!=null?'約'+Math.max(1,Math.round(legDur.minutes))+'分':'';
- const isPaid=Boolean(step.chargeClass||step.line.includes('新幹線'));
- const isFast=!isPaid&&/特急|快特|急行|快速|準急|ライナー/.test(step.type||'');
- const typeCls=isPaid?' is-paid':isFast?' is-fast':'';
+ const product=ticketedService(step);
+ const charge=legGuide?.selected?.partialReserved?'指定席は追加料金':product==='S-TRAIN'?'座席指定券が必要':product?'追加料金が必要':'';
  const display=boardingDisplay(step,legGuide);
  const destTxt=display.headline;
  const passTag=step.passCoverage==='full'?'<span class="tl-pass-tag">定期区間内</span>':
    step.passCoverage==='partial'?'<span class="tl-pass-tag" style="background:var(--warn-bg);border-color:var(--warn-bd);color:#92400e">一部定期適用</span>':'';
  const throughNote=legGuide?.throughTransitions?.length
-   ?'<div class="tl-through-note">⇄ '+esc(legGuide.throughTransitions.map(t=>t.atName+'から'+lineLabel(t.toLine)+(t.typeChanged?'（'+t.fromType+'→'+t.toType+'）':'')+'へ直通').join(' ／ '))+'</div>':'';
+   ?'<div class="tl-through-note">⇄ '+esc(legGuide.throughTransitions.map(t=>t.atName+'から'+lineLabel(t.toLine)+'へ直通').join(' ／ '))+'</div>':'';
  const stops=step.calls.filter(c=>c.stop);
  const stopCount=stops.length;
  const code=id=>{const codes=net.stations.get(id)?.codes||{},key=Object.values(codes).find(x=>String(x).startsWith(vis.code)&&/^\d/.test(String(x).slice(vis.code.length)));return key||(vis.code===getLineVisual(step.line).code?codes[step.line]:'')||''};
@@ -29084,7 +29352,7 @@ function renderRideLeg(step,candidate,legDur,legGuide,isThroughNext,legIdx){
  const section=code(step.from)||code(step.to)?'<div class="tl-way">'+point(step.from)+' → '+point(step.to)+'</div>':'';
  const passed=step.calls.filter(c=>c.stop===false);
  const stopsHtml=stopCount>0
-   ?'<details class="tl-disclosure"><summary class="tl-stops-count"><span><b class="num">'+stopCount+'駅目</b>'+(isThroughNext?' そのまま乗車':' で降りる')+'</span></summary><div class="tl-stops-list">'+
+   ?'<details class="tl-disclosure">'+stopDisclosure(display,stopCount,isThroughNext)+
      stops.map((c,idx)=>'<div class="tl-stop-item'+(idx===stopCount-1?' is-last':'')+'"><span class="tl-stop-dot"></span><span>'+point(c.id)+(c.restriction==='board'?'（乗車専用）':c.restriction==='alight'?'（降車専用）':'')+'</span></div>').join('')+
      (passed.length?'<div class="tl-way">通過　'+passed.map(c=>station(c.id)).join('・')+'</div>':'')+
      '</div></details>':'';
@@ -29094,12 +29362,12 @@ function renderRideLeg(step,candidate,legDur,legGuide,isThroughNext,legIdx){
      '<div class="tl-track-col">'+lineBadgeHtml(vis,'lg')+'<div class="tl-track-line'+(isThroughNext?' is-through':'')+'" style="background:'+vis.color+'"></div></div>'+
    '</div>'+
    '<div class="tl-content-col">'+
-     '<div class="tl-line-head"><span class="tl-line-name">'+esc(vis.name)+'</span><span class="tl-type-chip'+typeCls+'">'+esc(step.type)+'</span></div>'+
+     '<div class="tl-line-head"><span class="tl-line-name">'+esc(vis.name)+'</span>'+
+       (charge&&!legGuide?.isContinuationLeg?'<span class="pass-badge pass-partial">'+esc(charge)+'</span>':'')+'</div>'+
      (destTxt?'<div class="tl-dest">'+esc(destTxt)+'</div>':'')+
      section+renderBoardableBriefTypes(display,legGuide)+
      passTag+throughNote+
      [...new Set(step.parts.map((p,k)=>renderLegDisruptionCard(p,candidate,candidate.boardingGuidance?.legs?.[legIdx+k])))].join('')+
-     renderBoardingConditions(display,legGuide)+
      stopsHtml+
    '</div>'+
  '</div>';
@@ -29172,6 +29440,8 @@ function renderTimeline(c){
        i+=hasPairedChange?2:1;
      }else if(nxt.kind==='stay'){
        const tr=legGuide?.throughTransitions?.[0];
+       // A change of name on the same train is useful at this boundary;
+       // there is no need to prescribe a train type at boarding.
        const trTxt=tr?.typeChanged?tr.fromType+'→'+tr.toType:'';
        out.push(renderStationBlock(s.to,{role:'stay',throughText:trTxt}));
        i++;
@@ -29244,7 +29514,8 @@ function openRouteDetail(rankIdx){
    '<p>'+esc(dur.cautions.join(' '))+'</p>':'';
  const transferDiffHtml=(c.orderedSteps||[]).filter(s=>s.transferInfo&&s.transferInfo.difficulty!=='none').map(s=>'<p>乗換（'+station(s.at||s.from)+'）'+formatTransferBadge(s.transferInfo)+'</p>').join('');
  const condHtml=[...(c.conditions||[]),...(c.limited?['運転日・時間帯に条件がある列車を含みます。']:[]),...(c.boardingGuidance?.nonGuaranteeNote?[c.boardingGuidance.nonGuaranteeNote]:[])].map(x=>'<p>'+esc(x)+'</p>').join('');
- const altHtml=c.variants.length>1?'<details class="accordion alternatives" data-rank="'+(rankIdx+1)+'"><summary>別の乗り方・停車駅を比較（'+(c.variants.length-1)+'件）</summary><div class="accordion-body"></div></details>':'';
+ const detailVariants=distinctRideVariants(c,lastQueryContext?.o);
+ const altHtml=detailVariants.length>1?'<details class="accordion alternatives" data-rank="'+(rankIdx+1)+'"><summary>別の乗り方・停車駅を比較（'+(detailVariants.length-1)+'件）</summary><div class="accordion-body"></div></details>':'';
 
  $('detailBody').innerHTML=
    heroStrip+fareReason(fare,true)+passBanner+arrivalGuide(c,lastVenueInfo)+renderTimeline(c)+
@@ -29273,12 +29544,26 @@ function openRouteDetail(rankIdx){
  for(const btn of $('detailBody').querySelectorAll('[data-open-station]'))btn.onclick=()=>openStationProfile(btn.dataset.openStation);
  if($('detailFootMapBtn'))$('detailFootMapBtn').onclick=()=>highlightCandidateOnMap(rankIdx,true);
  if($('detailFootShareBtn'))$('detailFootShareBtn').onclick=()=>copyShareUrl();
- bindAlternatives($('detailBody'),c);
+ bindAlternatives($('detailBody'),detailVariants);
  setSearchSubView('detail');
 }
-function bindAlternatives(container,c){
+function distinctRideVariants(c,o){
+ // These variants already share a physical itinerary and fare. Keep
+ // different stopping patterns, but skip a change for the identical stops.
+ const seen=new Set(),direct=new Set(),out=[];
+ for(const v of c.variants){
+   const rides=rideChain(v);
+   const calls=JSON.stringify(rides.flatMap(x=>x.calls.map(call=>[call.id,call.stop,call.restriction,x.chargeClass])));
+   const label=JSON.stringify([calls,rides.map(s=>[s.vis.name,s.from,s.to,ticketedService(s)]),v.transfers]);
+   if(seen.has(label)||(!o?.via&&!c.passFare&&!c.limited&&!c.serviceStatus?.hasDisruption&&v.transfers>0&&direct.has(calls)))continue;
+   if(v.transfers===0)direct.add(calls);
+   seen.add(label);out.push(v);
+ }
+ return out;
+}
+function bindAlternatives(container,variants){
  const panel=container.querySelector('.alternatives');if(!panel)return;
- const body=panel.querySelector('.accordion-body'),variants=c.variants;
+ const body=panel.querySelector('.accordion-body');
  let cursor=1;
  const button=document.createElement('button');button.type='button';button.className='chip-btn';button.style.marginTop='8px';
  body.append(button);
@@ -29286,9 +29571,9 @@ function bindAlternatives(container,c){
    const start=cursor;
    for(;cursor<Math.min(start+6,variants.length);cursor++){
      const v=variants[cursor];
-     const names=[...new Set(rideChain(v).map(s=>s.vis.name+' '+s.type))];
+     const names=[...new Set(rideChain(v).map(s=>[s.vis.name,ticketedService(s)].filter(Boolean).join(' ')))];
      const item=document.createElement('details');item.style.marginTop='6px';
-     const stopsTxt=rideChain(v).map(s=>station(s.from)+'→'+station(s.to)+'（'+esc(s.type)+'・'+s.calls.filter(x=>x.stop).length+'駅）').join(' ／ ');
+     const stopsTxt=rideChain(v).map(s=>station(s.from)+'→'+station(s.to)+'（'+s.calls.filter(x=>x.stop).length+'駅）').join(' ／ ');
      item.innerHTML='<summary style="font-size:.82rem;cursor:pointer">'+esc(names.join(' → '))+'（乗換'+v.transfers+'回）</summary><p style="font-size:.78rem;margin:4px 0">'+stopsTxt+'</p>';
      button.before(item);
    }
@@ -29590,7 +29875,7 @@ function runQuery(ev,includeDetours=false){
 }
 
 function render(r,{from,to,o,inbound,v}){
- const full=r.candidates,normal=usefulCandidates(full,o),more=normal.length<full.length;
+ const full=r.candidates,normal=o.includeDetours?withoutRedundantTransfers(full,{...o,includeDetours:false}):usefulCandidates(full,o),more=normal.length<full.length;
  if(more)r={...r,candidates:normal};
  const checks=r.checks||[r],errors=checks.map(c=>c.error);
  const warning=[...new Set(checks.flatMap(c=>c.warnings).map(w=>w.startsWith('再確認期限（')?(r.candidates.some(x=>x.fare?.isReference)?'運賃に参考額を含みます。':'通常時の運行例です。'):w))].join(' ');
@@ -29644,6 +29929,7 @@ function render(r,{from,to,o,inbound,v}){
    ' ／ '+(walkLink.walkMeters?'約'+walkLink.walkMeters+'m':'徒歩距離未確認')+(walkLink.footInfo?' ／ '+esc(walkLink.footInfo.exit)+(walkLink.footInfo.high?'。余裕をみて'+walkLink.footInfo.high+'分程度':'')+'。ホーム移動は含みません。':walkLink.exit?' ／ '+esc(walkLink.exit):'')+'</p>駅外の経路・当日の通行状況は現地でご確認ください。'+links([walkLink.source])+'</section>':'';
  const panel=stationAccessPanel(r,lastVenueInfo,inbound,awards,o.sort);
  $('results').innerHTML=passNoticeHtml+cmpHtml+local+(walkLink?.preferred?foot:'')+board+bodyHtml+panel+(walkLink?.preferred?'':foot);
+ connectRouteBoard();
  for(const btn of $('results').querySelectorAll('button[data-route]'))btn.onclick=()=>openRouteDetail(Number(btn.dataset.route));
  if($('accessReverse'))$('accessReverse').onclick=()=>{$('swap').click();$('form').requestSubmit();};
  for(const card of $('results').querySelectorAll('.route-card[data-rank]')){
