@@ -13,7 +13,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <meta name="application-name" content="全国 乗換案内">
-<meta name="rail-release" content="R57.1 v1-ffc36ff7">
+<meta name="rail-release" content="R57.2 v1-8c6450ed">
 <title>全国 乗換案内</title>
 <style>
 :root{
@@ -29076,42 +29076,27 @@ function stopDisclosure(display,count,through){
 function renderBoardableBriefTypes(display,g){
  if(g?.isContinuationLeg)return '<div class="tl-boardable-brief is-continuing">'+esc(g.unit?.toName?g.unit.toName+'まで乗換なし':'そのまま乗車')+'</div>';
  const safe=display.rows.filter(x=>!x.suspendedThrough&&(!x.paid||x.role==='selected'));
- const byType=new Map();
+ const types=new Set(),terms=new Set();
  const localLabel=safe.find(r=>r.type==='普通'||r.type==='各駅停車')?.type;
  for(const row of safe){
    const type=row.type==='普通'||row.type==='各駅停車'?localLabel:row.type;
-   if(!byType.has(type))byType.set(type,new Set());
+   if(type)types.add(type);
    if(row.role==='selected'&&!row.confirmed)continue;
    if(row.role!=='selected'&&!row.official&&!row.confirmed&&!row.terminalExample)continue;
    for(const d of row.terminals||row.dests||[]){
      const text=row.destLabels?.[d]||d;
-     if(!/方面|回り|環状|循環/.test(text))byType.get(type).add(text.replace(/行き?$/,''));
+     if(!/方面|回り|環状|循環/.test(text))terms.add(text.replace(/行き?$/,''));
    }
  }
- const terms=[...new Set([...byType.values()].flatMap(s=>[...s]))];
- // Identical lists need no decoration. When they differ, match the
- // numbered type chips to their actual destinations without implying
- // a cross-product, or adding another section the rider must open.
- const types=[...byType.keys()];
- const linked=types.length>1&&[...byType.values()].some(s=>s.size!==terms.length);
- const mark=i=>i<20?String.fromCodePoint(0x2460+i):'('+(i+1)+')';
- const typeChips=types.map((t,i)=>'<b class="tl-mini-type">'+(linked?mark(i)+' ':'')+esc(t)+'</b>').join(' ');
- const groups=new Map();
- for(const d of terms){
-   const members=linked?types.map((t,i)=>byType.get(t).has(d)?mark(i):'').join(''):'';
-   if(!groups.has(members))groups.set(members,[]);
-   groups.get(members).push(d);
- }
+ const typeChips=[...types].map(t=>'<b class="tl-mini-type">'+esc(t)+'</b>').join(' ');
  const loop=display.headline?.match(/^(内回り|外回り|右回り|左回り|循環)/)?.[1]||
    safe.flatMap(x=>x.dests||[]).find(d=>d.endsWith('経由（環状）'));
- const destinations=terms.length?[...groups].map(([members,names])=>
-   (members?members+' ':'')+esc(names.join('・'))).join('<br>'):esc(loop||'終着駅未確認');
- const unknown=linked?types.map((t,i)=>byType.get(t).size?'':mark(i)).join(''):'';
- const example=terms.length&&safe.some(x=>x.terminalExample);
+ const destinations=esc(terms.size?[...terms].join('・'):loop||'終着駅未確認');
+ const example=terms.size&&safe.some(x=>x.terminalExample);
  return '<div class="r44-guide">'+
    '<dl class="ride-types"><dt>乗れる種別</dt><dd>'+(typeChips||'未確認')+'</dd></dl>'+
    '<dl class="ride-destinations"><dt>乗れる行先'+(example?'（例）':'')+'</dt><dd>'+
-     destinations+(unknown?'<br>'+unknown+' 終着駅未確認':'')+'</dd></dl></div>';
+     destinations+'</dd></dl></div>';
 }
 
 // === Disruption & Furikae Card ===
