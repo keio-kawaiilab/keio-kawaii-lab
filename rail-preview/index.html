@@ -13,7 +13,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <meta name="application-name" content="全国 乗換案内">
-<meta name="rail-release" content="R65 v1-30c2f0d0">
+<meta name="rail-release" content="R66 v1-dd7531ec">
 <title>全国 乗換案内</title>
 <style>
 :root{
@@ -179,6 +179,7 @@ a:hover{text-decoration:underline}
 .board-scroll{display:flex;align-items:flex-start;gap:8px;overflow-x:auto;padding:8px 12px 16px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .route-col{flex:1 0 92px;min-width:88px;max-width:132px;display:flex;flex-direction:column;align-items:center;cursor:pointer;scroll-snap-align:start;user-select:none;padding:4px 2px;border-radius:14px;transition:background .15s}
 .route-col:active{background:var(--brand-tint)}
+.route-col .col-awards{justify-content:center;margin-bottom:3px}
 .col-head{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;width:100%;margin:0 0 9px;color:var(--ink);line-height:1.35}
 .col-dur{font-size:.97rem;font-weight:800;letter-spacing:-.035em;overflow-wrap:anywhere}
 .col-price{font-size:.89rem;line-height:1.35;overflow-wrap:anywhere}
@@ -29455,6 +29456,8 @@ function boardFare(c,medium,idx){
 }
 
 function renderVisualBoard(candidates,awards){
+ // Use the list's awards, including ties. Reserve one equal row only when comparing routes.
+ const showAwards=Boolean(awards.fast||awards.cheap||awards.easy);
 
  // Pre-parse each candidate's visual tokens so ALL columns share ONE true proportional time scale!
  // - Individual colored bars strictly reflect each leg's estimated ride duration (leg.minutes).
@@ -29558,7 +29561,8 @@ function renderVisualBoard(candidates,awards){
    const endpoint=end?name(end):'';
    const description=['経路'+(idx+1),start?name(start)+'から':'',endpoint?endpoint+'まで':'',
      formatDurationCompact(dur),'乗換'+c.transfers+'回','詳細を開く'].filter(Boolean).join('、');
-   return '<article class="route-card route-col" data-rank="'+idx+'" tabindex="0" role="button" aria-label="'+esc(description)+'" aria-describedby="routeFare'+idx+'">'+
+   return '<article class="route-card route-col" data-rank="'+idx+'" tabindex="0" role="button" aria-label="'+esc(description)+'" aria-describedby="routeFare'+idx+(showAwards?' routeAwards'+idx:'')+'">'+
+     (showAwards?'<div class="col-awards r44-index" id="routeAwards'+idx+'">'+awardIcons(c,awards)+'</div>':'')+
      '<div class="col-head">'+
        '<div class="col-dur num">'+esc(formatDurationCompact(dur))+'</div>'+
        boardFare(c,awards.medium,idx)+
