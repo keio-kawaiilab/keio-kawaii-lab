@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-29T07:00:35.595427+09:00",
-  "candidateUpdatedAt": "2026-12-29T07:00:35+09:00",
+  "generatedAt": "2026-12-29T07:16:16.530412+09:00",
+  "candidateUpdatedAt": "2026-12-29T07:16:16+09:00",
   "previousEventCount": 274,
   "candidateEventCount": 274,
   "protectedPreviousCount": 219,
@@ -33,7 +33,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "5f89f3ce6e3dcc1a20a4e5b18b4c04a4147b3c73ce044dd021bda64ec8d866b3",
+  "candidateSha256": "b8a4f6cbca8921da8dc6dc7374ef2fe13712dda5d5fec859813e0670134933a8",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48514",
@@ -355,7 +355,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 58,
+  "quarantineCount": 59,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
@@ -476,6 +476,11 @@
       "error": "future performance dates disappeared for url:https://cutiestreet.asobisystem.com/live_information/detail/46323 [CUTIE STREET]: 2027-04-04",
       "action": "restored previous rows for url:https://cutiestreet.asobisystem.com/live_information/detail/46323",
       "restoredPreviousRows": 5
+    },
+    {
+      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/feature/ff68d03625ae5f1986e3bf78252dbc3a?_normalbrowse_=1 [FRUITS ZIPPER]: 2027-01-16",
+      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/feature/ff68d03625ae5f1986e3bf78252dbc3a?_normalbrowse_=1",
+      "restoredPreviousRows": 3
     },
     {
       "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46295 [FRUITS ZIPPER]: 2027-01-30",
@@ -679,7 +684,7 @@
         "date": "2027-01-18",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47117",
         "candidateIds": [
-          "5edbeb1e9b16eb2f",
+          "e6cfb6018b2d951e",
           "otoi-birthday-pia",
           "otoi-birthday-pia2",
           "8735111cb81fc8fc",
