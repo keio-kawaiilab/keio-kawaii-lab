@@ -744,6 +744,31 @@ def _collapse_candy_fourth_annual_reception(
     return [offer for offer in offers if offer not in matches] + [merged]
 
 
+def _refine_candy_birthday_annual_reception(
+    offers: list[dict[str, Any]], group: Any, day: str,
+) -> list[dict[str, Any]]:
+    """Preserve the verified annual-only eligibility, including companions."""
+    facts = {
+        "2027-03-17": ("100223", "da96e61ebd1fbc0350cc8476e6c145ac"),
+        "2027-03-24": ("100219", "11ff22c9527e28213feec57fb593833d"),
+    }
+    if group != "CANDY TUNE" or day not in facts:
+        return offers
+    news_id, feature = facts[day]
+    news = f"https://candytune.asobisystem.com/news/detail/{news_id}"
+    direct = f"https://candytune.asobisystem.com/feature/{feature}?_normalbrowse_=1"
+    for offer in offers:
+        if (offer.get("provider") == "official" and offer.get("url") == direct
+                and news in _event_urls(offer)
+                and offer.get("ticketType") in {"FC先行", "CANDY TUNE FC先行", "年会費コース会員先行"}
+                and (offer.get("applyStart"), offer.get("applyEnd")) ==
+                    ("2026-12-24T18:00", "2027-01-07T23:59")):
+            offer.update(ticketType="年会費コース会員先行（同行者も年会費コース）",
+                         applicationWindowVerified=True, applicationWindowSource=news,
+                         deadlineVerified=True, deadlineSource=news)
+    return offers
+
+
 def _collapse_verified_christmas_upgrade_mirrors(
     offers: list[dict[str, Any]], title: Any, day: str,
 ) -> list[dict[str, Any]]:
@@ -868,6 +893,7 @@ def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]
     offers = _collapse_fruits_stadium_annual_reception(offers, base.get("group"), day)
     offers = _collapse_candy_fourth_annual_reception(
         offers, base.get("group"), base.get("eventTitle") or base.get("title"), day)
+    offers = _refine_candy_birthday_annual_reception(offers, base.get("group"), day)
     offers = _collapse_same_reception_aliases(offers)
     offers = _collapse_official_fc_aliases(offers)
     offers = _collapse_verified_christmas_upgrade_mirrors(

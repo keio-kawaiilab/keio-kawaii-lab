@@ -214,6 +214,26 @@ def _same_ticket_kind(expected, offer, entity):
             and offer.get("applicationWindowVerified") is True):
         return True
 
+    # The source collector supplies the exact FC feature URL but loses the
+    # eligibility wording on these two official birthday lotteries.
+    candy_birthday = {
+        "2027-03-17": ("100223", "da96e61ebd1fbc0350cc8476e6c145ac"),
+        "2027-03-24": ("100219", "11ff22c9527e28213feec57fb593833d"),
+    }.get(expected.get("eventDate"))
+    if expected.get("group") == "CANDY TUNE" and candy_birthday:
+        news_id, feature = candy_birthday
+        news = f"https://candytune.asobisystem.com/news/detail/{news_id}"
+        direct = f"https://candytune.asobisystem.com/feature/{feature}?_normalbrowse_=1"
+        if (expected_url in {news, direct} and offer.get("url") == direct
+                and expected.get("ticketType") in {"FC先行", "CANDY TUNE FC先行", "年会費コース会員先行"}
+                and offer.get("ticketType") == "年会費コース会員先行（同行者も年会費コース）"
+                and offer.get("provider") == "official"
+                and offer.get("applicationWindowSource") == offer.get("deadlineSource") == news
+                and offer.get("applicationWindowVerified") is True and offer.get("deadlineVerified") is True
+                and (offer.get("applyStart"), offer.get("applyEnd")) ==
+                    ("2026-12-24T18:00", "2027-01-07T23:59")):
+            return True
+
     # Discovery intentionally records the broad official label ``当日券``.
     # A verified correction may preserve the official article's more precise
     # wording (for example ``当日券（注釈付き指定席・会場販売）``).  Accept that

@@ -103,6 +103,46 @@ class PerformanceEntitiesTest(unittest.TestCase):
         output, _ = build_public_events(rows+[unrelated])
         self.assertEqual(3, len(output))
 
+    def test_candy_birthday_annual_course_eligibility_refined_from_verified_news(self):
+        from audit_discovery_publication import audit
+
+        rows = []
+        for day, name, news_id, feature in (
+            ("2027-03-17", "南なつ", "100223", "da96e61ebd1fbc0350cc8476e6c145ac"),
+            ("2027-03-24", "桐原美月", "100219", "11ff22c9527e28213feec57fb593833d"),
+        ):
+            news = f"https://candytune.asobisystem.com/news/detail/{news_id}"
+            direct = f"https://candytune.asobisystem.com/feature/{feature}?_normalbrowse_=1"
+            rows.append(dict(id=day, group="CANDY TUNE", title=f"CANDY TUNE {name} 生誕祭 2027",
+                         eventDate=day, eventScope="kawaii-lab", venue="東京都 SGCホール有明",
+                         startTime="19:00", openTime="17:30", sourceType="auto", primarySource="official",
+                         ticketType="FC先行", url=direct, urls=[direct, news],
+                         applicationWindowSource=news, applyStart="2026-12-24T18:00",
+                         applyEnd="2027-01-07T23:59"))
+        before = deepcopy(rows)
+        public, _ = build_public_events(rows)
+        self.assertEqual(before, rows)
+        self.assertEqual(2, len(public))
+        for row, entity in zip(rows, public):
+            offer, = entity["offers"]
+            self.assertEqual("年会費コース会員先行（同行者も年会費コース）", offer["ticketType"])
+            self.assertEqual(row["url"], offer["url"])
+            self.assertEqual(row["applyEnd"], offer["applyEnd"])
+            self.assertEqual(row["applicationWindowSource"], offer["deadlineSource"])
+            self.assertTrue(offer["applicationWindowVerified"])
+        state = {"observations": [{"expectedOffers": rows}]}
+        self.assertEqual([], audit(state, {"publicEvents": public}, today=date(2026, 12, 28))["missingOffers"])
+        wrong = deepcopy(rows)
+        wrong[0]["applyEnd"] = "2027-01-08T23:59"
+        self.assertEqual(1, len(audit({"observations": [{"expectedOffers": wrong}]},
+                                     {"publicEvents": public}, today=date(2026, 12, 28))["missingOffers"]))
+        later = dict(rows[0], id="later", applyStart="2027-01-08T18:00", applyEnd="2027-01-14T23:59")
+        other, _ = build_public_events([later])
+        self.assertEqual("FC先行", other[0]["offers"][0]["ticketType"])
+        unverified = dict(rows[0], urls=[rows[0]["url"]], applicationWindowSource=None)
+        other, _ = build_public_events([unverified])
+        self.assertEqual("FC先行", other[0]["offers"][0]["ticketType"])
+
     def test_fruits_stadium_annual_course_one_reception_per_show(self):
         from performance_entities import _collapse_fruits_stadium_annual_reception as collapse
         news = "https://fruitszipper.asobisystem.com/news/detail/100377"
