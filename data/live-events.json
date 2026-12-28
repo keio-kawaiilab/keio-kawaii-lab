@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-28T12:55:38+09:00",
+  "checkedAt": "2026-12-28T12:57:16+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-28T07:40:11+09:00",
     "scannedPages": {
@@ -13109,9 +13109,9 @@
   "publicEventModelReport": {
     "rawEventCount": 268,
     "passthroughEventCount": 62,
-    "performanceEntityCount": 49,
+    "performanceEntityCount": 47,
     "sourceOccurrenceCount": 301,
-    "mergedSourceOccurrences": 252,
+    "mergedSourceOccurrences": 254,
     "offerCount": 159,
     "outOfScopeSoloEventCount": 2
   },
@@ -25377,7 +25377,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-28T12:55:38+09:00",
+  "updatedAt": "2026-12-28T12:57:16+09:00",
   "publicEvents": [
     {
       "id": "known-sweetest-story-20261115-part1",
@@ -26172,7 +26172,6 @@
       "startTime": "18:00",
       "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
       "urls": [
-        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
         "https://l-tike.com/order/?gLcode=70378&gPfKey=20261120000002343081,20261120000002343082&gEntryMthd=02&gScheduleNo=3&gCarrierCd=08&gPfName=災害支援基金コンサート 「Ｈｅａｒｔｓ Ａｓ Ｏｎｅ － ＭＵＳＩＣ ＦＯＲ ＨＯＰＥ」&gBaseVenueCd=36901",
         "https://hearts-as-one.jp/",
         "https://w.pia.jp/t/charityconcert2027/",
@@ -26185,6 +26184,7 @@
         "https://fruitszipper.asobisystem.com/live_information/detail/46305",
         "https://candytune.asobisystem.com/live_information/detail/46043",
         "https://sweetsteady.asobisystem.com/live_information/detail/47118",
+        "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
         "https://hearts-as-one.jp/news/66/",
         "https://w.pia.jp/t/cc2027-soluna/",
         "https://t.pia.jp/pia/event/event.do?eventCd=2690954",
@@ -26424,6 +26424,9 @@
           "primarySource": "pia"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "010dc26e5a081288",
         "0345c01bda9df7ef",
@@ -26443,14 +26446,26 @@
         "known-disaster-relief-20270119-pia-second-special"
       ],
       "mergedPublicEventIds": [
-        "performance-external-disaster-relief-concert-2027-2027-01-19-18-00"
+        "010dc26e5a081288",
+        "0345c01bda9df7ef",
+        "09417bdbfe1618ab",
+        "167d0e9ffdde3c1e",
+        "1725d6b0589234d2",
+        "1c79d08840e76e6e",
+        "1dd4a333d79a070f",
+        "41b2f8b660fdb7b6",
+        "550df856e6a89e0a",
+        "6b0ecd14c4088e04",
+        "8aade57487be9a36",
+        "ae436fcfc24874c2",
+        "c5e24f08296f24d6",
+        "d35905d3d5b3f017",
+        "known-disaster-relief-20270119-pia-general",
+        "known-disaster-relief-20270119-pia-second-special"
       ],
       "eventTitle": "災害支援基金コンサート",
       "displayTitle": "災害支援基金コンサート",
-      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|disaster-relief-concert-2027|2027-01-19|18:00|日本武道館"
     },
     {
       "id": "performance-external-fruits-zipper-annx-yokohama-2027-2027-01-23-16-30",
@@ -26462,13 +26477,13 @@
       "startTime": "16:30",
       "url": "https://event.1242.com/events/fzannx/",
       "urls": [
-        "https://event.1242.com/events/fzannx/",
         "https://w.pia.jp/t/fruitszipper-annx/",
         "https://fruitszipper.asobisystem.com/news/detail/88520",
         "https://fruitszipper.asobisystem.com/live_information/detail/44470",
         "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=46654&bundleCd=b2670825",
         "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
-        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=36115"
+        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=36115",
+        "https://event.1242.com/events/fzannx/"
       ],
       "sourceType": "derived",
       "sourcePublishedAt": "2026-09-01",
@@ -26549,20 +26564,22 @@
           "primarySource": "pia"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "64e109f5224038c6",
         "b3a3d7d35c2e5602",
         "cf4bfd6609a0fbb5"
       ],
       "mergedPublicEventIds": [
-        "performance-external-fruits-zipper-annx-yokohama-2027-2027-01-23-16-30"
+        "64e109f5224038c6",
+        "b3a3d7d35c2e5602",
+        "cf4bfd6609a0fbb5"
       ],
       "eventTitle": "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ",
       "displayTitle": "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ",
-      "performanceKey": "external|fruits-zipper-annx-yokohama-2027|2027-01-23|16:30|横浜アリーナ",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|fruits-zipper-annx-yokohama-2027|2027-01-23|16:30|横浜アリーナ"
     },
     {
       "id": "known-candy-nhk-takasaki-20270124",
@@ -27052,21 +27069,22 @@
           "sourceObservedAt": "2026-12-28T12:50:18+09:00"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "0ad20fb66edd6283",
         "81bdc847c388b8aa"
       ],
       "mergedPublicEventIds": [
-        "performance-external-hbc-idolfes-winter-2027-2027-02-11-17-00-zeppsapporo"
+        "0ad20fb66edd6283",
+        "81bdc847c388b8aa"
       ],
       "displayTitle": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter in Zepp Sapporo",
       "participants": [
         "MORE STAR"
       ],
-      "performanceKey": "external|hbc-idolfes-winter-2027|2027-02-11|17:00|zeppsapporo",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|hbc-idolfes-winter-2027|2027-02-11|17:00|zeppsapporo"
     },
     {
       "id": "special-784f8ce6c30d6f32",
@@ -27249,6 +27267,9 @@
           "sourcePublishedAt": "2026-12-23"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "231c5771526f79bf",
         "4ff05ae7bdc0a7f0",
@@ -27257,14 +27278,15 @@
         "9f3cb4dfea816dff94bfa9"
       ],
       "mergedPublicEventIds": [
-        "performance-external-uniharu-live-2027-2027-02-27-11-15"
+        "231c5771526f79bf",
+        "4ff05ae7bdc0a7f0",
+        "913b977ea8b5ddca",
+        "98b9c588eb2f64b1",
+        "9f3cb4dfea816dff94bfa9"
       ],
       "eventTitle": "ユニ春！ライブ 2027 CUTIE STREET",
       "displayTitle": "ユニ春！ライブ 2027 CUTIE STREET",
-      "performanceKey": "external|uniharu-live-2027|2027-02-27|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|uniharu-live-2027|2027-02-27|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場"
     },
     {
       "id": "performance-external-uniharu-live-2027-2027-02-28-11-15",
@@ -27395,6 +27417,9 @@
           "sourcePublishedAt": "2026-12-23"
         }
       ],
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "0769a3469ffc8c25",
         "0a7541f8e16a513a",
@@ -27403,14 +27428,15 @@
         "d23c9ccac3b5223694bfa9"
       ],
       "mergedPublicEventIds": [
-        "performance-external-uniharu-live-2027-2027-02-28-11-15"
+        "0769a3469ffc8c25",
+        "0a7541f8e16a513a",
+        "a3c7b38bb859d81c",
+        "c2f047191cafb9c0",
+        "d23c9ccac3b5223694bfa9"
       ],
       "eventTitle": "ユニ春！ライブ 2027 CANDY TUNE",
       "displayTitle": "ユニ春！ライブ 2027 CANDY TUNE",
-      "performanceKey": "external|uniharu-live-2027|2027-02-28|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|uniharu-live-2027|2027-02-28|11:15|ユニバーサルスタジオジャパングラマシーパーク特設会場"
     },
     {
       "id": "ec1327fbb94d2918",
@@ -28420,17 +28446,17 @@
       "organizer": "ぴあふぇす実行委員会",
       "externalEventFamily": "piafes-okinawa-2027-day-one",
       "eventEndDate": "2027-04-17",
+      "ticketType": "複数受付",
+      "applicationDisplayMode": "offers",
+      "applicationStatus": "offers",
       "sourceRowIds": [
         "known-piafes-okinawa-day-one-20270417"
       ],
       "mergedPublicEventIds": [
-        "performance-external-piafes-okinawa-2027-day-one-2027-04-17-14-00-aec"
+        "known-piafes-okinawa-day-one-20270417"
       ],
       "displayTitle": "ぴあふぇす in OKINAWA 2027 ～琉球海遊祭～",
-      "performanceKey": "external|piafes-okinawa-2027-day-one|2027-04-17|14:00|aecオープンエアーシアターぎのわん",
-      "ticketType": "複数受付",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
+      "performanceKey": "external|piafes-okinawa-2027-day-one|2027-04-17|14:00|aecオープンエアーシアターぎのわん"
     },
     {
       "id": "de805917a4cb14c5",
@@ -29260,70 +29286,6 @@
       "applicationStatus": "offers"
     },
     {
-      "id": "performance-CANDY-TUNE-2027-06-26-fallback-gmo-candytune4thanniversarylive2027",
-      "group": "CANDY TUNE",
-      "title": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
-      "eventDate": "2027-06-26",
-      "eventEndDate": "2027-06-26",
-      "eventDates": [
-        "2027-06-26"
-      ],
-      "schedule": [
-        {
-          "date": "2027-06-26",
-          "venue": "GMOアリーナさいたま"
-        }
-      ],
-      "eventCount": 1,
-      "venue": "GMOアリーナさいたま",
-      "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
-      "urls": [
-        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
-        "https://t.pia.jp/pia/event/event.do?eventCd=2691045"
-      ],
-      "sourceType": "pia",
-      "sourcePublishedAt": null,
-      "primarySource": "pia",
-      "sourceCandidates": [
-        "pia"
-      ],
-      "eventTitle": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
-      "performanceMatchedToOfficial": true,
-      "eventScope": "kawaii-lab",
-      "entityType": "performance",
-      "performanceEntityVersion": 1,
-      "performanceKey": "CANDY TUNE|2027-06-26|fallback|gmoアリーナさいたま|candytune4thanniversarylive2027",
-      "sourceRowIds": [
-        "4c9c411a0b56d061"
-      ],
-      "offers": [
-        {
-          "sourceRowId": "4c9c411a0b56d061",
-          "provider": "pia",
-          "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
-          "urls": [
-            "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
-            "https://t.pia.jp/pia/event/event.do?eventCd=2691045"
-          ],
-          "ticketType": "プレイガイド最速先行",
-          "applyStart": "2026-12-28T12:00",
-          "applyEnd": "2027-01-31T23:59",
-          "resultDate": "2027-02-06T20:00",
-          "applicationStatus": "open",
-          "applicationWindowVerified": true,
-          "deadlineVerified": true,
-          "applicationDisplayMode": "band",
-          "applicationWindowSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
-          "deadlineSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
-          "sourceType": "pia",
-          "primarySource": "pia"
-        }
-      ],
-      "ticketType": "プレイガイド最速先行",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
-    },
-    {
       "id": "performance-CANDY-TUNE-2027-06-26-time-17-00-gmo",
       "group": "CANDY TUNE",
       "title": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
@@ -29335,10 +29297,11 @@
         "https://kawaiilab.asobisystem.com/news/detail/100385",
         "https://candytune.asobisystem.com/live_information/detail/48513",
         "https://candytune.asobisystem.com/news/detail/100379",
+        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
+        "https://t.pia.jp/pia/event/event.do?eventCd=2691045",
         "https://kawaiilab.asobisystem.com/feature/d65d5fee2065ae7429e3e31ce75981bc?_normalbrowse_=1",
         "https://candytune.asobisystem.com/live_information/detail/48514",
         "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=24656",
-        "https://t.pia.jp/pia/event/event.do?eventCd=2691045",
         "https://candytune.asobisystem.com/feature/222b2401becac2e7bada57ebc3108533?_normalbrowse_=1"
       ],
       "sourceType": "official-schedule",
@@ -29368,6 +29331,7 @@
       "sourceRowIds": [
         "20199f0b6c6dccfb",
         "485309092e6b2dbb",
+        "4c9c411a0b56d061",
         "95a31121cc2ce355",
         "b995e8ce9132256d",
         "dc979e3a5eda19e5",
@@ -29420,6 +29384,27 @@
           "sourcePublishedAt": "2026-12-26"
         },
         {
+          "sourceRowId": "4c9c411a0b56d061",
+          "provider": "pia",
+          "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
+          "urls": [
+            "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
+            "https://t.pia.jp/pia/event/event.do?eventCd=2691045"
+          ],
+          "ticketType": "プレイガイド最速先行",
+          "applyStart": "2026-12-28T12:00",
+          "applyEnd": "2027-01-31T23:59",
+          "resultDate": "2027-02-06T20:00",
+          "applicationStatus": "open",
+          "applicationWindowVerified": true,
+          "deadlineVerified": true,
+          "applicationDisplayMode": "band",
+          "applicationWindowSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
+          "deadlineSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
+          "sourceType": "pia",
+          "primarySource": "pia"
+        },
+        {
           "sourceRowId": "dc979e3a5eda19e5",
           "provider": "pia",
           "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=24656",
@@ -29453,70 +29438,6 @@
       "applicationStatus": "offers"
     },
     {
-      "id": "performance-CANDY-TUNE-2027-06-27-fallback-gmo-candytune4thanniversarylive2027",
-      "group": "CANDY TUNE",
-      "title": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
-      "eventDate": "2027-06-27",
-      "eventEndDate": "2027-06-27",
-      "eventDates": [
-        "2027-06-27"
-      ],
-      "schedule": [
-        {
-          "date": "2027-06-27",
-          "venue": "GMOアリーナさいたま"
-        }
-      ],
-      "eventCount": 1,
-      "venue": "GMOアリーナさいたま",
-      "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
-      "urls": [
-        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
-        "https://t.pia.jp/pia/event/event.do?eventCd=2691045"
-      ],
-      "sourceType": "pia",
-      "sourcePublishedAt": null,
-      "primarySource": "pia",
-      "sourceCandidates": [
-        "pia"
-      ],
-      "eventTitle": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
-      "performanceMatchedToOfficial": true,
-      "eventScope": "kawaii-lab",
-      "entityType": "performance",
-      "performanceEntityVersion": 1,
-      "performanceKey": "CANDY TUNE|2027-06-27|fallback|gmoアリーナさいたま|candytune4thanniversarylive2027",
-      "sourceRowIds": [
-        "4c9c411a0b56d061"
-      ],
-      "offers": [
-        {
-          "sourceRowId": "4c9c411a0b56d061",
-          "provider": "pia",
-          "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
-          "urls": [
-            "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
-            "https://t.pia.jp/pia/event/event.do?eventCd=2691045"
-          ],
-          "ticketType": "プレイガイド最速先行",
-          "applyStart": "2026-12-28T12:00",
-          "applyEnd": "2027-01-31T23:59",
-          "resultDate": "2027-02-06T20:00",
-          "applicationStatus": "open",
-          "applicationWindowVerified": true,
-          "deadlineVerified": true,
-          "applicationDisplayMode": "band",
-          "applicationWindowSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
-          "deadlineSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
-          "sourceType": "pia",
-          "primarySource": "pia"
-        }
-      ],
-      "ticketType": "プレイガイド最速先行",
-      "applicationDisplayMode": "offers",
-      "applicationStatus": "offers"
-    },
-    {
       "id": "performance-CANDY-TUNE-2027-06-27-time-16-00-gmo",
       "group": "CANDY TUNE",
       "title": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
@@ -29528,10 +29449,11 @@
         "https://kawaiilab.asobisystem.com/news/detail/100385",
         "https://candytune.asobisystem.com/live_information/detail/48513",
         "https://candytune.asobisystem.com/news/detail/100379",
+        "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
+        "https://t.pia.jp/pia/event/event.do?eventCd=2691045",
         "https://kawaiilab.asobisystem.com/feature/d65d5fee2065ae7429e3e31ce75981bc?_normalbrowse_=1",
         "https://candytune.asobisystem.com/live_information/detail/48514",
         "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=24656",
-        "https://t.pia.jp/pia/event/event.do?eventCd=2691045",
         "https://candytune.asobisystem.com/feature/222b2401becac2e7bada57ebc3108533?_normalbrowse_=1"
       ],
       "sourceType": "official-schedule",
@@ -29561,6 +29483,7 @@
       "sourceRowIds": [
         "20199f0b6c6dccfb",
         "485309092e6b2dbb",
+        "4c9c411a0b56d061",
         "b995e8ce9132256d",
         "dc979e3a5eda19e5",
         "f27d1e6828bd928a",
@@ -29610,6 +29533,27 @@
           "sourceChannel": "official-continuous",
           "primarySource": "official",
           "sourcePublishedAt": "2026-12-26"
+        },
+        {
+          "sourceRowId": "4c9c411a0b56d061",
+          "provider": "pia",
+          "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
+          "urls": [
+            "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
+            "https://t.pia.jp/pia/event/event.do?eventCd=2691045"
+          ],
+          "ticketType": "プレイガイド最速先行",
+          "applyStart": "2026-12-28T12:00",
+          "applyEnd": "2027-01-31T23:59",
+          "resultDate": "2027-02-06T20:00",
+          "applicationStatus": "open",
+          "applicationWindowVerified": true,
+          "deadlineVerified": true,
+          "applicationDisplayMode": "band",
+          "applicationWindowSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
+          "deadlineSource": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443",
+          "sourceType": "pia",
+          "primarySource": "pia"
         },
         {
           "sourceRowId": "dc979e3a5eda19e5",
