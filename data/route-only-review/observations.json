@@ -1,0 +1,163 @@
+{
+  "jobs": {
+    "52e55b93f6c54af2b22f37826184d952c274a45522b5b0b748a3806601ae8d02": {
+      "checked_on": "2026-12-08T05:00:22+09:00",
+      "observations": {
+        "2cb7325c27e4606a83585392ca7b7aca4a5b245488b209f858bf0d99f6164bc2": {
+          "legs": [
+            {
+              "from": "八潮",
+              "line_display": "つくばエクスプレス 当駅始発 秋葉原行",
+              "to": "北千住"
+            },
+            {
+              "from": "北千住",
+              "line_display": "東京メトロ日比谷線 中目黒行",
+              "to": "中目黒"
+            },
+            {
+              "from": "中目黒",
+              "line_display": "東急東横線 元町・中華街行",
+              "to": "日吉(神奈川県)"
+            }
+          ]
+        },
+        "65ce411f11fa334e8af3500708fc554514f55e3ecd77ae1225d2f4880df6edda": {
+          "legs": [
+            {
+              "from": "八潮",
+              "line_display": "つくばエクスプレス 当駅始発 秋葉原行",
+              "to": "北千住"
+            },
+            {
+              "from": "北千住",
+              "line_display": "東京メトロ千代田線 代々木上原行",
+              "to": "明治神宮前"
+            },
+            {
+              "from": "明治神宮前",
+              "line_display": "東京メトロ副都心線 元町・中華街行",
+              "to": "日吉(神奈川県)"
+            }
+          ]
+        },
+        "821981125fd7b38680249652d3350a7035f8ee4fe0fb5f0017f4b6787b2a917d": {
+          "legs": [
+            {
+              "from": "八潮",
+              "line_display": "つくばエクスプレス 当駅始発 秋葉原行",
+              "to": "秋葉原"
+            },
+            {
+              "from": "秋葉原",
+              "line_display": "同駅内徒歩",
+              "to": "岩本町"
+            },
+            {
+              "from": "岩本町",
+              "line_display": "都営新宿線 笹塚行",
+              "to": "新宿三丁目"
+            },
+            {
+              "from": "新宿三丁目",
+              "line_display": "東京メトロ副都心線 元町・中華街行",
+              "to": "日吉(神奈川県)"
+            }
+          ]
+        }
+      },
+      "pair": [
+        "八潮",
+        "日吉"
+      ]
+    },
+    "968229995b0192feb8447584b461b25c6fe05a2d98ef23c541912fb7a2a97c84": {
+      "checked_on": "2026-12-08T05:04:49+09:00",
+      "observations": {
+        "142535fefc7136bb8c4c623336818aadeb07ad0cad9b0eb8485d8ec1feda5da3": {
+          "fare": {
+            "kind": "ic_priority",
+            "yen": 822
+          },
+          "fare_checked_on": "2026-12-08",
+          "legs": [
+            {
+              "from": "日吉(神奈川県)",
+              "line_display": "東急東横線 和光市行",
+              "to": "中目黒"
+            },
+            {
+              "from": "中目黒",
+              "line_display": "東京メトロ日比谷線 当駅始発 北越谷行",
+              "to": "北千住"
+            },
+            {
+              "from": "北千住",
+              "line_display": "つくばエクスプレス区間快速 つくば行",
+              "to": "八潮"
+            }
+          ]
+        },
+        "2f1f71e13ce31307c4079b828975fe1811aecd5d94add1b452e6160452878fdb": {
+          "fare": {
+            "kind": "ic_priority",
+            "yen": 994
+          },
+          "fare_checked_on": "2026-12-08",
+          "legs": [
+            {
+              "from": "日吉(神奈川県)",
+              "line_display": "東急目黒線 当駅始発 目黒行",
+              "to": "武蔵小杉"
+            },
+            {
+              "from": "武蔵小杉",
+              "line_display": "JR横須賀線 東京行",
+              "to": "新橋"
+            },
+            {
+              "from": "新橋",
+              "line_display": "JR京浜東北線 大宮行",
+              "to": "秋葉原"
+            },
+            {
+              "from": "秋葉原",
+              "line_display": "つくばエクスプレス 当駅始発 つくば行",
+              "to": "八潮"
+            }
+          ]
+        },
+        "3019de4d7a19a9c422df22cfaf7dccce80dd83d241de23006fa60e544db729b0": {
+          "fare": {
+            "kind": "ic_priority",
+            "yen": 1021
+          },
+          "fare_checked_on": "2026-12-08",
+          "legs": [
+            {
+              "from": "日吉(神奈川県)",
+              "line_display": "東急東横線 和光市行",
+              "to": "東新宿"
+            },
+            {
+              "from": "東新宿",
+              "line_display": "都営大江戸線 飯田橋・両国方面",
+              "to": "新御徒町"
+            },
+            {
+              "from": "新御徒町",
+              "line_display": "つくばエクスプレス区間快速 つくば行",
+              "to": "八潮"
+            }
+          ]
+        }
+      },
+      "pair": [
+        "日吉",
+        "八潮"
+      ]
+    }
+  },
+  "source": "yahoo-transit-third-party",
+  "version": 1
+}
