@@ -4394,6 +4394,57 @@ def _attach_cutie_korea_ticket_offers(events: list[dict]) -> int:
     return changes
 
 
+def _attach_cutie_korea_meet_greet(events: list[dict]) -> int:
+    """Keep the two CD-purchase lotteries on the existing Korean event."""
+    day = "2027-01-17"
+    anchor = "https://cutiestreet.asobisystem.com/live_information/detail/49103"
+    announcement = "https://x.com/CUTIE_STREET_/status/2137451298337513817"
+    seller_notice = "https://apple01.jpg3.kr/EVENT/CUTIESTREET-1stSingle-SIGN20270117.jpg"
+    # Seller's Japanese storefront lists all eight member-specific video-call
+    # products as well as the distinct in-person product; ordinary preorders
+    # are not an event entry. KST and JST share UTC+09:00.
+    facts = (
+        ("video", "第1部 15:00 メンバー別1対1ビデオ通話（Apple Music対象CD購入抽選）",
+         "https://jp.applemusic.co.kr/Search/Product/result/keyword/CUTIE+STREET"),
+        ("sign", "第2部 16:15 対面サイン会（Apple Music対象CD購入抽選）",
+         "https://jp.applemusic.co.kr/Product/Detail/view/pid/126935/cid/564"),
+    )
+    changes = 0
+    for row in events:
+        if row.get("group") != "CUTIE STREET" or _day(row) != day or anchor not in _urls(row):
+            continue
+        before = deepcopy(row)
+        row["startTime"] = "15:00"
+        row["venue"] = "韓国（対面会場は当選者に個別案内）"
+        row["schedule"] = [{"date": day, "venue": row["venue"], "startTime": "15:00"}]
+        row["performanceFactSources"] = list(dict.fromkeys([
+            *(row.get("performanceFactSources") or []), anchor, announcement, seller_notice]))
+        known = {f"cutie-korea-20270117-{kind}" for kind, _, _ in facts}
+        current = [o for o in row.get("offers") or [] if isinstance(o, dict)]
+        past_states = {o.get("sourceRowId"): o.get("applicationStatus") for o in current}
+        row["offers"] = [o for o in current if o.get("sourceRowId") not in known]
+        for kind, label, url in facts:
+            ident = f"cutie-korea-20270117-{kind}"
+            status = past_states.get(ident)
+            row["offers"].append({
+                "sourceRowId": ident, "ticketType": label, "ticketProvider": "Apple Music（韓国）",
+                "provider": "official", "sourceType": "official", "primarySource": "official",
+                "url": url, "urls": [url, announcement, seller_notice],
+                "applyStart": "2026-12-28T11:00", "applyEnd": "2027-01-09T23:59",
+                "applicationWindowVerified": True, "deadlineVerified": True,
+                "applicationWindowSource": seller_notice, "deadlineSource": seller_notice,
+                "resultDate": "2027-01-10T12:00", "resultDateSource": seller_notice,
+                **({"applicationStatus": status} if status in {"closed", "sold_out", "sold-out"} else {}),
+            })
+        row["applicationDisplayMode"] = "offers"
+        row["ticketNotice"] = ("対象はPHOTOBOOK ver.のイベント応募用CD。"
+                               "1/9 23:59は入金確認基準。抽選結果は1/10 12:00以降。"
+                               "第1部はオンライン、第2部は当選者に会場を案内。")
+        if row != before:
+            changes += 1
+    return changes
+
+
 def _attach_verified_ppv(
     events: list[dict], *, ident: str, group: str, day: str, title: str,
     title_marker: str, venue: str, opened: str, starts: str, artist_schedule: str,
@@ -6992,6 +7043,7 @@ def apply_known_corrections(
     )
     out, report["hayaseBirthdayCdLotteryNoticed"] = _add_hayase_birthday_cd_lottery(out)
     report["cutieKoreaTicketOffersAttached"] = _attach_cutie_korea_ticket_offers(out)
+    report["cutieKoreaMeetGreetOffersAttached"] = _attach_cutie_korea_meet_greet(out)
 
     report["countdownJapan2627ResaleAdded"] = _attach_countdown_japan_2627_resale(out)
     report["shiraishiBirthdayPpvAdded"] = _attach_shiraishi_birthday_ppv(out)

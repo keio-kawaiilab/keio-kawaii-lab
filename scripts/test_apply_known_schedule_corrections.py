@@ -4570,6 +4570,44 @@ class December4VerifiedOffersTest(unittest.TestCase):
         self.assertEqual((closed, 0), reconcile(closed))
 
 
+    def test_cutie_korea_meet_and_greet_keeps_two_purchase_lotteries(self):
+        from apply_known_schedule_corrections import _attach_cutie_korea_meet_greet as attach
+        from normalize_external_event_public_view import normalize_public_events
+        anchor = "https://cutiestreet.asobisystem.com/live_information/detail/49103"
+        row = {"id": "8795939fd23620b4", "group": "CUTIE STREET", "eventDate": "2027-01-17",
+               "title": "『MEET & GREET in Korea』", "venue": "その他 韓国", "url": anchor,
+               "sourceType": "official-schedule", "eventScope": "external",
+               "ticketType": "現在受付なし", "applicationStatus": "none"}
+        unrelated = dict(row, id="other", url=anchor.replace("49103", "42855"))
+        other_day = dict(row, id="other-day", eventDate="2027-01-23")
+        other_group = dict(row, id="other-group", group="CANDY TUNE")
+        self.assertEqual(1, attach([row, unrelated, other_day, other_group]))
+        self.assertEqual("15:00", row["startTime"])
+        self.assertEqual("offers", row["applicationDisplayMode"])
+        self.assertNotIn("openTime", row)
+        self.assertNotIn("offers", unrelated)
+        self.assertNotIn("offers", other_day)
+        self.assertNotIn("offers", other_group)
+        offers = {o["sourceRowId"]: o for o in row["offers"]}
+        self.assertEqual(2, len(offers))
+        for o in offers.values():
+            self.assertEqual("2026-12-28T11:00", o["applyStart"])
+            self.assertEqual("2027-01-09T23:59", o["applyEnd"])
+            self.assertEqual("2027-01-10T12:00", o["resultDate"])
+            self.assertTrue(o["deadlineVerified"])
+            self.assertIn("SIGN20270117.jpg", o["deadlineSource"])
+        self.assertIn("15:00", offers["cutie-korea-20270117-video"]["ticketType"])
+        self.assertIn("16:15", offers["cutie-korea-20270117-sign"]["ticketType"])
+        self.assertIn("/Search/Product/result/keyword/CUTIE+STREET", offers["cutie-korea-20270117-video"]["url"])
+        self.assertIn("126935", offers["cutie-korea-20270117-sign"]["url"])
+        self.assertEqual(0, attach([row, unrelated, other_day, other_group]))
+        public, _ = normalize_public_events(build_public_events([row])[0])
+        self.assertEqual(1, len(public))
+        self.assertEqual(2, len(public[0]["offers"]))
+        row["offers"][0]["applicationStatus"] = "closed"
+        self.assertEqual(0, attach([row]))
+        self.assertEqual("closed", row["offers"][0]["applicationStatus"])
+
     def test_korea_keeps_one_occurrence_and_distinct_seller_windows(self):
         from apply_known_schedule_corrections import _attach_cutie_korea_ticket_offers as attach
         row = {"id": "korea", "group": "CUTIE STREET", "eventDate": "2027-01-23", "venue": "KINTEX Hall 9A",
