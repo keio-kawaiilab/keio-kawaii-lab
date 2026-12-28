@@ -135,6 +135,38 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
             self.assertEqual(paid["url"], paid["deadlineSource"])
         self.assertEqual(3, len(next(e for e in public if e["eventDate"] == "2027-01-16")["offers"]))
 
+    def test_fruits_new_year_public_pia_round_is_restored_on_both_days(self):
+        from apply_known_schedule_corrections import _reconcile_fruits_new_year_2027 as reconcile
+        url = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=12458"
+        anchor = dict(id="schedule", group="FRUITS ZIPPER", eventDate="2027-01-16",
+                      title="お正月ZIPPER！2027", sourceType="official-schedule",
+                      url="https://fruitszipper.asobisystem.com/live_information/detail/48900")
+        rows, _ = reconcile([anchor])
+        self.assertEqual((rows, 0), reconcile(rows))
+        public, _ = build_public_events(rows)
+        self.assertEqual(2, len(public))
+        for event in public:
+            sale, = [o for o in event["offers"] if o["url"] == url]
+            self.assertEqual("プレリザーブ", sale["ticketType"])
+            self.assertEqual(("2026-12-24T12:00", "2027-01-04T23:59", "2027-01-08T20:00"),
+                             (sale["applyStart"], sale["applyEnd"], sale["resultDate"]))
+            self.assertTrue(sale["applicationWindowVerified"])
+            self.assertEqual(url, sale["deadlineSource"])
+            self.assertEqual(3, len(event["offers"]))
+        native = dict(id="native", group="FRUITS ZIPPER", title="FRUITS ZIPPER",
+                      eventDate="2027-01-16", eventDates=["2027-01-16", "2027-01-17"],
+                      eventEndDate="2027-01-17", venue="LaLa arena TOKYO-BAY",
+                      url=url, sourceType="pia", ticketType="プレリザーブ", applicationStatus="sold_out")
+        closed, _ = reconcile([*rows, native])
+        self.assertEqual((closed, 0), reconcile(closed))
+        pub, _ = build_public_events(closed)
+        self.assertEqual(2, len(pub))
+        for event in pub:
+            sale, = [o for o in event["offers"] if o["url"] == url]
+            self.assertEqual("sold_out", sale["applicationStatus"])
+        other = dict(anchor, id="other", group="CANDY TUNE")
+        self.assertFalse(any(x.get("url") == url for x in reconcile([other])[0]))
+
     def test_okuda_general_sale_with_verified_deadline_survives_refresh(self):
         from apply_known_schedule_corrections import _reconcile_december_solo_lotteries
         anchor = "https://sweetsteady.asobisystem.com/live_information/detail/47116"

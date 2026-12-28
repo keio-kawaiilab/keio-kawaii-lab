@@ -7779,7 +7779,7 @@ def _attach_arai_online_benefit_viewing(events: list[dict], now: datetime | None
 def _reconcile_fruits_new_year_2027(
     events: list[dict], *, allow_missing: bool = True,
 ) -> tuple[list[dict], int]:
-    """Keep both official dates and two verified FC rounds through final rendering."""
+    """Keep both official dates, FC history, and the verified public Pia round."""
     group = "FRUITS ZIPPER"
     title = "FRUITS ZIPPER 単独ライブ「お正月ZIPPER！2027」"
     annual = "https://fruitszipper.asobisystem.com/news/detail/99774"
@@ -7795,10 +7795,36 @@ def _reconcile_fruits_new_year_2027(
         day = _day(row)
         return (row.get("group") == group and day in slots
                 and any(u in _urls(row) for u in (annual, paid_news, details(day))))
-    if not allow_missing and not any(exact(row) for row in events):
+    # Pia's event bundle lists this round under the bare artist name, not
+    # the official show title; the official schedule indexes still list FC.
+    # Anchor the exact seller lot to the exact two dates without permitting
+    # an unrelated artist-name-only listing to create extra cards.
+    pia = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=12458"
+    bundle = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672984"
+    feature = "https://fruitszipper.asobisystem.com/feature/6243358789a6e80cb74bd2f37e755a85"
+    social = "https://x.com/FRUITS_ZIPPER/status/2137546307187417578"
+    def pia_days(row):
+        if row.get("group") != group:
+            return set()
+        parsed = urlsplit(str(row.get("url") or ""))
+        if (parsed.hostname != "t.pia.jp" or parsed.path != "/pia/ticketInformation.do"
+                or parse_qs(parsed.query).get("lotRlsCd") != ["12458"]):
+            return set()
+        days = {_day(row), *(str(d)[:10] for d in row.get("eventDates") or []),
+                *(str(d.get("date") or "")[:10] for d in row.get("schedule") or [] if isinstance(d, dict))}
+        days.discard("")
+        return days if days and days <= slots.keys() else set()
+    pia_rows = [(row, pia_days(row)) for row in events if pia_days(row)]
+    pia_anchor = bool(pia_rows) or any(
+        exact(row) and row.get("sourceType") == "official-schedule" and row.get("url") == details(_day(row))
+        for row in events
+    )
+    if not allow_missing and not any(exact(row) for row in events) and not pia_rows:
         return events, 0
     out = []
     for row in events:
+        if pia_days(row):
+            continue
         day = _day(row)
         if row.get("group") == group and day in slots:
             opened, starts, _ = slots[day]
@@ -7833,6 +7859,27 @@ def _reconcile_fruits_new_year_2027(
                 "applyStart": begin, "applyEnd": end, "applicationStartVerified": True,
                 "applicationWindowVerified": True, "applicationWindowSource": url,
                 "deadlineVerified": True, "deadlineSource": url, "applicationDisplayMode": "band",
+            })
+    if pia_anchor:
+        for day, (opened, starts, _) in slots.items():
+            old = [r for r, days in pia_rows if day in days]
+            states = [str(r.get("applicationStatus") or "").lower() for r in old]
+            closed = next((s for s in states if s in {"sold_out", "sold-out", "closed", "ended"}), None)
+            out.append({
+                "id": f"fruits-oshogatsu-2027-{day[-2:]}-pia-12458", "group": group,
+                "title": title, "eventTitle": title, "eventDate": day, "venue": venue,
+                "openTime": opened, "startTime": starts,
+                "schedule": [{"date": day, "venue": venue, "openTime": opened, "startTime": starts}],
+                "eventScope": "kawaii-lab", "ticketType": "プレリザーブ",
+                "ticketProvider": "pia", "applicationStatus": closed or "open",
+                "url": pia, "urls": [pia, bundle, feature, social, details(day)],
+                "officialScheduleUrl": details(day), "sourceType": "official-ticket",
+                "primarySource": "official", "sourceChannel": "known-official-correction",
+                "applyStart": "2026-12-24T12:00", "applyEnd": "2027-01-04T23:59",
+                "applicationStartVerified": True, "applicationWindowVerified": True,
+                "applicationWindowSource": pia, "deadlineVerified": True, "deadlineSource": pia,
+                "applicationDisplayMode": "band", "resultDate": "2027-01-08T20:00",
+                "resultDateSource": pia, "resultDeliveryNotice": "20:00頃から順次",
             })
     return out, int(out != events)
 
