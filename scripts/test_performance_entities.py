@@ -66,6 +66,15 @@ class PerformanceEntitiesTest(unittest.TestCase):
                                  venue="GMOアリーナさいたま", url=url,
                                  ticketType=kind, applyStart="2026-12-26T18:00",
                                  applyEnd=end, applicationWindowVerified=True, deadlineVerified=True))
+        playguide = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=27443"
+        rows.append(dict(id="playguide-bundle", group="CANDY TUNE", title=title,
+                         eventTitle=title, eventDate=days[0], eventDates=list(days),
+                         schedule=[dict(date=day, venue="GMOアリーナさいたま") for day in days],
+                         venue="GMOアリーナさいたま", sourceType="pia", url=playguide,
+                         urls=[playguide, bundle], ticketType="プレイガイド最速先行",
+                         applyStart="2026-12-28T12:00", applyEnd="2027-01-31T23:59",
+                         resultDate="2027-02-06T20:00", applicationStatus="open",
+                         applicationWindowVerified=True, deadlineVerified=True))
         before = deepcopy(rows)
         public, _ = build_public_events(rows)
         self.assertEqual(rows, before)
@@ -73,12 +82,22 @@ class PerformanceEntitiesTest(unittest.TestCase):
         self.assertEqual(list(days), [r["eventDate"] for r in public])
         self.assertEqual(2, len({r["id"] for r in public}))
         for result in public:
-            self.assertEqual(4, len(result["offers"]))
+            self.assertEqual(5, len(result["offers"]))
             by_url = {o["url"]: o for o in result["offers"]}
             self.assertEqual("2027-01-07T23:59", by_url[group_news]["applyEnd"])
             self.assertEqual("2027-01-14T23:59", by_url[central_news]["applyEnd"])
             self.assertEqual("2027-01-24T23:59", by_url[pia]["applyEnd"])
             self.assertEqual("2026-12-21T23:59", by_url[annual]["applyEnd"])
+            self.assertEqual("2027-01-31T23:59", by_url[playguide]["applyEnd"])
+            self.assertEqual("2027-02-06T20:00", by_url[playguide]["resultDate"])
+            self.assertEqual("open", by_url[playguide]["applicationStatus"])
+        self.assertEqual(["17:00", "16:00"], [r["startTime"] for r in public])
+        self.assertEqual(["15:00", "14:00"], [r["openTime"] for r in public])
+        # A different unverified lot must not borrow the timings.
+        unknown = dict(rows[-1], url="https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=99999",
+                       urls=["https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=99999", bundle])
+        unknown_output, _ = build_public_events([unknown])
+        self.assertTrue(all(not e.get("startTime") for e in unknown_output))
         unrelated = dict(rows[-1], url="https://example.com/unrelated",
                          group="SWEET STEADY", title="別公演", eventTitle="別公演")
         output, _ = build_public_events(rows+[unrelated])
