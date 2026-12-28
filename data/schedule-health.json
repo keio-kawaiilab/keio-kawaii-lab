@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-28T09:06:00.935689+09:00",
-  "candidateUpdatedAt": "2026-12-28T09:06:00+09:00",
-  "previousEventCount": 270,
-  "candidateEventCount": 274,
-  "protectedPreviousCount": 215,
+  "generatedAt": "2026-12-28T09:21:15.609153+09:00",
+  "candidateUpdatedAt": "2026-12-28T09:21:15+09:00",
+  "previousEventCount": 274,
+  "candidateEventCount": 270,
+  "protectedPreviousCount": 219,
   "errorCount": 0,
-  "warningCount": 31,
+  "warningCount": 33,
   "errors": [],
   "warnings": [
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
@@ -39,9 +39,11 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
+    "ended playguide row removed: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 最終先行",
+    "ended playguide row removed: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 3次先行"
   ],
-  "candidateSha256": "2c82c0b492233d9c79dfc7aebf0bec86ee70a92c2bdc42d87152e957a4c4484e",
+  "candidateSha256": "542047ef054258a6acb6cc5f55d17fd828a7968f4ce2344c2a55490de6b44928",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/222b2401becac2e7bada57ebc3108533?_normalbrowse_=1",
     "url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1",
@@ -249,7 +251,7 @@
     "url:https://sweetsteady.asobisystem.com/news/detail/98310"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 0,
+  "downgradedFalsePositiveCount": 2,
   "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
     {
