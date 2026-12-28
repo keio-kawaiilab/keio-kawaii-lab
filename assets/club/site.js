@@ -34,7 +34,7 @@
     });
   });
 
-  // Keep the shortcut off the hero, the calendar block and footer.
+  // Keep the shortcut off the hero, fan tools and footer.
   if ("IntersectionObserver" in window) {
     const quick = document.querySelector(".quick");
     const occupied = new Set();
@@ -47,8 +47,7 @@
     });
     [
       hero,
-      document.querySelector('#play a[href="schedule.html"]'),
-      document.querySelector(".schedule-spotlight"),
+      document.querySelector("#play"),
       document.querySelector("footer"),
     ].forEach((el) => observer.observe(el));
   }

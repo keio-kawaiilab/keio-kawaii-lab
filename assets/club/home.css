@@ -700,7 +700,7 @@ h2 small {
 }
 #play > div:first-of-type {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 4vw;
   margin: 34px auto;
 }
@@ -724,31 +724,21 @@ h2 small {
 #play .arr {
   grid-area: 1/3/3/4;
 }
-.schedule-spotlight {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  background: #0053c9;
+#play .genba-entry.ticket-entry {
+  background: #321846;
   color: white;
-  padding: clamp(22px, 3vw, 48px);
 }
-.schedule-spotlight-kicker {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  border: 1px solid;
-  padding: 2px 8px;
+.ticket-entry .genba-label {
+  color: #ffa6cf;
 }
-.schedule-spotlight h2 {
-  font-size: clamp(18px, 2vw, 32px);
-  margin: 6px 0;
+.ticket-entry .genba-cta {
+  background: #ffa6cf;
+  color: #321846;
 }
-.schedule-spotlight p {
-  font-size: 14px;
-}
-.schedule-spotlight-btn {
-  flex: none;
+@media (max-width: 1100px) {
+  #play > div:first-of-type {
+    display: block;
+  }
 }
 .home-sns {
   background: var(--pale);
@@ -789,8 +779,7 @@ h2 small {
 }
 @media (max-width: 760px) {
   .news,
-  .intro-block,
-  .schedule-spotlight {
+  .intro-block {
     display: block;
   }
   .home section > h2,
@@ -825,7 +814,6 @@ h2 small {
     font-size: 14px;
   }
   #play > div:first-of-type {
-    display: block;
     margin-top: 24px;
   }
   #play > div:first-of-type a {
@@ -834,12 +822,6 @@ h2 small {
   }
   #play a small {
     font-size: 13px;
-  }
-  .schedule-spotlight-btn {
-    margin-top: 18px;
-    font-size: 13px;
-    gap: 8px;
-    padding-inline: 15px;
   }
   .quick {
     right: 12px;
@@ -853,9 +835,6 @@ h2 small {
   #play h2 small {
     display: block;
     margin: 10px 0 0;
-  }
-  .schedule-spotlight {
-    padding: 18px;
   }
 }
 
