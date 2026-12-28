@@ -1,9 +1,9 @@
 'use strict';
-const STATIC_VERSION='v1-d8050e1d';
+const STATIC_VERSION='v1-7644a98f';
 const base=new URL('./',self.location.href);
 const prefix='keio-rail-preview:'+base.pathname+':';
 const cacheKey=prefix+STATIC_VERSION+':4dec6d45c3ff';
-const assets=["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./schematic/schematic-manifest.json", "./schematic/schematic-national.json", "./schematic/schematic-chugoku-shikoku.json", "./schematic/schematic-chukyo.json", "./schematic/schematic-hokkaido-tohoku.json", "./schematic/schematic-kansai.json", "./schematic/schematic-kanto.json", "./schematic/schematic-kyushu-okinawa.json"];
+const assets=["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-180.png", "./icon-maskable-512.png", "./favicon-16.png", "./favicon-32.png", "./schematic/schematic-manifest.json", "./schematic/schematic-national.json", "./schematic/schematic-chugoku-shikoku.json", "./schematic/schematic-chukyo.json", "./schematic/schematic-hokkaido-tohoku.json", "./schematic/schematic-kansai.json", "./schematic/schematic-kanto.json", "./schematic/schematic-kyushu-okinawa.json"];
 const urls=new Set(assets.map(p=>new URL(p,base).href));
 const here=url=>url.origin===base.origin && url.pathname.startsWith(base.pathname);
 const statusURL=new URL('./rail-service-status.json',base);
