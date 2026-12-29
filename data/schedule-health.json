@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-29T12:19:31.511438+09:00",
-  "candidateUpdatedAt": "2026-12-29T12:19:31+09:00",
+  "generatedAt": "2026-12-29T12:34:45.242141+09:00",
+  "candidateUpdatedAt": "2026-12-29T12:34:44+09:00",
   "previousEventCount": 207,
   "candidateEventCount": 207,
   "protectedPreviousCount": 152,
   "errorCount": 0,
-  "warningCount": 34,
+  "warningCount": 33,
   "errors": [],
   "warnings": [
     "quarantined one event/source update and kept the previous known-good data: duplicate Pia lot pia:12458: FRUITS ZIPPER / FRUITS ZIPPER 単独ライブ「お正月ZIPPER！2027」 / プレリザーブ",
@@ -15,7 +15,6 @@
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for pia:12458: 2027-01-17",
-    "quarantined one event/source update and kept the previous known-good data: deadline moved earlier for pia:event:2643527:001: 2027-01-13T23:59 -> 2026-12-26T10:00 (manual review required)",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/48900 [FRUITS ZIPPER]: 2027-01-17",
     "quarantined one event/source update and kept the previous known-good data: protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
     "quarantined one event/source update and kept the previous known-good data: protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
@@ -44,7 +43,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "eefefcb3574562273ff8f59034ff1d9199ae51873a4cda080cc22bc268b3fd08",
+  "candidateSha256": "768db2be3222c5c3be878c981943eaa574c37405166c7423fef38309abded089",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48514",
@@ -333,7 +332,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 12,
+  "quarantineCount": 11,
   "quarantineActions": [
     {
       "error": "duplicate Pia lot pia:12458: FRUITS ZIPPER / FRUITS ZIPPER 単独ライブ「お正月ZIPPER！2027」 / プレリザーブ",
@@ -363,11 +362,6 @@
     {
       "error": "future performance dates disappeared for pia:12458: 2027-01-17",
       "action": "restored previous rows for pia:12458",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for pia:event:2643527:001: 2027-01-13T23:59 -> 2026-12-26T10:00 (manual review required)",
-      "action": "restored previous rows for pia:event:2643527:001",
       "restoredPreviousRows": 1
     },
     {
@@ -425,9 +419,9 @@
         "date": "2027-01-18",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47117",
         "candidateIds": [
+          "e6cfb6018b2d951e",
           "otoi-birthday-pia",
           "otoi-birthday-pia2",
-          "e6cfb6018b2d951e",
           "0537ab26ae27e19c"
         ]
       }
