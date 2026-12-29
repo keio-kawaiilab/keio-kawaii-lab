@@ -921,10 +921,17 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         show = by_id["grand"]
         self.assertEqual(("19:40", "20:30", "external"),
                          (show["openTime"], show["startTime"], show["eventScope"]))
-        priority, = show["offers"]
+        priority, free_notice = show["offers"]
         self.assertEqual("2026-12-29T10:00", priority["applyStart"])
         self.assertNotIn("applyEnd", priority)
         self.assertIn("入園券別途", priority["ticketType"])
+        self.assertEqual("sold_out", priority["applicationStatus"])
+        self.assertTrue(priority["soldOutObserved"])
+        self.assertIn("フリーエリア", free_notice["ticketNotice"])
+        self.assertEqual("notice-only", free_notice["applicationDisplayMode"])
+        self.assertNotIn("applyStart", free_notice)
+        self.assertIn("https://entry.app.huistenbosch.co.jp/grand-finale-night/numbered-ticket/", priority["urls"])
+        self.assertNotIn("applicationStatus", show)
         self.assertNotIn("offers", by_id["other"])
         sale = by_id["ssuggoi"]
         self.assertEqual("12:15", sale["startTime"])

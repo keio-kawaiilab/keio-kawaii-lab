@@ -6884,7 +6884,9 @@ def apply_known_corrections(
     report["externalDecemberPromoterFactsFixed"] = 0
     candy_grand_artist = "https://candytune.asobisystem.com/live_information/detail/47738"
     candy_grand_host = "https://www.huistenbosch.co.jp/event/countdown/2026-2027/"
+    candy_grand_entry = "https://entry.app.huistenbosch.co.jp/grand-finale-night/numbered-ticket/"
     candy_grand_band = "candy-grand-finale-20261229-priority-viewing"
+    candy_grand_free_notice = "candy-grand-finale-20261229-free-area-notice"
     ssuggoi_fc = "https://kawaiilab.asobisystem.com/live_information/detail/47375"
     ssuggoi_seller = "https://ticketdive.com/event/1210_ssuggoi_8th_lovez"
     for event in out:
@@ -6895,16 +6897,28 @@ def apply_known_corrections(
             event["schedule"] = [{"date": day, "venue": event.get("venue"),
                                   "openTime": "19:40", "startTime": "20:30"}]
             event["urls"] = list(dict.fromkeys([*_urls(event), candy_grand_host]))
-            offers = [o for o in (event.get("offers") or []) if o.get("sourceRowId") != candy_grand_band]
+            offers = [o for o in (event.get("offers") or [])
+                      if o.get("sourceRowId") not in {candy_grand_band, candy_grand_free_notice}]
             # Park entry is required; free viewing areas do not need this pass.
             # 18:30 is the gathering time, not an announced booking deadline.
             event["offers"] = [*offers, {
                 "sourceRowId": candy_grand_band,
                 "ticketType": "整理券（整理券対象エリアのみ・入園券別途・先着）",
                 "provider": "official", "ticketProvider": "official",
-                "url": candy_grand_host + "#spend", "urls": [candy_grand_host],
+                "url": candy_grand_host + "#spend", "urls": [candy_grand_host, candy_grand_entry],
                 "applyStart": "2026-12-29T10:00", "applicationWindowVerified": True,
                 "applicationWindowSource": candy_grand_host,
+                # The live official entry screen at 10:54 JST showed 0 remaining,
+                # today's numbered tickets ended. No exact exhaustion time was published.
+                "applicationStatus": "sold_out", "soldOutObserved": True,
+                "sourceType": "official", "primarySource": "official",
+            }, {
+                "sourceRowId": candy_grand_free_notice,
+                "ticketType": "整理券配布終了／フリーエリア観覧",
+                "provider": "official", "ticketProvider": "official",
+                "url": candy_grand_entry, "urls": [candy_grand_entry, candy_grand_host],
+                "applicationDisplayMode": "notice-only", "applicationStatus": "observed",
+                "ticketNotice": "整理券の配布は終了しました。整理券がなくても入園券でフリーエリアから観覧できます。",
                 "sourceType": "official", "primarySource": "official",
             }]
         elif (day == "2026-12-10" and event.get("group") == "KAWAII LAB." and ssuggoi_fc in _urls(event)
