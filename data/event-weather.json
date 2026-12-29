@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
   "horizonDays": 7,
-  "generatedAt": "2026-12-30T01:45+09:00",
+  "generatedAt": "2026-12-30T06:48+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -17,12 +17,12 @@
       "areaCode": "130010",
       "areaName": "東京地方",
       "precision": "mesh5km",
-      "label": "くもり",
-      "max": 11.0,
-      "min": 2.0,
+      "label": "晴れ",
+      "max": 10.0,
+      "min": 10.0,
       "pop": "0",
       "popLabel": "12〜18時",
-      "issuedAt": "2026-12-29T17:00:00+09:00",
+      "issuedAt": "2026-12-30T05:00:00+09:00",
       "meshTime": "18:00",
       "meshTempBand": "5〜9℃",
       "coordinates": {
@@ -30,12 +30,6 @@
         "lon": 139.687134
       },
       "meshTimeline": [
-        {
-          "time": "06:00",
-          "label": "晴れ",
-          "validAt": "2026-12-30T06:00+09:00",
-          "temp": 1
-        },
         {
           "time": "09:00",
           "label": "晴れ",
@@ -46,19 +40,19 @@
           "time": "12:00",
           "label": "晴れ",
           "validAt": "2026-12-30T12:00+09:00",
-          "temp": 10
+          "temp": 9
         },
         {
           "time": "15:00",
           "label": "晴れ",
           "validAt": "2026-12-30T15:00+09:00",
-          "temp": 10
+          "temp": 9
         },
         {
           "time": "18:00",
-          "label": "くもり",
+          "label": "晴れ",
           "validAt": "2026-12-30T18:00+09:00",
-          "temp": 7
+          "temp": 6
         },
         {
           "time": "21:00",
@@ -70,14 +64,24 @@
           "time": "24:00",
           "label": "くもり",
           "validAt": "2026-12-31T00:00+09:00",
-          "temp": 4
+          "temp": 5
         }
       ],
       "hourlyRain": [
         {
-          "time": "16:00",
+          "time": "17:00",
           "rain": false,
-          "validAt": "2026-12-30T16:00+09:00"
+          "validAt": "2026-12-30T17:00+09:00"
+        },
+        {
+          "time": "18:00",
+          "rain": false,
+          "validAt": "2026-12-30T18:00+09:00"
+        },
+        {
+          "time": "19:00",
+          "rain": false,
+          "validAt": "2026-12-30T19:00+09:00"
         }
       ]
     }
@@ -89,7 +93,7 @@
     "meshEntries": 1,
     "failures": 0,
     "meshTimelineEntries": 1,
-    "meshExactTempSlots": 7,
+    "meshExactTempSlots": 6,
     "hourlyRainEntries": 1
   },
   "failures": []
