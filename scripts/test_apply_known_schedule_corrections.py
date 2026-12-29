@@ -1183,6 +1183,33 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(CUTIE_GENERATIONS_TICKETBOOK, new["ticketbook先行（抽選）"]["url"])
         self.assertEqual(correct, apply_known_corrections(correct, include_missing_verified=True)[0])
 
+    def test_cutie_generations_new_general_presale_is_offer_on_march_17_only(self):
+        base = "https://l-tike.com/order/?gLcode=70484&gPfKey=20261207000002356035,20261207000002356034&gScheduleNo=1"
+        shadow = {"id": "new-round", "group": "CUTIE STREET", "title": "GENERATIONS from EXILE TRIBE",
+                  "eventDate": "2027-03-16", "venue": "・ 03.17 水曜日 東京都 Zepp Haneda(TOKYO)",
+                  "url": base, "ticketType": "プレリク", "ticketProvider": "lawson",
+                  "sourceType": "lawson", "applicationStatus": "open",
+                  "applyStart": "2026-12-30T15:00", "applyEnd": "2027-01-17T23:59",
+                  "applicationWindowVerified": True, "deadlineVerified": True}
+        unrelated = dict(shadow, id="other", url=base.replace("70484", "99999"))
+        rows, _ = apply_known_corrections([shadow, unrelated], include_missing_verified=True)
+        self.assertNotIn("new-round", {e["id"] for e in rows})
+        self.assertIn(unrelated, rows)
+        canonical = next(e for e in rows if e["id"] == "known-cutie-generations-two-man-20270317")
+        offers = [o for o in canonical["offers"] if "70484" in o["url"]]
+        self.assertEqual(1, len(offers))
+        self.assertEqual("2026-12-30T15:00", offers[0]["applyStart"])
+        self.assertEqual("2027-01-17T23:59", offers[0]["applyEnd"])
+        self.assertEqual("open", offers[0]["applicationStatus"])
+        self.assertEqual("2027-03-17", canonical["eventDate"])
+        self.assertEqual("18:30", canonical["startTime"])
+        self.assertEqual(5, len(canonical["offers"]))
+        self.assertEqual(rows, apply_known_corrections(rows, include_missing_verified=True)[0])
+        closed = dict(shadow, applicationStatus="sold_out")
+        updated, _ = apply_known_corrections(rows + [closed], include_missing_verified=True)
+        target = next(e for e in updated if e["id"] == canonical["id"])
+        self.assertEqual("sold_out", next(o for o in target["offers"] if "70484" in o["url"])["applicationStatus"])
+
     def test_cutie_generations_two_man_is_upserted_when_collectors_miss_it(self):
         unrelated = {
             "id": "unrelated", "group": "CUTIE STREET",

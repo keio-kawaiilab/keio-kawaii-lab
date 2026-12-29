@@ -3258,11 +3258,17 @@ def _collapse_cutie_generations_two_man(
         if parts.hostname not in {"l-tike.com", "img.l-tike.com"} or parts.path.rstrip("/") != "/order":
             return None
         query = parse_qs(parts.query)
-        if (query.get("gLcode") != ["92313"]
-                or set(",".join(query.get("gPfKey", [])).split(",")) != set(CUTIE_GENERATIONS_LAWSON_KEYS.split(","))):
+        if set(",".join(query.get("gPfKey", [])).split(",")) != set(CUTIE_GENERATIONS_LAWSON_KEYS.split(",")):
             return None
         round_no = (query.get("gScheduleNo") or [""])[0]
-        return round_no if round_no in {"1", "2"} else None
+        if query.get("gLcode") == ["92313"] and round_no in {"1", "2"}:
+            return round_no
+        # LDH confirms 3/16 Saucy Dog, 3/17 CUTIE STREET, and the
+        # 12/30 general presale covers both. The exact new Lawson package
+        # is likewise a multi-date offer, not a separate 3/16 appearance.
+        if query.get("gLcode") == ["70484"] and round_no == "1":
+            return "general"
+        return None
 
     def is_bundle_row(event: dict) -> bool:
         # The seller lists multiple guests. The parser took the first date
@@ -3366,6 +3372,51 @@ def _collapse_cutie_generations_two_man(
             "applicationStatus": "open", "sourceType": provider, "primarySource": provider,
             "sourceChannel": "known-official-correction",
         })
+
+    # Preserve the new general presale from the verified collector row or
+    # its already-normalized offer on a subsequent generation. Do not
+    # manufacture the seller's closing time when no observation exists.
+    general_candidates = [
+        row for row in events
+        if is_bundle_row(row) and lawson_round(str(row.get("url") or "")) == "general"
+    ]
+    general_candidates.extend(
+        offer for event in matches for offer in event.get("offers", [])
+        if lawson_round(str(offer.get("url") or "")) == "general"
+    )
+    verified_general = [
+        offer for offer in general_candidates
+        if offer.get("applicationWindowVerified") and offer.get("deadlineVerified")
+        and str(offer.get("applyStart") or "").startswith("2026-12-30T")
+        and offer.get("applyEnd") and offer["applyEnd"] > offer["applyStart"]
+    ]
+    if verified_general:
+        # Explicit seller closure outranks an older open snapshot.
+        chosen = max(verified_general, key=lambda offer: (
+            offer.get("applicationStatus") in {"ended", "closed", "sold_out"},
+            str(offer.get("sourceObservedAt") or ""),
+        ))
+        url = str(chosen["url"])
+        normalized = {
+            key: deepcopy(chosen[key]) for key in (
+                "applyStart", "applyEnd", "applicationWindowVerified",
+                "deadlineVerified", "resultDate", "paymentEnd",
+                "applicationStatus", "sourceObservedAt", "sourceStale",
+                "resultDateSource", "resultDeliveryNotice", "paymentEndSource",
+            ) if key in chosen
+        }
+        normalized.update({
+            "sourceRowId": "known-cutie-generations-20270317-lawson-general",
+            "sourceGroup": "CUTIE STREET", "provider": "lawson",
+            "ticketProvider": "lawson", "ticketType": "ローチケ プレリク先行（一般先行）",
+            "url": url, "urls": [url, CUTIE_GENERATIONS_PROMOTER],
+            "applicationWindowSource": url, "deadlineSource": url,
+            "sourceType": "lawson", "primarySource": "lawson",
+            "sourceChannel": "known-official-correction",
+        })
+        canonical["offers"].append(normalized)
+        canonical["ticketType"] = "複数受付"
+        canonical["applicationStatus"] = "offers"
 
     if not matches:
         if upsert_missing:
