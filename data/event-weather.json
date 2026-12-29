@@ -1,78 +1,12 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "horizonDays": 7,
-  "generatedAt": "2026-12-29T12:11+09:00",
+  "generatedAt": "2026-12-30T01:45+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
   },
   "entries": [
-    {
-      "date": "2026-12-29",
-      "venue": "長崎県 ハウステンボス ウォーターガーデン",
-      "venueKey": "ハウステンボスウォーターガーデン",
-      "eventIds": [
-        "f8cefca28866e3d0"
-      ],
-      "areaCode": "420010",
-      "areaName": "南部",
-      "precision": "mesh5km",
-      "label": "晴れ",
-      "max": 12.0,
-      "min": 11.0,
-      "pop": "10",
-      "popLabel": "18〜00時",
-      "issuedAt": "2026-12-29T11:00:00+09:00",
-      "meshTime": "21:00",
-      "meshTempBand": "5〜9℃",
-      "coordinates": {
-        "lat": 33.080772,
-        "lon": 129.784363
-      },
-      "meshTimeline": [
-        {
-          "time": "15:00",
-          "label": "くもり",
-          "validAt": "2026-12-29T15:00+09:00",
-          "temp": 11
-        },
-        {
-          "time": "18:00",
-          "label": "くもり",
-          "validAt": "2026-12-29T18:00+09:00",
-          "temp": 9
-        },
-        {
-          "time": "21:00",
-          "label": "晴れ",
-          "validAt": "2026-12-29T21:00+09:00",
-          "temp": 7
-        },
-        {
-          "time": "24:00",
-          "label": "晴れ",
-          "validAt": "2026-12-30T00:00+09:00",
-          "temp": 6
-        }
-      ],
-      "hourlyRain": [
-        {
-          "time": "20:00",
-          "rain": false,
-          "validAt": "2026-12-29T20:00+09:00"
-        },
-        {
-          "time": "21:00",
-          "rain": false,
-          "validAt": "2026-12-29T21:00+09:00"
-        },
-        {
-          "time": "22:00",
-          "rain": false,
-          "validAt": "2026-12-29T22:00+09:00"
-        }
-      ]
-    },
     {
       "date": "2026-12-30",
       "venue": "東京都 新国立劇場 中劇場",
@@ -83,12 +17,12 @@
       "areaCode": "130010",
       "areaName": "東京地方",
       "precision": "mesh5km",
-      "label": "晴れ",
+      "label": "くもり",
       "max": 11.0,
       "min": 2.0,
       "pop": "0",
       "popLabel": "12〜18時",
-      "issuedAt": "2026-12-29T11:00:00+09:00",
+      "issuedAt": "2026-12-29T17:00:00+09:00",
       "meshTime": "18:00",
       "meshTempBand": "5〜9℃",
       "coordinates": {
@@ -100,7 +34,7 @@
           "time": "06:00",
           "label": "晴れ",
           "validAt": "2026-12-30T06:00+09:00",
-          "temp": 2
+          "temp": 1
         },
         {
           "time": "09:00",
@@ -122,7 +56,7 @@
         },
         {
           "time": "18:00",
-          "label": "晴れ",
+          "label": "くもり",
           "validAt": "2026-12-30T18:00+09:00",
           "temp": 7
         },
@@ -138,17 +72,24 @@
           "validAt": "2026-12-31T00:00+09:00",
           "temp": 4
         }
+      ],
+      "hourlyRain": [
+        {
+          "time": "16:00",
+          "rain": false,
+          "validAt": "2026-12-30T16:00+09:00"
+        }
       ]
     }
   ],
   "stats": {
-    "occurrencesInRange": 2,
-    "uniqueVenueDates": 2,
-    "weatherEntries": 2,
-    "meshEntries": 2,
+    "occurrencesInRange": 1,
+    "uniqueVenueDates": 1,
+    "weatherEntries": 1,
+    "meshEntries": 1,
     "failures": 0,
-    "meshTimelineEntries": 2,
-    "meshExactTempSlots": 11,
+    "meshTimelineEntries": 1,
+    "meshExactTempSlots": 7,
     "hourlyRainEntries": 1
   },
   "failures": []
