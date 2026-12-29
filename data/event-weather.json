@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "horizonDays": 7,
-  "generatedAt": "2026-12-28T19:17+09:00",
+  "generatedAt": "2026-12-29T09:09+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -18,11 +18,11 @@
       "areaName": "南部",
       "precision": "mesh5km",
       "label": "晴れ",
-      "max": 11.0,
-      "min": 8.0,
-      "pop": "0",
+      "max": 12.0,
+      "min": 12.0,
+      "pop": "10",
       "popLabel": "18〜00時",
-      "issuedAt": "2026-12-28T17:00:00+09:00",
+      "issuedAt": "2026-12-29T05:00:00+09:00",
       "meshTime": "21:00",
       "meshTempBand": "5〜9℃",
       "coordinates": {
@@ -31,20 +31,14 @@
       },
       "meshTimeline": [
         {
-          "time": "06:00",
-          "label": "雨",
-          "validAt": "2026-12-29T06:00+09:00",
-          "temp": 9
-        },
-        {
           "time": "09:00",
-          "label": "くもり",
+          "label": "雨",
           "validAt": "2026-12-29T09:00+09:00",
-          "temp": 9
+          "temp": 8
         },
         {
           "time": "12:00",
-          "label": "くもり",
+          "label": "雨",
           "validAt": "2026-12-29T12:00+09:00",
           "temp": 11
         },
@@ -52,11 +46,11 @@
           "time": "15:00",
           "label": "くもり",
           "validAt": "2026-12-29T15:00+09:00",
-          "temp": 11
+          "temp": 12
         },
         {
           "time": "18:00",
-          "label": "晴れ",
+          "label": "くもり",
           "validAt": "2026-12-29T18:00+09:00",
           "temp": 9
         },
@@ -64,13 +58,30 @@
           "time": "21:00",
           "label": "晴れ",
           "validAt": "2026-12-29T21:00+09:00",
-          "temp": 8
+          "temp": 7
         },
         {
           "time": "24:00",
           "label": "晴れ",
           "validAt": "2026-12-30T00:00+09:00",
-          "temp": 6
+          "temp": 5
+        }
+      ],
+      "hourlyRain": [
+        {
+          "time": "20:00",
+          "rain": false,
+          "validAt": "2026-12-29T20:00+09:00"
+        },
+        {
+          "time": "21:00",
+          "rain": false,
+          "validAt": "2026-12-29T21:00+09:00"
+        },
+        {
+          "time": "22:00",
+          "rain": false,
+          "validAt": "2026-12-29T22:00+09:00"
         }
       ]
     },
@@ -83,27 +94,74 @@
       ],
       "areaCode": "130010",
       "areaName": "東京地方",
-      "precision": "area",
-      "label": "晴れ 時々 くもり",
-      "max": null,
-      "min": null,
-      "pop": null,
-      "popLabel": "",
-      "issuedAt": "2026-12-28T17:00:00+09:00",
-      "meshTime": null,
-      "meshTempBand": null,
-      "coordinates": null
+      "precision": "mesh5km",
+      "label": "晴れ",
+      "max": 11.0,
+      "min": 2.0,
+      "pop": "0",
+      "popLabel": "12〜18時",
+      "issuedAt": "2026-12-29T05:00:00+09:00",
+      "meshTime": "18:00",
+      "meshTempBand": "5〜9℃",
+      "coordinates": {
+        "lat": 35.681988,
+        "lon": 139.687134
+      },
+      "meshTimeline": [
+        {
+          "time": "06:00",
+          "label": "晴れ",
+          "validAt": "2026-12-30T06:00+09:00",
+          "temp": 2
+        },
+        {
+          "time": "09:00",
+          "label": "晴れ",
+          "validAt": "2026-12-30T09:00+09:00",
+          "temp": 5
+        },
+        {
+          "time": "12:00",
+          "label": "晴れ",
+          "validAt": "2026-12-30T12:00+09:00",
+          "temp": 10
+        },
+        {
+          "time": "15:00",
+          "label": "晴れ",
+          "validAt": "2026-12-30T15:00+09:00",
+          "temp": 10
+        },
+        {
+          "time": "18:00",
+          "label": "晴れ",
+          "validAt": "2026-12-30T18:00+09:00",
+          "temp": 7
+        },
+        {
+          "time": "21:00",
+          "label": "くもり",
+          "validAt": "2026-12-30T21:00+09:00",
+          "temp": 5
+        },
+        {
+          "time": "24:00",
+          "label": "くもり",
+          "validAt": "2026-12-31T00:00+09:00",
+          "temp": 4
+        }
+      ]
     }
   ],
   "stats": {
     "occurrencesInRange": 2,
     "uniqueVenueDates": 2,
     "weatherEntries": 2,
-    "meshEntries": 1,
+    "meshEntries": 2,
     "failures": 0,
-    "meshTimelineEntries": 1,
-    "meshExactTempSlots": 7,
-    "hourlyRainEntries": 0
+    "meshTimelineEntries": 2,
+    "meshExactTempSlots": 13,
+    "hourlyRainEntries": 1
   },
   "failures": []
 }
