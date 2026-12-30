@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-31T06:44:54.397861+09:00",
-  "candidateUpdatedAt": "2026-12-31T06:44:54+09:00",
-  "previousEventCount": 273,
-  "candidateEventCount": 273,
-  "protectedPreviousCount": 217,
+  "generatedAt": "2026-12-31T07:01:19.270774+09:00",
+  "candidateUpdatedAt": "2026-12-31T07:01:18+09:00",
+  "previousEventCount": 271,
+  "candidateEventCount": 271,
+  "protectedPreviousCount": 215,
   "errorCount": 0,
   "warningCount": 23,
   "errors": [],
@@ -33,7 +33,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "baaa67b067c5b23fd3a8e22c6d1ee033d8cd176fe16120f5b9ba08822f950919",
+  "candidateSha256": "2e72af83b37136922c436c26834d68df3f7e2de244c747241f73312216a52d9a",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48514",
@@ -355,7 +355,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 60,
+  "quarantineCount": 59,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
@@ -375,11 +375,6 @@
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
       "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:e6cfb6018b2d951e: 2027-01-13T23:59 -> 2026-12-26T10:00 (manual review required)",
-      "action": "restored previous rows for id:e6cfb6018b2d951e",
       "restoredPreviousRows": 1
     },
     {
@@ -485,7 +480,7 @@
     {
       "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/feature/ff68d03625ae5f1986e3bf78252dbc3a?_normalbrowse_=1 [FRUITS ZIPPER]: 2027-01-16",
       "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/feature/ff68d03625ae5f1986e3bf78252dbc3a?_normalbrowse_=1",
-      "restoredPreviousRows": 3
+      "restoredPreviousRows": 2
     },
     {
       "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/46295 [FRUITS ZIPPER]: 2027-01-30",
@@ -689,9 +684,9 @@
         "date": "2027-01-18",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47117",
         "candidateIds": [
+          "e6cfb6018b2d951e",
           "otoi-birthday-pia",
           "otoi-birthday-pia2",
-          "e6cfb6018b2d951e",
           "8735111cb81fc8fc",
           "9809f872c79c6cf0",
           "55a25fd9b88802b6"
