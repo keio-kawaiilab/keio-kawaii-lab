@@ -1,9 +1,17 @@
 {
-  "checkedAt": "2026-12-31T07:01:38+09:00",
+  "checkedAt": "2026-12-31T07:18:31+09:00",
   "status": "degraded",
   "representedOffers": 17,
   "archivedEndedOffers": 95,
   "missingOffers": [],
-  "sourceFailures": [],
+  "sourceFailures": [
+    {
+      "group": "FRUITS ZIPPER",
+      "url": "https://fruitszipper.asobisystem.com/news/detail/92554",
+      "title": "2026.10.14 2026年11月24日(火)「FRUITS ZIPPER 鎮西寿々歌 生誕祭 2026」開催決定！FRUITS ZIPPER OFFICIAL FANCLUB会員先行開始！",
+      "stage": "article",
+      "error": "HTTPSConnectionPool(host='fruitszipper.asobisystem.com', port=443): Read timed out. (read timeout=18)"
+    }
+  ],
   "pendingArticles": 33
 }
