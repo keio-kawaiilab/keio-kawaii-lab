@@ -1,29 +1,31 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-30T09:04:44.713071+09:00",
-  "candidateUpdatedAt": "2026-12-30T09:04:44+09:00",
-  "previousEventCount": 115,
-  "candidateEventCount": 162,
-  "protectedPreviousCount": 115,
+  "generatedAt": "2026-12-30T09:20:07.330547+09:00",
+  "candidateUpdatedAt": "2026-12-30T09:20:06+09:00",
+  "previousEventCount": 162,
+  "candidateEventCount": 193,
+  "protectedPreviousCount": 144,
   "errorCount": 0,
-  "warningCount": 13,
+  "warningCount": 15,
   "errors": [],
   "warnings": [
+    "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
+    "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
     "quarantined one event/source update and kept the previous known-good data: duplicate Pia lot pia:12458: FRUITS ZIPPER / FRUITS ZIPPER 単独ライブ「お正月ZIPPER！2027」 / プレリザーブ",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
-    "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for pia:12458: 2027-01-17",
-    "quarantined one event/source update and kept the previous known-good data: deadline moved earlier for pia:event:2643527:001: 2027-01-13T23:59 -> 2026-12-26T10:00 (manual review required)",
-    "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/47619 [FRUITS ZIPPER]: 2027-01-10",
-    "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/48900 [FRUITS ZIPPER]: 2027-01-17",
+    "quarantined one event/source update and kept the previous known-good data: deadline moved earlier for id:7bfcdc36460298ad: 2027-01-06T23:59 -> 2026-12-19T10:00 (manual review required)",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
+    "performance dates added for url:https://fruitszipper.asobisystem.com/news/detail/99774 [FRUITS ZIPPER]: 2027-01-16"
   ],
-  "candidateSha256": "88601fc2947ea01075021e7d6537e3543bde98e1a2a70e08f87143f7d1e73ef0",
+  "candidateSha256": "c5a0b0fcd9f6359fdb29805bb29b7f8adc4bcf2afec07811e133b0418a6ceed7",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48514",
@@ -66,7 +68,6 @@
     "url:https://fruitszipper.asobisystem.com/live_information/detail/47570",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/47571",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/47572",
-    "url:https://fruitszipper.asobisystem.com/live_information/detail/47619",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/48900",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/48901",
     "url:https://fruitszipper.asobisystem.com/news/detail/100377",
@@ -75,10 +76,8 @@
     "url:https://fruitszipper.asobisystem.com/news/detail/99831",
     "url:https://hearts-as-one.jp/",
     "url:https://k-arena.com/schedule/20270213-1/",
-    "url:https://kawaiilab.asobisystem.com/feature/fb265a852a71f07fe78964faecd3ccd3?_normalbrowse_=1",
     "url:https://kawaiilab.asobisystem.com/live_information/detail/46243",
     "url:https://kawaiilab.asobisystem.com/news/detail/100385",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/95387",
     "url:https://kawaiilab.asobisystem.com/news/detail/99378",
     "url:https://kawaiilab.asobisystem.com/news/detail/99663",
@@ -161,17 +160,14 @@
     "url:https://fruitszipper.asobisystem.com/live_information/detail/47570",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/47571",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/47572",
-    "url:https://fruitszipper.asobisystem.com/live_information/detail/47619",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/48900",
     "url:https://fruitszipper.asobisystem.com/live_information/detail/48901",
     "url:https://fruitszipper.asobisystem.com/news/detail/100377",
     "url:https://fruitszipper.asobisystem.com/news/detail/93365",
     "url:https://fruitszipper.asobisystem.com/news/detail/99774",
     "url:https://fruitszipper.asobisystem.com/news/detail/99831",
-    "url:https://kawaiilab.asobisystem.com/feature/fb265a852a71f07fe78964faecd3ccd3?_normalbrowse_=1",
     "url:https://kawaiilab.asobisystem.com/live_information/detail/46243",
     "url:https://kawaiilab.asobisystem.com/news/detail/100385",
-    "url:https://kawaiilab.asobisystem.com/news/detail/92410",
     "url:https://kawaiilab.asobisystem.com/news/detail/95387",
     "url:https://kawaiilab.asobisystem.com/news/detail/99378",
     "url:https://kawaiilab.asobisystem.com/news/detail/99663",
@@ -203,9 +199,9 @@
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47184",
     "url:https://sweetsteady.asobisystem.com/news/detail/93737"
   ],
-  "reconciledBaseDateMessageCount": 3,
+  "reconciledBaseDateMessageCount": 0,
   "downgradedFalsePositiveCount": 0,
-  "legacyProtectedErrorCount": 4,
+  "legacyProtectedErrorCount": 6,
   "legacyProtectedErrors": [
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
@@ -215,6 +211,16 @@
     {
       "error": "Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
       "label": "KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
+      "action": "retained unchanged previous row; validator regression downgraded to warning"
+    },
+    {
+      "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
+      "label": "KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
+      "action": "retained unchanged previous row; validator regression downgraded to warning"
+    },
+    {
+      "error": "Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
+      "label": "KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     },
     {
@@ -228,8 +234,18 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 9,
+  "quarantineCount": 8,
   "quarantineActions": [
+    {
+      "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
+      "action": "withheld new/ambiguous row",
+      "restoredPreviousRows": 4
+    },
+    {
+      "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
+      "action": "withheld new/ambiguous row",
+      "restoredPreviousRows": 4
+    },
     {
       "error": "duplicate Pia lot pia:12458: FRUITS ZIPPER / FRUITS ZIPPER 単独ライブ「お正月ZIPPER！2027」 / プレリザーブ",
       "action": "restored previous Pia lot rows",
@@ -242,7 +258,7 @@
     },
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 2次特別受付（1/19公演・先着）",
-      "action": "withheld new/ambiguous row",
+      "action": "restored previous row",
       "restoredPreviousRows": 1
     },
     {
@@ -256,24 +272,9 @@
       "restoredPreviousRows": 1
     },
     {
-      "error": "future performance dates disappeared for pia:12458: 2027-01-17",
-      "action": "restored previous rows for pia:12458",
+      "error": "deadline moved earlier for id:7bfcdc36460298ad: 2027-01-06T23:59 -> 2026-12-19T10:00 (manual review required)",
+      "action": "restored previous rows for id:7bfcdc36460298ad",
       "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for pia:event:2643527:001: 2027-01-13T23:59 -> 2026-12-26T10:00 (manual review required)",
-      "action": "restored previous rows for pia:event:2643527:001",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/47619 [FRUITS ZIPPER]: 2027-01-10",
-      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/live_information/detail/47619",
-      "restoredPreviousRows": 2
-    },
-    {
-      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/live_information/detail/48900 [FRUITS ZIPPER]: 2027-01-17",
-      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/live_information/detail/48900",
-      "restoredPreviousRows": 2
     }
   ],
   "rowFailuresCanBlockRelease": false,
