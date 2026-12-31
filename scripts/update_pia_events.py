@@ -246,6 +246,7 @@ def verified_event_page_override(url: str) -> dict | None:
                     "applyStart": "2026-12-25T12:00", "applyEnd": "2027-01-06T23:59",
                     "resultDate": "2027-01-14T20:00", "resultDeliveryNotice": "20:00頃から順次",
                     "windowEvidenceUrl": SAKURAI_SOLO_PIA,
+                    "verifiedDetail": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=13793",
                 },
             },
         }
@@ -738,6 +739,12 @@ def parse_event_page(
             "sourceType": "pia",
             "sourcePublishedAt": None,
             "applicationStatus": application_status,
+            # The independent history job does not run the hardener.
+            # Preserve only this reviewed detail's evidence; never promote
+            # dates inferred from an artist index or another lottery.
+            **({"applicationWindowVerified": True, "deadlineVerified": True,
+                "applicationWindowSource": href, "deadlineSource": href}
+               if offer_override and href and offer_override.get("verifiedDetail") == href else {}),
         })
     return out
 

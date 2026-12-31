@@ -31,6 +31,9 @@ class PiaParserTests(unittest.TestCase):
             self.assertIsNotNone(p.verified_bundle_window(row))
             self.assertIsNone(p.verified_bundle_window(dict(row, url=detail+"0")))
             self.assertIsNone(p.verified_bundle_window(dict(row, urls=[page+"0"])))
+            # The archive-only publisher consumes the parser result directly.
+            self.assertTrue(row["applicationWindowVerified"] and row["deadlineVerified"])
+            self.assertEqual((detail, detail), (row["applicationWindowSource"], row["deadlineSource"]))
 
     def test_hearts_as_one_bundle_uses_only_jan19_and_the_actual_sale_code(self):
         from types import SimpleNamespace
