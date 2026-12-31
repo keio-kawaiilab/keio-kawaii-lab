@@ -1,17 +1,17 @@
 {
   "version": 2,
-  "checkedAt": "2027-01-01T04:29:12+09:00",
-  "status": "attention",
+  "checkedAt": "2027-01-01T04:45:21+09:00",
+  "status": "degraded",
   "safeForTicketFlowPublication": false,
   "historyEntries": 5536,
   "historyNeverShrank": true,
   "officialNewsPagesPerSource": 15,
   "officialCandidateCounts": {
     "MORE STAR": 133,
+    "SWEET STEADY": 152,
+    "CANDY TUNE": 154,
     "CUTIE STREET": 156,
     "KAWAII LAB. FC": 153,
-    "CANDY TUNE": 154,
-    "SWEET STEADY": 152,
     "FRUITS ZIPPER": 154
   },
   "officialCollectorPendingReviewCount": 33,
@@ -51,14 +51,17 @@
     "https://sweetsteady.asobisystem.com/news/detail/98741"
   ],
   "officialCollectorFailures": [],
-  "playguideFailures": [],
+  "playguideFailures": [
+    "eplus/CANDY TUNE: HTTPError: 503 Server Error: Service Unavailable for url: https://eplus.jp/sf/word/0000157138",
+    "eplus/FRUITS ZIPPER: HTTPError: 503 Server Error: Service Unavailable for url: https://eplus.jp/sf/detail/4639060001"
+  ],
   "sourceChecks": {
     "eplus:CANDY TUNE": {
       "url": "https://eplus.jp/sf/word/0000157138",
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "eplus:CUTIE STREET": {
@@ -66,7 +69,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "eplus:FRUITS ZIPPER": {
@@ -74,7 +77,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "eplus:MORE STAR": {
@@ -82,7 +85,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "eplus:SWEET STEADY": {
@@ -90,7 +93,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "group-official:CANDY TUNE:news": {
@@ -98,7 +101,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "group-official:CANDY TUNE:schedule": {
@@ -106,7 +109,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "group-official:CUTIE STREET:news": {
@@ -114,7 +117,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "group-official:CUTIE STREET:schedule": {
@@ -122,7 +125,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "group-official:FRUITS ZIPPER:news": {
@@ -130,7 +133,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "group-official:FRUITS ZIPPER:schedule": {
@@ -138,7 +141,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "group-official:MORE STAR:news": {
@@ -146,7 +149,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "group-official:MORE STAR:schedule": {
@@ -154,7 +157,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "group-official:SWEET STEADY:news": {
@@ -162,7 +165,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "group-official:SWEET STEADY:schedule": {
@@ -170,7 +173,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "kawaii-lab-fc:news": {
@@ -178,7 +181,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "lawson:CANDY TUNE": {
@@ -186,7 +189,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "lawson:CUTIE STREET": {
@@ -194,7 +197,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "lawson:FRUITS ZIPPER": {
@@ -202,7 +205,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "lawson:MORE STAR": {
@@ -210,7 +213,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "lawson:SWEET STEADY": {
@@ -218,7 +221,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "pia:CANDY TUNE": {
@@ -226,7 +229,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "pia:CUTIE STREET": {
@@ -234,7 +237,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "pia:FRUITS ZIPPER": {
@@ -242,7 +245,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "pia:MORE STAR": {
@@ -250,7 +253,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     },
     "pia:SWEET STEADY": {
@@ -258,7 +261,7 @@
       "ok": true,
       "httpStatus": 200,
       "message": "ok",
-      "lastSuccessAt": "2027-01-01T04:29:12+09:00",
+      "lastSuccessAt": "2027-01-01T04:45:21+09:00",
       "consecutiveFailures": 0
     }
   },
@@ -312,7 +315,9 @@
   "deepLinkRateLimits": [],
   "deepLinkRateLimitCount": 0,
   "deepLinkDeferredCount": 0,
-  "errors": [],
+  "errors": [
+    "playguide collector reported 2 failure(s)"
+  ],
   "warnings": [
     "33 official ticket article(s) still require safe performance mapping"
   ]
