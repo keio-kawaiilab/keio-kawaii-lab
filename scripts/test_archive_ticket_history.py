@@ -4,6 +4,33 @@ import archive_ticket_history as mod
 
 
 class ArchiveTicketHistoryTests(unittest.TestCase):
+    def test_concert_index_cannot_create_presales_after_the_show(self):
+        # Each MORE STAR schedule page repeats the first date in the tour,
+        # after a deadline-only line. NEWS 98312 gives the full FC window.
+        ms = "https://morestar.asobisystem.com/live_information/detail/"
+        fz = "https://fruitszipper.asobisystem.com/live_information/detail/"
+        rows = [("MORE STAR", ms + detail, "FC先行", "2027-06-22", "2027-12-22T23:59", "2028-06-22")
+                for detail in ("48831", "48832", "48833")]
+        rows += [
+            ("FRUITS ZIPPER", fz+"48551", "チケット受付", "2027-04-17", "2027-12-10T18:00", "2027-12-21T23:59"),
+            ("FRUITS ZIPPER", fz+"47619", "チケット受付", "2027-01-10", "2027-11-17T18:00", "2027-11-22T23:59"),
+        ]
+        for group, source, ticket, day, start, end in rows:
+            row = dict(id="legacy", group=group, sourceKey="group-official", sourceUrl=source,
+                       ticketType=ticket, eventDate=day, applyStart=start, applyEnd=end,
+                       publishable=True, flowEligible=True)
+            archive = {"entries": [row]}
+            for _ in range(2):
+                archive = mod.archive_payload({}, archive, self.registry, "2027-01-01T09:00:00+09:00")
+                saved, = archive["entries"]
+                self.assertFalse(saved["flowEligible"])
+                self.assertFalse(saved["publishable"])
+                self.assertEqual(("legacy", day, start, end),
+                                 (saved["id"],saved["eventDate"],saved["applyStart"],saved["applyEnd"]))
+            for other in (dict(row, sourceUrl=source+'9'), dict(row, applyStart=start.replace('2027','2026')),
+                          dict(row, ticketType='PPV視聴券'), dict(row, eventDate='2027-08-10')):
+                self.assertEqual(other, mod.retract_known_upgrade_misclassification(other))
+
     def test_tour_first_show_and_start_only_fragments_are_not_another_round(self):
         ss = "https://sweetsteady.asobisystem.com/news/detail/"
         kl = "https://kawaiilab.asobisystem.com/news/detail/"

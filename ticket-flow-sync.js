@@ -53,7 +53,10 @@
     // represent different membership tiers or separate playguide lots.
     // Joint landing pages can serve several different artist FC lotteries.
     var club=clean(title).match(/^(FRUITS ZIPPER|CANDY TUNE|SWEET STEADY|CUTIE STREET|MORE STAR) FC先行$/i);
-    return saleFamily(title,provider,url)+"|"+periodKey(period)+"|"+sourceKey(url)+(club?"|"+club[1].toLowerCase():"");
+    // TGC has two distinct vendors on one general-sale notice.
+    var vendor=clean(title).match(/^(ticket board|d ticket) 一般販売\(先着\)$/i);
+    var channel=club||vendor;
+    return saleFamily(title,provider,url)+"|"+periodKey(period)+"|"+sourceKey(url)+(channel?"|"+channel[1].toLowerCase():"");
   }
 
   function stepInfo(step){
@@ -251,6 +254,45 @@
     steps.forEach(function(step){timeline.appendChild(step);});
   }
 
+  // When the closing time has not been announced, the archive links to
+  // the notice and the live card may link to a different sale page.
+  // Require a unique verified offer connecting both URLs on this card.
+  var openingOffers=[];
+  try{
+    var snapshot=document.getElementById("snapshot-data");
+    (JSON.parse(snapshot&&snapshot.textContent||"{}").events||[]).forEach(function(e){
+      (e.offers||[]).forEach(function(o){
+        if(o.applyStart&&!o.applyEnd&&o.applicationWindowVerified===true)
+          openingOffers.push({group:e.group,day:e.eventDate,offer:o});
+      });
+    });
+  }catch(_error){openingOffers=[];}
+
+  function startAliasKey(card,info,entries){
+    if(!/終了日時未発表/.test(info.period))return"";
+    var day=clean(card.getAttribute("data-performance-key")).split("|")[1];
+    var group=clean(card.getAttribute("data-group"));
+    var matched=entries.filter(function(item){
+      var o=item.offer,src=o.applicationWindowSource;
+      if(item.group!==group||item.day!==day||!safeUrl(src)||!o.applyStart||o.applyEnd||
+         o.applicationWindowVerified!==true||clean(o.ticketType)!==clean(info.title)||
+         ["closed","ended","sold_out"].indexOf(o.applicationStatus)!==-1||
+         !Array.isArray(o.urls)||o.urls.indexOf(src)===-1||o.urls.indexOf(info.url)===-1)return false;
+      var start=o.applyStart.replace(/-/g,"/").replace("T"," ");
+      if(clean(info.period).replace(/\/0(?=\d)/g,"/").split(/[〜~]/)[0].trim()!==
+         start.replace(/\/0(?=\d)/g,"/"))return false;
+      if(o.provider==="pia"&&o.ticketType==="一般発売"){
+        return src===o.url&&src.startsWith("https://red-hot.ne.jp/play/detail.php?pid=")&&
+          info.url==="https://t.pia.jp/";
+      }
+      return o.provider==="official"&&o.url===info.url&&src!==info.url&&
+        /^(一般2次発売|(?:ticket board|d ticket) 一般販売\(先着\))$/.test(clean(o.ticketType));
+    });
+    if(matched.length!==1)return"";
+    var offer=matched[0].offer;
+    return semanticKey(offer.ticketType,offer.provider==="pia"?"pia":"",info.period,offer.applicationWindowSource);
+  }
+
   function syncCard(card){
     var flow=card.querySelector(".ticket-flow");
     if(!flow)return;
@@ -262,8 +304,13 @@
       var info=currentInfo(option);
       if(!info||!info.url)return;
       currentCount+=1;
+      var alias=startAliasKey(card,info,openingOffers);
       if(seen[info.key]){
         updateExistingStep(seen[info.key],info);
+      }else if(alias&&seen[alias]){
+        // Keep the official evidence in the timeline, not a generic Pia
+        // homepage. The actual application button remains untouched.
+        updateExistingStep(seen[alias],Object.assign({},info,{url:""}));
       }else{
         var step=makeStep(info);
         timeline.appendChild(step);

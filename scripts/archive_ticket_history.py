@@ -290,6 +290,27 @@ _TOUR_WINDOW_ERRORS = {
 def retract_known_upgrade_misclassification(entry: dict) -> dict:
     source = entry.get("sourceUrl")
     window = (entry.get("applyStart"), entry.get("applyEnd"))
+    # The old parser used the performance year for undated month/day
+    # presales. The MORE STAR index even joined the Dec cutoff to the first
+    # show in the list. Do not hide legitimate post-show archive/PPV sales.
+    ms_schedule = "https://morestar.asobisystem.com/live_information/detail/"
+    fz_schedule = "https://fruitszipper.asobisystem.com/live_information/detail/"
+    if (entry.get("group") == "MORE STAR" and entry.get("ticketType") == "FC先行"
+            and entry.get("eventDate") == "2027-06-22"
+            and source in {ms_schedule + i for i in ("48831", "48832", "48833")}
+            and window == ("2027-12-22T23:59", "2028-06-22")):
+        return dict(entry, publishable=False, flowEligible=False, classificationCorrection={
+            "reason": "FC cutoff and first tour date misread as a new presale",
+            "sourceUrl": "https://morestar.asobisystem.com/news/detail/98312",
+        })
+    if (entry.get("group") == "FRUITS ZIPPER" and entry.get("ticketType") == "チケット受付"
+            and (source, entry.get("eventDate"), *window) in {
+                (fz_schedule+"47619", "2027-01-10", "2027-11-17T18:00", "2027-11-22T23:59"),
+                (fz_schedule+"48551", "2027-04-17", "2027-12-10T18:00", "2027-12-21T23:59"),
+            }):
+        return dict(entry, publishable=False, flowEligible=False, classificationCorrection={
+            "reason": "Prior-year presale misdated after performance", "sourceUrl": source,
+        })
     if (entry.get("group"), source, entry.get("ticketType"), *window) in _TOUR_WINDOW_ERRORS:
         return dict(entry, publishable=False, flowEligible=False, classificationCorrection={
             "reason": "Incorrect or superseded tour application period",

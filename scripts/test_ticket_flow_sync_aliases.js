@@ -2,7 +2,7 @@
 const fs = require('fs'), vm = require('vm'), assert = require('assert');
 const source = fs.readFileSync('ticket-flow-sync.js', 'utf8');
 const code = source.slice(0, source.indexOf('  function run(){')) +
-  'globalThis.testFlowSync={dedupeTimeline,semanticKey,currentInfo};})();';
+  'globalThis.testFlowSync={dedupeTimeline,semanticKey,currentInfo,startAliasKey};})();';
 const context = {
   URL,
   location:{href:'https://keio-kawaiilab.github.io/keio-kawaii-lab/schedule.html'},
@@ -128,3 +128,43 @@ parallel.push(step('CANDY TUNE FC先行',clubWindow,shizuoka,true));
 parallel.push(step('TGC Premium会員先行',clubWindow,shizuoka));
 assert.strictEqual(dedupe(parallel).length,6,'keep all five memberships and the Premium round');
 assert(parallel[1].classList.contains('current'));
+
+// Different TGC purchase channels share an organizer notice and start.
+const tgcNotice='https://tgc.girlswalker.com/27ss/ticket/';
+const tgcPeriod='1/23 10:00開始 ／ 終了日時未取得';
+assert.strictEqual(dedupe(['ticket board','d ticket'].map(v=>step(v+' 一般販売（先着）',tgcPeriod,tgcNotice))).length,2);
+
+function startAlias(group,day,offer,link,overrides={},extra=[]){
+  const card={getAttribute:k=>k==='data-group'?group:'EXTERNAL|'+day+'|time|18:00'};
+  const info={title:offer.ticketType,period:offer.applyStart.replaceAll('-','/').replace('T',' ')+' 〜 終了日時未発表',url:link,...overrides};
+  const entries=[offer,...extra].map(o=>({group,day,offer:o}));
+  return context.testFlowSync.startAliasKey(card,info,entries);
+}
+const heartSource='https://hearts-as-one.jp/news/77/',heartTicket='https://hearts-as-one.jp/#ticket';
+const heart={ticketType:'一般2次発売',applyStart:'2027-01-06T10:00',url:heartTicket,
+  applicationWindowVerified:true,applicationWindowSource:heartSource,urls:[heartSource,heartTicket],provider:'official'};
+const joint='KAWAII LAB.合同';
+const heartKey=startAlias(joint,'2027-01-19',heart,heartTicket);
+assert.strictEqual(heartKey,key('一般2次発売','','1/6 10:00開始 ／ 終了日時未取得',heartSource));
+for(const changes of [{applicationWindowVerified:false},{urls:[heartTicket]},{applyEnd:'2027-01-18T23:59'},{applicationStatus:'sold_out'}]){
+  assert.strictEqual(startAlias(joint,'2027-01-19',{...heart,...changes},heartTicket),'');
+}
+for(const changes of [{title:'3次特別受付'},{period:'2027/1/6 12:00 〜 終了日時未発表'},
+                      {period:'2027/1/6 10:00 〜 2027/1/18 23:59'},{url:'https://hearts-as-one.jp/other/'}]){
+  assert.strictEqual(startAlias(joint,'2027-01-19',heart,heartTicket,changes),'');
+}
+assert.strictEqual(startAlias(joint,'2027-01-19',heart,heartTicket,{},[heart]),'');
+for(const [group,day,pid] of [['CUTIE STREET','2027-01-29','py28909'],['SWEET STEADY','2027-02-28','py29004']]){
+  const source='https://red-hot.ne.jp/play/detail.php?pid='+pid,home='https://t.pia.jp/';
+  const o={...heart,ticketType:'一般発売',provider:'pia',url:source,applicationWindowSource:source,
+    urls:[source,home],applyStart:'2027-01-21T20:00'};
+  assert.strictEqual(startAlias(group,day,o,home),key('チケットぴあ｜一般発売','','1/21 20:00開始 ／ 終了日時未取得',source));
+  assert.strictEqual(startAlias(group,day,o,home+'pia/ticketInformation.do?lotRlsCd=1'),'');
+}
+for(const [channel,u] of [['d ticket','https://dticket.docomo.ne.jp/event/venue/270306TGCT01'],
+  ['ticket board','https://ticket.tickebo.jp/sn/tgc27ss-ip']]){
+  const o={...heart,ticketType:channel+' 一般販売（先着）',applyStart:'2027-01-23T10:00',
+    applicationWindowSource:tgcNotice,url:u,urls:[u,tgcNotice]};
+  assert.strictEqual(startAlias(joint,'2027-03-06',o,u),key(o.ticketType,'',tgcPeriod,tgcNotice));
+}
+console.log('Verified opening-only sales keep one timeline entry per channel');
