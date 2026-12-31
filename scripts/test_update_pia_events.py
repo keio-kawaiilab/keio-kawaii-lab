@@ -5,6 +5,34 @@ import update_pia_events as p
 
 
 class PiaParserTests(unittest.TestCase):
+    def test_hearts_as_one_bundle_uses_only_jan19_and_the_actual_sale_code(self):
+        from types import SimpleNamespace
+        page = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791"
+        detail = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2640190&rlsCd=005"
+        self.assertIn((page, "災害支援基金コンサート"), p.SEEDED_EVENT_PAGES["FRUITS ZIPPER"])
+
+        class Session:
+            def get(self, url, **kwargs):
+                assert url == page
+                cards = "".join(
+                    f'<li><p>先行 3次特別受付＜１／{day}公演＞ 災害支援基金コンサート '
+                    f'「Hearts As One - MUSIC FOR HOPE」 2027/1/{day}({"火" if day == 19 else "水"}) 日本武道館 '
+                    f'{status}</p><a href="{detail[:-3]}{code}">詳細はこちら</a></li>'
+                    for day, code, status in [(19, "005", self.status), (20, "006", "販売期間中 ～2027/1/4(月) 23:59")])
+                return SimpleNamespace(text="<ul>" + cards + "</ul>", raise_for_status=lambda: None)
+
+        session = Session()
+        for status, expected in [("販売期間中 ～2027/1/4(月) 23:59", "open"), ("予定枚数終了", "ended")]:
+            session.status = status
+            row, = p.parse_event_page(session, "FRUITS ZIPPER", page, "dummy", [], date(2026, 12, 31))
+            self.assertEqual(("災害支援基金コンサート", "2027-01-19", "3次特別受付（1/19公演・先着）",
+                              "2026-12-23T18:00", "2027-01-04T23:59", expected, detail),
+                             tuple(row[k] for k in ("title", "eventDate", "ticketType", "applyStart",
+                                                    "applyEnd", "applicationStatus", "url")))
+            self.assertEqual("2026-12-23T18:00", p.verified_bundle_window(row)["applyStart"])
+        for other in [detail[:-3] + "006", detail[:-3] + "001", detail.replace("2640190", "2690954")]:
+            self.assertIsNone(p.verified_bundle_window(dict(row, url=other)))
+
     def test_candy_fourth_pia_premium_lottery_seeded_and_keeps_both_dates(self):
         from types import SimpleNamespace
         page = "https://t.pia.jp/pia/event/event.do?eventCd=2691045"

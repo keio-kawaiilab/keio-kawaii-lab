@@ -25,6 +25,8 @@ ARTIST_URLS = {
 
 # Artist pages occasionally omit or defer individual bundle links. Keep high-confidence
 # public event bundles as seeds, then merge them with the normal discovery result.
+DISASTER_RELIEF_BUNDLE = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791"
+DISASTER_RELIEF_TITLE = "災害支援基金コンサート"
 ANNX_YOKOHAMA_PIA = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825"
 ANNX_YOKOHAMA_TITLE = "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ"
 OKUDA_BIRTHDAY_PIA = "https://t.pia.jp/pia/event/event.do?eventCd=2643526"
@@ -53,6 +55,8 @@ SEEDED_EVENT_PAGES = {
     ],
     "FRUITS ZIPPER": [
         (ANNX_YOKOHAMA_PIA, ANNX_YOKOHAMA_TITLE),
+        # One seed for the joint show; the other day has none of our acts.
+        (DISASTER_RELIEF_BUNDLE, DISASTER_RELIEF_TITLE),
         ("https://t.pia.jp/pia/event/event.do?eventCd=2639364", "FRUITS ZIPPER 早瀬ノエル 生誕祭 2026"),
         ("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669209", "FRUITS ZIPPER"),
         (
@@ -226,6 +230,21 @@ def canonical_url(url: str) -> str:
 
 def verified_event_page_override(url: str) -> dict | None:
     normalized = canonical_url(url)
+    parts = urlsplit(normalized)
+    if (parts.hostname == "t.pia.jp" and parts.path == "/pia/event/event.do"
+            and parse_qs(parts.query).get("eventBundleCd") == ["b2671791"]):
+        # The quoted English subtitle alone loses the Japanese event identity.
+        # The two days share an event code but have distinct sale codes.
+        return {
+            "title": DISASTER_RELIEF_TITLE, "performanceDay": "2027-01-19",
+            "detailOffers": {
+                ("2640190", "005"): {
+                    "ticketType": "3次特別受付（1/19公演・先着）",
+                    "applyStart": "2026-12-23T18:00", "applyEnd": "2027-01-04T23:59",
+                    "windowEvidenceUrl": DISASTER_RELIEF_BUNDLE,
+                },
+            },
+        }
     for event_id, override in VERIFIED_EVENT_PAGE_OVERRIDES.items():
         if f"eventBundleCd={event_id}" in normalized or f"eventCd={event_id}" in normalized:
             return dict(override)
@@ -241,12 +260,27 @@ def verified_offer_override(event_override: dict | None, url: str) -> dict | Non
     parts = urlsplit(url)
     if parts.hostname != "t.pia.jp" or parts.path != "/pia/ticketInformation.do":
         return None
-    lot_ids = parse_qs(parts.query).get("lotRlsCd", [])
+    params = parse_qs(parts.query)
+    lot_ids = params.get("lotRlsCd", [])
+    event_codes, sale_codes = params.get("eventCd", []), params.get("rlsCd", [])
+    if not lot_ids and len(event_codes) == len(sale_codes) == 1:
+        return by_lot.get((event_codes[0], sale_codes[0]))
     return by_lot.get(lot_ids[0]) if len(lot_ids) == 1 else None
 
 
 def verified_bundle_window(event: dict) -> dict | None:
     """Accept only a reviewed bundle window for this exact sale-detail URL."""
+    # Pia keeps only the opening and 販売終了 on the archived detail. Use
+    # the organizer's two dated notices only for this exact closed 1/19 lot.
+    evidence = "https://hearts-as-one.jp/news/67/"
+    if (event.get("url") == "https://w.pia.jp/t/cc2027-soluna/"
+            and event.get("eventDate") == "2027-01-19"
+            and event.get("applicationStatus") in {"ended", "closed", "sold_out"}
+            and {evidence, "https://hearts-as-one.jp/news/77/",
+                 "https://t.pia.jp/pia/ticketInformation.do?eventCd=2690954&rlsCd=002"}
+            .issubset(event.get("urls") or [])):
+        return {"applyStart": "2026-12-12T10:00", "applyEnd": "2026-12-20T23:59",
+                "windowEvidenceUrl": evidence}
     for source in event.get("urls") or ():
         override = verified_event_page_override(str(source))
         match = verified_offer_override(override, str(event.get("url") or ""))
@@ -613,6 +647,9 @@ def parse_event_page(
             continue
 
         start, end = event_window(context)
+        target_day = (verified_override or {}).get("performanceDay")
+        if target_day and (start != target_day or (end and end != target_day)):
+            continue
         if not start:
             continue
         try:

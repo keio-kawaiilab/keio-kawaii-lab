@@ -3624,7 +3624,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                      "sourceType": "official-schedule",
                      "url": "https://sweetsteady.asobisystem.com/live_information/detail/47118"}
         corrected, report = apply_known_corrections([row, duplicate])
-        self.assertEqual(4, len(corrected))
+        self.assertEqual(6, len(corrected))
         self.assertEqual(1, report["disasterReliefConcertRowsCollapsed"])
         legacy = next(event for event in corrected if event.get("applyEnd") == "2026-11-01T23:59")
         self.assertEqual("KAWAII LAB.合同", legacy["group"])
@@ -3652,6 +3652,58 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
                           "https://w.pia.jp/t/cc2027-soluna/"),
                          (pia["eventDate"], pia["applyStart"], pia["applyEnd"], pia["url"]))
         self.assertEqual((out, 0), patch(out))
+        from audit_schedule_release import source_evidence_for_deadline
+        self.assertEqual("ended", pia["applicationStatus"])
+        self.assertTrue(source_evidence_for_deadline(pia))
+        self.assertFalse(source_evidence_for_deadline(dict(pia, eventDate="2027-01-20")))
+        self.assertFalse(source_evidence_for_deadline(dict(pia, applyEnd="2026-12-21T23:59")))
+        self.assertFalse(source_evidence_for_deadline(dict(pia, applicationStatus="open")))
+
+    def test_disaster_relief_news77_rounds_survive_index_miss_and_yield_to_sellers(self):
+        import json
+        from pathlib import Path
+        from archive_ticket_history import choose_direct_source
+        from normalize_external_event_public_view import normalize_public_events
+
+        notice = "https://hearts-as-one.jp/news/77/"
+        lot = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2640190&rlsCd=005"
+        day1 = dict(id="jan19", group="FRUITS ZIPPER", title="災害支援基金コンサート",
+                    eventDate="2027-01-19", url=DISASTER_RELIEF_NEWS, eventScope="external")
+        other = dict(day1, id="lawson", ticketProvider="lawson", sourceType="lawson",
+                     ticketType="先着受付", applyStart="2026-12-25T10:00", applyEnd="2027-01-04T23:59",
+                     url="https://l-tike.com/order/?gLcode=70378")
+        out, _ = apply_known_corrections([day1, other])
+        again, _ = apply_known_corrections(out)
+        third, = [r for r in again if r.get("url") == lot]
+        self.assertEqual(("pia", "2026-12-23T18:00", "2027-01-04T23:59", lot),
+                         tuple(third[k] for k in ("ticketProvider", "applyStart", "applyEnd", "deadlineSource")))
+        self.assertIn(notice, third["urls"])
+        second, = [r for r in again if r.get("applyStart") == "2027-01-06T10:00"]
+        self.assertEqual("一般2次発売", second["ticketType"])
+        self.assertEqual(notice, second["applicationWindowSource"])
+        self.assertTrue(second["applicationStartVerified"])
+        self.assertIsNone(second.get("applyEnd"))
+        self.assertFalse(second.get("deadlineVerified"))
+        registry = json.loads((Path(__file__).resolve().parents[1] / "data/ticket-source-registry.json").read_text())
+        self.assertEqual((notice, "hearts-as-one"), choose_direct_source(second, registry))
+        public, _ = normalize_public_events(build_public_events(again)[0])
+        show, = [e for e in public if e.get("eventDate") == "2027-01-19"]
+        self.assertEqual(["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY"], show["participants"])
+        self.assertEqual({"pia", "lawson"}, {o["provider"] for o in show["offers"]
+                                               if o.get("applyEnd") == "2027-01-04T23:59"})
+        self.assertEqual(1, sum(o.get("ticketType") == "一般2次発売" for o in show["offers"]))
+        from apply_known_schedule_corrections import _reconcile_disaster_relief_dec23_sales as reconcile
+        for at, status in [("2026-12-31T12:00", "open"), ("2027-01-05T00:00", "ended")]:
+            timed, _ = reconcile([day1], as_of=at)
+            self.assertEqual([status], [r["applicationStatus"] for r in timed if r.get("url") == lot])
+        sold = dict(third, id="native-pia", applicationStatus="sold_out", sourceChannel="playguide")
+        later = dict(other, id="native-next", applyStart="2027-01-06T10:00",
+                     applyEnd="2027-01-15T23:59", ticketType="一般発売", applicationWindowVerified=True)
+        updated, _ = apply_known_corrections([*again, sold, later])
+        self.assertEqual(["sold_out"], [r["applicationStatus"] for r in updated if r.get("url") == lot])
+        self.assertEqual(["native-next"], [r["id"] for r in updated if r.get("applyStart") == later["applyStart"]])
+        self.assertFalse(any(r.get("url") == lot for r in
+                             apply_known_corrections([dict(day1, eventDate="2027-01-20")])[0]))
 
     def test_disaster_relief_general_sales_stay_on_day1_and_day2_pollution_is_removed(self):
         base = {

@@ -2157,9 +2157,8 @@ def _reconcile_disaster_relief_pia_second_sale(events: list[dict]) -> tuple[list
     closure = "https://hearts-as-one.jp/news/66/"
     portal = "https://w.pia.jp/t/cc2027-soluna/"
     seller_event = "https://t.pia.jp/pia/event/event.do?eventCd=2690954"
-    # The organizer's Pia link loads the verified portal, whose 1/19 lot is
-    # 002. The exact detail returned a Pia error page during verification.
-    # Do not replace the working official portal with that unstable deep link.
+    # Keep the original portal. The restored Pia detail confirms the 1/19
+    # allocation and end state; NEWS 67/77 give the exact historical window.
     exact = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2690954&rlsCd=002"
     old_general = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2640190&rlsCd=001"
     ident = "known-disaster-relief-20270119-pia-second-special"
@@ -2198,15 +2197,84 @@ def _reconcile_disaster_relief_pia_second_sale(events: list[dict]) -> tuple[list
         "eventDate": day, "venue": "東京都 日本武道館", "openTime": "17:00", "startTime": "18:00",
         "ticketType": "2次特別受付（1/19公演・先着）",
         "ticketProvider": "pia", "url": portal,
-        "urls": [portal, seller_event, announcement],
+        "urls": [portal, seller_event, announcement, exact, "https://hearts-as-one.jp/news/77/"],
         "applyStart": begin, "applyEnd": end,
-        "applicationStatus": closed or "open",
+        "applicationStatus": closed or "ended",
         "applicationStartVerified": True, "applicationWindowVerified": True,
         "applicationWindowSource": announcement, "deadlineVerified": True, "deadlineSource": announcement,
-        "applicationDisplayMode": "band", "eventScope": "external",
+        "applicationDisplayMode": "offers", "eventScope": "external",
         "sourceChannel": "known-official-correction", "sourceType": "pia", "primarySource": "pia",
     }
     out.append(ticket)
+    return out, int(out != events)
+
+
+def _reconcile_disaster_relief_dec23_sales(
+    events: list[dict], *, as_of: str | None = None,
+) -> tuple[list[dict], int]:
+    """NEWS 77: Pia opened two days before Lawson/eplus; the next general sale has no end yet."""
+    day1 = [r for r in events if _is_disaster_relief_concert(r)]
+    if not day1:
+        return events, 0
+    notice = DISASTER_RELIEF_ORGANIZER + "news/77/"
+    detail = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2640190&rlsCd=005"
+    pia_id = "known-disaster-relief-20270119-pia-third-special"
+    general_id = "known-disaster-relief-20270119-general-2"
+    begin, end = "2026-12-23T18:00", "2027-01-04T23:59"
+    general_start = "2027-01-06T10:00"
+    now = (as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes"))[:16]
+
+    def is_third(row):
+        if row.get("id") == pia_id:
+            return True
+        if (row.get("ticketProvider") or row.get("sourceType")) != "pia":
+            return False
+        url = str(row.get("url") or "").replace("&amp;", "&")
+        parts = urlsplit(url)
+        params = parse_qs(parts.query)
+        return (parts.hostname == "t.pia.jp" and parts.path == "/pia/ticketInformation.do"
+                and params.get("eventCd") == ["2640190"] and params.get("rlsCd") == ["005"]) or (
+            url in {DISASTER_RELIEF_PIA_GENERAL, DISASTER_RELIEF_PIA}
+            and (row.get("applyStart"), row.get("applyEnd")) == (begin, end))
+
+    third = [r for r in day1 if is_third(r)]
+    general = [r for r in day1 if r.get("id") == general_id]
+    out = [r for r in events if r not in third and r not in general]
+    common = {
+        "group": "KAWAII LAB.合同", "title": "災害支援基金コンサート",
+        "participants": ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY"],
+        "eventDate": "2027-01-19", "venue": "東京都 日本武道館", "openTime": "17:00", "startTime": "18:00",
+        "eventScope": "external", "sourceChannel": "known-official-correction",
+        "sourcePublishedAt": "2026-12-23", "applicationStartVerified": True,
+        "applicationWindowVerified": True, "applicationDisplayMode": "band",
+    }
+    closed = next((status for status in ("sold_out", "sold-out", "ended", "closed")
+                   if any(r.get("applicationStatus") == status for r in third)), None)
+    if not closed and now > end:
+        closed = "ended"
+    out.append({
+        **common, "id": pia_id, "ticketType": "3次特別受付（1/19公演・先着）",
+        "ticketProvider": "pia", "sourceType": "pia", "primarySource": "pia",
+        "url": detail, "urls": list(dict.fromkeys([detail, DISASTER_RELIEF_PIA_GENERAL, notice,
+                                                    *[u for r in third for u in _urls(r)]])),
+        "applyStart": begin, "applyEnd": end, "applicationWindowSource": detail,
+        "deadlineVerified": True, "deadlineSource": detail,
+        "applicationStatus": "sold_out" if closed == "sold-out" else closed or ("upcoming" if now < begin else "open"),
+        **({"applicationDisplayMode": "offers"} if closed else {}),
+    })
+    # Keep each real seller rather than duplicating them with a start-only
+    # organizer entry. Never infer its deadline from November's general sale.
+    if not any(r.get("id") != general_id and r.get("applyStart") == general_start
+               and "一般" in str(r.get("ticketType") or "") and r.get("url") for r in day1):
+        url = DISASTER_RELIEF_ORGANIZER + "#ticket"
+        out.append({
+            **common, "id": general_id, "ticketType": "一般2次発売",
+            "ticketProvider": "official", "sourceType": "official-ticket", "primarySource": "official",
+            "url": url, "urls": [url, notice], "applyStart": general_start,
+            "applicationWindowSource": notice, "windowCompleteness": "start-only",
+            "applicationStatus": next((r["applicationStatus"] for r in general
+                                       if r.get("applicationStatus") in {"ended", "closed", "sold_out"}), "observed"),
+        })
     return out, int(out != events)
 
 
@@ -6764,6 +6832,7 @@ def apply_known_corrections(
     report["disasterReliefConcertRowsCollapsed"] = disaster_relief_removed
     out, disaster_relief_sales_added = _upsert_disaster_relief_general_sales(out)
     out, report["disasterReliefPiaSecondSaleReconciled"] = _reconcile_disaster_relief_pia_second_sale(out)
+    out, report["disasterReliefDec23SalesReconciled"] = _reconcile_disaster_relief_dec23_sales(out)
     report["disasterReliefConcertGeneralSalesAdded"] = disaster_relief_sales_added
 
     report["sweetBudokanPrereserveAdded"] = _add_sweet_budokan_prereserve(out)
