@@ -126,6 +126,35 @@ class PerformanceEntitiesTest(unittest.TestCase):
             altered = dict(row, **replacement)
             self.assertEqual(altered["url"], build_public_events([altered])[0][0]["url"])
 
+    def test_solo_pia_is_one_external_performance_with_fc_and_lottery(self):
+        from performance_entities import build_public_events
+        day = "2027-02-04"
+        base = dict(group="FRUITS ZIPPER", title="櫻井優衣 2nd ソロコンサート", eventDate=day,
+                    startTime="18:00", openTime="16:30", venue="東京国際フォーラム ホールA",
+                    eventScope="external")
+        page = "https://t.pia.jp/pia/event/event.do?eventCd=2691027"
+        detail = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=13793"
+        anchor = dict(base, id="official", entityType="performance", applicationStatus="none",
+                      url="https://fruitszipper.asobisystem.com/news/detail/99549",
+                      urls=["https://fruitszipper.asobisystem.com/live_information/detail/48487"],
+                      offers=[dict(ticketType="年会費コース先行", url="https://fruitszipper.asobisystem.com/news/detail/98611")])
+        lot = dict(base, id="lot", sourceType="pia", url=detail, urls=[detail, page],
+                   ticketType="プレイガイド最速先行（抽選）", applicationStatus="open",
+                   applyStart="2026-12-25T12:00", applyEnd="2027-01-06T23:59", resultDate="2027-01-14T20:00")
+        rows, _ = build_public_events([lot, anchor])
+        merged, = rows
+        self.assertEqual("external", merged["eventScope"])
+        self.assertEqual(anchor["url"], merged["url"])
+        self.assertEqual(1, len(anchor["offers"]))
+        self.assertEqual(2, len(merged["offers"]))
+        pia = merged["offers"][1]
+        self.assertEqual((detail, "pia", "lot", lot["applyEnd"], lot["resultDate"]),
+                         (pia["url"], pia["provider"], pia["sourceRowId"], pia["applyEnd"], pia["resultDate"]))
+        updated, _ = build_public_events([merged, dict(lot, applicationStatus="ended")])
+        self.assertEqual(["ended"], [o["applicationStatus"] for o in updated[0]["offers"] if o["url"] == detail])
+        for other in (dict(lot, startTime="12:00"), dict(lot, url=detail+"0"), dict(lot, urls=[detail])):
+            self.assertEqual(2, len(build_public_events([anchor, other])[0]))
+
     def test_sakurai_birthday_annual_limit_is_for_dec24_round_only(self):
         from audit_discovery_publication import audit
 

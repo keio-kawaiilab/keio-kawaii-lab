@@ -5,6 +5,33 @@ import update_pia_events as p
 
 
 class PiaParserTests(unittest.TestCase):
+    def test_sakurai_solo_pia_draw_is_seeded_and_separate_from_fc(self):
+        from types import SimpleNamespace
+        page = "https://t.pia.jp/pia/event/event.do?eventCd=2691027"
+        detail = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=13793"
+        title = "櫻井優衣 2nd ソロコンサート"
+        self.assertIn((page, title), p.SEEDED_EVENT_PAGES["FRUITS ZIPPER"])
+        class Session:
+            def get(self, url, **kwargs):
+                assert url == page
+                cards = "".join(
+                    f'<li><p>先行 プレイガイド最速先行 2027/2/{day}(木) 東京国際フォーラム ホールＡ '
+                    f'{self.status} ～2027/1/6(水) 23:59</p><a href="{detail}">詳細はこちら</a></li>'
+                    for day in (4, 4, 5))
+                return SimpleNamespace(text="<ul>" + cards + "</ul>", raise_for_status=lambda: None)
+        session = Session()
+        for state, expected in [("抽選受付中", "open"), ("抽選受付終了", "ended")]:
+            session.status = state
+            row, = p.parse_event_page(session, "FRUITS ZIPPER", page, "dummy", [], date(2026, 12, 31))
+            self.assertEqual((title, "2027-02-04", detail, expected),
+                             (row["title"], row["eventDate"], row["url"], row["applicationStatus"]))
+            self.assertEqual(("2026-12-25T12:00", "2027-01-06T23:59", "2027-01-14T20:00"),
+                             (row["applyStart"], row["applyEnd"], row["resultDate"]))
+            self.assertIsNone(row.get("paymentEnd"))
+            self.assertIsNotNone(p.verified_bundle_window(row))
+            self.assertIsNone(p.verified_bundle_window(dict(row, url=detail+"0")))
+            self.assertIsNone(p.verified_bundle_window(dict(row, urls=[page+"0"])))
+
     def test_hearts_as_one_bundle_uses_only_jan19_and_the_actual_sale_code(self):
         from types import SimpleNamespace
         page = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791"

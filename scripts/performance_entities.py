@@ -1097,6 +1097,31 @@ def _merge_verified_arai_birthday_mirror(events: list[dict[str, Any]]) -> list[d
     return [r for r in events if id(r) not in excluded]
 
 
+def _merge_sakurai_forum_pia(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The solo show is external: attach its Pia row without folding unrelated concerts."""
+    schedule = "https://fruitszipper.asobisystem.com/live_information/detail/48487"
+    page = "https://t.pia.jp/pia/event/event.do?eventCd=2691027"
+    detail = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=13793"
+    rows = [e for e in events if e.get("group") == "FRUITS ZIPPER"
+            and e.get("eventDate") == "2027-02-04" and e.get("startTime") == "18:00"
+            and "東京国際フォーラム" in _text(e.get("venue")) and len(_occurrences(e)) == 1]
+    anchors = [e for e in rows if schedule in _event_urls(e) and e.get("entityType") == "performance"
+               and not e.get("applyStart") and not e.get("applyEnd") and e.get("url") != detail]
+    seller = [e for e in rows if e.get("url") == detail and page in _event_urls(e)
+              and not e.get("offers") and _is_offer(e)]
+    if len(anchors) != 1 or len(seller) != 1:
+        return events
+    target, source = anchors[0], seller[0]
+    # Retain the direct lot, including subsequent explicit closure, and keep
+    # separate FC and later Pia rounds. Do not alter the collection rows.
+    offer = _offer_from_event(source)
+    target["offers"] = [o for o in target.get("offers") or [] if o.get("url") != detail] + [offer]
+    target.update(applicationDisplayMode="offers", applicationStatus="offers",
+                  ticketType="複数受付" if len(target["offers"]) > 1 else offer["ticketType"])
+    target["urls"] = _unique_strings([*_event_urls(target), *_event_urls(source)])
+    return [e for e in events if e is not source]
+
+
 def build_public_events(events: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Build one hosted live-performance entity per physical performance.
 
@@ -1107,6 +1132,7 @@ def build_public_events(events: list[dict[str, Any]]) -> tuple[list[dict[str, An
     """
     raw = [deepcopy(event) for event in events if isinstance(event, dict)]
     raw = _merge_verified_arai_birthday_mirror(raw)
+    raw = _merge_sakurai_forum_pia(raw)
     raw, _ = _reconcile_fruits_new_year_2027(raw, allow_missing=False)
     for event in raw:
         _reconcile_verified_candy_fourth_anniversary(event)

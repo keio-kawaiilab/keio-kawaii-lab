@@ -3448,6 +3448,22 @@ def _collapse_cutie_generations_two_man(
             "sourceChannel": "known-official-correction",
         })
 
+    # The tour page still displays 申込 through 2/8. The March 17
+    # application itself (30416, not the earlier 30366 draw) says
+    # 受付予定枚数終了. Keep the history without reopening either lottery.
+    canonical["offers"].append({
+        "sourceRowId": "known-cutie-generations-20270317-ticketbook-2",
+        "sourceGroup": "CUTIE STREET", "provider": "ticketbook", "ticketProvider": "ticketbook",
+        "ticketType": "ticketbook2次先行（先着）", "url": CUTIE_GENERATIONS_TICKETBOOK,
+        "urls": [CUTIE_GENERATIONS_TICKETBOOK,
+                 "https://e-ticketbook.com/event/detail/30416/2611016-002/?tcktvwid=44q7frk28G7&lang=ja"],
+        "applyStart": "2026-12-30T15:00", "applyEnd": "2027-02-08T23:00",
+        "applicationWindowVerified": True, "applicationWindowSource": CUTIE_GENERATIONS_TICKETBOOK,
+        "deadlineVerified": True, "deadlineSource": CUTIE_GENERATIONS_TICKETBOOK,
+        "applicationStatus": "sold_out", "sourceType": "ticketbook", "primarySource": "ticketbook",
+        "sourceChannel": "known-official-correction",
+    })
+
     # Preserve the new general presale from the verified collector row or
     # its already-normalized offer on a subsequent generation. Do not
     # manufacture the seller's closing time when no observation exists.

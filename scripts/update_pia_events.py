@@ -27,6 +27,10 @@ ARTIST_URLS = {
 # public event bundles as seeds, then merge them with the normal discovery result.
 DISASTER_RELIEF_BUNDLE = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791"
 DISASTER_RELIEF_TITLE = "災害支援基金コンサート"
+# 2/4 is listed under the solo artist, not reliably on the group's Pia page.
+# HOT STUFF py29027 links here via w.pia.jp/t/sakuraiyui-t/.
+SAKURAI_SOLO_PIA = "https://t.pia.jp/pia/event/event.do?eventCd=2691027"
+SAKURAI_SOLO_TITLE = "櫻井優衣 2nd ソロコンサート"
 ANNX_YOKOHAMA_PIA = "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825"
 ANNX_YOKOHAMA_TITLE = "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ"
 OKUDA_BIRTHDAY_PIA = "https://t.pia.jp/pia/event/event.do?eventCd=2643526"
@@ -54,6 +58,7 @@ SEEDED_EVENT_PAGES = {
         ("https://t.pia.jp/pia/event/event.do?eventCd=2628180", "CANDY TUNE JAPAN TOUR 2026 - AUTUMN -"),
     ],
     "FRUITS ZIPPER": [
+        (SAKURAI_SOLO_PIA, SAKURAI_SOLO_TITLE),
         (ANNX_YOKOHAMA_PIA, ANNX_YOKOHAMA_TITLE),
         # One seed for the joint show; the other day has none of our acts.
         (DISASTER_RELIEF_BUNDLE, DISASTER_RELIEF_TITLE),
@@ -231,6 +236,19 @@ def canonical_url(url: str) -> str:
 def verified_event_page_override(url: str) -> dict | None:
     normalized = canonical_url(url)
     parts = urlsplit(normalized)
+    if (parts.hostname == "t.pia.jp" and parts.path == "/pia/event/event.do"
+            and parse_qs(parts.query).get("eventCd") == ["2691027"]):
+        return {
+            "title": SAKURAI_SOLO_TITLE, "performanceDay": "2027-02-04",
+            "detailOffers": {
+                "13793": {
+                    "ticketType": "プレイガイド最速先行（抽選）",
+                    "applyStart": "2026-12-25T12:00", "applyEnd": "2027-01-06T23:59",
+                    "resultDate": "2027-01-14T20:00", "resultDeliveryNotice": "20:00頃から順次",
+                    "windowEvidenceUrl": SAKURAI_SOLO_PIA,
+                },
+            },
+        }
     if (parts.hostname == "t.pia.jp" and parts.path == "/pia/event/event.do"
             and parse_qs(parts.query).get("eventBundleCd") == ["b2671791"]):
         # The quoted English subtitle alone loses the Japanese event identity.

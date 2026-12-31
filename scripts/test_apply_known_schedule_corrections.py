@@ -1175,13 +1175,34 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         public, _ = build_public_events(correct)
         e = next(e for e in public if e["id"] == "known-cutie-generations-two-man-20270317")
         self.assertEqual("2027-03-17", e["eventDate"])
-        self.assertEqual(4, len(e["offers"]))
+        self.assertEqual(5, len(e["offers"]))
+        sold, = [o for o in e["offers"] if o["ticketType"] == "ticketbook2次先行（先着）"]
+        self.assertEqual(("sold_out", "2026-12-30T15:00", "2027-02-08T23:00"),
+                         (sold["applicationStatus"], sold["applyStart"], sold["applyEnd"]))
+        self.assertTrue(any("/30416/2611016-002/" in u for u in sold["urls"]))
+        self.assertIsNone(sold.get("resultDate"))
         new = {o["ticketType"]: o for o in e["offers"] if o["applyStart"] == "2026-12-16T15:00"}
         self.assertEqual({"ローチケ LEncore先行", "ローチケ プレリク先行", "ticketbook先行（抽選）"}, set(new))
         self.assertTrue(all(o["applyEnd"] == "2026-12-20T23:00" for o in new.values()))
         self.assertTrue(all(o["resultDate"] == "2026-12-25" for o in new.values()))
         self.assertEqual(CUTIE_GENERATIONS_TICKETBOOK, new["ticketbook先行（抽選）"]["url"])
         self.assertEqual(correct, apply_known_corrections(correct, include_missing_verified=True)[0])
+
+    def test_ticketbook_history_keeps_the_draw_and_sold_out_round_separate(self):
+        from pathlib import Path
+        import archive_ticket_history as history
+        import json
+        registry = json.loads((Path(__file__).resolve().parents[1] / "data/ticket-source-registry.json").read_text(encoding="utf-8"))
+        self.assertIsNone(history.source_key_for_url("https://e-ticketbook.com/another-show/", registry))
+        shows, _ = apply_known_corrections([], include_missing_verified=True)
+        concert, = [e for e in shows if e.get("id") == "known-cutie-generations-two-man-20270317"]
+        result = history.archive_payload({"publicEvents": [concert]}, {"entries": []}, registry, "2026-12-31T18:00:00+09:00")
+        sales = [x for x in result["entries"] if x["sourceKey"] == "ticketbook-offwego"]
+        self.assertEqual(2, len(sales))
+        self.assertTrue(all(x["publishable"] and x["flowEligible"] for x in sales))
+        sold, = [x for x in sales if x["applicationStatus"] == "sold_out"]
+        self.assertEqual(("2027-03-17", "ticketbook2次先行（先着）", "2027-02-08T23:00"),
+                         (sold["eventDate"], sold["ticketType"], sold["applyEnd"]))
 
     def test_cutie_generations_new_general_presale_is_offer_on_march_17_only(self):
         base = "https://l-tike.com/order/?gLcode=70484&gPfKey=20261207000002356035,20261207000002356034&gScheduleNo=1"
@@ -1203,7 +1224,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual("open", offers[0]["applicationStatus"])
         self.assertEqual("2027-03-17", canonical["eventDate"])
         self.assertEqual("18:30", canonical["startTime"])
-        self.assertEqual(5, len(canonical["offers"]))
+        self.assertEqual(6, len(canonical["offers"]))
         self.assertEqual(rows, apply_known_corrections(rows, include_missing_verified=True)[0])
         closed = dict(shadow, applicationStatus="sold_out")
         updated, _ = apply_known_corrections(rows + [closed], include_missing_verified=True)
