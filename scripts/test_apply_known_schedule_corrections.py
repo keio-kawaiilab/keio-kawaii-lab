@@ -1221,6 +1221,15 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(1, len(offers))
         self.assertEqual("2026-12-30T15:00", offers[0]["applyStart"])
         self.assertEqual("2027-01-17T23:59", offers[0]["applyEnd"])
+        self.assertEqual("2027-01-20T15:00", offers[0]["resultDate"])
+        self.assertEqual("https://l-tike.com/order/?gLcode=70484", offers[0]["resultDateSource"])
+        self.assertEqual("15:00頃", offers[0]["resultDeliveryNotice"])
+        self.assertIsNone(offers[0].get("paymentEnd"))
+        for update, expected in ((dict(applyEnd="2027-01-19T23:59"), None),
+                                 (dict(resultDate="2027-01-21T12:00"), "2027-01-21T12:00")):
+            other, _ = apply_known_corrections([dict(shadow, **update)], include_missing_verified=True)
+            show = next(e for e in other if e["id"] == canonical["id"])
+            self.assertEqual(expected, next(o for o in show["offers"] if "70484" in o["url"]).get("resultDate"))
         self.assertEqual("open", offers[0]["applicationStatus"])
         self.assertEqual("2027-03-17", canonical["eventDate"])
         self.assertEqual("18:30", canonical["startTime"])

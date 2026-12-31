@@ -155,6 +155,28 @@ class PerformanceEntitiesTest(unittest.TestCase):
         for other in (dict(lot, startTime="12:00"), dict(lot, url=detail+"0"), dict(lot, urls=[detail])):
             self.assertEqual(2, len(build_public_events([anchor, other])[0]))
 
+    def test_solo_recent_news_publisher_keeps_distinct_fc_rounds_on_one_forum_show(self):
+        from performance_entities import build_public_events
+        host = "https://fruitszipper.asobisystem.com"
+        base = dict(group="FRUITS ZIPPER", title="櫻井優衣 2nd ソロコンサート", eventDate="2027-02-04",
+                    startTime="18:00", venue="東京国際フォーラム ホールA", eventScope="external")
+        anchor = dict(base, id="show", entityType="performance", url=host + "/news/detail/99549",
+                      urls=[host + "/live_information/detail/48487"])
+        annual = dict(base, id="annual", ticketType="年会費コース先行", urls=[host + "/news/detail/98611"],
+                      url=host + "/feature/ea34d6e27308eecd081c73e9e195b698?_normalbrowse_=1",
+                      applyStart="2026-12-10T18:00", applyEnd="2026-12-14T23:59")
+        fc = dict(base, id="fc", ticketType="FC先行", urls=[anchor["url"]],
+                  url=host + "/feature/2a033fee68c98cd7df6217753bba84c6?_normalbrowse_=1",
+                  applyStart="2026-12-17T12:00", applyEnd="2026-12-21T23:59")
+        merged, = build_public_events([fc, anchor, annual])[0]
+        self.assertEqual(["annual", "fc"], [o["sourceRowId"] for o in merged["offers"]])
+        self.assertEqual({"show", "annual", "fc"}, set(merged["sourceRowIds"]))
+        self.assertEqual([merged], build_public_events([merged, fc, annual])[0])
+        self.assertNotIn("offers", anchor)
+        for other in (dict(fc, urls=[]), dict(fc, applyEnd="2026-12-22T23:59"),
+                      dict(fc, startTime="14:00"), dict(fc, url=fc["url"]+"0")):
+            self.assertEqual(2, len(build_public_events([anchor, other])[0]))
+
     def test_sakurai_birthday_annual_limit_is_for_dec24_round_only(self):
         from audit_discovery_publication import audit
 

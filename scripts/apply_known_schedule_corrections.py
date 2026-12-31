@@ -3533,6 +3533,14 @@ def _collapse_cutie_generations_two_man(
             "sourceType": "lawson", "primarySource": "lawson",
             "sourceChannel": "known-official-correction",
         })
+        # L-code 70484, schedule 1: the lottery announcement is not
+        # a payment deadline. Keep any newer explicit seller result.
+        if (normalized["applyStart"] == "2026-12-30T15:00"
+                and normalized["applyEnd"] == "2027-01-17T23:59"
+                and not normalized.get("resultDate")):
+            normalized.update(resultDate="2027-01-20T15:00",
+                              resultDateSource="https://l-tike.com/order/?gLcode=70484",
+                              resultDeliveryNotice="15:00頃")
         canonical["offers"].append(normalized)
         canonical["ticketType"] = "複数受付"
         canonical["applicationStatus"] = "offers"

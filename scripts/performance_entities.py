@@ -1097,8 +1097,8 @@ def _merge_verified_arai_birthday_mirror(events: list[dict[str, Any]]) -> list[d
     return [r for r in events if id(r) not in excluded]
 
 
-def _merge_sakurai_forum_pia(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """The solo show is external: attach its Pia row without folding unrelated concerts."""
+def _merge_sakurai_forum_offers(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Fold the external solo show's verified FC and Pia rows into its schedule."""
     schedule = "https://fruitszipper.asobisystem.com/live_information/detail/48487"
     page = "https://t.pia.jp/pia/event/event.do?eventCd=2691027"
     detail = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=13793"
@@ -1109,17 +1109,39 @@ def _merge_sakurai_forum_pia(events: list[dict[str, Any]]) -> list[dict[str, Any
                and not e.get("applyStart") and not e.get("applyEnd") and e.get("url") != detail]
     seller = [e for e in rows if e.get("url") == detail and page in _event_urls(e)
               and not e.get("offers") and _is_offer(e)]
-    if len(anchors) != 1 or len(seller) != 1:
+    if len(anchors) != 1:
         return events
-    target, source = anchors[0], seller[0]
-    # Retain the direct lot, including subsequent explicit closure, and keep
-    # separate FC and later Pia rounds. Do not alter the collection rows.
-    offer = _offer_from_event(source)
-    target["offers"] = [o for o in target.get("offers") or [] if o.get("url") != detail] + [offer]
-    target.update(applicationDisplayMode="offers", applicationStatus="offers",
-                  ticketType="複数受付" if len(target["offers"]) > 1 else offer["ticketType"])
-    target["urls"] = _unique_strings([*_event_urls(target), *_event_urls(source)])
-    return [e for e in events if e is not source]
+    target = anchors[0]
+    # The recent-news publisher can supply both expired FC rounds as
+    # separate external rows, unlike the distributed schedule collector.
+    host = "https://fruitszipper.asobisystem.com"
+    sources = []
+    for feature, article, begin, end in (
+        ("ea34d6e27308eecd081c73e9e195b698", "98611", "2026-12-10T18:00", "2026-12-14T23:59"),
+        ("2a033fee68c98cd7df6217753bba84c6", "99549", "2026-12-17T12:00", "2026-12-21T23:59"),
+    ):
+        fc = [e for e in rows if e.get("url") == f"{host}/feature/{feature}?_normalbrowse_=1"
+              and f"{host}/news/detail/{article}" in _event_urls(e)
+              and e.get("applyStart") == begin and e.get("applyEnd") == end
+              and not e.get("offers") and _is_offer(e)]
+        if len(fc) == 1:
+            sources.extend(fc)
+    if len(seller) == 1:
+        sources.extend(seller)
+    if not sources:
+        return events
+    # Refresh only the same lot/round. Keep other rounds and the raw rows.
+    offers = list(target.get("offers") or [])
+    for source in sources:
+        offers = [o for o in offers if o.get("url") != source["url"]
+                  or (source["url"] != detail and o.get("applyStart") != source["applyStart"])]
+        offers.append(_offer_from_event(source))
+    target.update(offers=offers, applicationDisplayMode="offers", applicationStatus="offers",
+                  ticketType="複数受付" if len(offers) > 1 else offers[0]["ticketType"])
+    target["urls"] = _unique_strings([*_event_urls(target), *(u for e in sources for u in _event_urls(e))])
+    target["sourceRowIds"] = _unique_strings([*(target.get("sourceRowIds") or []),
+                                               target.get("id"), *(e.get("id") for e in sources)])
+    return [e for e in events if e not in sources]
 
 
 def build_public_events(events: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -1132,7 +1154,7 @@ def build_public_events(events: list[dict[str, Any]]) -> tuple[list[dict[str, An
     """
     raw = [deepcopy(event) for event in events if isinstance(event, dict)]
     raw = _merge_verified_arai_birthday_mirror(raw)
-    raw = _merge_sakurai_forum_pia(raw)
+    raw = _merge_sakurai_forum_offers(raw)
     raw, _ = _reconcile_fruits_new_year_2027(raw, allow_missing=False)
     for event in raw:
         _reconcile_verified_candy_fourth_anniversary(event)
