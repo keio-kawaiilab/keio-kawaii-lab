@@ -187,9 +187,24 @@ def venue_text(event: dict, online: bool = False) -> str:
     return str(event.get("venue") or "未定")
 
 
+# Shared by the static cards and the embedded JS renderer. Keep the
+# announcement text, but don't send a placeholder to a map search.
+UNMAPPABLE_VENUE = (
+    r"オンライン|未定|某所|会場(?:は)?(?:後日発表|未発表|非公開)|"
+    r"出演ステージ未発表|当選者(?:のみ|に個別案内)"
+)
+
+
+def ensure_venue_link_guard(page: str) -> str:
+    return re.sub(
+        r"(function venueLink\(name,label\)\{if\(!name\|\|/)[^/\n]+(/\.test\(name\))",
+        lambda m: m[1] + UNMAPPABLE_VENUE + m[2], page, count=1,
+    )
+
+
 def venue_link(name: str, label: str | None = None) -> str:
     text = label or name or "未定"
-    if not name or re.search(r"オンライン|会場未定|未定", name):
+    if not name or re.search(UNMAPPABLE_VENUE, name):
         return esc(text)
     return f'<a class="venue-link" href="venue.html?name={quote(name, safe="")}">{esc(text)}</a>'
 
@@ -650,6 +665,7 @@ def main() -> int:
     page = ensure_renewal_design(page)
     page = ensure_verified_stream_offer_links(page)
     page = ensure_verified_venue_member_link(page)
+    page = ensure_venue_link_guard(page)
     if 'href="./train-status.css?v=20260914-event"' not in page:
         page = page.replace("<style>", '<link rel="stylesheet" href="./train-status.css?v=20260914-event">\n<style>', 1)
     page = re.sub(r'<script src="\./train-status\.js(?:\?v=[^"]*)?"></script>\s*', "", page)

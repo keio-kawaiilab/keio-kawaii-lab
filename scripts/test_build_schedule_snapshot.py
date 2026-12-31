@@ -223,6 +223,31 @@ class ScheduleSnapshotTests(unittest.TestCase):
         }
         self.assertEqual(b.venue_text(event), "複数会場（全7公演）")
 
+    def test_undisclosed_places_are_text_not_map_searches(self):
+        # CUTIE STREET 49102 / 49103 / NEWS 98036, MORE STAR 48638,
+        # CENTRAL 2027: a city or undisclosed stage isn't a destination.
+        for name in ("東京都 某所", "東京都 都内某所", "香港（会場後日発表）",
+                     "韓国（対面会場は当選者に個別案内）",
+                     "神奈川県 横浜・みなとみらい（SWEET STEADYの出演ステージ未発表）"):
+            with self.subTest(venue=name):
+                self.assertEqual(b.venue_html({"venue": name}), name)
+        self.assertEqual(b.venue_link("東京都 某所", "<未定>"), "&lt;未定&gt;")
+        mixed = b.venue_html({"schedule": [
+            {"date": "2027-02-06", "venue": "東京都 都内某所"},
+            {"date": "2027-02-10", "venue": "北海道 サッポロファクトリー アトリウム"},
+        ]})
+        self.assertIn("東京都 都内某所", mixed)
+        self.assertEqual(1, mixed.count("venue.html?name="))
+        self.assertIn(">北海道 サッポロファクトリー アトリウム</a>", mixed)
+        self.assertIn("venue.html?name=", b.venue_link("その他 킨텍스 Hall 9A(KINTEX Hall 9A)"))
+
+    def test_inline_map_guard_tracks_snapshot_after_rebuild(self):
+        old = "function venueLink(name,label){if(!name||/オンライン|会場未定|未定/.test(name))return esc(name)}"
+        updated = b.ensure_venue_link_guard(old)
+        self.assertIn("/" + b.UNMAPPABLE_VENUE + "/.test(name)", updated)
+        self.assertEqual(updated, b.ensure_venue_link_guard(updated))
+        self.assertEqual("unrelated", b.ensure_venue_link_guard("unrelated"))
+
     def test_single_date_uses_venue_name(self):
         event = {"schedule": [{"date": "2026-10-01", "venue": "SGCホール有明"}]}
         self.assertEqual(b.venue_text(event), "SGCホール有明")
