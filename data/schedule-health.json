@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-31T22:43:45.143265+09:00",
-  "candidateUpdatedAt": "2026-12-31T22:43:44+09:00",
+  "generatedAt": "2026-12-31T22:59:57.216995+09:00",
+  "candidateUpdatedAt": "2026-12-31T22:59:56+09:00",
   "previousEventCount": 288,
   "candidateEventCount": 288,
   "protectedPreviousCount": 232,
@@ -33,7 +33,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 Day2 / Day2 PPV視聴券（通常3,500円・対象サブスク会員Web 3,000円／アーカイブ視聴は12/31 23:59まで）"
   ],
-  "candidateSha256": "be89b581eae752aa844e26a98ab83168f2743390879b7da3b8911d2415a0919c",
+  "candidateSha256": "ed0e9c2ca966670b31d521d6a60d402e625cb8d14d92a133ac87f823b8c54a09",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/222b2401becac2e7bada57ebc3108533?_normalbrowse_=1",
     "url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1",
@@ -378,7 +378,7 @@
     "deadline moved earlier for id:kawaiilab-christmas-session-20261213-ppv: 2026-12-31T20:00 -> 2026-12-31T20:00 (manual review required)"
   ],
   "rowFailuresCanBlockRelease": false,
-  "quarantineCount": 65,
+  "quarantineCount": 64,
   "quarantineActions": [
     {
       "error": "Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 Day2 / Day2 PPV視聴券（通常3,500円・対象サブスク会員Web 3,000円／アーカイブ視聴は12/31 23:59まで）",
@@ -403,11 +403,6 @@
     {
       "error": "deadline moved earlier for id:kawaiilab-christmas-session-20261213-ppv: 2026-12-31T20:00 -> 2026-12-31T20:00 (manual review required)",
       "action": "restored previous rows for id:kawaiilab-christmas-session-20261213-ppv",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:7bfcdc36460298ad: 2027-01-06T23:59 -> 2026-12-19T10:00 (manual review required)",
-      "action": "restored previous rows for id:7bfcdc36460298ad",
       "restoredPreviousRows": 1
     },
     {
@@ -722,10 +717,10 @@
         "date": "2027-01-07",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47116",
         "candidateIds": [
+          "7bfcdc36460298ad",
           "okuda-birthday-pia",
           "okuda-birthday-pia-general",
           "okuda-birthday-pia2",
-          "7bfcdc36460298ad",
           "6dc685998512c1f6",
           "c00e3550941dc460",
           "bea24302c25554d8"
