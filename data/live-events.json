@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31T19:57:35+09:00",
+  "checkedAt": "2026-12-31T20:00:25+09:00",
   "deepDiagnostics": {
     "updatedAt": "2026-12-31T09:09:33+09:00",
     "scannedPages": {
@@ -10386,7 +10386,7 @@
           "applyEnd": "2027-01-17T23:59",
           "applicationWindowVerified": true,
           "deadlineVerified": true,
-          "resultDate": null,
+          "resultDate": "2027-01-20T15:00",
           "paymentEnd": null,
           "applicationStatus": "open",
           "sourceObservedAt": "2026-12-31T19:48:04+09:00",
@@ -10405,7 +10405,9 @@
           "deadlineSource": "https://l-tike.com/order/?gLcode=70484&gPfKey=20261207000002356035,20261207000002356034&gEntryMthd=03&gScheduleNo=1&gCarrierCd=08&gPfName=ＧＥＮＥＲＡＴＩＯＮＳ　ｆｒｏｍ　ＥＸＩＬＥ　ＴＲＩＢＥ&gBaseVenueCd=33026",
           "sourceType": "lawson",
           "primarySource": "lawson",
-          "sourceChannel": "known-official-correction"
+          "sourceChannel": "known-official-correction",
+          "resultDateSource": "https://l-tike.com/order/?gLcode=70484",
+          "resultDeliveryNotice": "15:00頃"
         }
       ],
       "ticketType": "複数受付",
@@ -13864,14 +13866,14 @@
       "onlinePlaceholderOccurrencesMerged": 0,
       "fiveverDatedScheduleSourcesAttached": 0,
       "publicEvents": {
-        "sourceSpecialRows": 8,
-        "canonicalSpecialEvents": 8,
+        "sourceSpecialRows": 7,
+        "canonicalSpecialEvents": 7,
         "rowsCollapsed": 0,
         "releaseEventEntities": 3,
-        "largeBenefitEntities": 5,
-        "onlineBenefitEntities": 3,
+        "largeBenefitEntities": 4,
+        "onlineBenefitEntities": 5,
         "onlineSaleRowsCollapsed": 0,
-        "alreadyCanonicalRows": 8,
+        "alreadyCanonicalRows": 7,
         "internalScheduleRowsCollapsed": 0,
         "duplicateEventIdCollisions": 0,
         "duplicateEventRowsCollapsed": 0,
@@ -13965,14 +13967,31 @@
     "failures": []
   },
   "releasePreparation": {
-    "preparedAt": "2026-12-31T19:51:52+09:00",
+    "preparedAt": "2026-12-31T20:00:22+09:00",
     "normalizedSpecialEvents": 7,
     "duplicateIdsRemoved": 0,
     "duplicateOfficialFcOffersRemoved": 0,
     "duplicateOfficialFcOfferIdsRemoved": [],
     "duplicateOfficialResaleWindowsRemoved": 0,
-    "retainedPreviousRows": 0,
-    "retained": [],
+    "retainedPreviousRows": 2,
+    "retained": [
+      {
+        "id": "60cefa9150ea17e9",
+        "group": "FRUITS ZIPPER",
+        "title": "2026.12.21 FRUITS ZIPPER 単独ライブ 「お正月ZIPPER！2027」Day1/Day2＠LaLa arena TOKYO-BAY開催決定！FRUITS ZIPPER OFFICIAL FANCLUB会員先行開始！",
+        "ticketType": "FC先行",
+        "provider": null,
+        "applyEnd": "2026-12-23T23:59"
+      },
+      {
+        "id": "51202e9701c2d457",
+        "group": "FRUITS ZIPPER",
+        "title": "2026.12.19 FRUITS ZIPPER 単独ライブ 「お正月ZIPPER！2027」Day1/Day2＠LaLa arena TOKYO-BAY開催決定！年会費コース会員限定先行受付開始！",
+        "ticketType": "FC先行",
+        "provider": null,
+        "applyEnd": "2026-12-20T23:59"
+      }
+    ],
     "withdrawnSukisukiPreviousRowIdsExcluded": [],
     "falseMoreStarFirstTourWindowIdsExcluded": [],
     "outOfScopeCandidateRowsExcluded": 0,
@@ -13985,7 +14004,7 @@
     "invalidLawsonAdmissionBandPreviousRowIds": [],
     "invalidLawsonAdmissionBandPublicRowsRemoved": 0,
     "invalidLawsonAdmissionBandPublicRowIds": [],
-    "expandedPreviousSpecialEntities": 8,
+    "expandedPreviousSpecialEntities": 7,
     "expandedCandidateSpecialEntities": 7,
     "supersededStaleJointRowsRemoved": 0,
     "supersededStaleJointRowIds": [],
@@ -14015,8 +14034,8 @@
       "sweetWinterUpgradeOffersFixed": 0,
       "sweetWinterUpgradeOffersAdded": 0,
       "sweetWinterTicketFactsFixed": 0,
-      "sweetWinterPresaleOffersAdded": 4,
-      "sweetWinterPresale2OffersAdded": 4,
+      "sweetWinterPresaleOffersAdded": 0,
+      "sweetWinterPresale2OffersAdded": 0,
       "sweetWinterIncompletePresaleRowsRemoved": 0,
       "candyOitaEplusLinkFixed": 0,
       "candyNiigataVenueFixed": 0,
@@ -14031,8 +14050,8 @@
       "fruitsJoyFanclubLiveAdded": 0,
       "fruitsJoyFcOfferAdded": 0,
       "kawaiilabFcFreeLiveAdded": 0,
-      "kawaiilabFcFreeLiveOffersUpdated": 1,
-      "christmasPiaPresaleOffersAdded": 6,
+      "kawaiilabFcFreeLiveOffersUpdated": 0,
+      "christmasPiaPresaleOffersAdded": 8,
       "staleChristmasRowsRemoved": 0,
       "fmAichiFixed": 0,
       "sweetFcSecondStartFixed": 0,
@@ -14165,14 +14184,14 @@
         "onlinePlaceholderOccurrencesMerged": 0,
         "fiveverDatedScheduleSourcesAttached": 0,
         "publicEvents": {
-          "sourceSpecialRows": 8,
-          "canonicalSpecialEvents": 8,
+          "sourceSpecialRows": 7,
+          "canonicalSpecialEvents": 7,
           "rowsCollapsed": 0,
           "releaseEventEntities": 3,
-          "largeBenefitEntities": 5,
-          "onlineBenefitEntities": 3,
+          "largeBenefitEntities": 4,
+          "onlineBenefitEntities": 5,
           "onlineSaleRowsCollapsed": 0,
-          "alreadyCanonicalRows": 8,
+          "alreadyCanonicalRows": 7,
           "internalScheduleRowsCollapsed": 0,
           "duplicateEventIdCollisions": 0,
           "duplicateEventRowsCollapsed": 0,
@@ -14194,8 +14213,8 @@
     "redundantSpecialOffersRemoved": 0,
     "redundantSpecialOfferIds": [],
     "eventPayloadChanged": true,
-    "publicUpdatedAt": "2026-12-31T19:51:52+09:00",
-    "checkedAt": "2026-12-31T19:51:52+09:00"
+    "publicUpdatedAt": "2026-12-31T20:00:22+09:00",
+    "checkedAt": "2026-12-31T20:00:22+09:00"
   },
   "renderWarnings": [],
   "resaleDiagnostics": {
@@ -26196,7 +26215,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-31T19:57:35+09:00",
+  "updatedAt": "2026-12-31T20:00:25+09:00",
   "publicEvents": [
     {
       "id": "known-sweetest-story-20261115-part1",
@@ -29224,7 +29243,7 @@
           "applyEnd": "2027-01-17T23:59",
           "applicationWindowVerified": true,
           "deadlineVerified": true,
-          "resultDate": null,
+          "resultDate": "2027-01-20T15:00",
           "paymentEnd": null,
           "applicationStatus": "open",
           "sourceObservedAt": "2026-12-31T19:48:04+09:00",
@@ -29243,7 +29262,9 @@
           "deadlineSource": "https://l-tike.com/order/?gLcode=70484&gPfKey=20261207000002356035,20261207000002356034&gEntryMthd=03&gScheduleNo=1&gCarrierCd=08&gPfName=ＧＥＮＥＲＡＴＩＯＮＳ　ｆｒｏｍ　ＥＸＩＬＥ　ＴＲＩＢＥ&gBaseVenueCd=33026",
           "sourceType": "lawson",
           "primarySource": "lawson",
-          "sourceChannel": "known-official-correction"
+          "sourceChannel": "known-official-correction",
+          "resultDateSource": "https://l-tike.com/order/?gLcode=70484",
+          "resultDeliveryNotice": "15:00頃"
         }
       ],
       "ticketType": "複数受付",
