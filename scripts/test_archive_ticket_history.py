@@ -4,6 +4,32 @@ import archive_ticket_history as mod
 
 
 class ArchiveTicketHistoryTests(unittest.TestCase):
+    def test_annx_fc_preserves_original_observation_and_parallel_pia_round(self):
+        cutoff = "2026-09-15T01:00"
+        original = {"applyStart": cutoff, "applyEnd": cutoff}
+        bad = dict(id="fc", group="FRUITS ZIPPER", eventDate="2027-01-23",
+                   eventTitle="FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ",
+                   ticketType="FC先行", applyStart=cutoff, applyEnd=cutoff,
+                   sourceKey="group-official", publishable=True, flowEligible=True,
+                   sourceUrl="https://fruitszipper.asobisystem.com/news/detail/88520",
+                   observedWindows=[original])
+        pia = dict(bad, id="pia", ticketType="最速先行", sourceKey="pia",
+                   sourceUrl="https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=28163",
+                   applyStart="2026-09-01T00:25")
+        for other in (dict(bad, eventDate="2027-01-24"), dict(bad, ticketType="FC2次先行"),
+                      dict(bad, sourceUrl=pia["sourceUrl"]), dict(bad, applyEnd="2026-09-17T01:00")):
+            self.assertEqual(other, mod.retract_known_upgrade_misclassification(other))
+        archive = {"entries": [bad, pia]}
+        for _ in range(2):
+            archive = mod.archive_payload({}, archive, self.registry, "2027-01-01T06:54:00+09:00")
+            rows = {x["id"]: x for x in archive["entries"]}
+            self.assertEqual({"fc", "pia"}, set(rows))
+            self.assertEqual("2026-09-01T00:25", rows["fc"]["applyStart"])
+            self.assertEqual(cutoff, rows["fc"]["applyEnd"])
+            self.assertEqual([original], rows["fc"]["observedWindows"])
+            self.assertEqual("https://event.1242.com/events/fzannx/", rows["fc"]["windowEvidenceUrl"])
+            self.assertEqual("最速先行", rows["pia"]["ticketType"])
+
     def test_closet_lawson_admission_band_stays_in_archive_not_concert_flow(self):
         row = dict(id="misdated", group="FRUITS ZIPPER", ticketProvider="lawson",
                    sourceKey="lawson", sourceUrl="https://l-tike.com/order/?gLcode=38281",

@@ -124,6 +124,11 @@ assert.strictEqual(
   'calendar labels may remove only the group prefix',
 );
 
+const annx = { group: 'FRUITS ZIPPER', title: 'FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ' };
+assert.strictEqual(context.__scheduleTest.shortTitle(annx), 'オールナイトニッポンX in 横浜アリーナ');
+assert.strictEqual(context.__scheduleTest.title(annx), annx.title);
+assert.strictEqual(context.__scheduleTest.shortTitle({title:'NHKのど自慢'}), 'NHKのど自慢');
+
 const common = {
   group: 'CANDY TUNE',
   title: 'CANDY TUNE JAPAN TOUR 2099',

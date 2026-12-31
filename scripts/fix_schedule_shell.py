@@ -464,6 +464,10 @@ def main() -> int:
     page = install_fifth_tour_presale_grouping(page)
     page = install_open_ended_general_sales(page)
     page = install_title_boundaries(page)
+    # Strip the possessive along with the artist in the compact radio title.
+    # Keep the full title, performance keys and artist-free names unchanged.
+    page = page.replace(r"t=t.replace(/^(FRUITS ZIPPER|CANDY TUNE|",
+                        r"t=t.replace(/^(FRUITS ZIPPER(?:の(?=オールナイトニッポン))?|CANDY TUNE|", 1)
     page = install_joint_offer_labels(page)
     page = install_external_participant_merge(page)
     page = install_official_candidate_identity(page)

@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 from zoneinfo import ZoneInfo
 from apply_known_schedule_corrections import (
+    ANNX_FC_ARTICLE, ANNX_FC_EVIDENCE, ANNX_FC_WINDOW,
     _reconcile_tgc_spring_runway,
     repair_candy_oita_eplus_link,
     repair_cutie_upgrade_reception,
@@ -270,6 +271,12 @@ def merge_entry(existing: dict, incoming: dict, now: str) -> dict:
 
 
 def retract_known_upgrade_misclassification(entry: dict) -> dict:
+    # Retain the raw observedWindows and legacy IDs. Two title spellings of
+    # this FC announcement exist, separately from the simultaneous Pia sale.
+    if (entry.get("sourceUrl") == ANNX_FC_ARTICLE and entry.get("group") == "FRUITS ZIPPER"
+            and entry.get("eventDate") == "2027-01-23" and entry.get("ticketType") == "FC先行"
+            and entry.get("applyStart") in ANNX_FC_WINDOW and entry.get("applyEnd") == ANNX_FC_WINDOW[1]):
+        return dict(entry, applyStart=ANNX_FC_WINDOW[0], windowEvidenceUrl=ANNX_FC_EVIDENCE)
     # CLOSET date-range inventory is not a concert. The old parser put the
     # end of the range in the venue and sometimes rolled the year forward.
     venue = clean(entry.get("venue"))

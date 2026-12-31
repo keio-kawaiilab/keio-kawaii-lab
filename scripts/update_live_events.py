@@ -16,6 +16,8 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
+from apply_known_schedule_corrections import ANNX_FC_ARTICLE, ANNX_FC_EVIDENCE, ANNX_FC_WINDOW
+
 JST = timezone(timedelta(hours=9))
 OUTPUT_PATH = Path("data/live-events.json")
 
@@ -132,6 +134,11 @@ def extract_windows(
         segment = text[label.end():label.end() + 300]
         matches = list(DATE_ANY_RE.finditer(segment))
         if len(matches) < 2:
+            continue
+        # A deadline-only section must not borrow a second section's date.
+        # In particular, repeated 「～…まで」 cutoffs are not a zero-length sale.
+        if (re.fullmatch(r"\s*[～〜~]\s*", segment[:matches[0].start()])
+                and re.match(r"\s*まで", segment[matches[0].end():])):
             continue
         start = date_match_to_iso(matches[0], default_year)
         start_year = int(start[:4]) if start else default_year
@@ -379,6 +386,17 @@ def parse_candidate(session: requests.Session, candidate: Candidate) -> tuple[li
                 schedule_day = article_date
                 break
     windows = extract_windows(text, default_year, schedule_day=schedule_day)
+    # Only supplement this confirmed FC section; do not infer a start from
+    # publication time, or override any later explicit application period.
+    annx_fc = (
+        not windows and candidate.url == ANNX_FC_ARTICLE and candidate.group == "FRUITS ZIPPER"
+        and extract_ticket_type(candidate.title, text) == "FC先行"
+        and re.search(r"FRUITS ZIPPER OFFICIAL FANCLUB 先行受付[＞>]\s*受付期間[：:]\s*[～〜~]"
+                      r"2026年9月14日[（(]月[）)]25:00まで", text)
+        and [day for day, *_ in extract_event_occurrences(lines, candidate.title, article_date)] == ["2027-01-23"]
+    )
+    if annx_fc:
+        windows = [ANNX_FC_WINDOW]
     if not windows:
         return [], None
 
@@ -429,6 +447,7 @@ def parse_candidate(session: requests.Session, candidate: Candidate) -> tuple[li
             "url": application_url or candidate.url,
             "urls": source_urls,
             "applicationWindowSource": candidate.url,
+            **({"windowEvidenceUrl": ANNX_FC_EVIDENCE} if annx_fc else {}),
             "sourceType": "auto",
             "sourcePublishedAt": article_date,
             "participants": extract_target_participants(text, event_date),

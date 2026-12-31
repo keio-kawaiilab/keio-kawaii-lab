@@ -6,6 +6,38 @@ import update_live_events as u
 
 
 class ParserTests(unittest.TestCase):
+    def test_repeated_deadline_is_not_a_window(self):
+        deadline = "受付期間：～2026年9月14日（月）25:00まで"
+        body = f"最速先行\n{deadline}\nFC先行\n{deadline}"
+        self.assertEqual([], u.extract_windows(body, 2026))
+        self.assertEqual([("2026-09-22T00:00", "2026-09-27T23:59")],
+                         u.extract_windows(body + "\n受付期間：9/22 0:00〜9/27 23:59", 2026))
+        self.assertEqual([("2026-09-22", "2026-09-22")],
+                         u.extract_windows("受付期間：9/22〜9/22", 2026))
+
+    def test_annx_fc_uses_organizer_window_not_pia_deadline_as_start(self):
+        from unittest.mock import Mock
+        session = Mock()
+        session.get.return_value.text = (
+            "<p>2026.09.01</p><p>日程：2027年1月23日(土)</p>"
+            "<p>会場：横浜アリーナ</p><p>開場15:00 開演16:30</p>"
+            "<p>最速先行</p><p>受付期間：～2026年9月14日（月）25:00まで</p>"
+            "<p>＜FRUITS ZIPPER OFFICIAL FANCLUB 先行受付＞</p>"
+            "<p>受付期間：～2026年9月14日（月）25:00まで</p>"
+        )
+        title = "FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ FC先行受付開始"
+        url = "https://fruitszipper.asobisystem.com/news/detail/88520"
+        candidate = u.Candidate("FRUITS ZIPPER", title, url)
+        rows, review = u.parse_candidate(session, candidate)
+        self.assertIsNone(review)
+        row, = rows
+        self.assertEqual(("FC先行", "2026-09-01T00:25", "2026-09-15T01:00"),
+                         (row["ticketType"], row["applyStart"], row["applyEnd"]))
+        self.assertEqual("https://event.1242.com/events/fzannx/", row["windowEvidenceUrl"])
+        self.assertEqual(([], None), u.parse_candidate(session, u.Candidate(candidate.group, title, url+"1")))
+        session.get.return_value.text = session.get.return_value.text.replace("25:00", "23:59")
+        self.assertEqual(([], None), u.parse_candidate(session, candidate))
+
     def test_window_with_years(self):
         text = "受付期間：2026年7月26日(日)12:00～2026年8月2日(日)23:59"
         self.assertEqual(

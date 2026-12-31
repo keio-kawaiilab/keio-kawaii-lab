@@ -14,6 +14,12 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 DATA_PATH = Path("data/live-events.json")
 
+# The promoter explicitly gives BOTH 最速先行 and FC先行 as
+# 8/31 24:25–9/14 25:00. The artist article repeats only the cutoffs.
+ANNX_FC_ARTICLE = "https://fruitszipper.asobisystem.com/news/detail/88520"
+ANNX_FC_EVIDENCE = "https://event.1242.com/events/fzannx/"
+ANNX_FC_WINDOW = ("2026-09-01T00:25", "2026-09-15T01:00")
+
 # These official articles sell or reserve merchandise at MIYASHITA PARK,
 # not admission to a show. Their leading date was mistaken for the nearby
 # Fukuyama birthday show, and its venue and time were inherited from that row.
