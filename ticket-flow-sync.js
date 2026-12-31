@@ -182,6 +182,12 @@
         if(/^utm_/i.test(k)||/^(fbclid|gclid|yclid)$/i.test(k))unused.push(k);
       });
       unused.forEach(function(k){parsed.searchParams.delete(k);});
+      // Compare only: archive_ticket_history strips P1, but the active
+      // eplus link carries this referral. Keep lot IDs and signup URLs intact.
+      if(parsed.hostname==="eplus.jp"&&/^\/sf\/detail\/\d+-P\d+P\d+\/?$/.test(parsed.pathname)
+        &&parsed.searchParams.getAll("P1").length===1&&parsed.searchParams.get("P1")==="0175"){
+        parsed.searchParams.delete("P1");
+      }
       parsed.searchParams.sort();
       return parsed.hostname.toLowerCase()+parsed.pathname.replace(/\/+$/,"")+
         (parsed.searchParams.toString()?"?"+parsed.searchParams.toString():"");

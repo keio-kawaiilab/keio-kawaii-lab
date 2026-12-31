@@ -66,3 +66,29 @@ out=dedupe([
 assert.strictEqual(out.length,1,'tracking parameters must not duplicate one signup');
 
 console.log('FC signup alias dedupe, distinct fanclubs, URLs, rounds and active state passed');
+
+// CENTRAL 2027: the archive strips the eplus referral code. Preserve the
+// exact lot path, other query parameters and the original application href.
+const dayPass='https://eplus.jp/sf/detail/4265910005-P0030010P021001';
+const weekend='https://eplus.jp/sf/detail/4265910005-P0030010P021003';
+const archived='12/15 10:00 〜 1/11 23:59',live='2026/12/15 10:00 〜 2027/1/11 23:59';
+const key=context.testFlowSync.semanticKey;
+assert.strictEqual(key('イープラス｜1DAY PASS','',archived,dayPass),
+  key('1DAY PASS','イープラス',live,dayPass+'?P1=0175'));
+out=dedupe([
+  step('イープラス｜1DAY PASS',archived,dayPass),
+  step('イープラス｜大人2日通し券',archived,weekend),
+  step('1DAY PASS',live,dayPass+'?P1=0175',true),
+  step('大人2日通し券',live,weekend+'?P1=0175',true),
+  step('NURO・So-net会員限定',live,'https://central-fest.com/s/cnt2027/news/detail/c27n1208')
+]);
+assert.strictEqual(out.length,3,'each CENTRAL pass once, plus the separate sponsor round');
+assert(out[0].classList.contains('current')&&out[1].classList.contains('current'));
+for(const other of [weekend,dayPass+'?P1=9999',dayPass+'?P1=0175&lot=2',dayPass+'?P1=0175&P1=9999']){
+  assert.notStrictEqual(key('先行','',live,dayPass),key('先行','',live,other));
+}
+for(const url of ['https://eplus.jp/sf/word/0000163600',dayPass.replace('eplus.jp','example.com')]){
+  assert.notStrictEqual(key('先行','',live,url),key('先行','',live,url+'?P1=0175'));
+}
+assert.notStrictEqual(key('先行','',live,dayPass),key('先行','',period,dayPass+'?P1=0175'));
+console.log('Eplus direct referral, separate lots, windows, parameters and sellers passed');
