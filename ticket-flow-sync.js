@@ -51,7 +51,9 @@
   function semanticKey(title,provider,period,url){
     // A matching sale family/date is not enough: separate signup URLs can
     // represent different membership tiers or separate playguide lots.
-    return saleFamily(title,provider,url)+"|"+periodKey(period)+"|"+sourceKey(url);
+    // Joint landing pages can serve several different artist FC lotteries.
+    var club=clean(title).match(/^(FRUITS ZIPPER|CANDY TUNE|SWEET STEADY|CUTIE STREET|MORE STAR) FC先行$/i);
+    return saleFamily(title,provider,url)+"|"+periodKey(period)+"|"+sourceKey(url)+(club?"|"+club[1].toLowerCase():"");
   }
 
   function stepInfo(step){

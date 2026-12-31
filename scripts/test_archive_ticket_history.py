@@ -4,6 +4,37 @@ import archive_ticket_history as mod
 
 
 class ArchiveTicketHistoryTests(unittest.TestCase):
+    def test_tour_first_show_and_start_only_fragments_are_not_another_round(self):
+        ss = "https://sweetsteady.asobisystem.com/news/detail/"
+        kl = "https://kawaiilab.asobisystem.com/news/detail/"
+        base = dict(group="SWEET STEADY", ticketType="公式リセール", sourceKey="group-official",
+                    sourceUrl=ss+"92636", eventTitle="Snow Sparkle", publishable=True, flowEligible=True,
+                    applyStart="2026-11-11T10:00", applyEnd="2026-11-12T23:59", eventDate="2026-12-18")
+        for url in [ss+"92636", kl+"93156"]:
+            for day in ["2026-12-03", "2026-12-06", "2026-12-18"]:
+                self.assertFalse(mod.retract_known_upgrade_misclassification(
+                    dict(base,eventDate=day,sourceUrl=url))["flowEligible"])
+        for valid in [dict(base,eventDate="2026-11-13"),dict(base,sourceUrl=ss+"11111"),
+                      dict(base,applyStart="2026-12-16T10:00",applyEnd="2026-12-17T23:59")]:
+            self.assertEqual(valid,mod.retract_known_upgrade_misclassification(valid))
+        stale = dict(base,id="first",sourceUrl=ss+"87795",ticketType="SWEET STEADY FC先行",
+                     applyStart="2026-08-23T20:00",applyEnd="2026-11-13")
+        real = dict(stale,id="full",ticketProvider="official",applyEnd="2026-09-13T23:59")
+        archive={"entries":[stale,real]}
+        for _ in range(2):
+            archive=mod.archive_payload({},archive,self.registry,"2027-01-01T08:00:00+09:00")
+            rows={x["id"]:x for x in archive["entries"]}
+            self.assertEqual({"first","full"},set(rows))
+            self.assertFalse(rows["first"]["publishable"])
+            self.assertTrue(rows["full"]["flowEligible"])
+            self.assertEqual("2026-11-13",rows["first"]["applyEnd"])
+        for url,start,end in [(kl+"92173","2026-10-07","2026-10-07T12:00"),
+                              ("https://sweetsteady.asobisystem.com/feature/sweetsteady_japanhalltour2026",
+                               "2026-09-19T12:00","2026-09-28T23:59")]:
+            row=dict(base,sourceUrl=url,applyStart=start,applyEnd=end,
+                     ticketType="FC先行" if "feature/" in url else "KAWAII LAB. FC先行")
+            self.assertFalse(mod.retract_known_upgrade_misclassification(row)["flowEligible"])
+
     def test_annx_fc_preserves_original_observation_and_parallel_pia_round(self):
         cutoff = "2026-09-15T01:00"
         original = {"applyStart": cutoff, "applyEnd": cutoff}

@@ -118,3 +118,13 @@ function fromOption(mode){
 assert.strictEqual(fromOption('detail'),null);
 assert(fromOption('apply').url);
 console.log('Notice-only references do not create active ticket history steps');
+
+// Five different group FC lotteries at Shizuoka shared a single landing page.
+const shizuoka='https://kawaiilab.asobisystem.com/news/detail/95751';
+const clubWindow='11/26 10:00 〜 11/29 23:59';
+const clubs=['FRUITS ZIPPER','CANDY TUNE','SWEET STEADY','CUTIE STREET','MORE STAR'];
+const parallel=clubs.map(g=>step(g+' FC先行',clubWindow,shizuoka));
+parallel.push(step('CANDY TUNE FC先行',clubWindow,shizuoka,true));
+parallel.push(step('TGC Premium会員先行',clubWindow,shizuoka));
+assert.strictEqual(dedupe(parallel).length,6,'keep all five memberships and the Premium round');
+assert(parallel[1].classList.contains('current'));

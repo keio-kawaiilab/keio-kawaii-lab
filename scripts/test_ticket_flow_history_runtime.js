@@ -229,3 +229,68 @@ assert(projected([okudaOffer],[teaserRow],[okudaUrl]).includes(promoter));
 assert(projected([confirmed,{...confirmed,url:otherLot.sourceUrl}],[teaserRow],[okudaUrl]).includes(promoter));
 assert.strictEqual(countSteps(projected([confirmed],[teaserRow,directRow,otherLot],[okudaUrl])),2);
 console.log('Promoter teaser joins only its unique verified current application');
+
+// Historical NEWS and SCHEDULE references describe the same application,
+// even when there is no longer a matching active application button.
+function pastSteps(group,day,title,phases){
+  const c={getAttribute:n=>n==='data-group'?group:group+'|'+day+'|time',
+    querySelector:n=>n==='h3'?{textContent:title}:null,querySelectorAll:()=>[]};
+  return context.flowTest.show({entries:phases.map(([ticketType,url,applyStart,applyEnd,ticketProvider])=>({
+    group,eventDate:day,eventTitle:title,ticketType,sourceUrl:url,applyStart,applyEnd,
+    ticketProvider:ticketProvider||'official',publishable:true,flowEligible:true,windowCompleteness:'full'
+  }))},c);
+}
+{
+  const news='https://fruitszipper.asobisystem.com/news/detail/';
+  const schedule='https://fruitszipper.asobisystem.com/live_information/detail/';
+  const paid=['2026-12-21T12:00','2026-12-23T23:59'];
+  for(const day of ['2027-01-16','2027-01-17']){
+    const show=rows=>pastSteps('FRUITS ZIPPER',day,'お正月ZIPPER！2027',rows);
+    const refs=[['FC先行',news+'99831',...paid,'group-official'],
+      ['FRUITS ZIPPER FC先行',news+'99831',...paid],
+      ['チケット受付',schedule+'48900',...paid],['FC有料会員先行（年会費・月会費）',schedule+'48901',...paid]];
+    const rendered=show([['FC先行',news+'99774','2026-12-19T12:00','2026-12-20T23:59'],...refs]);
+    assert.strictEqual(countSteps(rendered),2);
+    assert(rendered.includes('年会費コース会員先行')&&rendered.includes('FC有料会員先行（年会費・月会費）')&&rendered.includes(news+'99831'));
+    assert.strictEqual(countSteps(show([...refs,['別枠',news+'99831',...paid],['チケット受付',schedule+'99999',...paid],
+      ['FC先行',news+'99831',paid[0],'2026-12-24T23:59']])),4);
+  }
+  const kl='https://kawaiilab.asobisystem.com/news/detail/';
+  const first=['2026-12-05T18:00','2026-12-11T23:59'],second=['2026-12-18T18:00','2026-12-20T23:59'];
+  const club=['2026-11-26T10:00','2026-11-29T23:59'];
+  const t=pastSteps('KAWAII LAB.合同','2027-01-10','KAWAII LAB. COLLECTION SHIZUOKA 2027',[
+    ['CANDY TUNE FC先行',kl+'95751',...club],['FC先行','https://candytune.asobisystem.com/news/detail/96329',...club,'group-official'],
+    ['FRUITS ZIPPER FC先行',kl+'95751',...club],['TGC Premium会員先行',kl+'95751',...club],
+    ['アップグレード抽選',kl+'98314',...first,'kawaii-lab-fc'],
+    ['アップグレード抽選（KAWAII LAB. OFFICIAL FANCLUB先行購入者限定）',kl+'95751',...first],
+    ['アップグレード抽選',kl+'99565',...second,'kawaii-lab-fc'],
+    ['アップグレード抽選 第2弾（KAWAII LAB. FC先行購入者・未取得者限定）',kl+'99565',...second]]);
+  assert.strictEqual(countSteps(t),5);
+  assert(t.includes(kl+'98314')&&t.includes(kl+'99565')&&t.includes('96329')&&t.includes('96316'));
+  const ss='https://sweetsteady.asobisystem.com/news/detail/';
+  const res=['2026-12-16T10:00','2026-12-17T23:59'];
+  const resale=pastSteps('SWEET STEADY','2026-12-18','Snow Sparkle',[
+    ['リセール',kl+'93156',...res,'kawaii-lab-fc'],['公式リセール',ss+'92636',...res,'resale'],
+    ['リセール',ss+'92636',...res],['リセール',ss+'92636','2026-12-15T10:00',res[1]]]);
+  assert.strictEqual(countSteps(resale),2);
+}
+{
+  const group='SWEET STEADY',show=rows=>pastSteps(group,'2026-12-18','Snow Sparkle',rows);
+  const teaser='https://red-hot.ne.jp/play/detail.php?pid=py28632';
+  const direct='https://t.pia.jp/pia/ticketInformation.do?eventCd=2640590&rlsCd=002';
+  const general=(url,end='2026-12-13T23:59')=>['一般発売',url,'2026-11-21T10:00',end,'pia'];
+  const merged=show([general(teaser,null),general(teaser),general(direct)]);
+  assert.strictEqual(countSteps(merged),1);
+  assert(merged.includes('2640590')&&!merged.includes(teaser));
+  assert(show([general(teaser,null)]).includes(teaser));
+  assert.strictEqual(countSteps(show([general(teaser,'2026-12-11T23:59'),general(direct)])),2);
+  const newTime=show([['FC2次先行','https://sweetsteady.asobisystem.com/news/detail/89498',
+    '2026-09-19T20:00','2026-09-28T23:59','group-official']]);
+  assert(newTime.includes('FC2次先行')&&newTime.includes('9/19 20:00'));
+  const upgrade=['2026-07-31T18:00','2026-08-03T23:59'];
+  const secret=pastSteps('FRUITS ZIPPER','2026-11-15','Secret Code',[
+    ['アップグレード抽選','https://fruitszipper.asobisystem.com/news/detail/85854',...upgrade],
+    ['アップグレード抽選受付','https://fruitszipper.asobisystem.com/feature/2026tour_autumn',...upgrade]]);
+  assert.strictEqual(countSteps(secret),1);
+}
+console.log('Historical FC, upgrade, general sale and tour resale sources verified');

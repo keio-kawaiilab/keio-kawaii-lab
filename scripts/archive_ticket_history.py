@@ -270,7 +270,44 @@ def merge_entry(existing: dict, incoming: dict, now: str) -> dict:
     return out
 
 
+# Verified tour notices: preserve the original evidence without showing a
+# dateline, first performance, or superseded opening hour as another sale.
+_TOUR_WINDOW_ERRORS = {
+    ("FRUITS ZIPPER", "https://fruitszipper.asobisystem.com/news/detail/80267",
+     "チケット受付", "2026-05-26", "2026-05-26T18:00"),
+    ("FRUITS ZIPPER", "https://kawaiilab.asobisystem.com/news/detail/81419",
+     "KAWAII LAB. FC先行", "2026-06-09", "2026-06-09T18:00"),
+    ("SWEET STEADY", "https://kawaiilab.asobisystem.com/news/detail/92173",
+     "KAWAII LAB. FC先行", "2026-10-07", "2026-10-07T12:00"),
+    ("SWEET STEADY", "https://sweetsteady.asobisystem.com/news/detail/87795",
+     "SWEET STEADY FC先行", "2026-08-23T20:00", "2026-11-13"),
+    # NEWS 89498 explicitly moved this round to 20:00.
+    ("SWEET STEADY", "https://sweetsteady.asobisystem.com/feature/sweetsteady_japanhalltour2026",
+     "FC先行", "2026-09-19T12:00", "2026-09-28T23:59"),
+}
+
+
 def retract_known_upgrade_misclassification(entry: dict) -> dict:
+    source = entry.get("sourceUrl")
+    window = (entry.get("applyStart"), entry.get("applyEnd"))
+    if (entry.get("group"), source, entry.get("ticketType"), *window) in _TOUR_WINDOW_ERRORS:
+        return dict(entry, publishable=False, flowEligible=False, classificationCorrection={
+            "reason": "Incorrect or superseded tour application period",
+            "sourceUrl": ("https://sweetsteady.asobisystem.com/news/detail/89498"
+                          if window[0] == "2026-09-19T12:00" else source),
+        })
+    # Both resale notices list all four shows. Nov 11-12 applies to Atsugi
+    # alone, not Sakai, Nagoya or Ariake. Keep each show's own resale.
+    if (entry.get("group") == "SWEET STEADY" and entry.get("eventDate") in
+            {"2026-12-03", "2026-12-06", "2026-12-18"}
+            and entry.get("ticketType") in {"リセール", "公式リセール"}
+            and source in {"https://sweetsteady.asobisystem.com/news/detail/92636",
+                           "https://kawaiilab.asobisystem.com/news/detail/93156"}
+            and window == ("2026-11-11T10:00", "2026-11-12T23:59")):
+        return dict(entry, publishable=False, flowEligible=False, classificationCorrection={
+            "reason": "Atsugi resale misattached to a December Snow Sparkle performance",
+            "sourceUrl": source,
+        })
     # Retain the raw observedWindows and legacy IDs. Two title spellings of
     # this FC announcement exist, separately from the simultaneous Pia sale.
     if (entry.get("sourceUrl") == ANNX_FC_ARTICLE and entry.get("group") == "FRUITS ZIPPER"

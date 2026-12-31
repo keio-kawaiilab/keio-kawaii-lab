@@ -300,6 +300,71 @@
     return Object.assign({},row,{ticketProvider:o.provider,applyEnd:o.applyEnd,sourceUrl:links[0].href,sourceLabel:"申込ページ"});
   }
 
+  // A closed sale no longer has a button linking its NEWS, SCHEDULE and
+  // tour-page references. Use only confirmed source/label/window combinations
+  // on the matching performance. The original observations stay in history.
+  function verifiedPastPhase(row){
+    var fz="https://fruitszipper.asobisystem.com/",ss="https://sweetsteady.asobisystem.com/";
+    var kl="https://kawaiilab.asobisystem.com/news/detail/";
+    var fzNews=fz+"news/detail/",ssNews=ss+"news/detail/";
+    var day=row.eventDate,windowKey=row.applyStart+"|"+row.applyEnd;
+    function phase(sources,labels){
+      if(sources.indexOf(row.sourceUrl)===-1||labels.indexOf(row.ticketType)===-1)return row;
+      return Object.assign({},row,{sourceUrl:sources[0],ticketType:labels[0],ticketProvider:"official",
+        sourceLabel:sources[0].startsWith(kl)?"KAWAII LAB.公式":"グループ公式サイト"});
+    }
+    if(row.group==="FRUITS ZIPPER"&&(day==="2027-01-16"||day==="2027-01-17")){
+      if(windowKey==="2026-12-19T12:00|2026-12-20T23:59")
+        return phase([fzNews+"99774"],["年会費コース会員先行","FC先行"]);
+      if(windowKey==="2026-12-21T12:00|2026-12-23T23:59")
+        return phase([fzNews+"99831",fz+"live_information/detail/48900",fz+"live_information/detail/48901"],
+          ["FC有料会員先行（年会費・月会費）","FRUITS ZIPPER FC先行","FC先行","チケット受付"]);
+    }
+    if(row.group==="KAWAII LAB.合同"&&day==="2027-01-10"){
+      var joint=kl+"95751";
+      if(windowKey==="2026-11-17T18:00|2026-11-22T23:59")
+        return phase([joint],["KAWAII LAB. OFFICIAL FANCLUB先行","KAWAII LAB. FC先行","FC先行"]);
+      if(windowKey==="2026-11-26T10:00|2026-11-29T23:59"){
+        // The group-specific notices are distinct lotteries even though
+        // their archived references all link to the joint announcement.
+        var clubs=[
+          ["FRUITS ZIPPER",fzNews+"96316"],["CANDY TUNE","https://candytune.asobisystem.com/news/detail/96329"],
+          ["SWEET STEADY",ssNews+"96502"],["CUTIE STREET","https://cutiestreet.asobisystem.com/news/detail/96506"],
+          ["MORE STAR","https://morestar.asobisystem.com/news/detail/96508"]
+        ];
+        for(var pair of clubs){
+          var name=pair[0]+" FC先行";
+          if(row.ticketType===name||row.sourceUrl===pair[1])return phase([pair[1],joint],[name,"FC先行"]);
+        }
+      }
+      if(windowKey==="2026-12-05T18:00|2026-12-11T23:59")
+        return phase([kl+"98314",joint],["アップグレード抽選（KAWAII LAB. OFFICIAL FANCLUB先行購入者限定）","アップグレード抽選"]);
+      if(windowKey==="2026-12-18T18:00|2026-12-20T23:59")
+        return phase([kl+"99565"],["アップグレード抽選 第2弾（KAWAII LAB. FC先行購入者・未取得者限定）","アップグレード抽選"]);
+    }
+    if(row.group==="FRUITS ZIPPER"&&day==="2026-11-15"){
+      var autumn=fz+"feature/2026tour_autumn";
+      if(windowKey==="2026-06-09T18:00|2026-06-15T23:59")
+        return phase([kl+"81419",autumn],["KAWAII LAB. OFFICIAL FANCLUB会員先行","KAWAII LAB. FC先行","チケット受付"]);
+      if(windowKey==="2026-07-31T18:00|2026-08-03T23:59")
+        return phase([fzNews+"85854",autumn],["アップグレード抽選","アップグレード抽選受付"]);
+      if(windowKey==="2026-11-13T10:00|2026-11-14T23:59")
+        return phase([fzNews+"88139",kl+"88140"],["公式リセール","リセール"]);
+    }
+    if(row.group==="SWEET STEADY"&&day==="2026-12-18"){
+      var winter=ss+"feature/sweetsteady_japanhalltour2026";
+      if(windowKey==="2026-08-23T20:00|2026-09-13T23:59")
+        return phase([ssNews+"87795",winter],["SWEET STEADY FC先行","SWEET STEADY OFFICIAL FANCLUB有料会員先行","FC先行"]);
+      if(windowKey==="2026-09-19T20:00|2026-09-28T23:59")
+        return phase([ssNews+"89498",winter],["SWEET STEADY FC2次先行","SWEET STEADY FC先行","FC2次先行"]);
+      if(windowKey==="2026-10-07T12:00|2026-10-12T23:59")
+        return phase([kl+"92173",winter],["KAWAII LAB. FC先行","FC先行"]);
+      if(windowKey==="2026-12-16T10:00|2026-12-17T23:59")
+        return phase([ssNews+"92636",kl+"93156"],["公式リセール","リセール"]);
+    }
+    return row;
+  }
+
   function safeRowsForCard(card){
     var id=cardIdentity(card);
     if(!id.group||!id.day||!id.titleKey)return[];
@@ -308,6 +373,18 @@
       if(!rowKey)return false;
       return rowKey===id.titleKey||(Math.min(rowKey.length,id.titleKey.length)>=8&&(rowKey.indexOf(id.titleKey)>=0||id.titleKey.indexOf(rowKey)>=0));
     });
+    // verified-general-sales.json explicitly links HOT STUFF py28632 to
+    // Pia 2640590/002. Only collapse the teaser if the full lot is present.
+    if(id.group==="SWEET STEADY"&&id.day==="2026-12-18"&&rows.some(function(r){
+      return r.sourceUrl==="https://t.pia.jp/pia/ticketInformation.do?eventCd=2640590&rlsCd=002"&&
+        r.ticketType==="一般発売"&&r.applyStart==="2026-11-21T10:00"&&r.applyEnd==="2026-12-13T23:59";
+    })){
+      rows=rows.filter(function(r){
+        return !(r.sourceUrl==="https://red-hot.ne.jp/play/detail.php?pid=py28632"&&
+          r.ticketProvider==="pia"&&r.ticketType==="一般発売"&&r.applyStart==="2026-11-21T10:00"&&
+          (!r.applyEnd||r.applyEnd==="2026-12-13T23:59"));
+      });
+    }
     // The 2/4 Forum SCHEDULE teaser announced the 12/10 start only.
     // Once NEWS 98611 supplies the full annual window, do not present the
     // teaser as an additional sale with unknown status. Retain later rounds.
@@ -327,7 +404,7 @@
       }
     }
     var seen={};
-    var unique=rows.map(function(row){return linkedHistoryRow(row,card);}).filter(function(row){
+    var unique=rows.map(function(row){return linkedHistoryRow(verifiedPastPhase(row),card);}).filter(function(row){
       // Separate direct playguide allocations can share a type and window.
       var directUrl=plainGeneralSaleRow(row)&&guideOfUrl(row.sourceUrl)?clean(row.sourceUrl):"";
       var signature=[row.ticketProvider,row.ticketType,row.applyStart,row.applyEnd,directUrl].map(clean).join("|");

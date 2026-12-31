@@ -66,7 +66,7 @@
 
   if(!document.querySelector('script[data-ticket-flow]')){
     var flow=document.createElement("script");
-    flow.src="./ticket-flow.js?v="+version;
+    flow.src="./ticket-flow.js?v=20270101-phase-aliases";
     flow.defer=true;
     flow.setAttribute("data-ticket-flow","");
     document.body.appendChild(flow);
@@ -74,7 +74,7 @@
 
   if(!document.querySelector('script[data-ticket-flow-sync]')){
     var sync=document.createElement("script");
-    sync.src="./ticket-flow-sync.js?v=20270101-verified-flow";
+    sync.src="./ticket-flow-sync.js?v=20270101-phase-aliases";
     sync.defer=true;
     sync.setAttribute("data-ticket-flow-sync","");
     document.body.appendChild(sync);
