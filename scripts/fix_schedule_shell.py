@@ -54,6 +54,10 @@ CANONICAL_OFFER_JS = (
     "if(!e||!Array.isArray(e.offers)||(e.entityType!=='special-event'&&e.entityType!=='performance'&&e.applicationDisplayMode!=='offers')){out.push(e);return}"
     "var base=Object.assign({},e);delete base.offers;out.push(base);"
     "e.offers.forEach(function(o,i){if(!o||typeof o!=='object')return;var x=Object.assign({},base,o),us=[];"
+    # Preserve the minute identity in stored data; hand the clock an
+    # explicit final second only for an exact, verified matching deadline.
+    "if(o.deadlineVerified===true&&String(o.applyEnd).length===16&&"
+    "o.applyEndExact===o.applyEnd+':59')x.applyEnd=o.applyEndExact;"
     "x.id=o.sourceRowId||String(base.id||'special')+'-offer-'+i;"
     "x.ticketProvider=o.provider||o.ticketProvider||x.ticketProvider||'official';"
     "if(x.ticketProvider!=='official')x.primarySource=x.ticketProvider;"
@@ -72,7 +76,12 @@ STATUS_NEW = "document.getElementById('status').textContent='最終更新: '+(da
 # appear "scheduled" for users west of Japan (and can close it early east of
 # Japan). Keep calendar-only dates local, but interpret ticket moments as JST.
 MOMENT_LOCAL_JS = "function moment(v,endOfDay){var m=String(v||'').match(/^(\\d{4})-(\\d{2})-(\\d{2})(?:T(\\d{2}):(\\d{2}))?/);if(!m)return null;return new Date(+m[1],+m[2]-1,+m[3],m[4]?+m[4]:(endOfDay?23:0),m[5]?+m[5]:(endOfDay?59:0),endOfDay&&!m[4]?59:0,0)}"
-MOMENT_JST_JS = "function moment(v,endOfDay){var m=String(v||'').match(/^(\\d{4})-(\\d{2})-(\\d{2})(?:T(\\d{2}):(\\d{2}))?/);if(!m)return null;var h=m[4]?+m[4]:(endOfDay?23:0),min=m[5]?+m[5]:(endOfDay?59:0),sec=endOfDay&&!m[4]?59:0;return new Date(Date.UTC(+m[1],+m[2]-1,+m[3],h-9,min,sec,0))}"
+MOMENT_JST_MINUTE_JS = "function moment(v,endOfDay){var m=String(v||'').match(/^(\\d{4})-(\\d{2})-(\\d{2})(?:T(\\d{2}):(\\d{2}))?/);if(!m)return null;var h=m[4]?+m[4]:(endOfDay?23:0),min=m[5]?+m[5]:(endOfDay?59:0),sec=endOfDay&&!m[4]?59:0;return new Date(Date.UTC(+m[1],+m[2]-1,+m[3],h-9,min,sec,0))}"
+MOMENT_JST_JS = MOMENT_JST_MINUTE_JS.replace(
+    "return new Date(Date.UTC",
+    r"if(endOfDay&&/T[0-9]{2}:[0-9]{2}:59$/.test(String(v)))"
+    "return new Date(Date.UTC(+m[1],+m[2]-1,+m[3],h-9,min,59,999));return new Date(Date.UTC",
+)
 
 APPLICATION_BAND_KEY_LEGACY = "function applicationBandKey(e,index){if(!playguide(e))return'event|'+index;return[String(e.group||''),parts(e).slice().sort().join(','),providerId(e),String(e.ticketType||''),String(e.applyStart||''),String(e.applyEnd||''),performanceTitleKey(e)].join('|')}"
 APPLICATION_BAND_KEY_NEW = "function applicationBandSubjectKey(e){var u=String(e.officialTourUrl||'').trim();if(u)return'tour:'+u.toLowerCase().replace(/[?#].*$/,'').replace(/\\/$/,'');var t=String(title(e)||'').toLowerCase().replace(/^\\s*20\\d{2}[.\\/-]\\d{1,2}[.\\/-]\\d{1,2}\\s*/,'').replace(/\\s+/g,'').replace(/[!！・|｜\\-–—_\\[\\]()（）『』「」]/g,'');return'title:'+t}function applicationBandKey(e,index){var tour=String(e.officialTourUrl||'').trim();if(playguide(e))return['playguide-offer',providerId(e),String(e.ticketType||''),String(e.applyStart||''),String(e.applyEnd||''),applicationBandSubjectKey(e)].join('|');if(!tour){if(e.canonicalRuntimeRole==='offer'&&providerUrl(e))return['canonical-offer',String(e.group||''),parts(e).slice().sort().join(','),providerId(e),String(e.ticketType||''),String(e.applyStart||''),String(e.applyEnd||''),applicationBandSubjectKey(e),providerUrl(e)].join('|');return'event|'+index;}return[String(e.group||''),parts(e).slice().sort().join(','),providerId(e),String(e.ticketType||''),String(e.applyStart||''),String(e.applyEnd||''),applicationBandSubjectKey(e)].join('|')}"
@@ -349,6 +358,8 @@ def install_jst_ticket_moments(page: str) -> str:
     """Parse offset-less application windows as JST in every browser."""
     if MOMENT_JST_JS in page:
         return page
+    if MOMENT_JST_MINUTE_JS in page:
+        return page.replace(MOMENT_JST_MINUTE_JS, MOMENT_JST_JS, 1)
     if MOMENT_LOCAL_JS not in page:
         raise RuntimeError("schedule moment parser changed; JST ticket windows could not be installed")
     return page.replace(MOMENT_LOCAL_JS, MOMENT_JST_JS, 1)

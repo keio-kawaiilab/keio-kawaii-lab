@@ -9,7 +9,7 @@ const inline = [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].m
 const exported = inline.replace(/\}\)\(\);\s*$/, `globalThis.api={prepare,providerId,effectiveBand,performanceModels,renderCards,
   scope:function(scope){selectedScope=scope},
   show:function(raw,day,group){events=prepare(raw);start=p(day);selected=group;render();return performanceModels(events.filter(e=>match(e,selected)&&scopeMatch(e)))},
-  clock:function(value){var s=String(value||'');now=moment(s.indexOf('T')>=0?s:s+'T12:00',false);today=p(s.slice(0,10));initial=today;start=today}};})();`);
+  clock:function(value,seconds=0){var s=String(value||'');now=moment(s.indexOf('T')>=0?s:s+'T12:00',false);now.setUTCSeconds(seconds);today=p(s.slice(0,10));initial=today;start=today}};})();`);
 function element() {
   return {children:[],appendChild(x){this.children.push(x)},setAttribute(){},
     classList:{add(){},remove(){},toggle(){}},style:{},innerHTML:'',textContent:''};
@@ -31,6 +31,26 @@ async function main(){
  const targets=JSON.parse(fs.readFileSync('data/verified-general-sales.json','utf8')).observations.filter(r=>r.eventDate>=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Tokyo'}));
  for(const offline of [false,true]){
   const h=await harness(offline);
+  // IRC organizer tickets.json: 23:59:59 JST, unlike a minute-only cutoff.
+  const url='https://yoake-space.jp/ja/presale-tickets-irc2027ss';
+  const offer={ticketType:'YOAKE SPACE会員先行（抽選）',url,provider:'pia',
+    applyStart:'2026-12-14T17:00',applyEnd:'2026-12-31T23:59',applyEndExact:'2026-12-31T23:59:59',
+    deadlineVerified:true,applicationWindowVerified:true};
+  const show={id:'irc',url:'https://idolrunwaycollection.jp/',title:'IDOL RUNWAY COLLECTION',entityType:'performance',eventScope:'external',
+    group:'CUTIE STREET',venue:'国立代々木競技場 第一体育館',startTime:'12:00',eventDate:'2027-03-07'};
+  h.api.scope('all');
+  for(const [minute,seconds,options,expected] of [
+    ['2026-12-31T23:59',59,{},true],['2027-01-01T00:00',0,{},false],
+    ['2026-12-31T23:59',30,{applyEndExact:null},false],
+    ['2026-12-31T23:59',30,{applicationStatus:'sold_out'},false]]){
+    h.api.clock(minute,seconds);
+    const row={...offer,...options};
+    const events=[{...show,offers:[row]}];
+    h.api.show(events,minute.slice(0,10),show.group);
+    const expanded=h.api.prepare(events).find(e=>e.canonicalRuntimeRole==='offer');
+    assert.strictEqual(!!h.api.effectiveBand(expanded),expected,'last-second application band');
+    assert.strictEqual(h.get('cards').innerHTML.includes('data-action-mode="apply" href="'+url+'"'),expected,'last-second application link');
+  }
   for(const raw of [snapshot.events,payload.publicEvents]){
    for(const row of targets){
     const observedMoment=String(row.offer.sourceObservedAt||row.offer.applyStart||'2026-09-14T12:00');

@@ -393,6 +393,10 @@ def current_offer_rows(event: dict, now=None) -> list[tuple[dict, str]]:
             continue
         start = parse_moment(offer.get("applyStart"))
         end = parse_moment(offer.get("applyEnd"), end_of_day=True)
+        if (end and offer.get("deadlineVerified") is True
+                and offer.get("applyEndExact") == end.strftime("%Y-%m-%dT%H:%M:59")
+                and offer.get("applyEnd") == end.strftime("%Y-%m-%dT%H:%M")):
+            end = end.replace(second=59, microsecond=999999)
         if end and end < now:
             continue
         state = "受付予定" if start and start > now else "受付中"

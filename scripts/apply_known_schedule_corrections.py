@@ -7266,6 +7266,9 @@ def apply_known_corrections(
     )
 
     out, report["asobiexpoOsakaReconciled"] = _reconcile_asobiexpo_osaka_2027(out)
+    out, report["sweetKabukichoCountdown"] = _reconcile_sweet_kabukicho_countdown(
+        out, include_missing=include_missing_verified
+    )
     out, report["irc2027SpringReconciled"] = _upsert_irc_2027_spring(out, include_missing=include_missing_verified)
     out, report["central27SweetDayOneReconciled"] = _upsert_central27_sweet_day_one(
         out, include_missing=include_missing_verified
@@ -7430,6 +7433,46 @@ def _reconcile_asobiexpo_osaka_2027(events: list[dict]) -> tuple[list[dict], int
     return [r for r in events if not same_show(r)] + [row], 1
 
 
+def _reconcile_sweet_kabukicho_countdown(events: list[dict], *, include_missing: bool,
+                                          as_of: str | None = None) -> tuple[list[dict], int]:
+    """The official same-day timetable is for the square, not an indoor tower party."""
+    day, group = "2026-12-31", "SWEET STEADY"
+    source = "https://x.com/SWEET_STEADY/status/2138591021294289022"
+    ident = "sweet-cinecity-countdown-20261231"
+    title = "2027 NEW YEAR’S EVE KABUKICHO"
+    venue = "東京都 歌舞伎町シネシティ広場"
+    def match(e):
+        if _day(e) != day or e.get("group") != group:
+            return False
+        name = str(e.get("eventTitle") or e.get("title") or "").upper()
+        return (e.get("id") == ident or source in _urls(e)
+                or ("シネシティ広場" in str(e.get("venue") or "")
+                    and "KABUKICHO" in name and "NEW YEAR" in name))
+
+    existing = [e for e in events if match(e) and e.get("id") != ident]
+    if existing:
+        # A later artist/organizer detail replaces the emergency fallback;
+        # never discard its own sale, cancellation, time or venue fields.
+        kept = [e for e in events if e.get("id") != ident]
+        return kept, len(events) - len(kept)
+    stamp = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
+    if (not include_missing or not day + "T20:00" <= stamp < "2027-01-01"
+            or any(e.get("id") == ident for e in events)):
+        return events, 0
+
+    row = {
+        "id": ident, "group": group, "title": title, "eventTitle": title, "eventDate": day,
+        "eventDates": [day], "eventCount": 1, "venue": venue, "openTime": "21:30", "startTime": "22:00",
+        "schedule": [{"date": day, "venue": venue, "openTime": "21:30", "startTime": "22:00"}],
+        "artistAppearances": [{"group": group, "time": "23:05", "stage": "歌舞伎町シネシティ広場"}],
+        "festivalTimetableUrl": source, "url": source, "urls": [source],
+        "sourcePublishedAt": day, "sourceType": "official-schedule", "primarySource": "official",
+        "sourceChannel": "known-official-correction", "eventScope": "external", "eventScopeSourceUrl": source,
+        "ticketType": "現在受付なし", "applicationStatus": "none", "applicationDisplayMode": "schedule-only",
+    }
+    return [*events, row], 1
+
+
 def _upsert_irc_2027_spring(events: list[dict], *, include_missing: bool) -> tuple[list[dict], int]:
     """Organizer's 12:00 IRC and 18:00 AGESTOCK are separate shows."""
     day, ident = "2027-03-07", "known-irc-2027-spring-20270307"
@@ -7484,7 +7527,10 @@ def _upsert_irc_2027_spring(events: list[dict], *, include_missing: bool) -> tup
             "sourceType": "official", "primarySource": "official", "sourceChannel": "known-official-correction",
             "sourcePublishedAt": "2026-12-14", "applyStart": start,
             "applicationStartVerified": True, "applicationWindowSource": feed,
+            # tickets.json endAt explicitly includes the last second of
+            # the minute. Keep minute keys for archive identity and labels.
             **({"applyEnd": end, "applicationWindowVerified": True, "deadlineVerified": True, "deadlineSource": feed} if end else {}),
+            **({"applyEndExact": end + ":59"} if end and end.endswith("T23:59") else {}),
             **({"applicationStatus": status} if status else {}),
             **({k: result[k] for k in ("resultDate", "resultDateSource") if k in result}),
         })

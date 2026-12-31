@@ -50,6 +50,25 @@ from apply_known_schedule_corrections import (
 
 
 class KnownScheduleCorrectionsTest(unittest.TestCase):
+    def test_kabukicho_same_day_announcement_separates_doors_dj_and_artist(self):
+        from apply_known_schedule_corrections import _reconcile_sweet_kabukicho_countdown as fix
+        now = "2026-12-31T20:02"
+        other = dict(id="indoor", group="SWEET STEADY", eventDate="2026-12-31",
+                     title="NEW YEAR’S EVE KABUKICHO", venue="ZEROTOKYO")
+        rows, count = fix([other], include_missing=True, as_of=now)
+        self.assertEqual(1, count)
+        self.assertEqual((rows, 0), fix(rows, include_missing=True, as_of=now))
+        e = rows[1]
+        self.assertEqual("https://x.com/SWEET_STEADY/status/2138591021294289022", e["festivalTimetableUrl"])
+        self.assertEqual(("2026-12-31", "21:30", "22:00", "23:05"),
+                         (e["eventDate"], e["openTime"], e["startTime"], e["artistAppearances"][0]["time"]))
+        self.assertEqual(("external", "schedule-only"), (e["eventScope"], e["applicationDisplayMode"]))
+        self.assertFalse(e.get("offers") or e.get("applyStart"))
+        detail = dict(other, id="official", venue="東京都 歌舞伎町シネシティ広場", applicationStatus="closed")
+        self.assertEqual([other, detail], fix(rows + [detail], include_missing=True, as_of=now)[0])
+        for t in ("2026-12-31T19:59", "2027-01-01T00:01"):
+            self.assertEqual(([], 0), fix([], include_missing=True, as_of=t))
+
     def test_more_star_eighth_merchandise_is_notice_only_and_source_scoped(self):
         from apply_known_schedule_corrections import _add_more_star_eighth_merchandise_notice
 
@@ -1321,6 +1340,10 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         rounds = irc["offers"]
         self.assertEqual(8, len(rounds))
         self.assertEqual("2026-12-31T23:59", rounds[0]["applyEnd"])
+        self.assertEqual("2026-12-31T23:59:59", rounds[0]["applyEndExact"])
+        self.assertEqual("https://idolrunwaycollection.jp/assets/data/tickets.json", rounds[0]["deadlineSource"])
+        self.assertNotIn("applyEndExact", rounds[3])
+        self.assertEqual(7, sum("applyEndExact" in item for item in rounds))
         self.assertIn("yoake-space.jp/ja/presale-tickets-irc2027ss", rounds[0]["url"])
         self.assertNotIn("applyEnd", rounds[3])
         self.assertIn("入金済み", rounds[4]["ticketType"])

@@ -192,6 +192,17 @@ class ScheduleSnapshotTests(unittest.TestCase):
         self.assertNotIn("providerName(x.event)", page)
         self.assertEqual(page, shell.install_fifth_tour_presale_grouping(page))
 
+    def test_verified_last_second_does_not_extend_unrelated_minutes(self):
+        offer = dict(applyStart="2026-12-14T17:00", applyEnd="2026-12-31T23:59",
+                     applyEndExact="2026-12-31T23:59:59", deadlineVerified=True)
+        show = dict(eventDate="2027-03-07", offers=[offer])
+        last = datetime.fromisoformat("2026-12-31T23:59:59.500+09:00")
+        self.assertEqual([(offer, "受付中")], b.current_offer_rows(show, last))
+        self.assertFalse(b.current_offer_rows(show, datetime.fromisoformat("2027-01-01T00:00+09:00")))
+        for change in (dict(deadlineVerified=False), dict(applyEndExact=None),
+                       dict(applyEndExact="2027-01-01T23:59:59"), dict(applicationStatus="sold_out")):
+            self.assertFalse(b.current_offer_rows(dict(show, offers=[dict(offer, **change)]), last))
+
     def test_runtime_parses_ticket_moments_as_jst(self):
         page = "<script>" + shell.MOMENT_LOCAL_JS + "</script>"
         patched = shell.install_jst_ticket_moments(page)
