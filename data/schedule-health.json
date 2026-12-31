@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "generatedAt": "2027-01-01T00:50:19.557899+09:00",
-  "candidateUpdatedAt": "2027-01-01T00:50:19+09:00",
+  "generatedAt": "2027-01-01T01:06:20.508239+09:00",
+  "candidateUpdatedAt": "2027-01-01T01:06:20+09:00",
   "previousEventCount": 269,
   "candidateEventCount": 269,
   "protectedPreviousCount": 229,
@@ -31,7 +31,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "f2deffd3b2353d007d6e2225ae1d16b17ea77840b7d0bd1fc8984f48b10bedae",
+  "candidateSha256": "75cbd7639543782146a790ae481789e473e17a43112e3409acca24005f85fce2",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/222b2401becac2e7bada57ebc3108533?_normalbrowse_=1",
     "url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1",
@@ -366,7 +366,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 61,
+  "quarantineCount": 62,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
@@ -381,6 +381,11 @@
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
       "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "deadline moved earlier for id:e6cfb6018b2d951e: 2027-01-13T23:59 -> 2026-12-26T10:00 (manual review required)",
+      "action": "restored previous rows for id:e6cfb6018b2d951e",
       "restoredPreviousRows": 1
     },
     {
@@ -705,9 +710,9 @@
         "date": "2027-01-18",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47117",
         "candidateIds": [
-          "e6cfb6018b2d951e",
           "otoi-birthday-pia",
           "otoi-birthday-pia2",
+          "e6cfb6018b2d951e",
           "8735111cb81fc8fc",
           "9809f872c79c6cf0",
           "55a25fd9b88802b6"
