@@ -1,14 +1,26 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-31T15:22:31.624822+09:00",
-  "candidateUpdatedAt": "2026-12-31T15:22:31+09:00",
+  "generatedAt": "2026-12-31T15:34:42.747396+09:00",
+  "candidateUpdatedAt": "2026-12-31T15:34:42+09:00",
   "previousEventCount": 284,
   "candidateEventCount": 284,
   "protectedPreviousCount": 228,
   "errorCount": 0,
-  "warningCount": 21,
+  "warningCount": 33,
   "errors": [],
   "warnings": [
+    "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
+    "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
+    "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
+    "quarantined one event/source update and kept the previous known-good data: protected future/active item disappeared: SWEET STEADY / 2026.10.16 2027年3月4日(木)「SWEET STEADY 3rd ANNIVERSARY LIVE」@日本武道館 開催決定！FC先行スタート！ / FC先行",
+    "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1 [CANDY TUNE]: 2027-06-26",
+    "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://fruitszipper.asobisystem.com/feature/0676f2a735fbd0b68e1bebdd5174fb18?_normalbrowse_=1 [FRUITS ZIPPER]: 2027-01-16",
+    "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://kawaiilab.asobisystem.com/feature/fb265a852a71f07fe78964faecd3ccd3?_normalbrowse_=1 [SWEET STEADY]: 2027-04-03",
+    "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://morestar.asobisystem.com/feature/a8549b1908ec6970367ecbec650f3097?_normalbrowse_=1 [MORE STAR]: 2027-06-22, 2027-06-29",
+    "quarantined one event/source update and kept the previous known-good data: protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
+    "quarantined one event/source update and kept the previous known-good data: protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
+    "quarantined one event/source update and kept the previous known-good data: protected future/active item disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
+    "quarantined one event/source update and kept the previous known-good data: protected future/active item disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
@@ -31,7 +43,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "cda6e6860df1d641dd15976929c0a48a2eedd5e7b9cb1531672ea75fda136585",
+  "candidateSha256": "05b6e0b0b6b8e378637b50da8107022f63fa85c028a1f5a8d8c7b9783f024bad",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/222b2401becac2e7bada57ebc3108533?_normalbrowse_=1",
     "url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1",
@@ -359,7 +371,125 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 0,
-  "quarantineActions": [],
-  "rowFailuresCanBlockRelease": false
+  "quarantineCount": 12,
+  "quarantineActions": [
+    {
+      "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
+      "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
+      "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
+      "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "protected future/active item disappeared: SWEET STEADY / 2026.10.16 2027年3月4日(木)「SWEET STEADY 3rd ANNIVERSARY LIVE」@日本武道館 開催決定！FC先行スタート！ / FC先行",
+      "action": "restored disappeared previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1 [CANDY TUNE]: 2027-06-26",
+      "action": "restored previous rows for url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1",
+      "restoredPreviousRows": 2
+    },
+    {
+      "error": "future performance dates disappeared for url:https://fruitszipper.asobisystem.com/feature/0676f2a735fbd0b68e1bebdd5174fb18?_normalbrowse_=1 [FRUITS ZIPPER]: 2027-01-16",
+      "action": "restored previous rows for url:https://fruitszipper.asobisystem.com/feature/0676f2a735fbd0b68e1bebdd5174fb18?_normalbrowse_=1",
+      "restoredPreviousRows": 2
+    },
+    {
+      "error": "future performance dates disappeared for url:https://kawaiilab.asobisystem.com/feature/fb265a852a71f07fe78964faecd3ccd3?_normalbrowse_=1 [SWEET STEADY]: 2027-04-03",
+      "action": "restored previous rows for url:https://kawaiilab.asobisystem.com/feature/fb265a852a71f07fe78964faecd3ccd3?_normalbrowse_=1",
+      "restoredPreviousRows": 51
+    },
+    {
+      "error": "future performance dates disappeared for url:https://morestar.asobisystem.com/feature/a8549b1908ec6970367ecbec650f3097?_normalbrowse_=1 [MORE STAR]: 2027-06-22, 2027-06-29",
+      "action": "restored previous rows for url:https://morestar.asobisystem.com/feature/a8549b1908ec6970367ecbec650f3097?_normalbrowse_=1",
+      "restoredPreviousRows": 3
+    },
+    {
+      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
+      "action": "withheld new/ambiguous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
+      "action": "withheld new/ambiguous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "protected future/active item disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
+      "action": "restored disappeared previous row",
+      "restoredPreviousRows": 2
+    },
+    {
+      "error": "protected future/active item disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
+      "action": "restored disappeared previous row",
+      "restoredPreviousRows": 2
+    }
+  ],
+  "rowFailuresCanBlockRelease": false,
+  "officialIndexReconciledAfterQuarantine": {
+    "projectedJointParticipantCount": 0,
+    "reassignedCount": 0,
+    "hydratedCount": 0,
+    "restoredFromSourceSnapshotCount": 0,
+    "ambiguousCount": 2,
+    "unresolvedCount": 3,
+    "reassigned": [],
+    "hydrated": [],
+    "restoredFromSourceSnapshot": [],
+    "ambiguous": [
+      {
+        "group": "SWEET STEADY",
+        "date": "2027-01-07",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/47116",
+        "candidateIds": [
+          "7bfcdc36460298ad",
+          "okuda-birthday-pia",
+          "okuda-birthday-pia-general",
+          "okuda-birthday-pia2",
+          "c00e3550941dc460"
+        ]
+      },
+      {
+        "group": "SWEET STEADY",
+        "date": "2027-01-18",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/47117",
+        "candidateIds": [
+          "e6cfb6018b2d951e",
+          "otoi-birthday-pia",
+          "otoi-birthday-pia2",
+          "9809f872c79c6cf0"
+        ]
+      }
+    ],
+    "unresolved": [
+      {
+        "group": "FRUITS ZIPPER",
+        "date": "2027-03-07",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48876",
+        "representedBy": "7779185b3346f24b"
+      },
+      {
+        "group": "CUTIE STREET",
+        "date": "2027-05-09",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48080",
+        "representedBy": "0d0464decae0798b"
+      },
+      {
+        "group": "CUTIE STREET",
+        "date": "2027-05-22",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48081",
+        "representedBy": "0d0464decae0798b"
+      }
+    ],
+    "duplicateOfficialResaleWindowsRemoved": 0
+  }
 }
