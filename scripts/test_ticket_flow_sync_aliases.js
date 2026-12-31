@@ -92,3 +92,16 @@ for(const url of ['https://eplus.jp/sf/word/0000163600',dayPass.replace('eplus.j
 }
 assert.notStrictEqual(key('先行','',live,dayPass),key('先行','',period,dayPass+'?P1=0175'));
 console.log('Eplus direct referral, separate lots, windows, parameters and sellers passed');
+
+// DAY2 at IG Arena: general and resale share one event page. The calendar's
+// generic 公式／FC badge is not evidence of an artist fan-club sale.
+const dayTwo='https://ticket.bleague.jp/clubs/bl/events/zimKhgBF9leQiBNBn6As';
+const windows=['19:15','20:00'].map((at,i)=>{
+  const name=i?'公式リセール（DAY2・出品時のみ購入可）':'B.LEAGUEチケット 一般販売（DAY2）';
+  const current=key(name,'CANDY TUNE / 公式／FC','2026/12/2 '+at+' 〜 終了日時未発表',dayTwo);
+  assert.strictEqual(current,key(name,'','12/2 '+at+'開始 ／ 終了日時未取得',dayTwo));
+  assert.notStrictEqual(current,key('FC先行','','12/2 '+at+'開始 ／ 終了日時未取得',dayTwo));
+  return current;
+});
+assert.notStrictEqual(windows[0],windows[1]);
+console.log('B.LEAGUE DAY2 general admission and resale history keys passed');

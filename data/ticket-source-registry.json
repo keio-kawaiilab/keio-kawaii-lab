@@ -132,6 +132,13 @@
       "authority": ["performance", "general-sale-window"],
       "baseUrl": "https://hearts-as-one.jp"
     },
+    "bleague-allstar-2027-day2": {
+      "label": "B.LEAGUEチケット",
+      "kind": "official",
+      "publishPolicy": "direct",
+      "authority": ["performance", "official-sale", "resale"],
+      "baseUrl": "https://ticket.bleague.jp/clubs/bl/events/zimKhgBF9leQiBNBn6As"
+    },
     "ticketbook-offwego": {
       "label": "ticketbook",
       "kind": "playguide",
@@ -187,6 +194,7 @@
     }
   },
   "exactUrlRules": {
+    "https://ticket.bleague.jp/clubs/bl/events/zimKhgBF9leQiBNBn6As": "bleague-allstar-2027-day2",
     "https://e-ticketbook.com/gene27-offwego/2611-tb/": "ticketbook-offwego",
     "https://tgc.girlswalker.com/27ss/ticket/": "tgc-27ss"
   },

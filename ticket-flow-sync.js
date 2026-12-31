@@ -27,6 +27,8 @@
     if(/チケットぴあ|\bpia\b/.test(text)||host==="t.pia.jp")return"pia";
     if(/イープラス|eplus/.test(text)||host==="eplus.jp"||host.endsWith(".eplus.jp"))return"eplus";
     if(/ローチケ|lawson/.test(text)||host==="l-tike.com"||host.endsWith(".l-tike.com"))return"lawson";
+    // The schedule uses a generic 公式／FC badge for league ticketing.
+    if(host==="ticket.bleague.jp"&&!/FC|ファンクラブ|fanclub/i.test(clean(title)))return host;
     if(/年会費|月会費|official fanclub|ファンクラブ|\bfc\b/i.test(text))return"group-fc";
     if(host)return host;
     return text.replace(/[\s　・|｜/]/g,"")||"unknown";

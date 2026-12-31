@@ -552,7 +552,11 @@ def _reconcile_candy_external_admission(events: list[dict]) -> tuple[list[dict],
     out = list(events)
     changed = 0
     for ident, day, title, venue, doors, starts, host, apply, terms, artist, label, begin, end in specs:
-        identity_sources = {host, terms, artist, apply}
+        day2 = ident == "known-candy-bleague-day2-20270116"
+        # Keep the old multi-day selector as provenance, but link directly to
+        # the correct day instead of offering DAY1/3 and the press conference.
+        destination = "https://ticket.bleague.jp/clubs/bl/events/zimKhgBF9leQiBNBn6As" if day2 else apply
+        identity_sources = {host, terms, artist, apply, destination}
         old = [r for r in out if _day(r) == day and r.get("group") == group
                and not any(date != day for date in (r.get("eventDates") or []))
                and (r.get("id") == ident or bool(identity_sources.intersection(_urls(r))))]
@@ -569,21 +573,44 @@ def _reconcile_candy_external_admission(events: list[dict]) -> tuple[list[dict],
         if end:
             offer.update(applyEnd=end, deadlineVerified=True, deadlineSource=terms, windowCompleteness="end-only")
         offers = [offer]
+        if day2:
+            offer.update(url=destination, urls=[destination, terms, apply])
+            # The league explicitly opens resale purchases 45 minutes after
+            # the public sale (not the Dolphins FC sale). Listings vary.
+            resale = dict(offer, sourceRowId=ident + "-resale", applyStart="2026-12-02T20:00",
+                          ticketType="公式リセール（DAY2・出品時のみ購入可）")
+            offers.append(resale)
         for r in old:
             for entry in (r.get("offers") or ([r] if r.get("applyStart") or r.get("applyEnd") else [])):
                 if not isinstance(entry, dict) or not entry.get("url"):
                     continue
-                if entry.get("sourceRowId") == ref or entry.get("url") == apply:
+                target = None
+                if day2 and entry.get("sourceRowId") == resale["sourceRowId"]:
+                    target = resale
+                elif entry.get("sourceRowId") == ref:
+                    target = offer
+                elif entry.get("url") in {apply, destination}:
+                    # A single seat map serves both windows. Do not propagate
+                    # a closure across them or swallow a later allocation.
+                    if not day2 or entry.get("applyStart") == begin:
+                        target = offer
+                    elif entry.get("applyStart") == resale["applyStart"]:
+                        target = resale
+                if target is not None:
                     for field in ("applicationStatus", "resultDate", "resultDateSource", "paymentEnd"):
                         if entry.get(field) and (field != "applicationStatus" or
                                                 entry[field] in {"sold_out", "ended", "closed"}):
-                            offer.setdefault(field, entry[field])
+                            target.setdefault(field, entry[field])
+                    if (day2 and entry.get("deadlineVerified") and entry.get("deadlineSource")
+                            and str(entry.get("applyEnd") or "") > target["applyStart"]):
+                        target.update(applyEnd=entry["applyEnd"], deadlineVerified=True,
+                                      deadlineSource=entry["deadlineSource"], windowCompleteness="full")
                 elif entry not in offers:
                     offers.append(deepcopy(entry))
         # The official index restores its original source row if its
         # representedBy ID goes missing, even when the replacement has the
         # same URL. Preserve that exact artist-schedule identity for DAY2.
-        event_id = "0bdecace01391a7b" if ident == "known-candy-bleague-day2-20270116" else ident
+        event_id = "0bdecace01391a7b" if day2 else ident
         row = {
             "id": event_id, "group": group, "title": title, "eventTitle": title,
             "eventDate": day, "eventDates": [day], "eventCount": 1, "venue": venue,
@@ -595,7 +622,8 @@ def _reconcile_candy_external_admission(events: list[dict]) -> tuple[list[dict],
             "entityType": "performance", "performanceEntityVersion": 1,
             "ticketType": "現在受付なし", "applicationDisplayMode": "offers", "offers": offers,
         }
-        if ident == "known-candy-bleague-day2-20270116":
+        if day2:
+            row["urls"].append(destination)
             # The league gives a halftime slot, not a wall-clock time for the artist.
             row["festivalTimetableUrl"] = host
             row["artistAppearances"] = [{

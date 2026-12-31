@@ -1377,6 +1377,43 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertNotIn("applyEnd", ball["offers"][0])
         self.assertEqual(fix(rows), (rows, 0))
 
+    def test_bleague_day2_sale_and_resale_share_a_page_not_a_status(self):
+        from apply_known_schedule_corrections import _reconcile_candy_external_admission as fix
+        from datetime import datetime, timedelta
+        from pathlib import Path
+        import archive_ticket_history as history
+        import json
+        url = "https://ticket.bleague.jp/clubs/bl/events/zimKhgBF9leQiBNBn6As"
+        terms = "https://www.bleague.jp/all-stargame2027/ticket/"
+        rows, _ = fix([])
+        ball, = [r for r in rows if r["eventDate"] == "2027-01-16"]
+        general, resale = ball["offers"]
+        self.assertEqual("2026-12-02T19:15", general["applyStart"])
+        self.assertEqual(timedelta(minutes=45), datetime.fromisoformat(resale["applyStart"])
+                         - datetime.fromisoformat(general["applyStart"]))
+        self.assertIn("出品時のみ", resale["ticketType"])
+        for offer in ball["offers"]:
+            self.assertEqual((url, terms, "start-only"),
+                             (offer["url"], offer["applicationWindowSource"], offer["windowCompleteness"]))
+            self.assertNotIn("applyEnd", offer)
+        self.assertNotEqual(general["sourceRowId"], resale["sourceRowId"])
+        general["applicationStatus"] = "sold_out"
+        ball["offers"].append(dict(general, sourceRowId="future", applyStart="2027-01-04T10:00"))
+        updated, _ = fix(rows)
+        again, = [r for r in updated if r["eventDate"] == "2027-01-16"]
+        self.assertEqual("sold_out", again["offers"][0]["applicationStatus"])
+        self.assertNotIn("applicationStatus", again["offers"][1])
+        self.assertEqual("future", again["offers"][2]["sourceRowId"])
+        self.assertEqual((updated, 0), fix(updated))
+        registry = json.loads((Path(__file__).resolve().parents[1] / "data/ticket-source-registry.json").read_text(encoding="utf-8"))
+        self.assertIsNone(history.source_key_for_url(url + "x", registry))
+        events, _ = fix([])
+        result = history.archive_payload({"publicEvents": events}, {"entries": []}, registry,
+                                         "2026-12-31T19:00:00+09:00")
+        sales = [x for x in result["entries"] if x["sourceKey"] == "bleague-allstar-2027-day2"]
+        self.assertEqual(2, len(sales))
+        self.assertTrue(all(x["publishable"] and x["sourceUrl"] == url for x in sales))
+
     def test_central27_only_sweet_day_one_and_keeps_distinct_passes(self):
         from apply_known_schedule_corrections import _upsert_central27_sweet_day_one as fix
 
