@@ -270,6 +270,16 @@ def merge_entry(existing: dict, incoming: dict, now: str) -> dict:
 
 
 def retract_known_upgrade_misclassification(entry: dict) -> dict:
+    # CLOSET date-range inventory is not a concert. The old parser put the
+    # end of the range in the venue and sometimes rolled the year forward.
+    venue = clean(entry.get("venue"))
+    if (entry.get("sourceKey") == "lawson" and "KAWAII CLOSET 2026" in clean(entry.get("eventTitle"))
+            and venue.startswith(("~", "・")) and "入場分" in venue):
+        return dict(entry, publishable=False, flowEligible=False,
+                    classificationCorrection={
+                        "reason": "Exhibition admission inventory range misread as a performance",
+                        "sourceUrl": "https://kawaiilab.asobisystem.com/news/detail/96032",
+                    })
     # The rolling index combined an unrelated September time with the
     # first Miyagi concert date. Keep the observations, not a phantom sale.
     rolling = "https://fruitszipper.asobisystem.com/news/detail/43696"

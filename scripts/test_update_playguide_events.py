@@ -127,6 +127,12 @@ class PlayguideEventTests(unittest.TestCase):
                 calls.append(url)
                 html = """
                 <h3>~KAWAII LAB.衣装展~ KAWAII CLOSET 2026</h3>
+                <a href="/order/?gLcode=38281">
+                  01.02 土曜日～01.10 日曜日 東京都 ｈｍｖ　ｍｕｓｅｕｍ　渋谷 ★当日券：１２／３０～１／１０　入場分
+                </a>
+                <a href="/order/?gLcode=48281">
+                  01.02 土曜日 ～ 01.10 日曜日 愛知県 hmv museum 栄 ★当日券:12/30~1/10 入場分
+                </a>
                 <a href="/order/?gLcode=38282">
                   12.19 ~ 12.29 火曜日 東京都 hmv museum 渋谷 ★一般発売:12/19~29 入場分
                 </a>
@@ -140,6 +146,12 @@ class PlayguideEventTests(unittest.TestCase):
 
         self.assertEqual([], rows)
         self.assertEqual(1, len(calls), "a rejected band must not open its order page")
+
+    def test_lawson_weekday_does_not_hide_actual_concert_rounds(self):
+        self.assertFalse(playguides._lawson_admission_band_row(
+            "01.02 土曜日～01.10 日曜日 東京都 ライブホール 一般発売 先着 発売中"))
+        self.assertFalse(playguides._lawson_admission_band_row(
+            "01.02 土曜日 東京都 ライブホール ★一般発売:1/2 入場分"))
 
     def test_old_lawson_admission_band_row_is_classified_for_pruning(self):
         self.assertTrue(playguides._malformed_lawson_admission_event({

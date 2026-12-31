@@ -4,6 +4,26 @@ import archive_ticket_history as mod
 
 
 class ArchiveTicketHistoryTests(unittest.TestCase):
+    def test_closet_lawson_admission_band_stays_in_archive_not_concert_flow(self):
+        row = dict(id="misdated", group="FRUITS ZIPPER", ticketProvider="lawson",
+                   sourceKey="lawson", sourceUrl="https://l-tike.com/order/?gLcode=38281",
+                   eventTitle="~KAWAII LAB.衣装展~ KAWAII CLOSET 2026",
+                   venue="~ 01.10 日曜日 東京都 hmv museum 渋谷 ★当日券:12/30~1/10 入場分",
+                   eventDate="2028-01-02", applyEnd="2027-01-09T23:00",
+                   ticketType="一般発売", publishable=True, flowEligible=True)
+        for other in (dict(row, venue="ライブホール"), dict(row, sourceKey="pia"),
+                      dict(row, eventTitle="FRUITS ZIPPER 単独ライブ")):
+            self.assertEqual(other, mod.retract_known_upgrade_misclassification(other))
+        archive = {"entries": [row]}
+        for _ in range(2):
+            archive = mod.archive_payload({}, archive, self.registry, "2027-01-01T04:05:00+09:00")
+            saved, = archive["entries"]
+            self.assertEqual(("misdated", row["eventDate"], row["applyEnd"]),
+                             (saved["id"], saved["eventDate"], saved["applyEnd"]))
+            self.assertFalse(saved["publishable"])
+            self.assertFalse(saved["flowEligible"])
+            self.assertIn("96032", saved["classificationCorrection"]["sourceUrl"])
+
     def test_rolling_summary_first_tour_date_is_not_an_fc_deadline(self):
         summary = "https://fruitszipper.asobisystem.com/news/detail/43696"
         row = dict(id="false", group="FRUITS ZIPPER", eventDate="2027-06-12",

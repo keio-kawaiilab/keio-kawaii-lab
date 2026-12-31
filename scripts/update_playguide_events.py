@@ -329,7 +329,7 @@ def _lawson_admission_band_row(value: object) -> bool:
     text = norm(value)
     return bool(
         "入場分" in text
-        and re.search(r"\d{1,2}\.\d{2}\s*[～〜~・-]\s*\d{1,2}\.\d{2}", text)
+        and re.search(r"\d{1,2}\.\d{2}\s*(?:[月火水木金土日]曜日\s*)?[～〜~・-]\s*\d{1,2}\.\d{2}", text)
         and re.search(r"★(?:一般発売|当日券)[:：]", text)
     )
 
