@@ -78,3 +78,39 @@ assert.strictEqual(stepCount([officialSale,differentWindow]).count,2,'different 
 assert.strictEqual(stepCount([officialSale,differentType]).count,2,'different ticket type was hidden');
 assert.strictEqual(stepCount([officialSale,directPia,{...directPia,sourceUrl:'https://t.pia.jp/pia/event/event.do?eventCd=8765432'}]).count,3,'ambiguous lots were hidden');
 console.log('Generic general sale alias regression: passed');
+
+// The FC announcement in history and the direct annual application are one
+// reception only when the card, dates, complete window and sources agree.
+const news='https://fruitszipper.asobisystem.com/news/detail/99569';
+const direct='https://fruitszipper.asobisystem.com/feature/099765f9198e774feb7f3e14e563d214?_normalbrowse_=1';
+const annual='年会費コース会員先行（同行者も年会費コース）';
+const windowDates={applyStart:'2026-12-24T18:00',applyEnd:'2027-01-07T23:59'};
+const birthday={group:'FRUITS ZIPPER',eventDate:'2027-03-03',eventTitle:'FRUITS ZIPPER 櫻井優衣 生誕祭 2027'};
+const original={...birthday,...windowDates,ticketType:'FC先行',sourceUrl:news,ticketProvider:'official',
+  sourceLabel:'各グループ公式サイト',flowEligible:true,publishable:true,windowCompleteness:'full'};
+const offer={...windowDates,provider:'official',ticketType:annual,url:direct,urls:[direct,news],
+  applicationWindowSource:news,deadlineSource:news,applicationWindowVerified:true,deadlineVerified:true};
+function birthdayFlow(offers, overrides={}, visible=true, extra=[]){
+  const snapshot=JSON.stringify({events:[{...birthday,offers}]});
+  const ctx={URL, document:{getElementById(id){return id==='snapshot-data'?{textContent:snapshot}:{};}}};
+  vm.runInNewContext(code,ctx);
+  const item={
+    getAttribute(k){return k==='data-group'?birthday.group:birthday.group+'|'+birthday.eventDate+'|time|19:00';},
+    querySelector(k){return k==='h3'?{textContent:birthday.eventTitle}:null;},
+    querySelectorAll(){return visible?[{href:direct}]:[];}
+  };
+  return ctx.flowTest.show({entries:[{...original,...overrides},...extra]},item);
+}
+const refined=birthdayFlow([offer]);
+assert(refined.includes(annual)&&refined.includes(direct),'verified FC history needs the same key as the active application');
+assert(!refined.includes('>FC先行<'));
+const alias=birthdayFlow([offer],{},true,[{...original,ticketType:'年会費コース会員先行'}]);
+assert.strictEqual((alias.match(/class="step-title"/g)||[]).length,1,'generic and annual aliases share one step');
+for(const unverified of [
+  birthdayFlow([offer],{},false),birthdayFlow([{...offer,deadlineVerified:false}]),
+  birthdayFlow([{...offer,applyEnd:'2027-01-08T23:59'}]),birthdayFlow([offer],{sourceUrl:news+'1'}),
+  birthdayFlow([offer],{ticketType:'KAWAII LAB. FC先行'}),
+  birthdayFlow([offer,{...offer,url:direct.replace('0997','1997')}]),
+  birthdayFlow([{...offer,deadlineSource:news+'1'}])
+]) assert(!unverified.includes(direct),'do not redirect ambiguous, hidden or unverified rounds');
+console.log('Verified annual FC history and active application share one key');

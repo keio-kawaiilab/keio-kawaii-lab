@@ -270,6 +270,20 @@ def merge_entry(existing: dict, incoming: dict, now: str) -> dict:
 
 
 def retract_known_upgrade_misclassification(entry: dict) -> dict:
+    # The rolling index combined an unrelated September time with the
+    # first Miyagi concert date. Keep the observations, not a phantom sale.
+    rolling = "https://fruitszipper.asobisystem.com/news/detail/43696"
+    if (canonical_source_url(clean(entry.get("sourceUrl"))) == rolling
+            and clean(entry.get("group")) == "FRUITS ZIPPER"
+            and clean(entry.get("ticketType")) == "FC先行"
+            and clean(entry.get("applyStart")) == "2026-09-15T01:00"
+            and clean(entry.get("applyEnd")) == "2027-01-30"):
+        return dict(entry, publishable=False, flowEligible=False,
+                    classificationCorrection={
+                        "reason": "Tour opening date misread as application cutoff in multi-show index",
+                        "sourceUrl": rolling,
+                        "scheduleSourceUrl": "https://kawaiilab.asobisystem.com/news/detail/92410",
+                    })
     withdrawn = "https://fruitszipper.asobisystem.com/news/detail/99831"
     if (
         canonical_source_url(clean(entry.get("sourceUrl"))) == withdrawn

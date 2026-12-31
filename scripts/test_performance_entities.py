@@ -1166,6 +1166,22 @@ class PerformanceEntitiesTest(unittest.TestCase):
             self.assertEqual(1, len(offers))
             self.assertEqual("2026-11-29T23:59", offers[0]["applyEnd"])
 
+    def test_miyagi_second_day_does_not_link_to_first_day_schedule(self):
+        day1 = "https://fruitszipper.asobisystem.com/live_information/detail/46295"
+        day2 = "https://fruitszipper.asobisystem.com/live_information/detail/46296"
+        venue = "宮城セキスイハイムスーパーアリーナ"
+        row = dict(id="miyagi", group="KAWAII LAB.合同", eventScope="kawaii-lab",
+                   title="KAWAII LAB. 5th ANNIVERSARY TOUR", eventDate="2027-01-30",
+                   eventDates=["2027-01-30", "2027-01-31"], venue=venue,
+                   schedule=[dict(date=d, venue=venue) for d in ("2027-01-30", "2027-01-31")],
+                   primarySource="official", url=day1, urls=[day1, day2], ticketType="現在受付なし")
+        events, _ = build_public_events([row])
+        by_day = {e["eventDate"]: e for e in events}
+        self.assertEqual(day1, by_day["2027-01-30"]["url"])
+        self.assertEqual(day2, by_day["2027-01-31"]["url"])
+        self.assertIn(day1, by_day["2027-01-31"]["urls"])
+        self.assertEqual("16:00", by_day["2027-01-31"]["startTime"])
+
     def test_fifth_tour_other_performance_and_second_date_stay_distinct(self):
         base = {
             "group": "MORE STAR",

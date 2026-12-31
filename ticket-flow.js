@@ -197,6 +197,41 @@
     });
   }
 
+  // The history archive keeps the public NEWS URL; the current button uses
+  // the members' application URL. Reconcile only explicitly verified pairs
+  // before ticket-flow-sync compares the timeline with the visible buttons.
+  var annualOffers=[];
+  try{
+    var snapshot=document.getElementById("snapshot-data");
+    var events=JSON.parse(snapshot&&snapshot.textContent||"{}").events||[];
+    events.forEach(function(event){
+      (event.offers||[]).forEach(function(offer){
+        if(offer.provider!=="official"||offer.applicationWindowVerified!==true||
+           offer.deadlineVerified!==true||!offer.applyStart||!offer.applyEnd||
+           offer.applicationWindowSource!==offer.deadlineSource||
+           offer.ticketType!=="年会費コース会員先行（同行者も年会費コース）")return;
+        var source=/^(https:\/\/(?:fruitszipper|candytune|sweetsteady|cutiestreet|morestar)\.asobisystem\.com)\/news\/detail\/\d+$/.exec(offer.applicationWindowSource||"");
+        if(!source||!clean(offer.url).startsWith(source[1]+"/feature/"))return;
+        annualOffers.push({group:event.group,day:event.eventDate,offer:offer});
+      });
+    });
+  }catch(_error){annualOffers=[];}
+
+  function verifiedAnnualRow(row,card){
+    if(!annualOffers.length||!/^(?:FC先行|年会費コース会員先行)$/.test(row.ticketType))return row;
+    var matches=annualOffers.filter(function(item){
+      var o=item.offer;
+      return row.group===item.group&&row.eventDate===item.day&&row.sourceUrl===o.applicationWindowSource&&
+        row.applyStart===o.applyStart&&row.applyEnd===o.applyEnd;
+    });
+    if(matches.length!==1)return row;
+    var offer=matches[0].offer;
+    var visible=Array.prototype.some.call(card.querySelectorAll(".ticket-options .ticket-link[href]"),
+      function(link){return link.href===offer.url;});
+    if(!visible)return row;
+    return Object.assign({},row,{ticketType:offer.ticketType,sourceUrl:offer.url,sourceLabel:"申込ページ"});
+  }
+
   function safeRowsForCard(card){
     var id=cardIdentity(card);
     if(!id.group||!id.day||!id.titleKey)return[];
@@ -214,7 +249,15 @@
       seen[signature]=true;
       return true;
     });
-    return mergeGeneralSaleAnnouncementAliases(unique);
+    var verified=new Set();
+    return mergeGeneralSaleAnnouncementAliases(unique).map(function(row){
+      var refined=verifiedAnnualRow(row,card);
+      if(refined===row)return row;
+      var key=[refined.sourceUrl,refined.applyStart,refined.applyEnd].join("|");
+      if(verified.has(key))return null;
+      verified.add(key);
+      return refined;
+    }).filter(Boolean);
   }
 
   function providerLabel(row){

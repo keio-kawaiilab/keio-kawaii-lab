@@ -971,6 +971,15 @@ def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]
         base["url"] = _public_detail_url(official_urls[0], records) if official_urls else all_urls[0]
     if official_urls:
         base["primarySource"] = "official"
+    # A two-day Miyagi source row carries Day 1's link even for Day 2.
+    # Pick the confirmed mirror for this occurrence, not the first URL.
+    miyagi = "https://fruitszipper.asobisystem.com/live_information/detail/"
+    if (day == "2027-01-31" and base.get("group") == "KAWAII LAB.合同"
+            and base.get("title") == "KAWAII LAB. 5th ANNIVERSARY TOUR"
+            and base.get("url") == miyagi + "46295" and miyagi + "46296" in all_urls):
+        base["url"] = miyagi + "46296"
+        if base.get("officialScheduleUrl") == miyagi + "46295":
+            base["officialScheduleUrl"] = base["url"]
     # The preferred catalogue row may omit participants. At this point the
     # canonical performance has the combined source URLs for this date.
     _reconcile_verified_christmas_session(base)

@@ -4,6 +4,29 @@ import archive_ticket_history as mod
 
 
 class ArchiveTicketHistoryTests(unittest.TestCase):
+    def test_rolling_summary_first_tour_date_is_not_an_fc_deadline(self):
+        summary = "https://fruitszipper.asobisystem.com/news/detail/43696"
+        row = dict(id="false", group="FRUITS ZIPPER", eventDate="2027-06-12",
+                   ticketType="FC先行", eventTitle="5周年スタジアムツアー", startTime="18:00",
+                   sourceKey="group-official", ticketProvider="official", sourceUrl=summary,
+                   applyStart="2026-09-15T01:00", applyEnd="2027-01-30",
+                   publishable=True, flowEligible=True)
+        real = dict(row, id="real", applyStart="2026-12-25T12:00", applyEnd="2027-02-01T23:59",
+                    sourceUrl="https://fruitszipper.asobisystem.com/news/detail/100377")
+        for valid in (dict(row, sourceUrl=real["sourceUrl"]),
+                      dict(row, applyStart=real["applyStart"], applyEnd=real["applyEnd"])):
+            self.assertEqual(valid, mod.retract_known_upgrade_misclassification(valid))
+        history = {"entries": [row, real]}
+        for _ in range(2):
+            history = mod.archive_payload({"events": []}, history, self.registry, "2026-12-31T16:00:00+09:00")
+            rows = {r["id"]: r for r in history["entries"]}
+            self.assertEqual(2, len(rows))
+            self.assertFalse(rows["false"]["flowEligible"])
+            self.assertFalse(rows["false"]["publishable"])
+            self.assertEqual("2027-01-30", rows["false"]["applyEnd"])
+            self.assertTrue(rows["real"]["flowEligible"])
+            self.assertTrue(rows["real"]["publishable"])
+
     def test_new_year_merchandise_deadline_is_retracted_only_from_public_flow(self):
         false = dict(id="false", group="FRUITS ZIPPER", eventDate="2027-01-16",
                      ticketType="チケット受付", eventTitle="お正月ZIPPER！2027", startTime="17:30",
