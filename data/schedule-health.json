@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-31T22:12:05.971451+09:00",
-  "candidateUpdatedAt": "2026-12-31T22:12:05+09:00",
-  "previousEventCount": 288,
-  "candidateEventCount": 284,
-  "protectedPreviousCount": 232,
+  "generatedAt": "2026-12-31T22:28:27.025471+09:00",
+  "candidateUpdatedAt": "2026-12-31T22:28:26+09:00",
+  "previousEventCount": 284,
+  "candidateEventCount": 288,
+  "protectedPreviousCount": 228,
   "errorCount": 0,
-  "warningCount": 25,
+  "warningCount": 23,
   "errors": [],
   "warnings": [
     "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: deadline moved earlier for id:kawaiilab-christmas-session-20261213-ppv: 2026-12-31T20:00 -> 2026-12-31T20:00 (manual review required)",
@@ -31,11 +31,9 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 Day2 / Day2 PPV視聴券（通常3,500円・対象サブスク会員Web 3,000円／アーカイブ視聴は12/31 23:59まで）",
-    "ended playguide row removed: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 最終先行",
-    "ended playguide row removed: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 3次先行"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / KAWAII LAB. Christmas SESSION 2026 Day2 / Day2 PPV視聴券（通常3,500円・対象サブスク会員Web 3,000円／アーカイブ視聴は12/31 23:59まで）"
   ],
-  "candidateSha256": "8302ba504ca305dddb639a391facec57145ae785b75cef4ab321c8d2faadef5c",
+  "candidateSha256": "9f4c3e8528d29ad08a7b35cd1cf5575478a80c8c779de60aa026c5820a202e6e",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/222b2401becac2e7bada57ebc3108533?_normalbrowse_=1",
     "url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1",
@@ -260,7 +258,7 @@
     "url:https://x.com/FRUITS_ZIPPER/status/2137546307187417578"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 2,
+  "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 22,
   "legacyProtectedErrors": [
     {
