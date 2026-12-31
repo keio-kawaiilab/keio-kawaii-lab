@@ -240,6 +240,24 @@
       if(!rowKey)return false;
       return rowKey===id.titleKey||(Math.min(rowKey.length,id.titleKey.length)>=8&&(rowKey.indexOf(id.titleKey)>=0||id.titleKey.indexOf(rowKey)>=0));
     });
+    // The 2/4 Forum SCHEDULE teaser announced the 12/10 start only.
+    // Once NEWS 98611 supplies the full annual window, do not present the
+    // teaser as an additional sale with unknown status. Retain later rounds.
+    if(id.group==="FRUITS ZIPPER"&&id.day==="2027-02-04"){
+      var annualNews="https://fruitszipper.asobisystem.com/news/detail/98611";
+      var teaser="https://fruitszipper.asobisystem.com/live_information/detail/48487";
+      var first="2026-12-10T18:00",last="2026-12-14T23:59";
+      if(rows.some(function(r){
+        return r.sourceUrl===annualNews&&r.applyStart===first&&r.applyEnd===last&&
+          r.ticketType==="FRUITS ZIPPER 年会費コース会員先行（同行者も年会費コース）";
+      })){
+        rows=rows.filter(function(r){
+          return !(r.applyStart===first&&(
+            (r.sourceUrl===teaser&&!r.applyEnd&&r.ticketType==="FRUITS ZIPPER FC会員限定 最速先行")||
+            (r.sourceUrl===annualNews&&r.applyEnd===last&&r.ticketType==="FC先行")));
+        });
+      }
+    }
     var seen={};
     var unique=rows.filter(function(row){
       // Separate direct playguide allocations can share a type and window.

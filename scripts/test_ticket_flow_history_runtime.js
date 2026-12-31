@@ -114,3 +114,28 @@ for(const unverified of [
   birthdayFlow([{...offer,deadlineSource:news+'1'}])
 ]) assert(!unverified.includes(direct),'do not redirect ambiguous, hidden or unverified rounds');
 console.log('Verified annual FC history and active application share one key');
+
+// The early SCHEDULE notice and the annual-course announcement describe
+// one lottery. Do not hide the notice without full source-matched evidence.
+const forumCard={
+  getAttribute(k){return k==='data-group'?'FRUITS ZIPPER':'EXTERNAL|2027-02-04|time|18:00';},
+  querySelector(k){return k==='h3'?{textContent:'櫻井優衣 2nd ソロコンサート'}:null;}
+};
+const forumRound={group:'FRUITS ZIPPER',eventDate:'2027-02-04',eventTitle:'櫻井優衣 2nd ソロコンサート',
+  ticketProvider:'official',ticketType:'FRUITS ZIPPER 年会費コース会員先行（同行者も年会費コース）',
+  sourceUrl:'https://fruitszipper.asobisystem.com/news/detail/98611',publishable:true,flowEligible:true,
+  applyStart:'2026-12-10T18:00',applyEnd:'2026-12-14T23:59',windowCompleteness:'full'};
+const startOnly={...forumRound,ticketType:'FRUITS ZIPPER FC会員限定 最速先行',
+  applyEnd:null,windowCompleteness:'start-only',sourceUrl:'https://fruitszipper.asobisystem.com/live_information/detail/48487'};
+const laterFc={...forumRound,ticketType:'FC先行',sourceUrl:'https://fruitszipper.asobisystem.com/news/detail/99549',
+  applyStart:'2026-12-17T12:00',applyEnd:'2026-12-21T23:59'};
+const forumFlow=(...entries)=>context.flowTest.show({entries},forumCard);
+const mergedForum=forumFlow(startOnly,forumRound,{...forumRound,ticketType:'FC先行'},laterFc);
+assert(!mergedForum.includes('終了日時未取得'));
+assert(mergedForum.includes(forumRound.ticketType)&&mergedForum.includes(laterFc.sourceUrl));
+assert.strictEqual((mergedForum.match(/class="step-title"/g)||[]).length,2);
+for(const alt of [laterFc,{...forumRound,applyEnd:null},{...forumRound,sourceUrl:forumRound.sourceUrl+'0'},
+  {...forumRound,applyStart:'2026-12-10T19:00'},{...forumRound,flowEligible:false}]){
+  assert(forumFlow(startOnly,alt).includes(startOnly.sourceUrl));
+}
+console.log('Sakurai Forum announcement, confirmed annual draw and later FC round passed');
