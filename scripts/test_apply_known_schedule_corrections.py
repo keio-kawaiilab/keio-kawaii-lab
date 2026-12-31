@@ -3109,7 +3109,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([], current_offer_rows(row, parse_moment(day + "T15:01")))
         self.assertEqual(0, attach([row, other]))
 
-    def test_tgc_spring_runway_keeps_four_future_rounds_and_separate_vendors(self):
+    def test_tgc_spring_runway_keeps_five_future_rounds_and_separate_vendors(self):
         from apply_known_schedule_corrections import _reconcile_tgc_spring_runway
         from build_schedule_snapshot import current_offer_rows, parse_moment
 
@@ -3143,9 +3143,9 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual([event, distinct], rows)
         self.assertIn(official["url"], event["performanceFactSources"])
         self.assertEqual(0, _reconcile_tgc_spring_runway(rows))
-        self.assertEqual(11, len(offers))
+        self.assertEqual(12, len(offers))
         active = dict((o["ticketType"], state) for o, state in current_offer_rows(entity, parse_moment("2026-12-09T22:00")))
-        self.assertEqual(5, len(active))
+        self.assertEqual(6, len(active))
         self.assertEqual("受付中", active["TGC CARD先行（先着）"])
         self.assertEqual("受付予定", active["TGC公式LINE先行第一弾（抽選）"])
         line = [o for o in offers if "LINE先行" in o["ticketType"]]
@@ -3153,6 +3153,71 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         general = [o for o in offers if "一般販売（先着）" in o["ticketType"]]
         self.assertEqual(2, len({o["url"] for o in general}))
         self.assertTrue(all(o["applyStart"] == "2027-01-23T10:00" and not o.get("applyEnd") for o in general))
+
+    def test_tgc_spring_merged_schedule_restores_times_and_separate_premium_upgrade(self):
+        from apply_known_schedule_corrections import _reconcile_tgc_spring_runway
+        from build_schedule_snapshot import current_offer_rows, parse_moment
+
+        # The FZ lead article omits the times; the organizer and CANDY TUNE
+        # confirm doors/noon and show/14:00, not an artist-specific stage time.
+        organizer = "https://tgc.girlswalker.com/27ss/"
+        details = organizer + "ticket/"
+        anchor = "https://candytune.asobisystem.com/live_information/detail/47659"
+        row = dict(id="merged", group="KAWAII LAB.合同", title="マイナビ TGC 2027 S/S",
+                   eventDate="2027-03-06", venue="東京都 国立代々木競技場 第一体育館",
+                   url="https://fruitszipper.asobisystem.com/live_information/detail/48875",
+                   urls=[anchor, organizer], sourceType="official-schedule")
+        stale = dict(row)
+        self.assertEqual(1, _reconcile_tgc_spring_runway([row]))
+        self.assertEqual(0, _reconcile_tgc_spring_runway([row]))
+        public, _ = build_public_events([row])
+        event, = public
+        self.assertEqual(("12:00", "14:00"), (event.get("openTime"), event.get("startTime")))
+        self.assertIn(organizer, event["performanceFactSources"])
+        self.assertIn(anchor, event["performanceFactSources"])
+        upgrade, = [o for o in event["offers"] if "アップグレード" in o["ticketType"]]
+        for term in ("TGC Premium", "先行購入", "抽選", "5,000円"):
+            self.assertIn(term, upgrade["ticketType"])
+        self.assertEqual(("2027-01-06T10:00", "2027-01-17T23:59", "2027-01-23T10:00"),
+                         (upgrade["applyStart"], upgrade["applyEnd"], upgrade["resultDate"]))
+        for key in ("url", "applicationWindowSource", "deadlineSource", "resultDateSource"):
+            self.assertEqual(details, upgrade[key])
+        self.assertFalse(upgrade.get("paymentEnd"))
+        def visible(at):
+            return {o["ticketType"]: status for o, status in current_offer_rows(event, parse_moment(at))}
+        label = upgrade["ticketType"]
+        self.assertEqual("受付予定", visible("2027-01-06T09:59")[label])
+        both = visible("2027-01-06T10:01")
+        self.assertEqual("受付中", both[label])
+        self.assertEqual("受付中", both["TGC公式LINE先行第二弾（抽選）"])
+        self.assertEqual("受付中", visible("2027-01-12T00:01")[label])
+        self.assertNotIn(label, visible("2027-01-18T00:01"))
+
+        # Preserve every round in the sales history without also authorizing
+        # unrelated tickets on other TGC event pages (including Shizuoka).
+        from pathlib import Path
+        import archive_ticket_history as archive
+        import audit_ticket_sources as audit
+
+        registry = audit.load(Path(__file__).resolve().parents[1] / audit.REGISTRY_PATH)
+        live = {"publicEvents": public}
+        now = "2026-12-31T14:50:00+09:00"
+        history = archive.archive_payload(live, {}, registry, now)
+        self.assertEqual(12, len(history["entries"]))
+        self.assertEqual({details}, {entry["sourceUrl"] for entry in history["entries"]})
+        self.assertEqual([], audit.audit_history(registry, history)[0])
+        # The archive job may see the previous, untimed public snapshot before
+        # the new one is generated. Never archive an extra set with no startTime.
+        stale["offers"] = [offer for offer in event["offers"] if offer != upgrade]
+        prior = archive.archive_payload({"publicEvents": [stale]}, {}, registry, now)
+        self.assertEqual({"14:00"}, {item["startTime"] for item in prior["entries"]})
+        self.assertNotIn("startTime", stale)
+        self.assertEqual(11, len(stale["offers"]))
+        again = archive.archive_payload(live, prior, registry, now)
+        self.assertEqual(12, len(again["entries"]))
+        for other in (organizer, "https://tgc.girlswalker.com/shizuoka/2027/ticket/"):
+            self.assertNotEqual("tgc-27ss", archive.source_key_for_url(other, registry))
+            self.assertNotEqual("tgc-27ss", audit.mapped_source(other, registry))
 
     def test_candy_fourth_annual_presale_repairs_late_derived_artifact(self):
         from apply_known_schedule_corrections import repair_candy_fourth_annual_presale as repair

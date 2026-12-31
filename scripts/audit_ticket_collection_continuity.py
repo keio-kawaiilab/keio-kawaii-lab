@@ -65,7 +65,8 @@ def mapped_source(url: object, registry: dict) -> str | None:
         known = str(known_host).lower()
         if source_host == known or source_host.endswith("." + known):
             return str(key)
-    return None
+    # A single organizer page can be verified without trusting its entire host.
+    return (registry.get("exactUrlRules") or {}).get(str(url or "").strip())
 
 
 def candidate_urls(event: dict) -> list[str]:

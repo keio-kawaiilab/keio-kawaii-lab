@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 from zoneinfo import ZoneInfo
 from apply_known_schedule_corrections import (
+    _reconcile_tgc_spring_runway,
     repair_candy_oita_eplus_link,
     repair_cutie_upgrade_reception,
     repair_pia_result_notice,
@@ -75,7 +76,8 @@ def source_key_for_url(url: str, registry: dict) -> str | None:
     for known_host, key in rules.items():
         if host.endswith("." + str(known_host).lower()):
             return str(key)
-    return None
+    # A single organizer page can be verified without trusting its entire host.
+    return (registry.get("exactUrlRules") or {}).get(str(url or "").strip())
 
 
 def source_config(source_key: str | None, registry: dict) -> dict:
@@ -372,6 +374,12 @@ def archive_payload(live: dict, history: dict, registry: dict, now: str) -> dict
     for performance in live.get("publicEvents", []):
         if not isinstance(performance, dict):
             continue
+        # The independent archive can run before the corrected snapshot is
+        # published. Reconcile this exact festival first: startTime is in the
+        # history key, so writing the previous untimed rows would double them.
+        if performance.get("eventDate") == "2027-03-06" and performance.get("offers"):
+            performance = dict(performance)
+            _reconcile_tgc_spring_runway([performance])
         for offer in performance.get("offers") or []:
             if not isinstance(offer, dict) or str(offer.get("sourceRowId")) in source_ids:
                 continue

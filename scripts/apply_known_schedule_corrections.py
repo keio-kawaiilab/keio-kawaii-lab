@@ -318,6 +318,9 @@ def _reconcile_tgc_spring_runway(events: list[dict]) -> int:
         ("d-presale", "d ticket先行（抽選）", dticket, "2026-11-28T10:00", "2026-12-06T23:59", "2026-12-12T18:00", None),
         ("line1", "TGC公式LINE先行第一弾（抽選）", details, "2026-12-11T10:00", "2026-12-19T23:59", "2026-12-26T18:00", "TGC公式LINEの友だち限定。受付方法は主催者の案内を確認。"),
         ("line2", "TGC公式LINE先行第二弾（抽選）", details, "2027-01-06T10:00", "2027-01-11T23:59", "2027-01-16T18:00", "TGC公式LINEの友だち限定。受付方法は主催者の案内を確認。"),
+        ("premium-upgrade", "TGC Premiumアップグレード（抽選・＋5,000円／先行購入済みで申込期間と公演当日とも有効会員の方）",
+         details, "2027-01-06T10:00", "2027-01-17T23:59", "2027-01-23T10:00",
+         "先行販売でチケットを購入済みの方限定。申込期間と開催当日の両方でTGC Premiumの有効会員であること。"),
         ("board-general", "ticket board 一般販売（先着）", tickebo, "2027-01-23T10:00", None, None, None),
         ("d-general", "d ticket 一般販売（先着）", dticket, "2027-01-23T10:00", None, None, None),
     ]
@@ -337,6 +340,10 @@ def _reconcile_tgc_spring_runway(events: list[dict]) -> int:
             urls=list(dict.fromkeys([*_urls(row), organizer, models, artists, details, lineup])),
             performanceFactSources=list(dict.fromkeys([organizer, models, artists, lineup, anchor, *(row.get("performanceFactSources") or [])])),
         )
+        # The merged record can inherit an untimed FRUITS ZIPPER article.
+        # Preserve the organizer's doors/show times when dropping artist twins.
+        if row.get("openTime") in (None, "", "12:00") and row.get("startTime") in (None, "", "14:00"):
+            row.update(openTime="12:00", startTime="14:00")
         existing = list(row.get("offers") or [])
         signatures = {(o.get("url"), o.get("applyStart"), o.get("applyEnd"), o.get("ticketType"))
                       for o in existing if isinstance(o, dict)}

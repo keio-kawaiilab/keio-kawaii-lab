@@ -42,7 +42,8 @@ def mapped_source(url: object, registry: dict) -> str | None:
     for known_host, key in rules.items():
         if source_host.endswith("." + str(known_host).lower()):
             return str(key)
-    return None
+    # A single organizer page can be verified without trusting its entire host.
+    return (registry.get("exactUrlRules") or {}).get(str(url or "").strip())
 
 
 def candidate_urls(event: dict) -> list[str]:
@@ -81,6 +82,12 @@ def audit_registry(registry: dict) -> list[str]:
     for rule_host, source_key in rules.items():
         if source_key not in sources:
             errors.append(f"host rule {rule_host} points to unknown source {source_key}")
+    for url, key in (registry.get("exactUrlRules") or {}).items():
+        source = sources.get(key)
+        if (not isinstance(source, dict) or source.get("publishPolicy") != "direct"
+                or not str(url).startswith("https://") or not host(url)
+                or host(url) != host(source.get("baseUrl")) or mapped_source(url, registry) != key):
+            errors.append(f"invalid exact URL rule for {url}: {key}")
     if (sources.get("official-x") or {}).get("publishPolicy") != "discovery-only":
         errors.append("official-x must remain discovery-only")
     return errors

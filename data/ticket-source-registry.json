@@ -132,6 +132,13 @@
       "authority": ["performance", "general-sale-window"],
       "baseUrl": "https://hearts-as-one.jp"
     },
+    "tgc-27ss": {
+      "label": "マイナビ TGC 2027 S/S（主催者公式）",
+      "kind": "official",
+      "publishPolicy": "direct",
+      "authority": ["performance", "official-sale", "upgrade", "general-sale-window"],
+      "baseUrl": "https://tgc.girlswalker.com/27ss/"
+    },
     "k-arena-club": {
       "label": "Ｋアリーナクラブ（会場公式の会員チケット）",
       "kind": "venue-membership",
@@ -171,6 +178,9 @@
       ],
       "note": "公式Xで先に告知を発見した場合も、URL・受付期間を公式サイトまたは販売事業者ページで再確認してから履歴へ入れる。"
     }
+  },
+  "exactUrlRules": {
+    "https://tgc.girlswalker.com/27ss/ticket/": "tgc-27ss"
   },
   "hostRules": {
     "fruitszipper.asobisystem.com": "group-official",
