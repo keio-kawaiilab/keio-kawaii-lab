@@ -1,19 +1,17 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-31T17:19:52.187391+09:00",
-  "candidateUpdatedAt": "2026-12-31T17:19:51+09:00",
+  "generatedAt": "2026-12-31T17:35:38.568747+09:00",
+  "candidateUpdatedAt": "2026-12-31T17:35:38+09:00",
   "previousEventCount": 284,
   "candidateEventCount": 284,
   "protectedPreviousCount": 228,
   "errorCount": 0,
-  "warningCount": 35,
+  "warningCount": 33,
   "errors": [],
   "warnings": [
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
-    "quarantined one event/source update and kept the previous known-good data: deadline moved earlier for id:7bfcdc36460298ad: 2027-01-06T23:59 -> 2026-12-19T10:00 (manual review required)",
-    "quarantined one event/source update and kept the previous known-good data: deadline moved earlier for pia:event:2643527:001: 2027-01-13T23:59 -> 2026-12-26T10:00 (manual review required)",
     "quarantined one event/source update and kept the previous known-good data: protected future/active item disappeared: SWEET STEADY / 2026.10.16 2027年3月4日(木)「SWEET STEADY 3rd ANNIVERSARY LIVE」@日本武道館 開催決定！FC先行スタート！ / FC先行",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1 [CANDY TUNE]: 2027-06-26",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://fruitszipper.asobisystem.com/feature/0676f2a735fbd0b68e1bebdd5174fb18?_normalbrowse_=1 [FRUITS ZIPPER]: 2027-01-16",
@@ -45,7 +43,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "7971a96b669d28a60bcaa7a2700e4b63ffcb7ca53aa0487d427086b821168fdb",
+  "candidateSha256": "a273232b6a007ff5cec8ce925e99eaa0ebe73044603bd8382b8afb9134079582",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/222b2401becac2e7bada57ebc3108533?_normalbrowse_=1",
     "url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1",
@@ -373,7 +371,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 14,
+  "quarantineCount": 12,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
@@ -388,16 +386,6 @@
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
       "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:7bfcdc36460298ad: 2027-01-06T23:59 -> 2026-12-19T10:00 (manual review required)",
-      "action": "restored previous rows for id:7bfcdc36460298ad",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for pia:event:2643527:001: 2027-01-13T23:59 -> 2026-12-26T10:00 (manual review required)",
-      "action": "restored previous rows for pia:event:2643527:001",
       "restoredPreviousRows": 1
     },
     {
@@ -463,10 +451,10 @@
         "date": "2027-01-07",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47116",
         "candidateIds": [
+          "7bfcdc36460298ad",
           "okuda-birthday-pia",
           "okuda-birthday-pia-general",
           "okuda-birthday-pia2",
-          "7bfcdc36460298ad",
           "c00e3550941dc460"
         ]
       },
@@ -475,9 +463,9 @@
         "date": "2027-01-18",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47117",
         "candidateIds": [
+          "5edbeb1e9b16eb2f",
           "otoi-birthday-pia",
           "otoi-birthday-pia2",
-          "e6cfb6018b2d951e",
           "9809f872c79c6cf0"
         ]
       }
