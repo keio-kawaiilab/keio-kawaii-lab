@@ -44,6 +44,21 @@ class CurrentTicketOfferGuardTests(unittest.TestCase):
         self.assertIn("公式Xを確認", html)
         self.assertNotIn("申込先", html)
 
+    def test_kobe_lineup_secondary_link_is_promoter_not_x(self):
+        from apply_known_schedule_corrections import _attach_fifth_tour_kobe_lineup_notice
+
+        rows = [{"eventDate": "2027-03-20", "venue": "GLION ARENA KOBE",
+                 "title": "KAWAII LAB. 5th ANNIVERSARY TOUR",
+                 "url": "https://kawaiilab.asobisystem.com/live_information/detail/46243"}]
+        self.assertEqual(1, _attach_fifth_tour_kobe_lineup_notice(rows))
+        notice, = [r for r in rows if r.get("applicationDisplayMode") == "notice-only"]
+        html = public_view._ticket_options_html({"offers": [notice]})
+        self.assertIn("真鍋凪咲", html)
+        self.assertIn('href="https://kyodo-osaka.co.jp/search/detail/14087"', html)
+        self.assertIn("公演情報を確認 →", html)
+        self.assertNotIn("公式Xを確認", html)
+        self.assertNotIn("申込先", html)
+
     def test_shiraishi_counter_queue_does_not_create_a_sale_start_or_ppv(self):
         from apply_known_schedule_corrections import _reconcile_shiraishi_birthday_counter_sale
         from performance_entities import build_public_events

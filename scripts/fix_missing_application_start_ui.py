@@ -16,7 +16,7 @@ START_TEXT_JS = (
 )
 
 # Preserve notice-only offers when the final UI guard rewrites this renderer.
-NOTICE_OFFER_PREFIX_JS = """function offerHtml(o){if((o.event||o).applicationDisplayMode==='notice-only'){var n=o.event||o,x=String(n.ticketNoticeSecondaryUrl||''),extra=x.indexOf('https://')===0?'<a class="ticket-link detail-only" data-action-mode="detail" href="'+esc(x)+'" target="_blank" rel="noopener">公式Xを確認 →</a>':'';return '<div class="ticket-option"><span class="provider '+esc(o.provider)+'">'+esc(o.label)+'</span><span class="ticket-copy"><b>'+esc(o.ticketType)+'</b><small>'+esc(n.ticketNotice||'開始時刻は公式案内を確認')+'</small></span><a class="ticket-link detail-only" data-action-mode="detail" href="'+esc(o.url)+'" target="_blank" rel="noopener">'+(String(o.url||'').indexOf('https://x.com/')===0?'公式Xを確認 →':'公式サイトを確認 →')+'</a>'+extra+'</div>'}"""
+NOTICE_OFFER_PREFIX_JS = """function offerHtml(o){if((o.event||o).applicationDisplayMode==='notice-only'){var n=o.event||o,x=String(n.ticketNoticeSecondaryUrl||''),extra=x.indexOf('https://')===0?'<a class="ticket-link detail-only" data-action-mode="detail" href="'+esc(x)+'" target="_blank" rel="noopener">'+(x.indexOf('https://x.com/')===0?'公式Xを確認 →':'公演情報を確認 →')+'</a>':'';return '<div class="ticket-option"><span class="provider '+esc(o.provider)+'">'+esc(o.label)+'</span><span class="ticket-copy"><b>'+esc(o.ticketType)+'</b><small>'+esc(n.ticketNotice||'開始時刻は公式案内を確認')+'</small></span><a class="ticket-link detail-only" data-action-mode="detail" href="'+esc(o.url)+'" target="_blank" rel="noopener">'+(String(o.url||'').indexOf('https://x.com/')===0?'公式Xを確認 →':'公式サイトを確認 →')+'</a>'+extra+'</div>'}"""
 
 OFFER_HTML_JS = NOTICE_OFFER_PREFIX_JS + (
     "var missingStart=!!o.synthetic||!o.applyStart,"

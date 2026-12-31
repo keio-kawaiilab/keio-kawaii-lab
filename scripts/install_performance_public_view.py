@@ -92,7 +92,8 @@ def _ticket_options_html(event: dict[str, Any]) -> str:
             else '<span class="ticket-link" aria-disabled="true">リンク未取得</span>'
         )
         if notice and secondary.startswith("https://"):
-            link += f'<a class="ticket-link detail-only" href="{build_schedule_snapshot.esc(secondary)}" target="_blank" rel="noopener">公式Xを確認 →</a>'
+            secondary_label = "公式Xを確認 →" if secondary.startswith("https://x.com/") else "公演情報を確認 →"
+            link += f'<a class="ticket-link detail-only" href="{build_schedule_snapshot.esc(secondary)}" target="_blank" rel="noopener">{secondary_label}</a>'
         detail_attr = ' data-ticket-notice="true"' if notice else ""
         rows.append(
             f'<div class="ticket-option"{detail_attr} data-sale-status="{build_schedule_snapshot.esc(offer.get("applicationStatus") or "")}">'

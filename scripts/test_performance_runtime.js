@@ -6,7 +6,7 @@ const page = fs.readFileSync(process.argv[2] || 'schedule.html', 'utf8');
 const payload = JSON.parse(fs.readFileSync(process.argv[3] || 'data/live-events.json', 'utf8'));
 const snapshot = JSON.parse(page.match(/<script id="snapshot-data"[^>]*>([\s\S]*?)<\/script>/)[1]);
 const inline = [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('function prepare(raw)'));
-const exported = inline.replace(/\}\)\(\);\s*$/, `globalThis.api={prepare,providerId,effectiveBand,groupedApplicationBands,performanceModels,renderCards,
+const exported = inline.replace(/\}\)\(\);\s*$/, `globalThis.api={offerHtml,prepare,providerId,effectiveBand,groupedApplicationBands,performanceModels,renderCards,
   show:function(raw,day,group){events=prepare(raw);start=p(day);selected=group;render();return performanceModels(events.filter(e=>match(e,selected)&&scopeMatch(e)))},
   clock:function(day,time='12:00'){now=moment(day+'T'+time,false);today=p(day);initial=today;start=today}};})();`);
 function element() {
@@ -34,6 +34,18 @@ function assertRendered(h, label) {
 async function main(){
   for(const offline of [false,true]){
     const h=await harness(offline);
+    // The second source for the Kobe lineup notice is the promoter, not X.
+    for(const [url,label] of [
+      ['https://kyodo-osaka.co.jp/search/detail/14087','公演情報を確認 →'],
+      ['https://x.com/CANDY_TUNE_/status/2130130495094784144','公式Xを確認 →']
+    ]){
+      const notice=h.api.offerHtml({applicationDisplayMode:'notice-only',provider:'official',
+        url:'https://kawaiilab.asobisystem.com/live_information/detail/46243',
+        ticketNoticeSecondaryUrl:url,ticketType:'出演についてのお知らせ',label:'公式／FC'});
+      const link=notice.split('href="'+url+'"')[1]||'';
+      assert(link.split('</a>')[0].endsWith('>'+label),url);
+      assert(!notice.includes('data-action-mode="apply"'));
+    }
     assertRendered(h,offline?'offline snapshot':'latest JSON');
     for(const [label,raw] of [['snapshot',snapshot.events],['latest',payload.publicEvents||payload.events]]){
       const models=h.api.show(raw,today,'CANDY TUNE');
