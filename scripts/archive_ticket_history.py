@@ -393,7 +393,7 @@ def archive_payload(live: dict, history: dict, registry: dict, now: str) -> dict
         # history key, so writing the previous untimed rows would double them.
         if performance.get("eventDate") == "2027-03-06" and performance.get("offers"):
             performance = dict(performance)
-            _reconcile_tgc_spring_runway([performance])
+            _reconcile_tgc_spring_runway([performance], as_of=now)
         for offer in performance.get("offers") or []:
             if not isinstance(offer, dict) or str(offer.get("sourceRowId")) in source_ids:
                 continue

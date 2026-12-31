@@ -296,7 +296,7 @@ def _add_tgc_shizuoka_second_upgrades(events: list[dict]) -> int:
     return changed
 
 
-def _reconcile_tgc_spring_runway(events: list[dict]) -> int:
+def _reconcile_tgc_spring_runway(events: list[dict], *, as_of: str | None = None) -> int:
     """Unify the March 6 five-group stage and runway roles on one external card."""
     anchor = "https://candytune.asobisystem.com/live_information/detail/47659"
     organizer = "https://tgc.girlswalker.com/27ss/"
@@ -306,6 +306,11 @@ def _reconcile_tgc_spring_runway(events: list[dict]) -> int:
     lineup = "https://x.com/CUTIE_STREET_/status/2133049481436278814"
     groups = ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "MORE STAR"]
     card = "https://www.aeon.co.jp/campaign/lp/tgc/ticket_presale/"
+    # The issuer's March 6 price panel marks the card allotment Sold Out,
+    # not the other vendors. The observation is not a sale cutoff.
+    checked = as_of or datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="minutes")
+    card_panel = ("https://www.aeon.co.jp/-/media/AeonCard/campaign/lp/tgc/"
+                  "ticket_presale/20261225/images/price_event-01_sp.png")
     dticket = "https://dticket.docomo.ne.jp/event/venue/270306TGCT01"
     tickebo = "https://ticket.tickebo.jp/sn/tgc27ss-ip"
     rounds = [
@@ -367,6 +372,17 @@ def _reconcile_tgc_spring_runway(events: list[dict]) -> int:
             if method:
                 offer["purchaseMethod"] = method
             existing.append(offer)
+        # Refresh carried-over offers too: a matching signature skips insertion.
+        if checked[:16] >= "2027-01-01T03:55":
+            for i, offer in enumerate(existing):
+                if (isinstance(offer, dict) and offer.get("url") == card
+                        and offer.get("ticketType") == "TGC CARD先行（先着）"
+                        and offer.get("applyStart") == "2026-11-28T10:00"):
+                    existing[i] = dict(
+                        offer, applicationStatus="sold_out", soldOutObserved=True,
+                        purchaseMethod="TGC CARD会員限定の先行販売は予定枚数終了。",
+                        urls=list(dict.fromkeys([card, details, *(offer.get("urls") or []), card_panel])),
+                    )
         row.update(offers=existing, applicationDisplayMode="offers", applicationStatus="offers")
         changed += row != before
     # A later group schedule can repeat this exact festival, but is not a
