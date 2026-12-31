@@ -58,6 +58,40 @@ class SpecialEventEntityTests(unittest.TestCase):
         self.assertEqual(umbrella["venue"], alone["events"][0]["venue"])
         self.assertEqual([], alone["events"][0]["offers"])
 
+    def test_fivever_joint_keeps_both_products_after_first_sale_is_removed(self):
+        # The Dec 19/20 notices both specify three SWEET STEADY CDs or two
+        # MORE STAR CDs per code. Only the sales, not the check-in, ended Dec 25.
+        ss = "https://sweetsteady.asobisystem.com/news/detail/100037"
+        ms = "https://morestar.asobisystem.com/news/detail/100059"
+        carts = ["https://r10.to/hYEWPg", "https://r10.to/h5soPq"]
+        row = dict(id="joint", group="KAWAII LAB.合同", participants=["SWEET STEADY", "MORE STAR"],
+                   title="SWEET STEADY／MORE STAR 大特典会", eventCategory="large-benefit",
+                   eventDate="2027-01-24", venue="東京都 ベルサール渋谷ガーデンB1F",
+                   url=ms, urls=[ms, ss, *carts], product="MORE STAR盤 (KWL-10015) ￥1,200(税込)",
+                   ticketIssueMethod="対象商品の購入後に案内される電子チケットまたは参加券",
+                   applicationDisplayMode="schedule-only", applicationStatus="none",
+                   ticketType="現在受付なし", offers=[],
+                   parts=[dict(part="第1部", start="10:00", receptionStart="09:45")])
+        first, _ = normalize_payload({"events": [row], "publicEvents": [row]})
+        expanded, _ = expand_payload(first)
+        repeated, _ = normalize_payload(expanded)
+        for event in (first["events"][0], first["publicEvents"][0], repeated["events"][0]):
+            self.assertEqual(first["events"][0]["id"], event["id"])
+            self.assertEqual(row["parts"], event["parts"])
+            self.assertEqual([], event["offers"])
+            self.assertEqual("schedule-only", event["applicationDisplayMode"])
+            self.assertNotIn("applyStart", event)
+            self.assertNotIn("applyEnd", event)
+            for edition in ("SWEET STEADY盤 3枚セット", "MORE STAR盤 2枚セット"):
+                self.assertEqual(1, event["product"].count(edition))
+            for token in ("1次受付", "1/8", "SUKISUKI", "QRコード"):
+                self.assertIn(token, event["ticketIssueMethod"])
+        for other in (dict(row, eventDate="2027-02-23"), dict(row, urls=[ms, carts[1]]),
+                      dict(row, url=carts[0], urls=carts)):
+            unchanged = normalize_payload({"events": [other]})[0]["events"][0]
+            self.assertEqual(row["product"], unchanged["product"])
+            self.assertEqual(row["ticketIssueMethod"], unchanged["ticketIssueMethod"])
+
     def test_schedule_only_online_archive_keeps_id_on_repeated_expansion(self):
         archive = dict(url="https://www.youtube.com/watch?v=J8CzHtImBoE",
                        until="2026-12-22T15:00")

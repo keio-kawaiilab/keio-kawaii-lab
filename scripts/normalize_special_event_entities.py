@@ -720,12 +720,19 @@ def make_entity(items: list[dict]) -> dict:
         entity["venue"] = venues[0] if len(venues) == 1 else f"複数会場（全{len(schedule)}公演）"
     entity["urls"] = source_urls
     offers = reconcile_fivever_joint_offers(entity, offers)
+    # The two edition requirements belong to the event, not the open offers.
+    # After Dec 25 both cart URLs remain as evidence on the schedule-only row.
     if fivever_joint_source(entity) and {url for _, _, url, _ in FIVEVER_JOINT_SALES}.issubset(
-        {offer.get("url") for offer in offers}
+        set(source_urls) | {offer.get("url") for offer in offers}
     ):
         entity["product"] = "「5EVER KAWAII♡」" + "／".join(
             f"{group}盤 {quantity}枚セット" for group, _, _, quantity in FIVEVER_JOINT_SALES
-        )
+        ) + "（各盤1枚1,200円・税込）"
+        if entity.get("ticketIssueMethod") == "対象商品の購入後に案内される電子チケットまたは参加券":
+            entity["ticketIssueMethod"] = (
+                "1次受付分は1/8に楽天ブックスからシリアルコードをメールで送付予定。"
+                "各部の受付前にSUKISUKIの「チケット/参加券」で発券し、当日はQRコードを提示。"
+            )
     representative_url = next(
         (
             text(representative.get(field))
