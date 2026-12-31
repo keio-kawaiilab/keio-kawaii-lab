@@ -83,5 +83,22 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/event-weather.json data/venue-coordinates.json
           git commit -m "chore: refresh upcoming event weather"
-          git pull --rebase
-          git push
+          # Other publishers use the same branch. Retry only a fast-forward race,
+          # never replay old output over changed forecast inputs or weather files.
+          ref="refs/heads/$GITHUB_REF_NAME"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:$ref"; then exit 0; fi
+            git fetch --no-tags origin "$ref"
+            tip=$(git rev-parse FETCH_HEAD)
+            if git merge-base --is-ancestor HEAD "$tip"; then exit 0; fi
+            base=$(git rev-parse HEAD^)
+            if [[ $attempt == 3 || "$tip" == "$base" ]]; then exit 1; fi
+            git merge-base --is-ancestor "$base" "$tip"
+            if ! git diff --quiet "$base" "$tip" -- data/event-weather.json data/venue-coordinates.json \
+              data/live-events.json data/venues.json scripts/refresh_event_weather{,_safe}.py \
+              scripts/requirements.txt .github/workflows/update-event-weather.yml; then
+              echo "::error::Weather sources or output changed; regenerate from the latest branch."
+              exit 1
+            fi
+            git rebase "$tip"
+          done
