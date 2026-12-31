@@ -1,12 +1,49 @@
 {
   "date": "2026-12-31",
   "horizonDays": 7,
-  "generatedAt": "2026-12-31T18:15+09:00",
+  "generatedAt": "2026-12-31T21:00+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
   },
   "entries": [
+    {
+      "date": "2026-12-31",
+      "venue": "東京都 歌舞伎町シネシティ広場",
+      "venueKey": "歌舞伎町シネシティ広場",
+      "eventIds": [
+        "sweet-cinecity-countdown-20261231"
+      ],
+      "areaCode": "130010",
+      "areaName": "東京地方",
+      "precision": "mesh5km",
+      "label": "雨",
+      "max": null,
+      "min": null,
+      "pop": "80",
+      "popLabel": "18〜00時",
+      "issuedAt": "2026-12-31T17:00:00+09:00",
+      "meshTime": "21:00",
+      "meshTempBand": "5〜9℃",
+      "coordinates": {
+        "lat": 35.695339,
+        "lon": 139.701996
+      },
+      "meshTimeline": [
+        {
+          "time": "21:00",
+          "label": "雨",
+          "validAt": "2026-12-31T21:00+09:00",
+          "temp": 6
+        },
+        {
+          "time": "24:00",
+          "label": "雨",
+          "validAt": "2027-01-01T00:00+09:00",
+          "temp": 5
+        }
+      ]
+    },
     {
       "date": "2027-01-07",
       "venue": "SGCホール有明",
@@ -36,13 +73,13 @@
     }
   ],
   "stats": {
-    "occurrencesInRange": 8,
-    "uniqueVenueDates": 1,
-    "weatherEntries": 1,
-    "meshEntries": 0,
+    "occurrencesInRange": 9,
+    "uniqueVenueDates": 2,
+    "weatherEntries": 2,
+    "meshEntries": 1,
     "failures": 0,
-    "meshTimelineEntries": 0,
-    "meshExactTempSlots": 0,
+    "meshTimelineEntries": 1,
+    "meshExactTempSlots": 2,
     "hourlyRainEntries": 0
   },
   "failures": []
