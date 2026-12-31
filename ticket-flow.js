@@ -271,7 +271,13 @@
   function linkedHistoryRow(row,card){
     var matches=linkedOffers.filter(function(item){
       var o=item.offer;
-      if(item.group!==row.group||item.day!==row.eventDate||!sameCompleteWindow(o,row))return false;
+      if(item.group!==row.group||item.day!==row.eventDate)return false;
+      // HOT STUFF may first publish just the sale start. Only its own
+      // source-backed, complete Pia window can supersede that teaser.
+      var teaser=!row.applyEnd&&row.applyStart===o.applyStart&&row.ticketType==="一般発売"&&
+        o.provider==="pia"&&o.applicationWindowSource===row.sourceUrl&&
+        row.sourceUrl.startsWith("https://red-hot.ne.jp/play/detail.php?pid=");
+      if(!sameCompleteWindow(o,row)&&!teaser)return false;
       // Eplus also archives the 1/19 charity concert's first allocation
       // under the generic sale name; the third round has a different window.
       var general=row.ticketType==="一般発売"&&o.ticketType==="先着 ★<1/19公演>一般発売"&&
@@ -281,7 +287,7 @@
     if(matches.length!==1)return row;
     var o=matches[0].offer;
     if(["sold_out","ended","closed"].indexOf(o.applicationStatus)!==-1){
-      return Object.assign({},row,{ticketType:o.ticketType,applicationStatus:o.applicationStatus});
+      return row.applyEnd?Object.assign({},row,{ticketType:o.ticketType,applicationStatus:o.applicationStatus}):row;
     }
     if(row.sourceUrl===o.url)return row;
     var destination;
@@ -291,7 +297,7 @@
       function(link){return link.href===destination||
         (o.provider==="lawson"&&linkedSource(Object.assign({},row,{sourceUrl:link.href}),o));});
     if(links.length!==1)return row;
-    return Object.assign({},row,{ticketProvider:o.provider,sourceUrl:links[0].href,sourceLabel:"申込ページ"});
+    return Object.assign({},row,{ticketProvider:o.provider,applyEnd:o.applyEnd,sourceUrl:links[0].href,sourceLabel:"申込ページ"});
   }
 
   function safeRowsForCard(card){

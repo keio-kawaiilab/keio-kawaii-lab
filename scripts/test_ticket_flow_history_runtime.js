@@ -216,3 +216,16 @@ const hbcOffer={...hbc,provider:'lawson',url:hbcUrl,applicationWindowVerified:tr
 assert(!projected([hbcOffer],[hbc],[hbcUrl]).includes('gPfKey'));
 assert(projected([hbcOffer],[{...hbc,sourceUrl:hbc.sourceUrl.replace('No=1','No=2')}],[hbcUrl]).includes('gPfKey'));
 console.log('Hearts As One general vs third round and Lawson identity checks passed');
+
+// HOT STUFF's start-only teaser can precede the confirmed Pia end date.
+// Do not discard it for an unrelated source, a missing button or multiple lots.
+const teaserRow={...okuda,applyEnd:null,windowCompleteness:'start-only'};
+const confirmed={...okudaOffer,applicationWindowSource:promoter};
+const teaserHtml=projected([confirmed],[teaserRow,directRow],[okudaUrl]);
+assert.strictEqual(countSteps(teaserHtml),1);
+assert(teaserHtml.includes('1/6 23:59')&&!teaserHtml.includes(promoter));
+assert(projected([confirmed],[teaserRow],[]).includes(promoter));
+assert(projected([okudaOffer],[teaserRow],[okudaUrl]).includes(promoter));
+assert(projected([confirmed,{...confirmed,url:otherLot.sourceUrl}],[teaserRow],[okudaUrl]).includes(promoter));
+assert.strictEqual(countSteps(projected([confirmed],[teaserRow,directRow,otherLot],[okudaUrl])),2);
+console.log('Promoter teaser joins only its unique verified current application');
