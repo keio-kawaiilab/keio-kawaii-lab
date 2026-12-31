@@ -103,6 +103,57 @@ class PerformanceEntitiesTest(unittest.TestCase):
         output, _ = build_public_events(rows+[unrelated])
         self.assertEqual(3, len(output))
 
+    def test_detail_uses_paired_public_article_not_fc_login(self):
+        host = "https://kawaiilab.asobisystem.com"
+        direct = host + "/feature/646c86567052820b9c4e7c1d730e2b2d?_normalbrowse_=1"
+        news = host + "/news/detail/95344"
+        row = dict(id="okuda-fc", group="SWEET STEADY", eventDate="2027-01-07",
+                   title="SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027", eventScope="kawaii-lab",
+                   venue="SGCホール有明", startTime="19:00", primarySource="official",
+                   ticketType="FC先行", url=direct, urls=[direct, news],
+                   applyStart="2026-11-10T12:00", applicationWindowSource=news)
+        public, _ = build_public_events([row])
+        show, = public
+        self.assertEqual(news, show["url"])
+        self.assertEqual(direct, show["offers"][0]["url"])
+        self.assertIn(direct, show["urls"])
+        self.assertEqual(news, build_public_events(public)[0][0]["url"])
+        other = "https://sweetsteady.asobisystem.com/news/detail/94087"
+        for replacement in (dict(applicationWindowSource=None),
+                            dict(urls=[direct]),
+                            dict(urls=[direct, other], applicationWindowSource=other),
+                            dict(url=host + "/feature/public-tour", urls=[news])):
+            altered = dict(row, **replacement)
+            self.assertEqual(altered["url"], build_public_events([altered])[0][0]["url"])
+
+    def test_sakurai_birthday_annual_limit_is_for_dec24_round_only(self):
+        from audit_discovery_publication import audit
+
+        news = "https://fruitszipper.asobisystem.com/news/detail/99569"
+        direct = "https://fruitszipper.asobisystem.com/feature/099765f9198e774feb7f3e14e563d214?_normalbrowse_=1"
+        row = dict(id="sakurai", group="FRUITS ZIPPER", eventDate="2027-03-03",
+                   title="FRUITS ZIPPER 櫻井優衣 生誕祭 2027", eventScope="kawaii-lab",
+                   venue="SGCホール有明", startTime="19:00", primarySource="official",
+                   ticketType="FC先行", url=direct, urls=[direct, news],
+                   applyStart="2026-12-24T18:00", applyEnd="2027-01-07T23:59",
+                   applicationWindowSource=news)
+        public, _ = build_public_events([row])
+        offer, = public[0]["offers"]
+        self.assertEqual("年会費コース会員先行（同行者も年会費コース）", offer["ticketType"])
+        self.assertEqual(news, public[0]["url"])
+        self.assertEqual(direct, offer["url"])
+        self.assertEqual(news, offer["deadlineSource"])
+        state = {"observations": [{"expectedOffers": [row]}]}
+        self.assertEqual([], audit(state, {"publicEvents": public}, today=date(2026, 12, 31))["missingOffers"])
+        for replacement in (dict(applyEnd="2027-01-08T23:59"), dict(urls=[direct]),
+                            dict(url="https://fruitszipper.asobisystem.com/feature/other"),
+                            dict(eventDate="2027-03-04")):
+            other, _ = build_public_events([dict(row, **replacement)])
+            self.assertEqual("FC先行", other[0]["offers"][0]["ticketType"])
+        offer["deadlineSource"] = "https://example.com/unrelated"
+        self.assertEqual(1, len(audit(state, {"publicEvents": public},
+                                      today=date(2026, 12, 31))["missingOffers"]))
+
     def test_candy_birthday_annual_course_eligibility_refined_from_verified_news(self):
         from audit_discovery_publication import audit
 

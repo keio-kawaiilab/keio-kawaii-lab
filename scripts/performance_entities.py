@@ -744,23 +744,24 @@ def _collapse_candy_fourth_annual_reception(
     return [offer for offer in offers if offer not in matches] + [merged]
 
 
-def _refine_candy_birthday_annual_reception(
+def _refine_birthday_annual_reception(
     offers: list[dict[str, Any]], group: Any, day: str,
 ) -> list[dict[str, Any]]:
     """Preserve the verified annual-only eligibility, including companions."""
     facts = {
-        "2027-03-17": ("100223", "da96e61ebd1fbc0350cc8476e6c145ac"),
-        "2027-03-24": ("100219", "11ff22c9527e28213feec57fb593833d"),
-    }
-    if group != "CANDY TUNE" or day not in facts:
+        ("FRUITS ZIPPER", "2027-03-03"): ("fruitszipper", "99569", "099765f9198e774feb7f3e14e563d214"),
+        ("CANDY TUNE", "2027-03-17"): ("candytune", "100223", "da96e61ebd1fbc0350cc8476e6c145ac"),
+        ("CANDY TUNE", "2027-03-24"): ("candytune", "100219", "11ff22c9527e28213feec57fb593833d"),
+    }.get((_text(group), day))
+    if not facts:
         return offers
-    news_id, feature = facts[day]
-    news = f"https://candytune.asobisystem.com/news/detail/{news_id}"
-    direct = f"https://candytune.asobisystem.com/feature/{feature}?_normalbrowse_=1"
+    site, news_id, feature = facts
+    news = f"https://{site}.asobisystem.com/news/detail/{news_id}"
+    direct = f"https://{site}.asobisystem.com/feature/{feature}?_normalbrowse_=1"
     for offer in offers:
         if (offer.get("provider") == "official" and offer.get("url") == direct
                 and news in _event_urls(offer)
-                and offer.get("ticketType") in {"FC先行", "CANDY TUNE FC先行", "年会費コース会員先行"}
+                and offer.get("ticketType") in {"FC先行", f"{group} FC先行", "年会費コース会員先行"}
                 and (offer.get("applyStart"), offer.get("applyEnd")) ==
                     ("2026-12-24T18:00", "2027-01-07T23:59")):
             offer.update(ticketType="年会費コース会員先行（同行者も年会費コース）",
@@ -830,6 +831,27 @@ def _preferred_base(records: list[dict[str, Any]]) -> dict[str, Any]:
     return max((record["event"] for record in records), key=_base_score)
 
 
+def _public_detail_url(preferred: str, records: list[dict[str, Any]]) -> str:
+    """An FC application link can require login even to read the show details."""
+    match = re.fullmatch(
+        r"(https://(?:fruitszipper|candytune|sweetsteady|cutiestreet|morestar|kawaiilab)"
+        r"\.asobisystem\.com)/feature/[0-9a-f]{32}\?_normalbrowse_=1", preferred)
+    if not match:
+        return preferred
+    # Only use the official article paired with that exact application, not
+    # an arbitrary URL from another performance or round in the merged list.
+    articles = set()
+    for record in records:
+        row = record["event"]
+        if row.get("url") != preferred or row.get("primarySource") != "official":
+            continue
+        source = _text(row.get("applicationWindowSource"))
+        if (source in _event_urls(row)
+                and re.fullmatch(re.escape(match[1]) + r"/news/detail/[0-9]+", source)):
+            articles.add(source)
+    return next(iter(articles)) if len(articles) == 1 else preferred
+
+
 def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]:
     base = deepcopy(_preferred_base(records))
     occurrence = max(
@@ -893,7 +915,7 @@ def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]
     offers = _collapse_fruits_stadium_annual_reception(offers, base.get("group"), day)
     offers = _collapse_candy_fourth_annual_reception(
         offers, base.get("group"), base.get("eventTitle") or base.get("title"), day)
-    offers = _refine_candy_birthday_annual_reception(offers, base.get("group"), day)
+    offers = _refine_birthday_annual_reception(offers, base.get("group"), day)
     offers = _collapse_same_reception_aliases(offers)
     offers = _collapse_official_fc_aliases(offers)
     offers = _collapse_verified_christmas_upgrade_mirrors(
@@ -946,7 +968,7 @@ def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]
     base["applicationStatus"] = "offers" if offers else "none"
     if all_urls:
         base["urls"] = all_urls
-        base["url"] = (official_urls[0] if official_urls else all_urls[0])
+        base["url"] = _public_detail_url(official_urls[0], records) if official_urls else all_urls[0]
     if official_urls:
         base["primarySource"] = "official"
     # The preferred catalogue row may omit participants. At this point the

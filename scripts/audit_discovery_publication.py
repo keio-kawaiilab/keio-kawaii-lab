@@ -215,17 +215,19 @@ def _same_ticket_kind(expected, offer, entity):
         return True
 
     # The source collector supplies the exact FC feature URL but loses the
-    # eligibility wording on these two official birthday lotteries.
-    candy_birthday = {
-        "2027-03-17": ("100223", "da96e61ebd1fbc0350cc8476e6c145ac"),
-        "2027-03-24": ("100219", "11ff22c9527e28213feec57fb593833d"),
-    }.get(expected.get("eventDate"))
-    if expected.get("group") == "CANDY TUNE" and candy_birthday:
-        news_id, feature = candy_birthday
-        news = f"https://candytune.asobisystem.com/news/detail/{news_id}"
-        direct = f"https://candytune.asobisystem.com/feature/{feature}?_normalbrowse_=1"
+    # eligibility wording on these official birthday lotteries.
+    group = expected.get("group")
+    birthday = {
+        ("FRUITS ZIPPER", "2027-03-03"): ("fruitszipper", "99569", "099765f9198e774feb7f3e14e563d214"),
+        ("CANDY TUNE", "2027-03-17"): ("candytune", "100223", "da96e61ebd1fbc0350cc8476e6c145ac"),
+        ("CANDY TUNE", "2027-03-24"): ("candytune", "100219", "11ff22c9527e28213feec57fb593833d"),
+    }.get((group, expected.get("eventDate")))
+    if birthday:
+        site, news_id, feature = birthday
+        news = f"https://{site}.asobisystem.com/news/detail/{news_id}"
+        direct = f"https://{site}.asobisystem.com/feature/{feature}?_normalbrowse_=1"
         if (expected_url in {news, direct} and offer.get("url") == direct
-                and expected.get("ticketType") in {"FC先行", "CANDY TUNE FC先行", "年会費コース会員先行"}
+                and expected.get("ticketType") in {"FC先行", f"{group} FC先行", "年会費コース会員先行"}
                 and offer.get("ticketType") == "年会費コース会員先行（同行者も年会費コース）"
                 and offer.get("provider") == "official"
                 and offer.get("applicationWindowSource") == offer.get("deadlineSource") == news
