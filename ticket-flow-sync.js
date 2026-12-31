@@ -76,6 +76,8 @@
     var providerNode=option.querySelector(".provider");
     var periodNode=option.querySelector(".ticket-copy small");
     var link=option.querySelector(".ticket-link[href]");
+    // A detail-only lineup notice is not a ticket application.
+    if(link&&link.getAttribute("data-action-mode")==="detail")return null;
     var state=option.querySelector(".sale-state");
     var provider=providerNode?clean(providerNode.textContent):"";
     var title=currentTitle(option)||provider||"現在の受付";
@@ -256,7 +258,7 @@
 
     Array.prototype.slice.call(card.querySelectorAll(".ticket-options .ticket-option")).forEach(function(option){
       var info=currentInfo(option);
-      if(!info.url)return;
+      if(!info||!info.url)return;
       currentCount+=1;
       if(seen[info.key]){
         updateExistingStep(seen[info.key],info);

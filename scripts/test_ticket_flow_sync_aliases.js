@@ -2,7 +2,7 @@
 const fs = require('fs'), vm = require('vm'), assert = require('assert');
 const source = fs.readFileSync('ticket-flow-sync.js', 'utf8');
 const code = source.slice(0, source.indexOf('  function run(){')) +
-  'globalThis.testFlowSync={dedupeTimeline,semanticKey};})();';
+  'globalThis.testFlowSync={dedupeTimeline,semanticKey,currentInfo};})();';
 const context = {
   URL,
   location:{href:'https://keio-kawaiilab.github.io/keio-kawaii-lab/schedule.html'},
@@ -105,3 +105,16 @@ const windows=['19:15','20:00'].map((at,i)=>{
 });
 assert.notStrictEqual(windows[0],windows[1]);
 console.log('B.LEAGUE DAY2 general admission and resale history keys passed');
+
+// Kobe lineup and Hawaii explanatory notices have detail-only links,
+// not a reception that should default to 受付中.
+function fromOption(mode){
+  const link={href:'https://kawaiilab.asobisystem.com/live_information/detail/46243',
+    getAttribute(name){return name==='data-action-mode'?mode:null;}};
+  return context.testFlowSync.currentInfo({querySelector(k){
+    return k==='.ticket-link[href]'?link:null;
+  }});
+}
+assert.strictEqual(fromOption('detail'),null);
+assert(fromOption('apply').url);
+console.log('Notice-only references do not create active ticket history steps');

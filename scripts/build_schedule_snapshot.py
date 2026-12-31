@@ -657,6 +657,16 @@ def ensure_verified_venue_member_link(page: str) -> str:
     return page
 
 
+def ensure_ticket_flow_loader(page: str) -> str:
+    # Keep the direct loader ahead of indirect scripts, including cached pages.
+    current = "./ticket-flow.js?v=20270101-verified-flow"
+    for old in ("20261103-general-sale-dedupe", "20261231-annual-source"):
+        page = page.replace("./ticket-flow.js?v=" + old, current)
+    if 'data-ticket-flow' not in page:
+        page = page.replace('</body>', f'<script src="{current}" data-ticket-flow defer></script>\n</body>', 1)
+    return page
+
+
 def main() -> int:
     payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     page = PAGE_PATH.read_text(encoding="utf-8")
@@ -675,12 +685,7 @@ def main() -> int:
     page = re.sub(r'<script src="\./train-status\.js(?:\?v=[^"]*)?"></script>\s*', "", page)
     page = page.replace("</body>", '<script src="./train-status.js?v=202610252200-event"></script>\n</body>', 1)
 
-    # Load the history renderer directly with a versioned URL so older indirect
-    # loaders cannot keep using pre-sold-out history status logic.
-    page = page.replace("./ticket-flow.js?v=20261103-general-sale-dedupe",
-                        "./ticket-flow.js?v=20261231-annual-source")
-    if 'data-ticket-flow' not in page:
-        page = page.replace('</body>', '<script src="./ticket-flow.js?v=20261231-annual-source" data-ticket-flow defer></script>\n</body>', 1)
+    page = ensure_ticket_flow_loader(page)
 
     now = datetime.now(JST)
     today = now.date()

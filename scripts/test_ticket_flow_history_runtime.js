@@ -139,3 +139,80 @@ for(const alt of [laterFc,{...forumRound,applyEnd:null},{...forumRound,sourceUrl
   assert(forumFlow(startOnly,alt).includes(startOnly.sourceUrl));
 }
 console.log('Sakurai Forum announcement, confirmed annual draw and later FC round passed');
+
+// The live button may use a direct lot even when the archived observation
+// used its promoter's announcement. Reconcile only one verified offer.
+function projected(offers,rows,links=[]){
+  const event={...rows[0],offers};
+  const ctx={URL,document:{getElementById(k){return k==='snapshot-data'?{textContent:JSON.stringify({events:[event]})}:{};}}};
+  vm.runInNewContext(code,ctx);
+  const item={
+    getAttribute(k){return k==='data-group'?event.group:event.group+'|'+event.eventDate+'|time|19:00';},
+    querySelector(k){return k==='h3'?{textContent:event.eventTitle}:null;},
+    querySelectorAll(){return links.map(href=>({href}));}
+  };
+  return ctx.flowTest.show({entries:rows},item);
+}
+const promoter='https://red-hot.ne.jp/play/detail.php?pid=py28907';
+const okudaUrl='https://t.pia.jp/pia/ticketInformation.do?eventCd=2643526&rlsCd=002';
+const okuda={...saleBase,group:'SWEET STEADY',eventTitle:'奥田彩友 BIRTHDAY LIVE 2027',
+  eventDate:'2027-01-07',ticketProvider:'pia',sourceUrl:promoter,
+  applyStart:'2026-12-19T10:00',applyEnd:'2027-01-06T23:59'};
+const okudaOffer={...okuda,provider:'pia',url:okudaUrl,urls:[okudaUrl,promoter],
+  applicationWindowVerified:true,deadlineVerified:true};
+const directRow={...okuda,sourceUrl:okudaUrl};
+const countSteps=s=>(s.match(/class="step-title"/g)||[]).length;
+const merged=projected([okudaOffer],[okuda,directRow],[okudaUrl]);
+assert.strictEqual(countSteps(merged),1);
+assert(merged.includes('rlsCd=002')&&!merged.includes('py28907'));
+for(const options of [[],[{...okudaOffer,applyEnd:'2026-12-24T23:59'}],
+  [{...okudaOffer,deadlineVerified:false}],[{...okudaOffer,urls:[okudaUrl]}],
+  [okudaOffer,{...okudaOffer,url:okudaUrl+'1'}]]){
+  assert(projected(options,[okuda],[okudaUrl]).includes(promoter));
+}
+assert(projected([okudaOffer],[okuda],[]).includes(promoter));
+const otherLot={...directRow,sourceUrl:okudaUrl.replace('002','001')};
+assert.strictEqual(countSteps(projected([okudaOffer],[okuda,directRow,otherLot],[okudaUrl])),2);
+
+const usjNews='https://cutiestreet.asobisystem.com/news/detail/98077';
+const usjFeature='https://cutiestreet.asobisystem.com/feature/71f1414b746ab6cdfcbc948993ad78cd?_normalbrowse_=1';
+const usj={...saleBase,eventTitle:'ユニ春！ライブ 2027 CUTIE STREET',eventDate:'2027-02-27',
+  ticketType:'FC先行',ticketProvider:'lawson',sourceUrl:usjNews,
+  applyStart:'2026-12-23T18:00',applyEnd:'2027-01-19T23:59'};
+const usjOffer={...usj,provider:'official',url:usjFeature,urls:[usjFeature,usjNews],applicationWindowSource:usjNews};
+const usjFlow=projected([usjOffer],[usj,{...usj,ticketProvider:'official'}],[usjFeature]);
+assert.strictEqual(countSteps(usjFlow),1);
+assert(usjFlow.includes(usjFeature)&&!usjFlow.includes(usjNews));
+assert(projected([usjOffer],[{...usj,ticketType:'KAWAII LAB. FC先行'}],[usjFeature]).includes(usjNews));
+const closedRow={...saleBase,group:'KAWAII LAB.合同',eventTitle:'災害支援基金コンサート',
+  eventDate:'2027-01-19',applyStart:'2026-11-21T10:00',applyEnd:'2027-01-07T23:59',
+  sourceUrl:'https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791',ticketProvider:'pia',applicationStatus:'open'};
+const closedOffer={...closedRow,provider:'pia',url:closedRow.sourceUrl,applicationStatus:'closed',
+  applicationWindowVerified:true,deadlineVerified:true};
+assert(projected([closedOffer],[closedRow]).includes('受付終了'));
+assert(projected([{...closedOffer,applicationStatus:'sold_out'}],[closedRow]).includes('予定枚数終了'));
+assert(!projected([{...closedOffer,applicationStatus:'sold_out',applyStart:'2026-12-25T10:00'}],[closedRow]).includes('予定枚数終了'));
+console.log('Linked promoter and FC sources, distinct lots and terminal history states passed');
+
+const ep='https://eplus.jp/sf/detail/4639060001-P0030001P021001';
+const epSale={...closedRow,sourceUrl:ep,ticketProvider:'eplus',applyEnd:'2027-01-15T18:00'};
+const epOffer={...closedOffer,ticketType:'先着 ★<1/19公演>一般発売',applyEnd:epSale.applyEnd,
+  provider:'eplus',url:ep+'?P1=0175',applicationStatus:'sold_out'};
+const third={...epSale,ticketType:'先着 <1/19公演>3次特別受付',applyStart:'2026-12-25T10:00',applyEnd:'2027-01-04T23:59'};
+const both=projected([epOffer],[epSale,{...epSale,ticketType:epOffer.ticketType},third],[ep]);
+assert.strictEqual(countSteps(both),2);
+assert.strictEqual((both.match(/予定枚数終了/g)||[]).length,1);
+assert(both.includes('3次特別受付'));
+const lawson='https://l-tike.com/order/?gLcode=70378&gScheduleNo=3&gPfName=Hearts As One';
+const lawsonHistory={...third,ticketType:'先着受付',ticketProvider:'lawson',sourceUrl:lawson.replaceAll(' ','%E3%80%80')};
+const lawsonOffer={...lawsonHistory,applicationWindowVerified:true,deadlineVerified:true,provider:'lawson',url:lawson};
+const lawsonHtml=o=>projected([o],[lawsonHistory],[new URL(o.url).href]);
+assert(lawsonHtml(lawsonOffer).includes('Hearts%20As%20One'));
+assert(!lawsonHtml({...lawsonOffer,url:lawson.replace('No=3','No=1')}).includes('Hearts%20As%20One'));
+const hbcUrl='https://l-tike.com/order/?gLcode=11338';
+const hbc={...saleBase,group:'MORE STAR',eventTitle:'HBCアイドル祭り',eventDate:'2027-02-11',
+  ticketType:'一般発売',ticketProvider:'lawson',sourceUrl:hbcUrl+'&gPfKey=20261026000002321383&gScheduleNo=1'};
+const hbcOffer={...hbc,provider:'lawson',url:hbcUrl,applicationWindowVerified:true,deadlineVerified:true};
+assert(!projected([hbcOffer],[hbc],[hbcUrl]).includes('gPfKey'));
+assert(projected([hbcOffer],[{...hbc,sourceUrl:hbc.sourceUrl.replace('No=1','No=2')}],[hbcUrl]).includes('gPfKey'));
+console.log('Hearts As One general vs third round and Lawson identity checks passed');

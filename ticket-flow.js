@@ -200,12 +200,15 @@
   // The history archive keeps the public NEWS URL; the current button uses
   // the members' application URL. Reconcile only explicitly verified pairs
   // before ticket-flow-sync compares the timeline with the visible buttons.
-  var annualOffers=[];
+  var annualOffers=[],linkedOffers=[];
   try{
     var snapshot=document.getElementById("snapshot-data");
     var events=JSON.parse(snapshot&&snapshot.textContent||"{}").events||[];
     events.forEach(function(event){
       (event.offers||[]).forEach(function(offer){
+        if(offer.applyStart&&offer.applyEnd&&safeSourceUrl(offer.url)){
+          linkedOffers.push({group:event.group,day:event.eventDate,offer:offer});
+        }
         if(offer.provider!=="official"||offer.applicationWindowVerified!==true||
            offer.deadlineVerified!==true||!offer.applyStart||!offer.applyEnd||
            offer.applicationWindowSource!==offer.deadlineSource||
@@ -215,7 +218,7 @@
         annualOffers.push({group:event.group,day:event.eventDate,offer:offer});
       });
     });
-  }catch(_error){annualOffers=[];}
+  }catch(_error){annualOffers=[];linkedOffers=[];}
 
   function verifiedAnnualRow(row,card){
     if(!annualOffers.length||!/^(?:FC先行|年会費コース会員先行)$/.test(row.ticketType))return row;
@@ -230,6 +233,65 @@
       function(link){return link.href===offer.url;});
     if(!visible)return row;
     return Object.assign({},row,{ticketType:offer.ticketType,sourceUrl:offer.url,sourceLabel:"申込ページ"});
+  }
+
+  // An archived reference is not another sale when the dated offer itself
+  // connects it to the active lot. Never merge by period or provider alone.
+  function linkedSource(row,o){
+    var src=clean(row.sourceUrl),linked=Array.isArray(o.urls)&&o.urls.indexOf(src)!==-1;
+    if(o.provider==="official"&&o.ticketType==="FC先行"&&linked&&src===o.applicationWindowSource){
+      // Both USJ announcements link directly to their respective FC forms.
+      return (src==="https://cutiestreet.asobisystem.com/news/detail/98077"&&
+              o.url==="https://cutiestreet.asobisystem.com/feature/71f1414b746ab6cdfcbc948993ad78cd?_normalbrowse_=1")||
+             (src==="https://candytune.asobisystem.com/news/detail/98076"&&
+              o.url==="https://candytune.asobisystem.com/feature/e986a23a46f91c62bb3141596256945f?_normalbrowse_=1");
+    }
+    if(row.ticketProvider!==o.provider||!o.applicationWindowVerified||!o.deadlineVerified)return false;
+    if(src===o.url)return true;
+    if(o.provider==="pia"&&linked&&o.url.startsWith("https://t.pia.jp/pia/ticketInformation.do?")){
+      return /^https:\/\/(?:t\.pia\.jp\/pia\/event\/event\.do|(?:www\.)?red-hot\.ne\.jp\/play\/detail\.php)\?/.test(src);
+    }
+    if(o.provider==="lawson"&&src.startsWith("https://l-tike.com/order/?")&&o.url.startsWith("https://l-tike.com/order/?")){
+      var a=new URL(src),b=new URL(o.url);
+      // HBC's single general sale uses the short L-code on the public card.
+      if(o.url==="https://l-tike.com/order/?gLcode=11338"&&row.eventDate==="2027-02-11"){
+        return a.searchParams.get("gLcode")==="11338"&&a.searchParams.get("gPfKey")==="20261026000002321383"&&
+          a.searchParams.get("gScheduleNo")==="1"&&o.ticketType==="一般発売";
+      }
+      // Whitespace in the display name is not a different allocation.
+      [a,b].forEach(function(u){
+        if(u.searchParams.has("gPfName"))u.searchParams.set("gPfName",u.searchParams.get("gPfName").normalize("NFKC").replace(/\s+/g," "));
+        u.searchParams.sort();
+      });
+      return a.href===b.href;
+    }
+    return o.provider==="eplus"&&o.url===src+"?P1=0175"&&src.startsWith("https://eplus.jp/sf/detail/");
+  }
+
+  function linkedHistoryRow(row,card){
+    var matches=linkedOffers.filter(function(item){
+      var o=item.offer;
+      if(item.group!==row.group||item.day!==row.eventDate||!sameCompleteWindow(o,row))return false;
+      // Eplus also archives the 1/19 charity concert's first allocation
+      // under the generic sale name; the third round has a different window.
+      var general=row.ticketType==="一般発売"&&o.ticketType==="先着 ★<1/19公演>一般発売"&&
+        o.url==="https://eplus.jp/sf/detail/4639060001-P0030001P021001?P1=0175";
+      return (o.ticketType===row.ticketType||general)&&linkedSource(row,o);
+    });
+    if(matches.length!==1)return row;
+    var o=matches[0].offer;
+    if(["sold_out","ended","closed"].indexOf(o.applicationStatus)!==-1){
+      return Object.assign({},row,{ticketType:o.ticketType,applicationStatus:o.applicationStatus});
+    }
+    if(row.sourceUrl===o.url)return row;
+    var destination;
+    try{destination=new URL(o.url).href;}catch(_error){return row;}
+    if(!card.querySelectorAll)return row;
+    var links=Array.prototype.filter.call(card.querySelectorAll(".ticket-options .ticket-link[href]"),
+      function(link){return link.href===destination||
+        (o.provider==="lawson"&&linkedSource(Object.assign({},row,{sourceUrl:link.href}),o));});
+    if(links.length!==1)return row;
+    return Object.assign({},row,{ticketProvider:o.provider,sourceUrl:links[0].href,sourceLabel:"申込ページ"});
   }
 
   function safeRowsForCard(card){
@@ -259,7 +321,7 @@
       }
     }
     var seen={};
-    var unique=rows.filter(function(row){
+    var unique=rows.map(function(row){return linkedHistoryRow(row,card);}).filter(function(row){
       // Separate direct playguide allocations can share a type and window.
       var directUrl=plainGeneralSaleRow(row)&&guideOfUrl(row.sourceUrl)?clean(row.sourceUrl):"";
       var signature=[row.ticketProvider,row.ticketType,row.applyStart,row.applyEnd,directUrl].map(clean).join("|");
@@ -289,7 +351,7 @@
     if(clean(row&&row.applicationStatus).toLowerCase()==="sold_out"){
       return{label:"予定枚数終了",current:false,ended:true};
     }
-    if(clean(row&&row.applicationStatus).toLowerCase()==="ended"){
+    if(/^(?:ended|closed)$/i.test(clean(row&&row.applicationStatus))){
       return{label:"受付終了",current:false,ended:true};
     }
     var now=new Date();
