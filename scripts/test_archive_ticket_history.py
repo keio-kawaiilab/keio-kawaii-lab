@@ -5,6 +5,39 @@ import archive_ticket_history as mod
 
 
 class ArchiveTicketHistoryTests(unittest.TestCase):
+    def test_fifth_tour_preserve_valid_rounds_without_old_fastest_alias(self):
+        # Pia 44981 calls Dec 2-17 プレリザーブ. The November draw is 38202.
+        registry = mod.load_json(Path(mod.__file__).resolve().parents[1] / mod.REGISTRY_PATH)
+        pia = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd="
+        base = dict(group="KAWAII LAB.合同", eventTitle="KAWAII LAB. 5th ANNIVERSARY TOUR",
+                    ticketProvider="pia", sourceKey="pia", sourceUrl=pia + "44981", flowEligible=True,
+                    publishable=True, applyStart="2026-12-02T12:00", applyEnd="2026-12-17T23:59",
+                    resultDate="2026-12-24T18:00", ticketType="プレイガイド最速先行")
+        dates = ("01-30", "01-31", "02-13", "02-14", "02-20", "02-21", "03-20", "03-21", "04-03", "04-04")
+        rows = []
+        for day in dates:
+            old = dict(base, eventDate="2027-" + day, id="old-" + day)
+            rows.extend([old, dict(old, id="correct-" + day, ticketType="プレリザーブ"),
+                         dict(old, id="first-" + day, sourceUrl=pia + "38202", applyStart="2026-11-19T12:00",
+                              applyEnd="2026-11-29T23:59", resultDate="2026-12-04T18:00"),
+                         dict(old, id="second-" + day, sourceUrl=pia + "58655", ticketType="2次プレリザーブ",
+                              applyStart="2026-12-21T12:00", applyEnd="2027-01-05T23:59", resultDate="2027-01-13T18:00")])
+        history = {"entries": rows}
+        for _ in range(2):
+            history = mod.archive_payload({}, history, registry, "2027-01-01T14:00:00+09:00")
+            by_id = {r["id"]: r for r in history["entries"]}
+            self.assertEqual(set(by_id), {r["id"] for r in rows})
+            for row in rows:
+                retained = by_id[row["id"]]
+                expected = not row["id"].startswith("old-")
+                self.assertEqual((retained["publishable"], retained["flowEligible"]), (expected, expected))
+                self.assertEqual(retained["ticketType"], row["ticketType"])
+                self.assertEqual(retained["resultDate"], row["resultDate"])
+        for other in (dict(sourceUrl=pia + "449810"), dict(ticketProvider="lawson"),
+                      dict(eventDate="2027-04-17"), dict(applyEnd="2026-12-19T23:59")):
+            row = dict(rows[0], **other)
+            self.assertEqual(mod.retract_known_upgrade_misclassification(row), row)
+
     def test_budokan_first_draw_deadline_only_alias_keeps_original_observation(self):
         # The feature and Pia 53546 both show 12/12 18:00 to 12/21 23:59.
         feature = "https://sweetsteady.asobisystem.com/feature/sweetsteady_3rdanniversarylive_NipponBudokan"

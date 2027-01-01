@@ -337,6 +337,20 @@ def retract_known_upgrade_misclassification(entry: dict) -> dict:
             "reason": "Atsugi resale misattached to a December Snow Sparkle performance",
             "sourceUrl": source,
         })
+    # The old bundle-wide label survived beside the corrected entry because
+    # ticketType is part of history_identity. The timeline picked that alias
+    # first. Preserve its ID, but show only the verified プレリザーブ for Pia
+    # 44981. November's actual プレイガイド最速先行 (38202) is a separate lot.
+    if (source == "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=44981"
+            and entry.get("ticketProvider") == "pia" and entry.get("ticketType") == "プレイガイド最速先行"
+            and entry.get("group") in {"KAWAII LAB.合同", "FRUITS ZIPPER"}
+            and window == ("2026-12-02T12:00", "2026-12-17T23:59")
+            and entry.get("eventDate") in {"2027-01-30", "2027-01-31", "2027-02-13", "2027-02-14",
+                                          "2027-02-20", "2027-02-21", "2027-03-20", "2027-03-21",
+                                          "2027-04-03", "2027-04-04"}):
+        return dict(entry, publishable=False, flowEligible=False, classificationCorrection={
+            "reason": "Fifth tour Pia 44981 is プレリザーブ, not the November presale", "sourceUrl": source,
+        })
     # The official Budokan page originally contributed just the deadline.
     # Keep its observation and ID; use the matching verified first window so
     # the timeline groups it with Pia 53546, not the later 25190 draw.
