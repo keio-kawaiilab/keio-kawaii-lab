@@ -444,6 +444,49 @@ def retract_known_upgrade_misclassification(entry: dict) -> dict:
     return out
 
 
+def shizuoka_ticket_history(performance: dict) -> dict:
+    """Use the organizer's closed rounds only in the archive, never as live applications."""
+    organizer = "https://tgc.girlswalker.com/shizuoka/2027/"
+    ticket = organizer + "ticket/"
+    anchor = "https://fruitszipper.asobisystem.com/live_information/detail/47463"
+    title = "SDGs推進 TGC しずおか 2027"
+    if not (performance.get("eventDate") == "2027-01-09" and performance.get("startTime") == "14:00"
+            and performance.get("group") == "KAWAII LAB.合同" and performance.get("eventScope") == "external"
+            and title in clean(performance.get("title"))
+            and {anchor, organizer}.intersection(candidate_urls(performance))):
+        return performance
+    # Multiple channels have identical windows. Dates and artists must not
+    # leak into the following day's KAWAII LAB. COLLECTION at the same venue.
+    phases = [
+        ("静岡市民先行（抽選）", "official", "08-22T10:00", "08-28", "09-04T15:00"),
+        ("TGC Premium会員先行（先着）", "official", "08-22T10:00", "08-28", None),
+        ("TGC CARD先行（先着）", "tgc-card", "08-29T10:00", "10-23", None),
+        ("d ticket先行（先着）", "d-ticket", "08-29T10:00", "10-23", None),
+        ("TGC公式LINE先行 第一弾（先着）", "official", "09-12T10:00", "10-02", None),
+        ("TGC公式LINE先行 第二弾（先着）", "official", "10-03T10:00", "10-23", None),
+        ("ticket board先行（先着）", "ticket-board", "10-03T10:00", "10-23", None),
+        ("第1弾アップグレード抽選（ticket board）", "ticket-board", "10-24T10:00", "11-01", "11-10T15:00"),
+        ("第1弾アップグレード抽選（d ticket）", "d-ticket", "10-24T10:00", "11-01", "11-10T15:00"),
+    ]
+    offers = list(performance.get("offers") or [])
+    for label, vendor, start, end, result in phases:
+        offers.append(dict(ticketType=label, ticketProvider=vendor, url=ticket,
+                           applyStart=f"2026-{start}", applyEnd=f"2026-{end}T23:59",
+                           applicationStatus="ended", resultDate=f"2026-{result}" if result else None,
+                           applicationWindowSource=ticket, applicationWindowVerified=True,
+                           deadlineSource=ticket, deadlineVerified=True))
+    # Same seller as the October general sale, but a different December
+    # allocation. The advertised cutoff is not proof of availability.
+    offers.append(dict(ticketType="追加販売（先着・ticket board）", ticketProvider="ticket-board",
+                       url="https://ticket.tickebo.jp/show/event.html?info=16467",
+                       applyStart="2026-12-26T10:00", applyEnd="2027-01-08T23:59",
+                       applicationStatus="sold_out", applicationWindowSource=ticket,
+                       deadlineSource="https://ticket.tickebo.jp/show/event.html?info=16467",
+                       applicationWindowVerified=True, deadlineVerified=True))
+    # The card replaces the 'by TOKYO GIRLS COLLECTION' suffix with the cast.
+    return dict(performance, title=title, offers=offers)
+
+
 def archive_payload(live: dict, history: dict, registry: dict, now: str) -> dict:
     entries = [dict(x) for x in history.get("entries", []) if isinstance(x, dict) and x.get("id")]
     by_id: dict[str, dict] = {}
@@ -471,6 +514,7 @@ def archive_payload(live: dict, history: dict, registry: dict, now: str) -> dict
     for performance in live.get("publicEvents", []):
         if not isinstance(performance, dict):
             continue
+        performance = shizuoka_ticket_history(performance)
         # The independent archive can run before the corrected snapshot is
         # published. Reconcile this exact festival first: startTime is in the
         # history key, so writing the previous untimed rows would double them.

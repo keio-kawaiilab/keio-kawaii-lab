@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "policy": {
     "preserveEndedReceptions": true,
     "predictFutureStages": false,
@@ -146,6 +146,13 @@
       "authority": ["ticketbook-sale-window"],
       "baseUrl": "https://e-ticketbook.com/gene27-offwego/2611-tb/"
     },
+    "tgc-shizuoka-2027": {
+      "label": "SDGs推進 TGC しずおか 2027（主催者公式）",
+      "kind": "official",
+      "publishPolicy": "direct",
+      "authority": ["performance", "official-sale", "upgrade", "general-sale-window"],
+      "baseUrl": "https://tgc.girlswalker.com/shizuoka/2027/"
+    },
     "tgc-27ss": {
       "label": "マイナビ TGC 2027 S/S（主催者公式）",
       "kind": "official",
@@ -196,6 +203,7 @@
   "exactUrlRules": {
     "https://ticket.bleague.jp/clubs/bl/events/zimKhgBF9leQiBNBn6As": "bleague-allstar-2027-day2",
     "https://e-ticketbook.com/gene27-offwego/2611-tb/": "ticketbook-offwego",
+    "https://tgc.girlswalker.com/shizuoka/2027/ticket/": "tgc-shizuoka-2027",
     "https://tgc.girlswalker.com/27ss/ticket/": "tgc-27ss"
   },
   "hostRules": {

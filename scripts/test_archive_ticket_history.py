@@ -1,9 +1,42 @@
 import unittest
+from pathlib import Path
 
 import archive_ticket_history as mod
 
 
 class ArchiveTicketHistoryTests(unittest.TestCase):
+    def test_shizuoka_jan9_parallel_channels_and_sold_out_extra_sale(self):
+        # Organizer: https://tgc.girlswalker.com/shizuoka/2027/ticket/
+        # ticket board 16467: 追加販売＜先着＞, Sold out, until 1/8 23:59.
+        ticket = "https://tgc.girlswalker.com/shizuoka/2027/ticket/"
+        registry = mod.load_json(Path(mod.__file__).resolve().parents[1] / mod.REGISTRY_PATH)
+        self.assertIsNone(mod.source_key_for_url(ticket+"other", registry))
+        show = dict(group="KAWAII LAB.合同", eventDate="2027-01-09", startTime="14:00",
+                    title="SDGs推進 TGC しずおか 2027 by TOKYO GIRLS COLLECTION",
+                    url="https://fruitszipper.asobisystem.com/live_information/detail/47463",
+                    eventScope="external", offers=[])
+        live = {"publicEvents": [show]}
+        now = "2027-01-01T10:00:00+09:00"
+        for other in (dict(show, eventDate="2027-01-10"), dict(show, group="CUTIE STREET"),
+                      dict(show, url=ticket+"other"), dict(show, startTime="15:00")):
+            self.assertEqual([], mod.archive_payload({"publicEvents": [other]}, {}, registry, now)["entries"])
+        show["offers"] = [dict(url=ticket, ticketType="一般販売（先着・TGC CARD会員限定）",
+                               ticketProvider="tgc-card", applicationStatus="ended",
+                               applicationWindowVerified=True, applyStart="2026-10-24T10:00")]
+        archive = {}
+        for _ in range(2):
+            archive = mod.archive_payload(live, archive, registry, now)
+            rows = archive["entries"]
+            self.assertEqual(len(rows), 11)
+            self.assertTrue(all(r["sourceUrl"] == ticket and r["publishable"] and r["flowEligible"] for r in rows))
+            self.assertTrue(all(r["eventTitle"] == "SDGs推進 TGC しずおか 2027" for r in rows))
+            self.assertEqual(sum(r["applyStart"] == "2026-08-22T10:00" for r in rows), 2)
+            self.assertEqual(sum(r["resultDate"] == "2026-11-10T15:00" for r in rows), 2)
+            extra, = [r for r in rows if "追加販売" in r["ticketType"]]
+            self.assertEqual((extra["applyStart"], extra["applyEnd"], extra["applicationStatus"]),
+                             ("2026-12-26T10:00", "2027-01-08T23:59", "sold_out"))
+            self.assertEqual(len(show["offers"]), 1)
+
     def test_more_star_deadline_is_not_a_second_opening(self):
         # 47281: "販売期間：〜12/13(日)23:59"; Pia 2643345/001 started on Dec 7.
         row = dict(id="legacy", group="MORE STAR", eventDate="2026-12-14", ticketType="一般発売",

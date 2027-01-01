@@ -74,7 +74,7 @@
 
   if(!document.querySelector('script[data-ticket-flow-sync]')){
     var sync=document.createElement("script");
-    sync.src="./ticket-flow-sync.js?v=20270101-start-only";
+    sync.src="./ticket-flow-sync.js?v=20270101-shizuoka";
     sync.defer=true;
     sync.setAttribute("data-ticket-flow-sync","");
     document.body.appendChild(sync);

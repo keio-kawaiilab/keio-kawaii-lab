@@ -168,3 +168,17 @@ for(const [channel,u] of [['d ticket','https://dticket.docomo.ne.jp/event/venue/
   assert.strictEqual(startAlias(joint,'2027-03-06',o,u),key(o.ticketType,'',tgcPeriod,tgcNotice));
 }
 console.log('Verified opening-only sales keep one timeline entry per channel');
+
+// One organizer page lists separate vendors, lotteries and memberships.
+{
+  const src='https://tgc.girlswalker.com/shizuoka/2027/ticket/';
+  for(const [a,b,window] of [
+    ['静岡市民先行（抽選）','TGC Premium会員先行（先着）','8/22 10:00 〜 8/28 23:59'],
+    ['TGC CARD先行（先着）','d ticket先行（先着）','8/29 10:00 〜 10/23 23:59'],
+    ['一般販売（先着・ticket board）','一般販売（先着・d ticket）','10/24 10:00 〜 1/8 23:59'],
+    ['第1弾アップグレード抽選（ticket board）','第1弾アップグレード抽選（d ticket）','10/24 10:00 〜 11/1 23:59']
+  ]){
+    const kept=dedupe([step(a,window,src),step(b,window,src),step(a,window,src)]);
+    assert.strictEqual(kept.length,2,a);
+  }
+}

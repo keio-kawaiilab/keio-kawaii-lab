@@ -55,8 +55,12 @@
     var club=clean(title).match(/^(FRUITS ZIPPER|CANDY TUNE|SWEET STEADY|CUTIE STREET|MORE STAR) FC先行$/i);
     // TGC has two distinct vendors on one general-sale notice.
     var vendor=clean(title).match(/^(ticket board|d ticket) 一般販売\(先着\)$/i);
+    // Shizuoka lists parallel member and vendor sales on one page.
+    // Match the named phase as well as its source and period.
+    var source=sourceKey(url);
     var channel=club||vendor;
-    return saleFamily(title,provider,url)+"|"+periodKey(period)+"|"+sourceKey(url)+(channel?"|"+channel[1].toLowerCase():"");
+    var label=source==="tgc.girlswalker.com/shizuoka/2027/ticket"?clean(title):(channel?channel[1]:"");
+    return saleFamily(title,provider,url)+"|"+periodKey(period)+"|"+source+(label?"|"+label.toLowerCase():"");
   }
 
   function stepInfo(step){
