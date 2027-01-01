@@ -20,6 +20,21 @@ ANNX_FC_ARTICLE = "https://fruitszipper.asobisystem.com/news/detail/88520"
 ANNX_FC_EVIDENCE = "https://event.1242.com/events/fzannx/"
 ANNX_FC_WINDOW = ("2026-09-01T00:25", "2026-09-15T01:00")
 
+# Closed draws may vanish from the Pia bundle. Match the actual sale URL,
+# not the time alone (the first draw overlaps the FC受付). Times are JST;
+# ANN X uses 24:25/25:00, Pia uses the following calendar day.
+ANNX_EARLY_PIA = {
+    "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=" + lot: {
+        "ticketType": label, "applyStart": start, "applyEnd": end,
+        "resultDate": result, "resultDeliveryNotice": "18:00頃から順次",
+    }
+    for lot, label, start, end, result in (
+        ("28163", "最速先行", *ANNX_FC_WINDOW, "2026-09-19T18:00"),
+        ("55349", "プレミアム会員限定プレリザーブ", "2026-09-22T00:00", "2026-09-27T23:59", "2026-09-30T18:00"),
+        ("74809", "2次先行", "2026-10-06T00:00", "2026-10-20T01:00", "2026-10-23T18:00"),
+    )
+}
+
 # These official articles sell or reserve merchandise at MIYASHITA PARK,
 # not admission to a show. Their leading date was mistaken for the nearby
 # Fukuyama birthday show, and its venue and time were inherited from that row.

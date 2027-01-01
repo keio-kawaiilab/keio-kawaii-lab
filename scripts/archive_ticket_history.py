@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 from zoneinfo import ZoneInfo
 from apply_known_schedule_corrections import (
-    ANNX_FC_ARTICLE, ANNX_FC_EVIDENCE, ANNX_FC_WINDOW,
+    ANNX_EARLY_PIA, ANNX_FC_ARTICLE, ANNX_FC_EVIDENCE, ANNX_FC_WINDOW,
     _reconcile_tgc_spring_runway,
     repair_candy_oita_eplus_link,
     repair_cutie_upgrade_reception,
@@ -535,11 +535,24 @@ def nagoya_day2_history(performance: dict, now: str) -> dict:
     return dict(performance, offers=[*offers, prior])
 
 
+def _annx_pia_entry(row: dict) -> dict:
+    """Restore exact lottery labels before computing history identity."""
+    source = row.get("sourceUrl")
+    offer = ANNX_EARLY_PIA.get(source)
+    if (not offer or row.get("sourceKey") != "pia" or row.get("ticketProvider") != "pia"
+            or row.get("group") != "FRUITS ZIPPER" or row.get("eventDate") != "2027-01-23"
+            or row.get("ticketType") not in ("ぴあ先行", "プレリザーブ", offer["ticketType"])
+            or row.get("applyStart") != offer["applyStart"] or row.get("applyEnd") != offer["applyEnd"]
+            or row.get("resultDate") not in (None, "", offer["resultDate"])):
+        return row
+    return dict(row, **offer, resultDateSource=source)
+
+
 def archive_payload(live: dict, history: dict, registry: dict, now: str) -> dict:
     entries = [dict(x) for x in history.get("entries", []) if isinstance(x, dict) and x.get("id")]
     by_id: dict[str, dict] = {}
     for existing in entries:
-        existing = retract_known_upgrade_misclassification(existing)
+        existing = _annx_pia_entry(retract_known_upgrade_misclassification(existing))
         existing = repair_pia_result_notice(dict(existing, url=existing.get("sourceUrl")))
         existing.pop("url", None)
         canonical_url = canonical_source_url(clean(existing.get("sourceUrl")))
@@ -594,8 +607,16 @@ def archive_payload(live: dict, history: dict, registry: dict, now: str) -> dict
         for day in event_dates(event):
             incoming = make_entry(event, source_url, source_key, day, registry, now)
             incoming = retract_known_upgrade_misclassification(incoming)
-            current = by_id.get(incoming["id"])
-            by_id[incoming["id"]] = merge_entry(current, incoming, now) if current else incoming
+            corrected = _annx_pia_entry(incoming)
+            key = incoming["id"]
+            if corrected is not incoming:
+                # Keep the stored ID and original observations when an old
+                # generic label and a later named draw describe the same lot.
+                key = history_identity(corrected, corrected["sourceUrl"], source_key, day)
+                if key in by_id:
+                    corrected["id"] = by_id[key]["id"]
+            current = by_id.get(key)
+            by_id[key] = merge_entry(current, corrected, now) if current else corrected
 
     # Legacy history rows may carry an old/stale id even after their canonical
     # identity changes (for example after URL normalization).  by_id is keyed by

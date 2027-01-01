@@ -5,6 +5,54 @@ import update_pia_events as p
 
 
 class PiaParserTests(unittest.TestCase):
+    def test_annx_verified_lots_repair_history_and_recollection_without_merging_fc(self):
+        from pathlib import Path
+        from types import SimpleNamespace
+        import archive_ticket_history as archive
+
+        day = "2027-01-23"
+        now = "2027-01-02T06:00:00+09:00"
+        registry = archive.load_json(Path(archive.__file__).resolve().parents[1] / archive.REGISTRY_PATH)
+        # https://event.1242.com/events/fzannx/ uses 24:25 / 25:00; Pia
+        # prints the next calendar date and each separate draw's result.
+        for lot, old, label, start, end, result in [
+            ("28163", "ぴあ先行", "最速先行", "2026-09-01T00:25", "2026-09-15T01:00", "2026-09-19T18:00"),
+            ("55349", "プレリザーブ", "プレミアム会員限定プレリザーブ",
+             "2026-09-22T00:00", "2026-09-27T23:59", "2026-09-30T18:00"),
+            ("74809", "ぴあ先行", "2次先行", "2026-10-06T00:00", "2026-10-20T01:00", "2026-10-23T18:00"),
+        ]:
+            with self.subTest(lot=lot):
+                url = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=" + lot
+                legacy = dict(id=lot, group="FRUITS ZIPPER", eventDate=day, eventTitle=p.ANNX_YOKOHAMA_TITLE,
+                              ticketType=old, sourceKey="pia", ticketProvider="pia", applicationStatus="ended",
+                              sourceUrl=url, applyStart=start, applyEnd=end, resultDate=None,
+                              observedWindows=[{"applyStart": start, "applyEnd": end, "resultDate": None}])
+                other = [dict(legacy, id="fc", ticketType="FC先行", sourceKey="group-official",
+                              sourceUrl="https://fruitszipper.asobisystem.com/news/detail/88520"),
+                         dict(legacy, id="day", eventDate="2027-01-24"),
+                         dict(legacy, id="lot", sourceUrl=url+"0")]
+                hist = archive.archive_payload({}, {"entries": [legacy, *other]}, registry, now)
+                before = {r["id"]: r for r in hist["entries"]}
+                self.assertEqual((label, result, url), (before[lot]["ticketType"], before[lot]["resultDate"],
+                                                       before[lot]["resultDateSource"]))
+                self.assertEqual(legacy["observedWindows"], before[lot]["observedWindows"])
+                for r in other:
+                    self.assertIsNone(before[r["id"]]["resultDate"])
+                card = (f'<ul><li><p>先行 2027/1/23 抽選受付終了</p>'
+                        f'<a href="{url}">詳細はこちら</a></li></ul>')
+                session = SimpleNamespace(get=lambda *a, **kw: SimpleNamespace(text=card, raise_for_status=lambda: None))
+                row, = p.parse_event_page(session, "FRUITS ZIPPER", p.ANNX_YOKOHAMA_PIA, "", [], date(2027, 1, 2))
+                self.assertEqual((label, start, end, result, url, "ended"),
+                                 (row["ticketType"], row["applyStart"], row["applyEnd"],
+                                  row["resultDate"], row["resultDateSource"], row["applicationStatus"]))
+                self.assertIsNone(row["paymentEnd"])
+                for _ in range(2):
+                    hist = archive.archive_payload({"events": [row]}, hist, registry, now)
+                    self.assertEqual(4, len(hist["entries"]))
+                    sale, = [r for r in hist["entries"] if r["sourceUrl"] == url and r["eventDate"] == day]
+                    self.assertEqual((lot, label, result), (sale["id"], sale["ticketType"], sale["resultDate"]))
+                    self.assertIn(legacy["observedWindows"][0], sale["observedWindows"])
+
     def test_closed_pia_lots_survive_independent_history_collection(self):
         from types import SimpleNamespace
         from pathlib import Path

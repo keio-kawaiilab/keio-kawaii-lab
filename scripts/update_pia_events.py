@@ -13,6 +13,8 @@ from urllib.parse import parse_qs, urljoin, urlsplit, urlunsplit
 import requests
 from bs4 import BeautifulSoup
 
+from apply_known_schedule_corrections import ANNX_EARLY_PIA
+
 DATA_PATH = Path("data/live-events.json")
 PIA_BASE = "https://t.pia.jp"
 ARTIST_URLS = {
@@ -671,6 +673,11 @@ def parse_event_page(
         context = context_for_detail(anchor)
         href = canonical_url(urljoin(event_url, str(anchor.get("href") or "")))
         offer_override = verified_offer_override(verified_override, href)
+        if (href in ANNX_EARLY_PIA and group == "FRUITS ZIPPER"
+                and canonical_url(event_url) == ANNX_YOKOHAMA_PIA):
+            day, last = event_window(context)
+            if day == "2027-01-23" and (not last or last == day):
+                offer_override = dict(ANNX_EARLY_PIA[href], verifiedDetail=href, verifiedDay=day)
         application_status = availability_status(context)
         if (application_status is None and offer_override and verified_override.get("detailOffers")
                 and any(hint in context for hint in ENDED_HINTS)):
