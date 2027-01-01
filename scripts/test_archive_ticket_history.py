@@ -40,6 +40,36 @@ class ArchiveTicketHistoryTests(unittest.TestCase):
         self.assertTrue(backfill.validate({"series": [dict(series, phases=[
             dict(series["phases"][0], sourceUrl=base + "/other.php")])]}, registry))
 
+    def test_oshogatsu_pia_premium_not_hidden_by_simultaneous_fc(self):
+        import backfill_ticket_history_oneoffs as backfill
+        root = Path(mod.__file__).resolve().parents[1]
+        registry = backfill.load(root / backfill.REGISTRY_PATH)
+        fixtures = backfill.load(root / backfill.SOURCE_PATH)
+        series, = [s for s in fixtures["series"] if s["key"] == "fruits-zipper-oshogatsu-2027"]
+        payload = {"series": [series]}
+        self.assertEqual([], backfill.validate(payload, registry))
+        dates = ["2027-01-16", "2027-01-17"]
+        begin, end = "2026-12-21T12:00", "2026-12-23T23:59"
+        history = {"entries": [
+            dict(id=day, eventDate=day, group="FRUITS ZIPPER", ticketProvider="official",
+                 ticketType="FC有料会員先行（年会費・月会費）", applyStart=begin, applyEnd=end)
+            for day in dates
+        ]}
+        now = "2027-01-01T18:00:00+09:00"
+        history, stats = backfill.merge(payload, history, now)
+        self.assertEqual(2, stats["added"])
+        self.assertEqual(0, backfill.merge(payload, history, now)[1]["added"])
+        self.assertEqual(4, len(history["entries"]))
+        for day in dates:
+            row, = [x for x in history["entries"] if x["eventDate"] == day and x["ticketProvider"] == "pia"]
+            self.assertEqual(("いち早プレリザーブ", begin, end),
+                             (row["ticketType"], row["applyStart"], row["applyEnd"]))
+            self.assertTrue(row["publishable"] and row["flowEligible"])
+            self.assertEqual("https://fruitszipper.asobisystem.com/feature/6243358789a6e80cb74bd2f37e755a85",
+                             row["sourceUrl"])
+            self.assertIn("https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672984", row["evidenceUrls"])
+            self.assertIsNone(row.get("resultDate"))  # Do not reuse the next draw's Jan 8 result.
+
     def test_fifth_tour_preserve_valid_rounds_without_old_fastest_alias(self):
         # Pia 44981 calls Dec 2-17 プレリザーブ. The November draw is 38202.
         registry = mod.load_json(Path(mod.__file__).resolve().parents[1] / mod.REGISTRY_PATH)

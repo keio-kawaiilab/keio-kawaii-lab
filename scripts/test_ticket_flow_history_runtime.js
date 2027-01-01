@@ -273,6 +273,15 @@ function pastSteps(group,day,title,phases){
     const rendered=show([['FC先行',news+'99774','2026-12-19T12:00','2026-12-20T23:59'],...refs]);
     assert.strictEqual(countSteps(rendered),2);
     assert(rendered.includes('年会費コース会員先行')&&rendered.includes('FC有料会員先行（年会費・月会費）')&&rendered.includes(news+'99831'));
+    // The artist's special page lists a separate premium Pia draw on
+    // exactly the paid FC window. Keep it once, including on fallback.
+    const premium=curated.filter(r=>r.group==='FRUITS ZIPPER'&&r.eventDate===day&&r.ticketType==='いち早プレリザーブ');
+    assert.strictEqual(premium.length,1,'missing premium draw: '+day);
+    const entry=premium[0], lot=[entry.ticketType,entry.sourceUrl,entry.applyStart,entry.applyEnd,entry.ticketProvider];
+    const combined=show([...refs,lot,lot]);
+    assert.strictEqual(countSteps(combined),2);
+    assert(combined.includes('チケットぴあ｜いち早プレリザーブ')&&combined.includes('FC有料会員先行（年会費・月会費）'));
+    assert.strictEqual(combined.split('受付終了').length-1,2);
     assert.strictEqual(countSteps(show([...refs,['別枠',news+'99831',...paid],['チケット受付',schedule+'99999',...paid],
       ['FC先行',news+'99831',paid[0],'2026-12-24T23:59']])),4);
   }
