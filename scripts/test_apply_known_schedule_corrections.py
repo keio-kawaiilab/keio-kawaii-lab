@@ -451,12 +451,18 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(1, report["hawaii2027GeneralNoticed"])
         self.assertEqual(1, report["pontaSweetAudioNoticed"])
         self.assertEqual(["FRUITS ZIPPER", "CANDY TUNE", "CUTIE STREET"], by_id["hawaii"]["participants"])
-        general, guide = by_id["hawaii"]["offers"]
+        general, guide, package = by_id["hawaii"]["offers"]
         self.assertEqual("2026-12-12T05:00", general["applyStart"])
         self.assertTrue(general["url"].endswith("/event/0A00657EE24D9E6F"))
         self.assertEqual("2027-03-09T15:30", general["applyEnd"])
         self.assertEqual("https://eventhawaii.com/pages/ticket-2027", guide["url"])
         self.assertEqual("notice-only", guide["applicationDisplayMode"])
+        self.assertEqual("notice-only", package["applicationDisplayMode"])
+        self.assertIn("JTB", package["ticketType"])
+        self.assertIn("PLAN 03", package["ticketNotice"])
+        self.assertIn("https://www.oliolihawaii.com/asobiexpo_hawaii_2027tour", package["urls"])
+        self.assertNotIn("applyStart", package)
+        self.assertNotIn("applyEnd", package)
         self.assertNotIn("applyStart", guide)
         self.assertNotIn("applyEnd", guide)
         self.assertIn("12/12(土)10:00", guide["ticketNotice"])
@@ -489,7 +495,7 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         }
         from apply_known_schedule_corrections import _attach_hawaii_2027_and_ponta_notices
         self.assertEqual((1, 0), _attach_hawaii_2027_and_ponta_notices([hawaii]))
-        self.assertEqual(["FCツアー", "一般発売（Ticketmaster）", "公演・販売の案内"],
+        self.assertEqual(["FCツアー", "一般発売（Ticketmaster）", "公演・販売の案内", "JTBチケット付きツアー（一般向け）"],
                          [o["ticketType"] for o in hawaii["offers"]])
         self.assertEqual("sold_out", hawaii["offers"][1]["applicationStatus"])
         self.assertEqual((0, 0), _attach_hawaii_2027_and_ponta_notices([hawaii]))

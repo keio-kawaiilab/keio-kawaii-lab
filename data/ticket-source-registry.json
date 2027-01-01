@@ -132,6 +132,14 @@
       "authority": ["performance", "general-sale-window"],
       "baseUrl": "https://hearts-as-one.jp"
     },
+    "jtb-asobiexpo-hawaii-2027": {
+      "label": "JTB（ASOBIEXPO HAWAII 2027）",
+      "kind": "official",
+      "publishPolicy": "direct",
+      "authority": ["ticket-package"],
+      "baseUrl": "https://www.jtb.co.jp/entertainment/tour/2027/asobiexpo27/",
+      "note": "出演者FCとWeverse会員のチケット付きツアー各3回のみ。一般向けツアー・チケット単体の販売とは別枠。"
+    },
     "bleague-allstar-2027-day2": {
       "label": "B.LEAGUEチケット",
       "kind": "official",
@@ -208,6 +216,12 @@
     }
   },
   "exactUrlRules": {
+    "https://www.jtb.co.jp/entertainment/tour/2027/asobiexpo27/first.php": "jtb-asobiexpo-hawaii-2027",
+    "https://www.jtb.co.jp/entertainment/tour/2027/asobiexpo27_kr/first.php": "jtb-asobiexpo-hawaii-2027",
+    "https://www.jtb.co.jp/entertainment/tour/2027/asobiexpo27/second.php": "jtb-asobiexpo-hawaii-2027",
+    "https://www.jtb.co.jp/entertainment/tour/2027/asobiexpo27_kr/second.php": "jtb-asobiexpo-hawaii-2027",
+    "https://www.jtb.co.jp/entertainment/tour/2027/asobiexpo27/third.php": "jtb-asobiexpo-hawaii-2027",
+    "https://www.jtb.co.jp/entertainment/tour/2027/asobiexpo27_kr/third.php": "jtb-asobiexpo-hawaii-2027",
     "https://idolrunwaycollection.jp/assets/data/tickets.json": "irc-2027-ss",
     "https://ticket.bleague.jp/clubs/bl/events/zimKhgBF9leQiBNBn6As": "bleague-allstar-2027-day2",
     "https://e-ticketbook.com/gene27-offwego/2611-tb/": "ticketbook-offwego",

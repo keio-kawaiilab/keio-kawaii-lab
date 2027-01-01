@@ -5,6 +5,41 @@ import archive_ticket_history as mod
 
 
 class ArchiveTicketHistoryTests(unittest.TestCase):
+    def test_hawaii_ticket_packages_are_separate_completed_draws(self):
+        import backfill_ticket_history_oneoffs as backfill
+        root = Path(mod.__file__).resolve().parents[1]
+        registry = backfill.load(root / backfill.REGISTRY_PATH)
+        fixtures = backfill.load(root / backfill.SOURCE_PATH)
+        series, = [s for s in fixtures["series"] if s["key"] == "asobiexpo-hawaii-20270308"]
+        payload = {"series": [series]}
+        self.assertEqual([], backfill.validate(payload, registry))
+        now = "2027-01-01T17:00:00+09:00"
+        history, stats = backfill.merge(payload, {}, now)
+        self.assertEqual(6, stats["added"])
+        self.assertEqual(0, backfill.merge(payload, history, now)[1]["added"])
+        kept = mod.archive_payload({}, history, registry, now)["entries"]
+        self.assertEqual(6, len(kept))
+        base = "https://www.jtb.co.jp/entertainment/tour/2027/asobiexpo27"
+        for slug, start, end, result in [
+            ("first", "08-31T12:00", "09-13T23:59", "09-18T15:00"),
+            ("second", "10-05T18:00", "10-18T23:59", "10-23T15:00"),
+            ("third", "11-20T15:00", "11-29T23:59", "12-04T12:00"),
+        ]:
+            for suffix, kind in [("", "FC"), ("_kr", "Weverse")]:
+                url = f"{base}{suffix}/{slug}.php"
+                row, = [r for r in kept if r["sourceUrl"] == url]
+                self.assertIn(kind, row["ticketType"])
+                self.assertTrue(row["publishable"] and row["flowEligible"])
+                self.assertEqual("2027-03-08", row["eventDate"])
+                self.assertEqual(["2026-" + t for t in (start, end, result)],
+                                 [row[k] for k in ("applyStart", "applyEnd", "resultDate")])
+                # The end of the results viewing period is not a payment deadline.
+                self.assertIsNone(row.get("paymentEnd"))
+        for invalid in (base + "/unverified.php", base + "/first.php?other=1", base + "_kr/"):
+            self.assertIsNone(backfill.mapped_source(invalid, registry))
+        self.assertTrue(backfill.validate({"series": [dict(series, phases=[
+            dict(series["phases"][0], sourceUrl=base + "/other.php")])]}, registry))
+
     def test_fifth_tour_preserve_valid_rounds_without_old_fastest_alias(self):
         # Pia 44981 calls Dec 2-17 プレリザーブ. The November draw is 38202.
         registry = mod.load_json(Path(mod.__file__).resolve().parents[1] / mod.REGISTRY_PATH)

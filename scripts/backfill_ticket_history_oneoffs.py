@@ -37,7 +37,8 @@ def mapped_source(url: str, registry: dict) -> str | None:
     for known_host, key in rules.items():
         if host.endswith("." + str(known_host).lower()):
             return str(key)
-    return None
+    # Match the archive and source audit without trusting an entire tour site.
+    return (registry.get("exactUrlRules") or {}).get(clean(url))
 
 
 def validate(payload: dict, registry: dict) -> list[str]:

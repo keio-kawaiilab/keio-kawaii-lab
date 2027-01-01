@@ -42,6 +42,27 @@ for(const day of ['2026-12-12','2026-12-13']){
 }
 console.log('Christmas session fallback history: both dates validated');
 
+// Same closing times but different eligibility and source pages. Permanent
+// records and the small fallback must not double the six ended lotteries.
+{
+  const hawaii={
+    getAttribute(name){return name==='data-group'?'KAWAII LAB.合同':'EXTERNAL|2027-03-08|time|17:30';},
+    querySelector(s){return s==='h3'?{textContent:'🎤 ASOBIEXPO HAWAII 2027 - Japanese Pop Culture Experience'}:null;}
+  };
+  const packages=rows=>rows.filter(r=>r.sourceUrl&&r.sourceUrl.includes('/tour/2027/asobiexpo27'));
+  for(const entries of [packages(curated),packages(history.entries.concat(curated))]){
+    const flow=context.flowTest.show({entries},hawaii);
+    for(const suffix of ['', '_kr']){
+      for(const phase of ['first','second','third']){
+        const source='asobiexpo27'+suffix+'/'+phase+'.php';
+        assert.strictEqual(flow.split(source).length-1,1,'missing or duplicated JTB history: '+source);
+      }
+    }
+    assert.strictEqual((flow.match(/受付終了/g)||[]).length,6);
+    assert(!flow.includes('受付中')&&!flow.includes('受付予定'));
+  }
+}
+
 
 // Generic general sale alias regression: an official announcement and its
 // direct playguide application must be one row, without losing other offers.

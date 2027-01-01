@@ -2897,6 +2897,8 @@ def _attach_hawaii_2027_and_ponta_notices(events: list[dict]) -> tuple[int, int]
                             slot[field] = row[field]
             local_ident = "asobiexpo-hawaii-2027-ticketmaster-general"
             guide_ident = "asobiexpo-hawaii-2027-jtb-ticket-guide"
+            package_ident = "asobiexpo-hawaii-2027-jtb-plan03-notice"
+            package = "https://www.oliolihawaii.com/asobiexpo_hawaii_2027tour"
             existing = row.get("offers") or []
             # The EventHawaii ticket guide links to the same Ticketmaster
             # event ID. Keep one general sale; the two published opening
@@ -2910,7 +2912,7 @@ def _attach_hawaii_2027_and_ponta_notices(events: list[dict]) -> tuple[int, int]
                 )
 
             offers = [o for o in existing if (
-                o.get("sourceRowId") not in {"asobiexpo-hawaii-2027-jtb-general", guide_ident}
+                o.get("sourceRowId") not in {"asobiexpo-hawaii-2027-jtb-general", guide_ident, package_ident}
                 and not same_general(o)
                 and not ("一般" in str(o.get("ticketType") or "")
                          and o.get("url") in {hawaii, hawaii_announcement, seller_collection, seller_guide})
@@ -2935,8 +2937,17 @@ def _attach_hawaii_2027_and_ponta_notices(events: list[dict]) -> tuple[int, int]
                 sourceRowId=guide_ident, provider="official", ticketProvider="official",
                 ticketType="公演・販売の案内", url=seller_guide, urls=[seller_guide, hawaii_announcement, seller_collection],
                 applicationDisplayMode="notice-only", sourceType="official", primarySource="official",
-                ticketNotice="開場・開演はハワイ現地時間（予定）。主催者案内では日本時間12/12(土)10:00、Ticketmasterでは05:00。購入先は同じTicketmasterです。",
+                ticketNotice="開場・開演はハワイ現地時間（予定）。主催者案内では日本時間12/12(土)10:00、Ticketmasterでは05:00。チケット単体の購入先は同じTicketmasterです。",
             )])
+            # PLAN 03 is a separate public package, not the two closed member
+            # lotteries or another standalone ticket. No verified window.
+            if not any(package in _urls(o) for o in offers):
+                offers.append(dict(
+                    sourceRowId=package_ident, provider="official", ticketProvider="official",
+                    ticketType="JTBチケット付きツアー（一般向け）", url=hawaii, urls=[hawaii, package],
+                    applicationDisplayMode="notice-only", sourceType="official", primarySource="official",
+                    ticketNotice="航空券と公演チケット付き。FC会員以外も対象です。申込条件と空き状況は公式サイトの「PLAN 03」からご確認ください。",
+                ))
             row.update(offers=offers, entityType="performance", performanceEntityVersion=1,
                        applicationDisplayMode="offers")
             hawaii_count += row != before
