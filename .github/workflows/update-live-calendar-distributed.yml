@@ -396,6 +396,11 @@ jobs:
     steps:
       - name: Checkout pinned base
         uses: actions/checkout@v4
+        # A stalled fetch consumed the whole publish job in run 53169755923.
+        # Let checkout retry the same pinned revision before the 10-minute limit.
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: "1"
+          GIT_HTTP_LOW_SPEED_TIME: "90"
         with:
           ref: ${{ needs.prepare.outputs.base_sha }}
 
