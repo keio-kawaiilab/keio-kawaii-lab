@@ -441,8 +441,11 @@ def offer_options_html(rows: list[tuple[dict, str]]) -> str:
                 f'<b>{esc(offer.get("ticketType") or "公式案内")}</b><small>{esc(detail)}</small></span>{link}</div>'
             )
             continue
+        promoter_info = (provider == "pia" and not offer.get("applyEnd") and offer.get("ticketType") == "一般発売"
+                         and url.startswith("https://red-hot.ne.jp/play/detail.php?pid="))
+        action = "発売情報を確認" if promoter_info else "申込先"
         link = (
-            f'<a class="ticket-link" data-action-mode="apply" href="{esc(url)}" target="_blank" rel="noopener">申込先 →</a>'
+            f'<a class="ticket-link" data-action-mode="apply" href="{esc(url)}" target="_blank" rel="noopener">{action} →</a>'
             if url else '<span class="ticket-link" aria-disabled="true">リンク未取得</span>'
         )
         parts.append(
@@ -657,10 +660,31 @@ def ensure_verified_venue_member_link(page: str) -> str:
     return page
 
 
+def ensure_verified_offer_destinations(page: str) -> str:
+    """Keep a verified event-specific destination ahead of a generic host match."""
+    anchor = "var id=providerId(e),re=id==='pia'?"
+    route = (
+        "if(e.canonicalRuntimeRole==='offer'&&e.applicationWindowVerified===true){"
+        "if(e.id==='cutie-korea-20270123-melon-general'&&e.deadlineVerified===true"
+        "&&e.url===e.deadlineSource&&e.url==='https://ticket.melon.com/performance/index.htm?prodId=213705'"
+        "&&e.applicationWindowSource==='https://cutiestreet.asobisystem.com/news/detail/86456')return e.url;"
+        # The promoter currently links only to the Pia homepage. Prefer a
+        # later direct sale URL as soon as it appears on this same offer.
+        "if(e.ticketProvider==='pia'&&e.ticketType==='一般発売'&&e.applyStart&&!e.applyEnd"
+        "&&e.url===e.applicationWindowSource&&['py28909','py29004'].some(function(pid){"
+        "return e.url==='https://red-hot.ne.jp/play/detail.php?pid='+pid;})){"
+        "var direct=urls(e).find(function(u){return u.indexOf('https://t.pia.jp/pia/')===0;});"
+        "return direct||e.url;}}"
+    )
+    if page.count(anchor) == 1 and route + anchor not in page:
+        return page.replace(anchor, route + anchor, 1)
+    return page
+
+
 def ensure_ticket_flow_loader(page: str) -> str:
     # Keep the direct loader ahead of indirect scripts, including cached pages.
-    current = "./ticket-flow.js?v=20270101-closed-rounds"
-    for old in ("20270101-general-history", "20261103-general-sale-dedupe", "20261231-annual-source", "20270101-verified-flow", "20270101-verified-window", "20270101-phase-aliases"):
+    current = "./ticket-flow.js?v=20270101-sale-destinations"
+    for old in ("20270101-closed-rounds", "20270101-general-history", "20261103-general-sale-dedupe", "20261231-annual-source", "20270101-verified-flow", "20270101-verified-window", "20270101-phase-aliases"):
         page = page.replace("./ticket-flow.js?v=" + old, current)
     if 'data-ticket-flow' not in page:
         page = page.replace('</body>', f'<script src="{current}" data-ticket-flow defer></script>\n</body>', 1)
@@ -679,6 +703,7 @@ def main() -> int:
     page = ensure_renewal_design(page)
     page = ensure_verified_stream_offer_links(page)
     page = ensure_verified_venue_member_link(page)
+    page = ensure_verified_offer_destinations(page)
     page = ensure_venue_link_guard(page)
     if 'href="./train-status.css?v=20260914-event"' not in page:
         page = page.replace("<style>", '<link rel="stylesheet" href="./train-status.css?v=20260914-event">\n<style>', 1)

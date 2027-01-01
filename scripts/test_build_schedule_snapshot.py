@@ -7,6 +7,50 @@ import fix_schedule_shell as shell
 
 
 class ScheduleSnapshotTests(unittest.TestCase):
+    def test_application_destination_uses_sale_not_generic_metadata(self):
+        import subprocess
+        from fix_missing_application_start_ui import OFFER_HTML_JS
+
+        original = (Path(__file__).resolve().parents[1] / "schedule.html").read_text(encoding="utf-8")
+        patch = b.ensure_verified_offer_destinations
+        page = patch(original)
+        self.assertEqual(page, patch(page))
+        for pid in ("py28909", "py29004"):
+            promoter = "https://red-hot.ne.jp/play/detail.php?pid=" + pid
+            offer = dict(provider="pia", ticketType="一般発売", applyStart="2027-01-21T20:00", url=promoter)
+            markup = b.offer_options_html([(offer, "受付予定")])
+            self.assertIn(promoter, markup)
+            self.assertIn("発売情報を確認 →", markup)
+            self.assertNotIn("申込先 →", markup)
+        js = page[page.index("function urls(e){"):page.index("function officialUrl(e){")]
+        subprocess.run(["node", "-e", js + OFFER_HTML_JS + r"""
+const assert=require('assert');
+const src='https://cutiestreet.asobisystem.com/news/detail/86456';
+const melon='https://ticket.melon.com/performance/index.htm?prodId=213705';
+const sale={canonicalRuntimeRole:'offer',ticketProvider:'official',id:'cutie-korea-20270123-melon-general',
+  ticketType:'一般発売（先着）',url:melon,urls:[melon,src],applicationWindowVerified:true,deadlineVerified:true,
+  applicationWindowSource:src,deadlineSource:melon};
+assert.strictEqual(providerUrl(sale),melon);
+for(const v of [{deadlineVerified:false},{id:'cutie-korea-20270123-melon-fc-sale'},
+                {url:melon+'0'},{deadlineSource:src},{applicationWindowVerified:false}]){
+  assert.strictEqual(providerUrl({...sale,...v}),src);
+}
+const now=new Date('2027-01-01'),fmt=x=>x,moment=x=>x?new Date(x):null,esc=s=>s;
+for(const id of ['py28909','py29004']){
+  const url='https://red-hot.ne.jp/play/detail.php?pid='+id;
+  const root='https://t.pia.jp/', lot=root+'pia/ticketInformation.do?eventCd=1234567&rlsCd=001';
+  const sale={canonicalRuntimeRole:'offer',ticketProvider:'pia',ticketType:'一般発売',
+    applicationWindowVerified:true,applicationWindowSource:url,applyStart:'2027-01-21T20:00',url,urls:[url,root]};
+  assert.strictEqual(providerUrl(sale),url);
+  assert.strictEqual(providerUrl({...sale,url:lot,urls:[lot,url]}),lot);
+  assert.strictEqual(providerUrl({...sale,urls:[url,root,lot]}),lot);
+  assert.strictEqual(providerUrl({...sale,applicationWindowVerified:false}),root);
+  const link=u=>offerHtml({...sale,provider:'pia',label:'チケットぴあ',url:u});
+  assert(link(url).includes('発売情報を確認 →'));
+  assert(link(lot).includes('申込ページ →'));
+}
+"""], check=True)
+
 
     def test_official_lineup_notice_is_not_a_reception_in_static_snapshot(self):
         sale = "https://sukisuki-shop.com/goods/6500000005943"

@@ -99,6 +99,7 @@
       provider:provider,
       period:period,
       url:url,
+      sourceText:link&&clean(link.textContent)==="発売情報を確認 →"?"発売情報を確認 ↗":"申込ページを確認 ↗",
       stateLabel:stateLabel
     };
   }
@@ -136,7 +137,7 @@
       source.href=info.url;
       source.target="_blank";
       source.rel="noopener";
-      source.textContent="申込ページを確認 ↗";
+      source.textContent=info.sourceText;
       step.appendChild(source);
     }
 
@@ -172,7 +173,7 @@
       source.href=info.url;
       source.target="_blank";
       source.rel="noopener";
-      source.textContent="申込ページを確認 ↗";
+      source.textContent=info.sourceText;
     }
   }
 

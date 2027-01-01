@@ -239,6 +239,10 @@
   // connects it to the active lot. Never merge by period or provider alone.
   function linkedSource(row,o){
     var src=clean(row.sourceUrl),linked=Array.isArray(o.urls)&&o.urls.indexOf(src)!==-1;
+    if(o.provider==="official"&&row.ticketProvider==="Melon Ticket"&&o.ticketType==="一般発売（先着）"&&
+       linked&&o.applicationWindowVerified===true&&o.deadlineVerified===true&&src===o.applicationWindowSource&&
+       src==="https://cutiestreet.asobisystem.com/news/detail/86456"&&o.url===o.deadlineSource&&
+       o.url==="https://ticket.melon.com/performance/index.htm?prodId=213705")return true;
     if(o.provider==="official"&&o.ticketType==="FC先行"&&linked&&src===o.applicationWindowSource){
       // Both USJ announcements link directly to their respective FC forms.
       return (src==="https://cutiestreet.asobisystem.com/news/detail/98077"&&

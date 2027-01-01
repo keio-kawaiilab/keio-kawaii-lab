@@ -117,6 +117,13 @@ function fromOption(mode){
 }
 assert.strictEqual(fromOption('detail'),null);
 assert(fromOption('apply').url);
+for(const [button,expected] of [['発売情報を確認 →','発売情報を確認 ↗'],['申込ページ →','申込ページを確認 ↗']]){
+  const info=context.testFlowSync.currentInfo({querySelector(k){
+    return k==='.ticket-link[href]'?{textContent:button,href:'https://red-hot.ne.jp/play/detail.php?pid=py28909',
+      getAttribute:()=> 'apply'}:null;
+  }});
+  assert.strictEqual(info.sourceText,expected);
+}
 console.log('Notice-only references do not create active ticket history steps');
 
 // Five different group FC lotteries at Shizuoka shared a single landing page.

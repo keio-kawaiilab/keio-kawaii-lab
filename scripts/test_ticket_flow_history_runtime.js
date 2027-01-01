@@ -376,3 +376,22 @@ console.log('Historical FC, upgrade, general sale and tour resale sources verifi
   assert(charity.includes('11/7 20:00 〜 11/15 23:59'));
   assert(!show('2027-01-20').includes(lot));
 }
+
+// The 1/23 general sale links to Melon, while NEWS 86456 also describes
+// separate closed FC rounds. Only join the full, verified public-sale pair.
+{
+  const src='https://cutiestreet.asobisystem.com/news/detail/86456';
+  const melon='https://ticket.melon.com/performance/index.htm?prodId=213705';
+  const past={...saleBase,group:'CUTIE STREET',eventDate:'2027-01-23',eventTitle:'CUTIE STREET Live in Korea 2027 WINTER',
+    sourceUrl:src,ticketType:'一般発売（先着）',ticketProvider:'Melon Ticket',
+    applyStart:'2026-08-24T20:00',applyEnd:'2027-01-22T11:00'};
+  const current={...past,provider:'official',url:melon,urls:[melon,src],deadlineSource:melon,
+    applicationWindowSource:src,applicationWindowVerified:true,deadlineVerified:true};
+  const fc={...past,ticketType:'グローバルFC先行販売',applyStart:'2026-08-21T20:00',applyEnd:'2026-08-23T23:59'};
+  const merged=projected([current],[past,fc],[melon]);
+  assert.strictEqual(countSteps(merged),2);
+  assert(merged.includes(melon)&&merged.includes(src));
+  for(const v of [{deadlineSource:src},{deadlineVerified:false},{urls:[melon]},{applyEnd:'2027-01-22T12:00'}]){
+    assert(!projected([{...current,...v}],[past],[melon]).includes(melon));
+  }
+}

@@ -66,7 +66,7 @@
 
   if(!document.querySelector('script[data-ticket-flow]')){
     var flow=document.createElement("script");
-    flow.src="./ticket-flow.js?v=20270101-closed-rounds";
+    flow.src="./ticket-flow.js?v=20270101-sale-destinations";
     flow.defer=true;
     flow.setAttribute("data-ticket-flow","");
     document.body.appendChild(flow);
@@ -74,7 +74,7 @@
 
   if(!document.querySelector('script[data-ticket-flow-sync]')){
     var sync=document.createElement("script");
-    sync.src="./ticket-flow-sync.js?v=20270101-shizuoka";
+    sync.src="./ticket-flow-sync.js?v=20270101-sale-destinations";
     sync.defer=true;
     sync.setAttribute("data-ticket-flow-sync","");
     document.body.appendChild(sync);
