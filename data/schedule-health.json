@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2027-01-02T03:43:07.246649+09:00",
-  "candidateUpdatedAt": "2027-01-02T03:43:06+09:00",
-  "previousEventCount": 255,
-  "candidateEventCount": 251,
-  "protectedPreviousCount": 215,
+  "generatedAt": "2027-01-02T03:58:37.448436+09:00",
+  "candidateUpdatedAt": "2027-01-02T03:58:37+09:00",
+  "previousEventCount": 251,
+  "candidateEventCount": 255,
+  "protectedPreviousCount": 211,
   "errorCount": 0,
-  "warningCount": 87,
+  "warningCount": 85,
   "errors": [],
   "warnings": [
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
@@ -93,11 +93,9 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
-    "ended playguide row removed: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 最終先行",
-    "ended playguide row removed: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 3次先行"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "9061c020ba6a3674f668f914a296fbe579be7b84e0f26a9191e8a073ed8cce8c",
+  "candidateSha256": "b34ec1960ec5c294f3912ed6b9bc7deb21696d0eba6eef5888a265f8dcba9df8",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/222b2401becac2e7bada57ebc3108533?_normalbrowse_=1",
     "url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1",
@@ -322,7 +320,7 @@
     "url:https://x.com/FRUITS_ZIPPER/status/2137546307187417578"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 2,
+  "downgradedFalsePositiveCount": 0,
   "legacyProtectedErrorCount": 21,
   "legacyProtectedErrors": [
     {
@@ -768,22 +766,22 @@
     "ambiguous": [
       {
         "group": "FRUITS ZIPPER",
-        "date": "2027-03-20",
-        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46301",
+        "date": "2027-01-30",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46295",
         "candidateIds": [
-          "38c68fe250f0549f",
-          "94372a50739a53ce",
+          "2c9a2592275e0b7d",
+          "2d7035311c2573ce",
           "3da68e72316b07ff",
           "1dee7de724539f47"
         ]
       },
       {
         "group": "FRUITS ZIPPER",
-        "date": "2027-03-21",
-        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46302",
+        "date": "2027-01-31",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46296",
         "candidateIds": [
-          "ef9d41873773057a",
-          "94372a50739a53ce",
+          "db1933c98ea79239",
+          "2d7035311c2573ce",
           "3da68e72316b07ff",
           "1dee7de724539f47"
         ]
@@ -834,6 +832,28 @@
       },
       {
         "group": "FRUITS ZIPPER",
+        "date": "2027-03-20",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46301",
+        "candidateIds": [
+          "38c68fe250f0549f",
+          "94372a50739a53ce",
+          "3da68e72316b07ff",
+          "1dee7de724539f47"
+        ]
+      },
+      {
+        "group": "FRUITS ZIPPER",
+        "date": "2027-03-21",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46302",
+        "candidateIds": [
+          "ef9d41873773057a",
+          "94372a50739a53ce",
+          "3da68e72316b07ff",
+          "1dee7de724539f47"
+        ]
+      },
+      {
+        "group": "FRUITS ZIPPER",
         "date": "2027-04-03",
         "url": "https://fruitszipper.asobisystem.com/live_information/detail/46304",
         "candidateIds": [
@@ -853,28 +873,6 @@
         ]
       },
       {
-        "group": "FRUITS ZIPPER",
-        "date": "2027-01-30",
-        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46295",
-        "candidateIds": [
-          "2c9a2592275e0b7d",
-          "2d7035311c2573ce",
-          "3da68e72316b07ff",
-          "1dee7de724539f47"
-        ]
-      },
-      {
-        "group": "FRUITS ZIPPER",
-        "date": "2027-01-31",
-        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46296",
-        "candidateIds": [
-          "db1933c98ea79239",
-          "2d7035311c2573ce",
-          "3da68e72316b07ff",
-          "1dee7de724539f47"
-        ]
-      },
-      {
         "group": "CANDY TUNE",
         "date": "2027-01-30",
         "url": "https://candytune.asobisystem.com/live_information/detail/48733",
@@ -889,6 +887,24 @@
         "url": "https://candytune.asobisystem.com/live_information/detail/48736",
         "candidateIds": [
           "134b7ecef06984ff",
+          "3da68e72316b07ff"
+        ]
+      },
+      {
+        "group": "CANDY TUNE",
+        "date": "2027-03-20",
+        "url": "https://candytune.asobisystem.com/live_information/detail/48741",
+        "candidateIds": [
+          "c2e298aceb2e371b",
+          "3da68e72316b07ff"
+        ]
+      },
+      {
+        "group": "CANDY TUNE",
+        "date": "2027-03-21",
+        "url": "https://candytune.asobisystem.com/live_information/detail/48742",
+        "candidateIds": [
+          "32b5b61144ed665e",
           "3da68e72316b07ff"
         ]
       },
@@ -936,24 +952,6 @@
         "url": "https://candytune.asobisystem.com/live_information/detail/48744",
         "candidateIds": [
           "fab1c95229a315a5",
-          "3da68e72316b07ff"
-        ]
-      },
-      {
-        "group": "CANDY TUNE",
-        "date": "2027-03-20",
-        "url": "https://candytune.asobisystem.com/live_information/detail/48741",
-        "candidateIds": [
-          "c2e298aceb2e371b",
-          "3da68e72316b07ff"
-        ]
-      },
-      {
-        "group": "CANDY TUNE",
-        "date": "2027-03-21",
-        "url": "https://candytune.asobisystem.com/live_information/detail/48742",
-        "candidateIds": [
-          "32b5b61144ed665e",
           "3da68e72316b07ff"
         ]
       },
@@ -1028,6 +1026,18 @@
       },
       {
         "group": "SWEET STEADY",
+        "date": "2027-04-04",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/47128",
+        "candidateIds": [
+          "3da68e72316b07ff",
+          "d4986383c77a47e8",
+          "d8dbe8260cfeae9f",
+          "a6438f67191915ce",
+          "b28900bb14ec2e18"
+        ]
+      },
+      {
+        "group": "SWEET STEADY",
         "date": "2027-03-20",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47125",
         "candidateIds": [
@@ -1050,38 +1060,6 @@
           "3da68e72316b07ff",
           "d4986383c77a47e8",
           "d8dbe8260cfeae9f"
-        ]
-      },
-      {
-        "group": "SWEET STEADY",
-        "date": "2027-04-04",
-        "url": "https://sweetsteady.asobisystem.com/live_information/detail/47128",
-        "candidateIds": [
-          "3da68e72316b07ff",
-          "d4986383c77a47e8",
-          "d8dbe8260cfeae9f",
-          "a6438f67191915ce",
-          "b28900bb14ec2e18"
-        ]
-      },
-      {
-        "group": "CUTIE STREET",
-        "date": "2027-01-30",
-        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46247",
-        "candidateIds": [
-          "1f376579ad4a92a4",
-          "2d7035311c2573ce",
-          "3da68e72316b07ff"
-        ]
-      },
-      {
-        "group": "CUTIE STREET",
-        "date": "2027-01-31",
-        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46315",
-        "candidateIds": [
-          "2b5549874b45bc3c",
-          "2d7035311c2573ce",
-          "3da68e72316b07ff"
         ]
       },
       {
@@ -1130,25 +1108,6 @@
       },
       {
         "group": "CUTIE STREET",
-        "date": "2027-04-03",
-        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46322",
-        "candidateIds": [
-          "d5b5f6ff2ead42c5",
-          "3da68e72316b07ff"
-        ]
-      },
-      {
-        "group": "CUTIE STREET",
-        "date": "2027-04-04",
-        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46323",
-        "candidateIds": [
-          "4789bd1cf38d0769",
-          "3da68e72316b07ff",
-          "d8dbe8260cfeae9f"
-        ]
-      },
-      {
-        "group": "CUTIE STREET",
         "date": "2027-03-20",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/46320",
         "candidateIds": [
@@ -1170,27 +1129,42 @@
         ]
       },
       {
-        "group": "MORE STAR",
-        "date": "2027-01-30",
-        "url": "https://morestar.asobisystem.com/live_information/detail/46449",
+        "group": "CUTIE STREET",
+        "date": "2027-04-03",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46322",
         "candidateIds": [
-          "652dc9b107726e76",
-          "2d7035311c2573ce",
-          "3da68e72316b07ff",
-          "d4986383c77a47e8",
-          "1dee7de724539f47"
+          "d5b5f6ff2ead42c5",
+          "3da68e72316b07ff"
         ]
       },
       {
-        "group": "MORE STAR",
-        "date": "2027-01-31",
-        "url": "https://morestar.asobisystem.com/live_information/detail/46451",
+        "group": "CUTIE STREET",
+        "date": "2027-04-04",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46323",
         "candidateIds": [
-          "d42a60ae0c611cbd",
-          "2d7035311c2573ce",
+          "4789bd1cf38d0769",
           "3da68e72316b07ff",
-          "d4986383c77a47e8",
-          "1dee7de724539f47"
+          "d8dbe8260cfeae9f"
+        ]
+      },
+      {
+        "group": "CUTIE STREET",
+        "date": "2027-01-30",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46247",
+        "candidateIds": [
+          "1f376579ad4a92a4",
+          "2d7035311c2573ce",
+          "3da68e72316b07ff"
+        ]
+      },
+      {
+        "group": "CUTIE STREET",
+        "date": "2027-01-31",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46315",
+        "candidateIds": [
+          "2b5549874b45bc3c",
+          "2d7035311c2573ce",
+          "3da68e72316b07ff"
         ]
       },
       {
@@ -1277,6 +1251,30 @@
           "3da68e72316b07ff",
           "d4986383c77a47e8",
           "d8dbe8260cfeae9f",
+          "1dee7de724539f47"
+        ]
+      },
+      {
+        "group": "MORE STAR",
+        "date": "2027-01-30",
+        "url": "https://morestar.asobisystem.com/live_information/detail/46449",
+        "candidateIds": [
+          "652dc9b107726e76",
+          "2d7035311c2573ce",
+          "3da68e72316b07ff",
+          "d4986383c77a47e8",
+          "1dee7de724539f47"
+        ]
+      },
+      {
+        "group": "MORE STAR",
+        "date": "2027-01-31",
+        "url": "https://morestar.asobisystem.com/live_information/detail/46451",
+        "candidateIds": [
+          "d42a60ae0c611cbd",
+          "2d7035311c2573ce",
+          "3da68e72316b07ff",
+          "d4986383c77a47e8",
           "1dee7de724539f47"
         ]
       }
