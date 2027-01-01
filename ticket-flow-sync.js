@@ -20,7 +20,10 @@
   }
 
   function saleFamily(title,provider,url){
-    var text=(clean(title)+" "+clean(provider)).toLowerCase();
+    // A generic official badge does not make a PPV, overseas seller or
+    // ticket-board sale an FC draw. It is absent on the history step.
+    var badge=clean(provider);
+    var text=(clean(title)+" "+(badge==="公式/FC"?"":badge)).toLowerCase();
     var host=hostOf(url);
 
     if(/kawaii\s*lab\.?/.test(text)&&/(?:\bfc\b|fanclub|ファンクラブ)/i.test(text))return"kawaii-lab-fc";
@@ -59,7 +62,10 @@
     // Match the named phase as well as its source and period.
     var source=sourceKey(url);
     var channel=club||vendor;
-    var label=source==="tgc.girlswalker.com/shizuoka/2027/ticket"?clean(title):(channel?channel[1]:"");
+    // The spring show's venue, CARD and LINE draws share one page,
+    // opening, closing and results time, but have different eligibility.
+    var spring=source==="tgc.girlswalker.com/27ss/ticket";
+    var label=(spring||source==="tgc.girlswalker.com/shizuoka/2027/ticket")?clean(title):(channel?channel[1]:"");
     return saleFamily(title,provider,url)+"|"+periodKey(period)+"|"+source+(label?"|"+label.toLowerCase():"");
   }
 
@@ -162,7 +168,7 @@
   function updateExistingStep(step,info){
     if(/受付中/.test(info.stateLabel))step.classList.add("current");
     var state=step.querySelector(".state");
-    if(state&&info.stateLabel)state.textContent=info.stateLabel;
+    if(state&&info.stateLabel&&state.textContent!==info.stateLabel)state.textContent=info.stateLabel;
     if(info.url){
       var source=step.querySelector(".flow-source");
       if(!source){
@@ -173,7 +179,8 @@
       source.href=info.url;
       source.target="_blank";
       source.rel="noopener";
-      source.textContent=info.sourceText;
+      var caption=/^リセール/.test(info.stateLabel)?"公式リセール案内を確認 ↗":info.sourceText;
+      if(source.textContent!==caption)source.textContent=caption;
     }
   }
 
@@ -251,12 +258,22 @@
 
   function sortTimeline(timeline){
     var steps=Array.prototype.slice.call(timeline.querySelectorAll(".step"));
-    steps.sort(function(a,b){
-      var aa=periodKey((a.querySelector(".period")||{}).textContent||"");
-      var bb=periodKey((b.querySelector(".period")||{}).textContent||"");
-      return aa.localeCompare(bb);
-    });
-    steps.forEach(function(step){timeline.appendChild(step);});
+    // Display labels omit the year. Keep it for ordering, but not for
+    // matching a short history label against a full current sale label.
+    function order(step){
+      var text=step.getAttribute("data-sale-order")||(step.querySelector(".period")||{}).textContent||"";
+      var match=text.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T ](\d{1,2}):(\d{2}))?/);
+      if(!match)return "";
+      return match.slice(1).map(function(n){return (n||"0").padStart(2,"0");}).join("");
+    }
+    // An older cached renderer may not supply a year. Don't guess one.
+    if(!steps.every(order))return;
+    var sorted=steps.slice().sort(function(a,b){return order(a).localeCompare(order(b));});
+    // This list is watched by a subtree observer. Re-appending an already
+    // sorted list would queue another render forever.
+    if(sorted.some(function(step,i){return step!==steps[i];})){
+      sorted.forEach(function(step){timeline.appendChild(step);});
+    }
   }
 
   // When the closing time has not been announced, the archive links to

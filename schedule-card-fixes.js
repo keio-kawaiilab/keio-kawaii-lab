@@ -152,8 +152,9 @@
     if(!link)return;
     var best=bestOfficialUrl(card);
     if(!best)return;
-    link.href=best;
-    link.textContent="公演公式ページを確認 →";
+    if(link.href!==best)link.href=best;
+    // Writing even identical text wakes the cards' subtree observers.
+    if(link.textContent!=="公演公式ページを確認 →")link.textContent="公演公式ページを確認 →";
   }
   function apply(){
     queued=false;

@@ -395,3 +395,16 @@ console.log('Historical FC, upgrade, general sale and tour resale sources verifi
     assert(!projected([{...current,...v}],[past],[melon]).includes(melon));
   }
 }
+
+{
+  const seller='https://ticket.bleague.jp/clubs/bl/events/zimKhgBF9leQiBNBn6As';
+  const priority={...saleBase,eventDate:'2027-01-16',group:'CANDY TUNE',
+    eventTitle:'りそなグループ B.LEAGUE ALL-STAR GAME WEEKEND 2027 IN AICHI-NAGOYA DAY2',
+    ticketProvider:'official',ticketType:'名古屋ダイヤモンドドルフィンズFC会員先行販売（DAY2）',
+    applyStart:'2026-12-01T19:15',applyEnd:null,applicationStatus:'presale_held',
+    windowCompleteness:'start-only',sourceUrl:seller};
+  const html=projected([], [priority]);
+  assert(html.includes('data-sale-order="2026-12-01T19:15"'));
+  assert(html.includes('先行実施済み')&&html.includes('12/1 19:15開始 ／ 終了日時未取得'));
+  assert(!html.includes('受付中')&&!html.includes('受付終了'));
+}

@@ -511,6 +511,30 @@ def shizuoka_ticket_history(performance: dict) -> dict:
     return dict(performance, title=title, offers=offers)
 
 
+def nagoya_day2_history(performance: dict, now: str) -> dict:
+    """Record the Dolphins' priority phase, not another current purchase button."""
+    # The official DAY2 seller lists both openings. Neither it nor the league
+    # gives an exact cutoff for club priority. Do not infer one from Dec 2.
+    url = "https://ticket.bleague.jp/clubs/bl/events/zimKhgBF9leQiBNBn6As"
+    terms = "https://www.bleague.jp/all-stargame2027/ticket/"
+    if not (performance.get("eventDate") == "2027-01-16" and performance.get("group") == "CANDY TUNE"
+            and performance.get("startTime") == "14:00" and performance.get("eventScope") == "external"
+            and "B.LEAGUE ALL-STAR GAME WEEKEND 2027 IN AICHI-NAGOYA DAY2" in clean(performance.get("title"))
+            and now[:16] >= "2026-12-02T19:15"):
+        return performance
+    offers = [o for o in performance.get("offers") or [] if isinstance(o, dict)]
+    start = "2026-12-01T19:15"
+    if not any(o.get("url") == url and o.get("applicationWindowSource") == terms
+               and o.get("applicationWindowVerified") is True and o.get("applyStart") == "2026-12-02T19:15"
+               for o in offers) or any(o.get("applyStart") == start for o in offers):
+        return performance
+    prior = dict(ticketType="名古屋ダイヤモンドドルフィンズFC会員先行販売（DAY2）",
+                 ticketProvider="official", url=url, applyStart=start,
+                 applicationStatus="presale_held", applicationStartVerified=True,
+                 applicationWindowVerified=True, applicationWindowSource=terms)
+    return dict(performance, offers=[*offers, prior])
+
+
 def archive_payload(live: dict, history: dict, registry: dict, now: str) -> dict:
     entries = [dict(x) for x in history.get("entries", []) if isinstance(x, dict) and x.get("id")]
     by_id: dict[str, dict] = {}
@@ -539,6 +563,7 @@ def archive_payload(live: dict, history: dict, registry: dict, now: str) -> dict
         if not isinstance(performance, dict):
             continue
         performance = shizuoka_ticket_history(performance)
+        performance = nagoya_day2_history(performance, now)
         # The independent archive can run before the corrected snapshot is
         # published. Reconcile this exact festival first: startTime is in the
         # history key, so writing the previous untimed rows would double them.

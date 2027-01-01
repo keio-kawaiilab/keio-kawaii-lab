@@ -458,6 +458,9 @@
   }
 
   function stateFor(row){
+    if(row&&row.applicationStatus==="presale_held"&&!row.applyEnd){
+      return{label:"先行実施済み",current:false,ended:true};
+    }
     if(clean(row&&row.applicationStatus).toLowerCase()==="sold_out"){
       return{label:"予定枚数終了",current:false,ended:true};
     }
@@ -504,7 +507,8 @@
       var state=stateFor(row);
       var url=safeSourceUrl(row.sourceUrl);
       var source=url?'<a class="flow-source" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(row.sourceLabel||"情報源")+'を確認 ↗</a>':"";
-      return '<div class="step'+(state.current?' current':'')+'"><span class="dot"></span><div class="step-head"><span class="step-title">'+esc(providerLabel(row))+'</span><span class="state">'+esc(state.label)+'</span></div><div class="period">'+esc(periodFor(row,state))+'</div>'+source+'</div>';
+      var order=clean(row.applyStart)||clean(row.applyEnd);
+      return '<div class="step'+(state.current?' current':'')+'" data-sale-order="'+esc(order)+'"><span class="dot"></span><div class="step-head"><span class="step-title">'+esc(providerLabel(row))+'</span><span class="state">'+esc(state.label)+'</span></div><div class="period">'+esc(periodFor(row,state))+'</div>'+source+'</div>';
     }).join("");
     var timeline=steps?'<div class="timeline">'+steps+'</div>':"";
     return '<details class="ticket-flow"><summary>🎫 チケット販売の流れを見る</summary><div class="flow-inner">'+coverageHtml(rows)+timeline+'</div></details>';

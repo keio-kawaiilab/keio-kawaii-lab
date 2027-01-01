@@ -20,3 +20,18 @@ assert(fs.readFileSync('train-status.js', 'utf8').includes('going-highlight-soft
 assert(fs.readFileSync('scripts/build_schedule_snapshot.py', 'utf8').includes('train-status.js?v='+version));
 assert(fs.readFileSync('.github/workflows/update-resale-fast.yml', 'utf8').includes('version = "'+version+'"'));
 console.log('Resale cache version is consistent through loader, generator and recurring publisher');
+
+// Repeated reconciliation must not trigger another round of subtree mutations.
+{
+  let writes=0;
+  function label(text){return {classList:{add(){}},get textContent(){return text;},
+    set textContent(s){writes++;text=s;}};}
+  const fields={'.ticket-copy b':label('公式リセール'),'.provider':label('公式／FC'),
+    '.ticket-link':label('申込ページ →'),'.sale-state':label('受付中')};
+  const option={classList:{add(){}},querySelector:k=>fields[k]||null};
+  context.testResale.decorateOption(option);
+  assert.strictEqual(fields['.sale-state'].textContent,'リセール受付中');
+  writes=0;
+  context.testResale.decorateOption(option);
+  assert.strictEqual(writes,0);
+}

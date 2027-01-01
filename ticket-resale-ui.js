@@ -38,6 +38,11 @@
     return"";
   }
 
+  // Writing identical text still emits childList mutations on the card.
+  function setLabel(node,value){
+    if(node.textContent!==value)node.textContent=value;
+  }
+
   function decorateOption(option){
     var copy=option.querySelector(".ticket-copy b");
     var period=option.querySelector(".ticket-copy small");
@@ -55,18 +60,18 @@
 
     option.classList.add("resale-ticket-option");
     if(provider){
-      provider.textContent="公式リセール";
+      setLabel(provider,"公式リセール");
       provider.classList.add("resale");
     }
     if(link){
-      link.textContent="リセールページ →";
+      setLabel(link,"リセールページ →");
       var verifiedHref=verifiedResaleHref(option);
       if(verifiedHref)link.href=verifiedHref;
     }
     if(state){
       var start=parseFirstMoment(period&&period.textContent);
-      if(start&&start>new Date())state.textContent="リセール予定";
-      else state.textContent="リセール受付中";
+      if(start&&start>new Date())setLabel(state,"リセール予定");
+      else setLabel(state,"リセール受付中");
     }
   }
 
@@ -74,16 +79,16 @@
     var title=step.querySelector(".step-title");
     if(!title||!isResaleText(title.textContent))return;
     step.classList.add("resale");
-    title.textContent="♻️ 公式リセール";
+    setLabel(title,"♻️ 公式リセール");
     var state=step.querySelector(".state");
     if(state){
       var label=clean(state.textContent);
-      if(label==="受付終了")state.textContent="リセール終了";
-      else if(label==="受付中"||label==="受付中・予定")state.textContent="リセール受付中";
-      else if(label==="受付予定")state.textContent="リセール予定";
+      if(label==="受付終了")setLabel(state,"リセール終了");
+      else if(label==="受付中"||label==="受付中・予定")setLabel(state,"リセール受付中");
+      else if(label==="受付予定")setLabel(state,"リセール予定");
     }
     var source=step.querySelector(".flow-source");
-    if(source)source.textContent="公式リセール案内を確認 ↗";
+    if(source)setLabel(source,"公式リセール案内を確認 ↗");
   }
 
   function run(){

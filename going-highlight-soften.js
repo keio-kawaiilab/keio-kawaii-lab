@@ -17,7 +17,7 @@
   if(!document.getElementById("cards"))return;
   if(!document.querySelector('script[data-schedule-card-fixes]')){
     var script=document.createElement("script");
-    script.src="./schedule-card-fixes.js?v=202608250246";
+    script.src="./schedule-card-fixes.js?v=20270101-tgc-phases";
     script.setAttribute("data-schedule-card-fixes","");
     document.body.appendChild(script);
   }
@@ -66,7 +66,7 @@
 
   if(!document.querySelector('script[data-ticket-flow]')){
     var flow=document.createElement("script");
-    flow.src="./ticket-flow.js?v=20270101-sale-destinations";
+    flow.src="./ticket-flow.js?v=20270101-tgc-phases";
     flow.defer=true;
     flow.setAttribute("data-ticket-flow","");
     document.body.appendChild(flow);
@@ -74,7 +74,7 @@
 
   if(!document.querySelector('script[data-ticket-flow-sync]')){
     var sync=document.createElement("script");
-    sync.src="./ticket-flow-sync.js?v=20270101-sale-destinations";
+    sync.src="./ticket-flow-sync.js?v=20270101-tgc-phases";
     sync.defer=true;
     sync.setAttribute("data-ticket-flow-sync","");
     document.body.appendChild(sync);
@@ -82,7 +82,7 @@
 
   if(!document.querySelector('script[data-ticket-resale-ui]')){
     var resale=document.createElement("script");
-    resale.src="./ticket-resale-ui.js?v="+version;
+    resale.src="./ticket-resale-ui.js?v="+version+"&flow=20270101-tgc-phases";
     resale.defer=true;
     resale.setAttribute("data-ticket-resale-ui","");
     document.body.appendChild(resale);

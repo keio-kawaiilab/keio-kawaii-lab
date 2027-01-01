@@ -52,6 +52,32 @@ for(const id of ['py28909','py29004']){
 """], check=True)
 
 
+    def test_tgc_board_preopening_notice_does_not_replace_the_live_sale(self):
+        import subprocess
+        from fix_missing_application_start_ui import OFFER_HTML_JS
+        notice = "https://tgc.girlswalker.com/27ss/ticket/"
+        board = "https://ticket.tickebo.jp/sn/tgc27ss-ip"
+        entry = dict(ticketType="ticket board 一般販売（先着）", url=board, provider="official",
+                     applicationWindowVerified=True, applicationWindowSource=notice,
+                     applyStart="2027-01-23T10:00")
+        scheduled = b.offer_options_html([(entry, "受付予定")])
+        self.assertIn(notice, scheduled)
+        self.assertIn("発売情報を確認", scheduled)
+        self.assertNotIn(board, scheduled)
+        self.assertIn(board, b.offer_options_html([(entry, "受付中")]))
+        self.assertIn(board, b.offer_options_html([(dict(entry, applicationWindowVerified=False), "受付予定")]))
+        import json
+        subprocess.run(["node", "-e", "const sale=" + json.dumps(entry) + ";" + OFFER_HTML_JS + r"""
+const assert=require('assert'),fmt=x=>x,esc=s=>s,moment=x=>x?new Date(x+'+09:00'):null;
+let now=new Date('2027-01-23T09:59:59+09:00');
+const link=(o)=>offerHtml({...o,event:o,label:'公式／FC'});
+assert(link(sale).includes(sale.applicationWindowSource)&&link(sale).includes('発売情報を確認'));
+assert(link({...sale,applicationWindowVerified:false}).includes(sale.url));
+assert(link({...sale,ticketType:'d ticket 一般販売（先着）'}).includes(sale.url));
+now=new Date('2027-01-23T10:00:00+09:00');
+assert(link(sale).includes(sale.url)&&link(sale).includes('申込ページ'));
+"""], check=True)
+
     def test_official_lineup_notice_is_not_a_reception_in_static_snapshot(self):
         sale = "https://sukisuki-shop.com/goods/6500000005943"
         notice = "https://candytune.asobisystem.com/news/detail/99838"

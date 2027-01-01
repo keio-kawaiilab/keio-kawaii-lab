@@ -1443,8 +1443,24 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         result = history.archive_payload({"publicEvents": events}, {"entries": []}, registry,
                                          "2026-12-31T19:00:00+09:00")
         sales = [x for x in result["entries"] if x["sourceKey"] == "bleague-allstar-2027-day2"]
-        self.assertEqual(2, len(sales))
+        self.assertEqual(3, len(sales))
         self.assertTrue(all(x["publishable"] and x["sourceUrl"] == url for x in sales))
+        # https://www.bleague.jp/all-stargame2027/ticket/ lists Dec 1 for
+        # the club and Dec 2 for general admission. Dec 10 was DAY3 only.
+        self.assertEqual([s["applyStart"] for s in sales], [
+            "2026-12-01T19:15", "2026-12-02T19:15", "2026-12-02T20:00"])
+        self.assertIn("ドルフィンズFC", sales[0]["ticketType"])
+        self.assertEqual(sales[0]["applicationStatus"], "presale_held")
+        self.assertIsNone(sales[0]["applyEnd"])
+        show, = [r for r in events if r["eventDate"] == "2027-01-16"]
+        self.assertEqual(len(show["offers"]), 2)
+        checked = "2027-01-01T15:59:00+09:00"
+        prior = history.nagoya_day2_history(show, checked)
+        self.assertEqual(history.nagoya_day2_history(prior, checked), prior)
+        for change in ({"group": "CUTIE STREET"}, {"eventDate": "2027-01-17"}, {"startTime": "16:00"},
+                       {"offers": [dict(show["offers"][0], url=url + "x")]}):
+            other = dict(show, **change)
+            self.assertIs(history.nagoya_day2_history(other, checked), other)
 
     def test_central27_only_sweet_day_one_and_keeps_distinct_passes(self):
         from apply_known_schedule_corrections import _upsert_central27_sweet_day_one as fix

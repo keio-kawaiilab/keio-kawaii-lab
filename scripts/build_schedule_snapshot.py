@@ -443,6 +443,14 @@ def offer_options_html(rows: list[tuple[dict, str]]) -> str:
             continue
         promoter_info = (provider == "pia" and not offer.get("applyEnd") and offer.get("ticketType") == "一般発売"
                          and url.startswith("https://red-hot.ne.jp/play/detail.php?pid="))
+        # The organizer's ticket board URL currently lands on a pre-sale
+        # 404. Use its verified schedule until this specific window opens.
+        if (state == "受付予定" and url == "https://ticket.tickebo.jp/sn/tgc27ss-ip"
+                and offer.get("ticketType") == "ticket board 一般販売（先着）"
+                and offer.get("applicationWindowSource") == "https://tgc.girlswalker.com/27ss/ticket/"
+                and offer.get("applicationWindowVerified") is True):
+            url = offer["applicationWindowSource"]
+            promoter_info = True
         action = "発売情報を確認" if promoter_info else "申込先"
         link = (
             f'<a class="ticket-link" data-action-mode="apply" href="{esc(url)}" target="_blank" rel="noopener">{action} →</a>'
@@ -683,8 +691,8 @@ def ensure_verified_offer_destinations(page: str) -> str:
 
 def ensure_ticket_flow_loader(page: str) -> str:
     # Keep the direct loader ahead of indirect scripts, including cached pages.
-    current = "./ticket-flow.js?v=20270101-sale-destinations"
-    for old in ("20270101-closed-rounds", "20270101-general-history", "20261103-general-sale-dedupe", "20261231-annual-source", "20270101-verified-flow", "20270101-verified-window", "20270101-phase-aliases"):
+    current = "./ticket-flow.js?v=20270101-tgc-phases"
+    for old in ("20270101-sale-destinations", "20270101-closed-rounds", "20270101-general-history", "20261103-general-sale-dedupe", "20261231-annual-source", "20270101-verified-flow", "20270101-verified-window", "20270101-phase-aliases"):
         page = page.replace("./ticket-flow.js?v=" + old, current)
     if 'data-ticket-flow' not in page:
         page = page.replace('</body>', f'<script src="{current}" data-ticket-flow defer></script>\n</body>', 1)

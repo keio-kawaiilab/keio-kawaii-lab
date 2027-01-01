@@ -2,7 +2,7 @@
 const fs = require('fs'), vm = require('vm'), assert = require('assert');
 const source = fs.readFileSync('ticket-flow-sync.js', 'utf8');
 const code = source.slice(0, source.indexOf('  function run(){')) +
-  'globalThis.testFlowSync={dedupeTimeline,semanticKey,currentInfo,startAliasKey};})();';
+  'globalThis.testFlowSync={dedupeTimeline,semanticKey,currentInfo,startAliasKey,sortTimeline};})();';
 const context = {
   URL,
   location:{href:'https://keio-kawaiilab.github.io/keio-kawaii-lab/schedule.html'},
@@ -188,4 +188,42 @@ console.log('Verified opening-only sales keep one timeline entry per channel');
     const kept=dedupe([step(a,window,src),step(b,window,src),step(a,window,src)]);
     assert.strictEqual(kept.length,2,a);
   }
+}
+
+// Mar 6 TGC: three simultaneous Sep 20 draws, not one FC alias.
+{
+  const sep='9/20 10:00 〜 9/21 23:59';
+  const titles=['会場限定 特別先行（抽選）','TGC CARD特別先行（抽選）','一般特別先行（抽選）'];
+  const rounds=dedupe([...titles,titles[2]].map(name=>step(name,sep,tgcNotice)));
+  assert.deepStrictEqual(rounds.map(r=>r.title),titles);
+  assert.strictEqual(key('ticket board 一般販売（先着）','公式／FC','2027/1/23 10:00 〜 終了日時未発表',tgcNotice),
+                     key('ticket board 一般販売（先着）','',tgcPeriod,tgcNotice));
+  // History omits the year visually; a live-only offer includes it.
+  const dated=(period,iso)=>Object.assign(step('一般発売',period,tgcNotice),{
+    getAttribute:k=>k==='data-sale-order'?iso:null
+  });
+  const jan=dated('1/6 10:00開始','2027-01-06T10:00');
+  const dec=dated('12/25 10:00 〜 1/4 23:59','2026-12-25T10:00');
+  const active=dated('2027/1/23 10:00 〜 終了日時未発表',null);
+  let items=[jan,active,dec],mutations=0;
+  const list={querySelectorAll:()=>items,appendChild:s=>{
+    items=items.filter(x=>x!==s).concat(s);mutations++;
+  }};
+  context.testFlowSync.sortTimeline(list);
+  assert.deepStrictEqual(items,[dec,jan,active]);
+  mutations=0;
+  context.testFlowSync.sortTimeline(list);
+  assert.strictEqual(mutations,0,'stable timeline should not reschedule itself');
+  const cached=dated('12/28 10:00開始',null);
+  items=[cached,jan];context.testFlowSync.sortTimeline(list);
+  assert.deepStrictEqual(items,[cached,jan]);
+}
+console.log('TGC parallel lotteries and year-aware, stable sale ordering passed');
+for(const [title,href] of [
+  ['一般発売（先着・ticket board）','https://ticket.tickebo.jp/sn/kawacolle-shizuoka2027_ip'],
+  ['PPV視聴券','https://www.mellow-fan.com/ppv/fukuyamarino2026'],
+  ['第1部 15:00 メンバー別1対1ビデオ通話','https://jp.applemusic.co.kr/Search/Product/result/keyword/CUTIE+STREET']
+]){
+  assert.strictEqual(key(title,'公式／FC',period,href),key(title,'',period,href),
+    'an official badge must not cause the step to be removed and added forever');
 }
