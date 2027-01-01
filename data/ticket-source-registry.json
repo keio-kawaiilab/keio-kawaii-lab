@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "policy": {
     "preserveEndedReceptions": true,
     "predictFutureStages": false,
@@ -154,6 +154,13 @@
       "authority": ["ticketbook-sale-window"],
       "baseUrl": "https://e-ticketbook.com/gene27-offwego/2611-tb/"
     },
+    "japan-jam-2027": {
+      "label": "JAPAN JAM 2027（主催者公式）",
+      "kind": "official",
+      "publishPolicy": "direct",
+      "authority": ["official-sale"],
+      "baseUrl": "https://japanjam.jp/2027/ticket/"
+    },
     "irc-2027-ss": {
       "label": "IDOL RUNWAY COLLECTION 2027 S/S（主催者公式）",
       "kind": "official",
@@ -216,6 +223,7 @@
     }
   },
   "exactUrlRules": {
+    "https://japanjam.jp/2027/ticket/": "japan-jam-2027",
     "https://www.jtb.co.jp/entertainment/tour/2027/asobiexpo27/first.php": "jtb-asobiexpo-hawaii-2027",
     "https://www.jtb.co.jp/entertainment/tour/2027/asobiexpo27_kr/first.php": "jtb-asobiexpo-hawaii-2027",
     "https://www.jtb.co.jp/entertainment/tour/2027/asobiexpo27/second.php": "jtb-asobiexpo-hawaii-2027",

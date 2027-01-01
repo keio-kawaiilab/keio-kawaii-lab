@@ -2673,7 +2673,13 @@ def _attach_japan_jam_first_round(events: list[dict]) -> int:
         applicationWindowVerified=True, applicationWindowSource=seller,
         deadlineVerified=True, deadlineSource=seller,
     )
-    offers = [o for o in (anchor.get("offers") or []) if o.get("url") != seller] + [offer]
+    # The organizer uses one ticket page for successive draws. Replace
+    # only this first round; a shared URL does not identify a reception.
+    offers = [o for o in (anchor.get("offers") or []) if not (
+        o.get("sourceRowId") == offer["sourceRowId"]
+        or (o.get("url") == seller and o.get("ticketType") == offer["ticketType"]
+            and o.get("applyStart") == offer["applyStart"] and o.get("applyEnd") == offer["applyEnd"])
+    )] + [offer]
     fields = {"offers": offers, "applicationDisplayMode": "offers", "applicationStatus": "offers",
               "urls": list(dict.fromkeys([artist, *(anchor.get("urls") or []), seller]))}
     if all(anchor.get(k) == v for k, v in fields.items()):

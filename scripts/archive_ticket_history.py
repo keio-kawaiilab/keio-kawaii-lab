@@ -535,6 +535,23 @@ def nagoya_day2_history(performance: dict, now: str) -> dict:
     return dict(performance, offers=[*offers, prior])
 
 
+def _japan_jam_first_source(row: dict, registry: dict) -> dict:
+    # The artist page confirms the performance, not the lottery dates.
+    # Migrate the legacy fallback before keying so a fresh observation of
+    # the organizer page cannot create a second copy of this same draw.
+    url = "https://japanjam.jp/2027/ticket/"
+    if (row.get("sourceUrl") != "https://cutiestreet.asobisystem.com/live_information/detail/48842"
+            or row.get("sourceKey") != "group-official" or row.get("group") != "CUTIE STREET"
+            or row.get("eventDate") != "2027-05-01" or row.get("ticketType") != "第1次抽選先行"
+            or row.get("applyStart") != "2026-12-18T15:00" or row.get("applyEnd") != "2026-12-21T16:00"):
+        return row
+    key = source_key_for_url(url, registry)
+    config = source_config(key, registry)
+    if key != "japan-jam-2027" or config.get("publishPolicy") != "direct":
+        return row
+    return dict(row, sourceKey=key, sourceLabel=config["label"], sourceUrl=url)
+
+
 def _annx_pia_entry(row: dict) -> dict:
     """Restore exact lottery labels before computing history identity."""
     source = row.get("sourceUrl")
@@ -552,6 +569,7 @@ def archive_payload(live: dict, history: dict, registry: dict, now: str) -> dict
     entries = [dict(x) for x in history.get("entries", []) if isinstance(x, dict) and x.get("id")]
     by_id: dict[str, dict] = {}
     for existing in entries:
+        existing = _japan_jam_first_source(existing, registry)
         existing = _annx_pia_entry(retract_known_upgrade_misclassification(existing))
         existing = repair_pia_result_notice(dict(existing, url=existing.get("sourceUrl")))
         existing.pop("url", None)
@@ -613,9 +631,9 @@ def archive_payload(live: dict, history: dict, registry: dict, now: str) -> dict
                 # Keep the stored ID and original observations when an old
                 # generic label and a later named draw describe the same lot.
                 key = history_identity(corrected, corrected["sourceUrl"], source_key, day)
-                if key in by_id:
-                    corrected["id"] = by_id[key]["id"]
             current = by_id.get(key)
+            if current and (corrected is not incoming or source_key == "japan-jam-2027"):
+                corrected["id"] = current["id"]
             by_id[key] = merge_entry(current, corrected, now) if current else corrected
 
     # Legacy history rows may carry an old/stale id even after their canonical

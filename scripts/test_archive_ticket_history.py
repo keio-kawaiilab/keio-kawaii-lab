@@ -5,6 +5,57 @@ import archive_ticket_history as mod
 
 
 class ArchiveTicketHistoryTests(unittest.TestCase):
+    def test_japan_jam_first_draw_links_to_ticket_terms_not_the_lineup(self):
+        from apply_known_schedule_corrections import _attach_japan_jam_first_round as attach
+        registry = mod.load_json(Path(mod.__file__).resolve().parents[1] / mod.REGISTRY_PATH)
+        artist = "https://cutiestreet.asobisystem.com/live_information/detail/48842"
+        ticket = "https://japanjam.jp/2027/ticket/"
+        now = "2027-01-02T07:00:00+09:00"
+        performance = dict(group="CUTIE STREET", eventDate="2027-05-01", title="『JAPAN JAM 2027』",
+                           venue="千葉県 千葉市蘇我スポーツ公園", eventScope="external", url=artist)
+        attach([performance])
+        offer, = performance["offers"]
+        observation = mod.snapshot_window(offer)
+        old = dict(id="original", group=performance["group"], eventDate=performance["eventDate"],
+                   eventTitle=performance["title"], ticketType="第1次抽選先行", ticketProvider="official",
+                   sourceKey="group-official", sourceUrl=artist, observedWindows=[observation],
+                   applyStart="2026-12-18T15:00", applyEnd="2026-12-21T16:00", firstSeenAt="2026-12-18T15:08:59+09:00")
+        history = {"entries": [old]}
+        # The direct organizer source must be usable even if the current
+        # performance no longer carries the expired ticket window.
+        live = {"publicEvents": [performance]}
+        for payload in ({}, live, live):
+            history = mod.archive_payload(payload, history, registry, now)
+            entry, = history["entries"]
+            self.assertEqual((ticket, "japan-jam-2027"), (entry["sourceUrl"], entry["sourceKey"]))
+            self.assertEqual(("original", old["firstSeenAt"]), (entry["id"], entry["firstSeenAt"]))
+            self.assertIn(observation, entry["observedWindows"])
+        self.assertEqual(artist, performance["url"])
+        self.assertEqual(("2026-12-24T16:00", "2026-12-28T16:00"), (entry["resultDate"], entry["paymentEnd"]))
+        fresh, = mod.archive_payload(live, {}, registry, now)["entries"]
+        self.assertEqual(ticket, fresh["sourceUrl"])
+        self.assertTrue(fresh["publishable"] and fresh["flowEligible"])
+        self.assertIsNone(mod.source_key_for_url("https://japanjam.jp/2027/", registry))
+        for different in (dict(eventDate="2027-05-02"), dict(group="MORE STAR"),
+                          dict(ticketType="別受付"), dict(applyEnd="2026-12-21T18:00")):
+            row, = mod.archive_payload({}, {"entries": [{**old, **different}]}, registry, now)["entries"]
+            self.assertEqual(artist, row["sourceUrl"])
+
+    def test_japan_jam_reapplying_first_draw_keeps_other_round_on_same_page(self):
+        from apply_known_schedule_corrections import _attach_japan_jam_first_round as attach
+        ticket = "https://japanjam.jp/2027/ticket/"
+        # The organizer mentions the next round but has not specified its
+        # dates. This stand-in checks identity, not an invented sale period.
+        other = dict(sourceRowId="other-round", ticketType="第2次抽選先行", url=ticket)
+        event = dict(group="CUTIE STREET", eventDate="2027-05-01", title="『JAPAN JAM 2027』",
+                     venue="千葉県 千葉市蘇我スポーツ公園", offers=[other],
+                     url="https://cutiestreet.asobisystem.com/live_information/detail/48842")
+        self.assertEqual(1, attach([event]))
+        self.assertEqual(0, attach([event]))
+        self.assertIn(other, event["offers"])
+        self.assertEqual(2, len(event["offers"]))
+        self.assertNotIn("startTime", event)
+
     def test_hawaii_ticket_packages_are_separate_completed_draws(self):
         import backfill_ticket_history_oneoffs as backfill
         root = Path(mod.__file__).resolve().parents[1]
