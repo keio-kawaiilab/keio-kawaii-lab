@@ -362,3 +362,17 @@ console.log('Historical FC, upgrade, general sale and tour resale sources verifi
     ['YOAKE SPACE会員先行（抽選）',feed,'2026-12-14T17:00','2026-12-31T23:59','pia']]);
   assert(html.includes('https://idolrunwaycollection.jp/#tickets')&&!html.includes(feed));
 }
+
+// The lot covers two dates, but only the 1/19 lineup contains target groups.
+{
+  const show=day=>context.flowTest.show({entries:curated},{
+    getAttribute:n=>n==='data-group'?'KAWAII LAB.合同':'KAWAII LAB.合同|'+day+'|18:00',
+    querySelector:n=>n==='h3'?{textContent:'災害支援基金コンサート'}:null,
+    querySelectorAll:()=>[]
+  });
+  const lot='https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=35855';
+  const charity=show('2027-01-19');
+  assert(charity.includes(lot)&&charity.includes('オフィシャル2次先行（抽選）'));
+  assert(charity.includes('11/7 20:00 〜 11/15 23:59'));
+  assert(!show('2027-01-20').includes(lot));
+}
