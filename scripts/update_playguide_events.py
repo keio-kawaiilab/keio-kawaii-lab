@@ -371,6 +371,25 @@ def _lawson_get(session: requests.Session, url: str):
     raise AssertionError("unreachable")
 
 
+def _lawson_result_at(detail_text: str, apply_end: str, event_date: str) -> tuple[str, str] | None:
+    """Read only the labeled result on a single-round Lawson order page."""
+    if detail_text.count("抽選結果発表日時") != 1 or len(WINDOW_RE.findall(detail_text)) != 1:
+        return None
+    match = re.search(
+        r"抽選結果発表日時\s*:\s*(20\d{2})/(\d{1,2})/(\d{1,2})(?:\([^)]*\))?"
+        r"\s*(\d{1,2}):(\d{2})(頃)?(?=\s|$)", detail_text,
+    )
+    if not match:
+        return None
+    try:
+        stamp = datetime(*map(int, match.groups()[:5])).isoformat(timespec="minutes")
+    except ValueError:
+        return None
+    if stamp <= apply_end or stamp[:10] > event_date:
+        return None
+    return stamp, stamp[11:] + (match[6] or "")
+
+
 def collect_lawson(session: requests.Session, group: str, today: date) -> list[dict]:
     """Collect Lawson tickets from the group's canonical artist page.
 
@@ -419,6 +438,13 @@ def collect_lawson(session: requests.Session, group: str, today: date) -> list[d
             venue=venue,
             url=detail_url,
         )
+        # Lottery order links have their own result timestamp, unlike the
+        # general sale or the artist index. Never infer a payment deadline.
+        if re.search(r"[?&]gEntryMthd=03(?:&|$)", detail_url):
+            result = _lawson_result_at(detail_text, apply_end, event_date)
+            if result:
+                event.update(resultDate=result[0], resultDateSource=detail_url,
+                             resultDeliveryNotice=result[1])
         event["applicationStatus"] = reception_status(
             anchor_text + " " + detail_text,
             apply_end,

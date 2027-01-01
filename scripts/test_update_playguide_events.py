@@ -151,6 +151,57 @@ class PlayguideEventTests(unittest.TestCase):
         self.assertEqual(playguides.LAWSON_TIMEOUT, calls[0][1]["timeout"])
         self.assertIn("Mozilla/5.0", calls[0][1]["headers"]["User-Agent"])
 
+    def test_uniharu_lawson_results_belong_to_their_own_lottery(self):
+        # l-tike.com/order/ L50967 (CUTIE STREET, Feb 27) and L50968
+        # (CANDY TUNE, Feb 28): schedule 2 and 3 are separate drawings.
+        for group, code, day in (("CUTIE STREET", "50967", "27"), ("CANDY TUNE", "50968", "28")):
+            weekday = "土曜日" if day == "27" else "日曜日"
+            orders = {
+                "2": "抽選 プレリク先行 プレリク１次抽選 受付期間 2027/1/20(水) 18:00 ～ 2027/1/26(火) 23:59まで "
+                     "<small>抽選結果発表日時：2027/1/29(金) 15:00頃</small>",
+                "3": "抽選 プレリク先行 プレリク２次抽選 受付期間 2027/1/27(水) 18:00 ～ 2027/2/2(火) 23:59まで "
+                     "<small>抽選結果発表日時：2027/2/5(金) 15:00頃</small>",
+                "1": "先着 一般販売 受付期間 2027/2/6(土) 12:00 ～ 2027/2/16(火) 23:59まで",
+            }
+            links = {n: f"/order/?gLcode={code}&gEntryMthd={method}&gScheduleNo={n}"
+                     for n, method in (("2", "03"), ("3", "03"), ("1", "02"))}
+
+            class Session:
+                def get(self, url, **kwargs):
+                    if "/artist/" in url:
+                        html = f"<h3>ユニ春！ライブ 2027 {group}</h3>" + "".join(
+                            f'<a href="{link}">02.{day} {weekday} 大阪府 ユニバーサル・スタジオ・ジャパン '
+                            + ("一般発売 先着" if n == "1" else "プレリク 抽選") + "</a>"
+                            for n, link in links.items())
+                    else:
+                        html = orders[url[-1]]
+                    return SimpleNamespace(text=html, raise_for_status=lambda: None)
+
+            rows = playguides.collect_lawson(Session(), group, date(2027, 1, 1))
+            self.assertEqual(3, len(rows))
+            for row in rows:
+                n = row["url"][-1]
+                self.assertEqual(f"2027-02-{day}", row["eventDate"])
+                self.assertIsNone(row["paymentEnd"])
+                if n == "1":
+                    self.assertIsNone(row["resultDate"])
+                    continue
+                self.assertEqual({"2": "2027-01-29T15:00", "3": "2027-02-05T15:00"}[n], row["resultDate"])
+                self.assertEqual({"2": "2027-01-26T23:59", "3": "2027-02-02T23:59"}[n], row["applyEnd"])
+                self.assertEqual(row["url"], row["resultDateSource"])
+                self.assertEqual("15:00頃", row["resultDeliveryNotice"])
+
+    def test_lawson_result_requires_one_labeled_date_after_close_and_by_show_day(self):
+        period = "2027/1/20(水) 18:00 ～ 2027/1/26(火) 23:59まで "
+        result = "抽選結果発表日時：2027/1/29(金) 15:00頃"
+        for bad in ("入金期限：2027/1/29(金) 15:00", result + " " + result,
+                    result + " " + period, result.replace("1/29", "1/25"),
+                    result.replace("1/29", "3/1"), result.replace("1/29", "2/30"),
+                    result.replace("15:00", "25:00"), result.replace("15:00", "未定")):
+            with self.subTest(value=bad):
+                self.assertIsNone(playguides._lawson_result_at(
+                    playguides.norm(period + bad), "2027-01-26T23:59", "2027-02-27"))
+
     def test_lawson_artist_date_rolls_into_next_year_after_december_deadline(self):
         self.assertEqual(
             "2100-01-10",
