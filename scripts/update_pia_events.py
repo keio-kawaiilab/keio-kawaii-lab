@@ -104,6 +104,8 @@ VERIFIED_EVENT_PAGE_OVERRIDES = {
                 "resultDate": "2026-12-25T18:00", "resultDeliveryNotice": "18:00頃から順次",
             },
             "36115": {
+                "verifiedDetail": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=36115",
+                "verifiedDay": "2027-01-23",
                 "ticketType": "3次先行", "applyStart": "2026-11-10T00:00",
                 "applyEnd": "2026-11-24T01:00", "resultDate": "2026-11-27T18:00",
                 "resultDeliveryNotice": "18:00頃から順次",
@@ -127,6 +129,8 @@ VERIFIED_EVENT_PAGE_OVERRIDES = {
             # The artist's public post links to this event page; only its
             # exact seller lot supplies the opening time and results notice.
             "49183": {
+                "verifiedDetail": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=49183",
+                "verifiedDay": "2027-02-28",
                 "ticketType": "プレリザーブ", "applyStart": "2026-12-13T12:00",
                 "applyEnd": "2026-12-17T23:59", "resultDate": "2026-12-23T20:00",
                 "resultDeliveryNotice": "20:00頃から順次",
@@ -744,7 +748,9 @@ def parse_event_page(
             # dates inferred from an artist index or another lottery.
             **({"applicationWindowVerified": True, "deadlineVerified": True,
                 "applicationWindowSource": href, "deadlineSource": href}
-               if offer_override and href and offer_override.get("verifiedDetail") == href else {}),
+               if offer_override and href and offer_override.get("verifiedDetail") == href
+               and (not offer_override.get("verifiedDay") or event_dates == [offer_override["verifiedDay"]])
+               else {}),
         })
     return out
 

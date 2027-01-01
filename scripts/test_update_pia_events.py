@@ -5,6 +5,43 @@ import update_pia_events as p
 
 
 class PiaParserTests(unittest.TestCase):
+    def test_closed_pia_lots_survive_independent_history_collection(self):
+        from types import SimpleNamespace
+        from pathlib import Path
+        import archive_ticket_history as archive
+
+        # The archival job calls the collector without the calendar hardener.
+        # These two closed lots lost verified-fields on every such refresh.
+        registry = archive.load_json(Path(__file__).resolve().parents[1] / archive.REGISTRY_PATH)
+        for group, page, day, lot, start, end, result in [
+            ("FRUITS ZIPPER", p.ANNX_YOKOHAMA_PIA, "2027-01-23", "36115",
+             "2026-11-10T00:00", "2026-11-24T01:00", "2026-11-27T18:00"),
+            ("SWEET STEADY", p.SAKINA_BIRTHDAY_PIA, "2027-02-28", "49183",
+             "2026-12-13T12:00", "2026-12-17T23:59", "2026-12-23T20:00"),
+        ]:
+            detail = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=" + lot
+            with self.subTest(lot=lot):
+                def collect(date_text, url):
+                    card = (f'<ul><li><p>先行 {date_text.replace("-", "/")} 抽選受付終了</p>'
+                            f'<a href="{url}">詳細はこちら</a></li></ul>')
+                    response = SimpleNamespace(text=card, raise_for_status=lambda: None)
+                    session = SimpleNamespace(get=lambda *_a, **_kw: response)
+                    row, = p.parse_event_page(session, group, page, "", [], date(2027, 1, 1))
+                    return row
+
+                row = collect(day, detail)
+                self.assertEqual((day, start, end, result, "ended"), (row["eventDate"], row["applyStart"],
+                                 row["applyEnd"], row["resultDate"], row["applicationStatus"]))
+                self.assertEqual((detail, detail), (row.get("applicationWindowSource"), row.get("deadlineSource")))
+                live = {"events": [row]}
+                now = "2027-01-01T12:04:11+09:00"
+                prior = archive.archive_payload(live, {}, registry, now)
+                entry, = archive.archive_payload(live, prior, registry, now)["entries"]
+                self.assertTrue(entry["publishable"] and entry["flowEligible"])
+                self.assertEqual(entry["verificationLevel"], "verified-fields")
+                self.assertFalse(collect("2027-03-10", detail).get("applicationWindowVerified"))
+                self.assertFalse(collect(day, detail + "&rlsCd=999").get("deadlineVerified"))
+
     def test_sakurai_solo_pia_draw_is_seeded_and_separate_from_fc(self):
         from types import SimpleNamespace
         page = "https://t.pia.jp/pia/event/event.do?eventCd=2691027"
