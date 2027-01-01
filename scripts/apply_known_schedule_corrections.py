@@ -4550,6 +4550,9 @@ def _attach_cutie_korea_ticket_offers(events: list[dict]) -> int:
     melon = "https://ticket.melon.com/performance/index.htm?prodId=213705"
     global_melon = "https://tkglobal.melon.com/performance/index.htm?langCd=EN&prodId=213705"
     jtb = "https://www.jtb.co.jp/entertainment/tour/2027/cutiestreet_sel/tkt.php"
+    # NEWS 88578 confirms the FC-only ticket packages A/B and their window.
+    # Keep the seller as the destination and as evidence for payment/results.
+    tour_notice = "https://cutiestreet.asobisystem.com/news/detail/88578"
     # Korea and Japan share UTC+09:00. Melon explicitly gives a booking
     # cutoff of 11:00 the day before, not just a cancellation deadline.
     facts = (
@@ -4588,6 +4591,8 @@ def _attach_cutie_korea_ticket_offers(events: list[dict]) -> int:
                 **({"resultDate": result, "resultDateSource": source} if result else {}),
                 **({"paymentEnd": pay_by, "paymentEndSource": source} if pay_by else {}),
             })
+            if url == jtb:
+                row["offers"][-1]["urls"].append(tour_notice)
         row["applicationDisplayMode"] = "offers"
         if row != before:
             changes += 1

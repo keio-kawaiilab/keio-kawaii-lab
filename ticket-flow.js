@@ -373,16 +373,27 @@
       if(!rowKey)return false;
       return rowKey===id.titleKey||(Math.min(rowKey.length,id.titleKey.length)>=8&&(rowKey.indexOf(id.titleKey)>=0||id.titleKey.indexOf(rowKey)>=0));
     });
-    // verified-general-sales.json explicitly links HOT STUFF py28632 to
-    // Pia 2640590/002. Only collapse the teaser if the full lot is present.
-    if(id.group==="SWEET STEADY"&&id.day==="2026-12-18"&&rows.some(function(r){
-      return r.sourceUrl==="https://t.pia.jp/pia/ticketInformation.do?eventCd=2640590&rlsCd=002"&&
-        r.ticketType==="一般発売"&&r.applyStart==="2026-11-21T10:00"&&r.applyEnd==="2026-12-13T23:59";
+    // A summary and a complete allocation are one phase only for these
+    // verified source pairs. Keep other lots (notably 2637488/002) intact.
+    var pia="https://t.pia.jp/pia/ticketInformation.do?eventCd=";
+    var hot="https://red-hot.ne.jp/play/detail.php?pid=";
+    var korea="https://cutiestreet.asobisystem.com/news/detail/86456";
+    var pair={
+      "MORE STAR|2026-12-14":["2026-12-07T18:00","2026-12-13T23:59",
+        "https://t.pia.jp/pia/event/event.do?eventCd=2643345",pia+"2643345&rlsCd=001"],
+      "CANDY TUNE|2026-12-16":["2026-11-15T10:00","2026-12-10T23:59",hot+"py28763",pia+"2637488&rlsCd=001"],
+      "SWEET STEADY|2026-12-18":["2026-11-21T10:00","2026-12-13T23:59",hot+"py28632",pia+"2640590&rlsCd=002"],
+      "CUTIE STREET|2027-01-23":["2026-08-24T20:00","2027-01-22T11:00",korea,korea]
+    }[id.group+"|"+id.day];
+    if(pair&&rows.some(function(r){
+      return r.sourceUrl===pair[3]&&r.applyStart===pair[0]&&r.applyEnd===pair[1]&&
+        (pair[3]===korea?r.ticketProvider==="Melon Ticket"&&r.ticketType==="一般発売（先着）":
+          r.ticketProvider==="pia"&&r.ticketType==="一般発売");
     })){
       rows=rows.filter(function(r){
-        return !(r.sourceUrl==="https://red-hot.ne.jp/play/detail.php?pid=py28632"&&
-          r.ticketProvider==="pia"&&r.ticketType==="一般発売"&&r.applyStart==="2026-11-21T10:00"&&
-          (!r.applyEnd||r.applyEnd==="2026-12-13T23:59"));
+        var teaser=pair[2]===korea?["official","group-official"].includes(r.ticketProvider):r.ticketProvider==="pia";
+        return !(teaser&&r.sourceUrl===pair[2]&&r.ticketType==="一般発売"&&r.applyStart===pair[0]&&
+          (!r.applyEnd||(pair[2]===hot+"py28632"&&r.applyEnd===pair[1])));
       });
     }
     // The 2/4 Forum SCHEDULE teaser announced the 12/10 start only.
@@ -444,6 +455,12 @@
     if(start&&start>now)return{label:"受付予定",current:false,ended:false};
     if(start&&end&&start<=now&&end>=now)return{label:"受付中",current:true,ended:false};
     if(!start&&end&&end>=now)return{label:"受付中・予定",current:true,ended:false};
+    // A door sale cannot continue beyond its own show day, even when
+    // the card stays visible for a PPV. Do not invent a closing time.
+    if(!end&&start&&row.ticketType==="当日券"&&clean(row.applyStart).slice(0,10)===row.eventDate){
+      var last=moment(row.eventDate,true);
+      if(last&&now>last)return{label:"受付終了",current:false,ended:true};
+    }
     return{label:"受付状況未確認",current:false,ended:false};
   }
 

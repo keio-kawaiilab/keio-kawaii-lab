@@ -66,7 +66,7 @@
 
   if(!document.querySelector('script[data-ticket-flow]')){
     var flow=document.createElement("script");
-    flow.src="./ticket-flow.js?v=20270101-phase-aliases";
+    flow.src="./ticket-flow.js?v=20270101-general-history";
     flow.defer=true;
     flow.setAttribute("data-ticket-flow","");
     document.body.appendChild(flow);

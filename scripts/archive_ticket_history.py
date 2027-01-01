@@ -295,6 +295,14 @@ def retract_known_upgrade_misclassification(entry: dict) -> dict:
     # show in the list. Do not hide legitimate post-show archive/PPV sales.
     ms_schedule = "https://morestar.asobisystem.com/live_information/detail/"
     fz_schedule = "https://fruitszipper.asobisystem.com/live_information/detail/"
+    # 47281 says "販売期間：〜12/13(日)23:59". The archive predates the
+    # deadline-only parser fix. Pia 2643345/001 is the real Dec 7-13 sale.
+    if (source == ms_schedule + "47281" and entry.get("group") == "MORE STAR"
+            and entry.get("eventDate") == "2026-12-14" and entry.get("ticketType") == "一般発売"
+            and window == ("2026-12-13T23:59", None)):
+        return dict(entry, publishable=False, flowEligible=False, classificationCorrection={
+            "reason": "General-sale cutoff mistaken for another opening", "sourceUrl": source,
+        })
     if (entry.get("group") == "MORE STAR" and entry.get("ticketType") == "FC先行"
             and entry.get("eventDate") == "2027-06-22"
             and source in {ms_schedule + i for i in ("48831", "48832", "48833")}

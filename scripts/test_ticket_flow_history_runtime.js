@@ -294,3 +294,36 @@ function pastSteps(group,day,title,phases){
   assert.strictEqual(countSteps(secret),1);
 }
 console.log('Historical FC, upgrade, general sale and tour resale sources verified');
+
+// The general-sale summaries are not additional allocations. Retain them
+// unless the precise matching seller row is available on the same card.
+{
+  const pia='https://t.pia.jp/pia/ticketInformation.do?eventCd=';
+  const korea='https://cutiestreet.asobisystem.com/news/detail/86456';
+  const checks=[
+    ['MORE STAR','2026-12-14','MORE and MORE','2026-12-07T18:00','2026-12-13T23:59',
+      'https://t.pia.jp/pia/event/event.do?eventCd=2643345',pia+'2643345&rlsCd=001'],
+    ['CANDY TUNE','2026-12-16','福山梨乃 生誕祭','2026-11-15T10:00','2026-12-10T23:59',
+      'https://red-hot.ne.jp/play/detail.php?pid=py28763',pia+'2637488&rlsCd=001'],
+    ['CUTIE STREET','2027-01-23','Live in Korea','2026-08-24T20:00','2027-01-22T11:00',korea,korea]
+  ];
+  for(const [group,day,title,start,end,url,full] of checks){
+    const show=rows=>pastSteps(group,day,title,rows);
+    const teaser=['一般発売',url,start,null,url===korea?'group-official':'pia'];
+    const direct=[url===korea?'一般発売（先着）':'一般発売',full,start,end,url===korea?'Melon Ticket':'pia'];
+    assert.strictEqual(countSteps(show([teaser,direct])),1,group);
+    assert(show([teaser,direct]).includes(full.replace('&','&amp;')));
+    assert.strictEqual(countSteps(show([teaser])),1);
+    assert.strictEqual(countSteps(show([teaser,[direct[0],full+'9',...direct.slice(2)]])),2);
+    assert.strictEqual(countSteps(show([teaser,[...direct.slice(0,3),'2027-01-21T23:59',direct[4]]])),2);
+    if(group==='CANDY TUNE'){
+      const later=['一般発売（12/15締切分）',pia+'2637488&rlsCd=002',start,'2026-12-15T23:59','pia'];
+      assert.strictEqual(countSteps(show([teaser,direct,later])),2);
+      assert(show([teaser,direct,later]).includes('12/15 23:59'));
+    }
+  }
+  const sale=kind=>pastSteps('MORE STAR','2026-12-14','MORE and MORE',[
+    [kind,'https://morestar.asobisystem.com/news/detail/99495','2026-12-14T17:30',null]]);
+  assert(sale('当日券').includes('受付終了')&&sale('当日券').includes('終了日時未取得'));
+  assert(sale('配信券').includes('受付状況未確認'));
+}

@@ -4,6 +4,39 @@ import archive_ticket_history as mod
 
 
 class ArchiveTicketHistoryTests(unittest.TestCase):
+    def test_more_star_deadline_is_not_a_second_opening(self):
+        # 47281: "販売期間：〜12/13(日)23:59"; Pia 2643345/001 started on Dec 7.
+        row = dict(id="legacy", group="MORE STAR", eventDate="2026-12-14", ticketType="一般発売",
+                   sourceUrl="https://morestar.asobisystem.com/live_information/detail/47281",
+                   applyStart="2026-12-13T23:59", applyEnd=None, flowEligible=True, publishable=True)
+        archive = {"entries": [row]}
+        for _ in range(2):
+            archive = mod.archive_payload({}, archive, self.registry, "2027-01-01T10:00:00+09:00")
+            saved, = archive["entries"]
+            self.assertFalse(saved["flowEligible"] or saved["publishable"])
+            self.assertEqual((saved["id"], saved["applyStart"]), ("legacy", row["applyStart"]))
+        for valid in [dict(row, applyStart="2026-12-07T18:00", applyEnd=row["applyStart"]),
+                      dict(row, sourceUrl=row["sourceUrl"]+"1"), dict(row, ticketType="配信券")]:
+            self.assertEqual(valid, mod.retract_known_upgrade_misclassification(valid))
+
+    def test_cutie_korea_package_has_artist_evidence_separate_from_melon(self):
+        from apply_known_schedule_corrections import _attach_cutie_korea_ticket_offers
+        self.registry["hostRules"]["cutiestreet.asobisystem.com"] = "group-official"
+        show = dict(group="CUTIE STREET", eventDate="2027-01-23", title="CUTIE STREET Live in Korea",
+                    url="https://cutiestreet.asobisystem.com/live_information/detail/42855")
+        archive = {}
+        for _ in range(2):
+            _attach_cutie_korea_ticket_offers([show])
+            archive = mod.archive_payload({"publicEvents": [show]}, archive, self.registry,
+                                          "2027-01-01T10:00:00+09:00")
+            self.assertEqual(len(archive["entries"]), 4)
+            package, = [x for x in archive["entries"] if x["ticketProvider"] == "JTB"]
+            self.assertTrue(package["publishable"] and package["flowEligible"])
+            self.assertEqual(package["sourceUrl"], "https://cutiestreet.asobisystem.com/news/detail/88578")
+            self.assertEqual((package["applyStart"],package["applyEnd"],package["resultDate"],package["paymentEnd"]),
+                             ("2026-08-28T12:00","2026-09-06T23:59","2026-09-10T12:00","2026-09-15T23:59"))
+            self.assertEqual(sum(x["ticketProvider"] == "Melon Ticket" for x in archive["entries"]), 2)
+
     def test_concert_index_cannot_create_presales_after_the_show(self):
         # Each MORE STAR schedule page repeats the first date in the tour,
         # after a deadline-only line. NEWS 98312 gives the full FC window.
