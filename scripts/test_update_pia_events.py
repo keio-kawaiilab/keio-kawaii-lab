@@ -11,13 +11,17 @@ class PiaParserTests(unittest.TestCase):
         import archive_ticket_history as archive
 
         # The archival job calls the collector without the calendar hardener.
-        # These two closed lots lost verified-fields on every such refresh.
+        # These closed lots lost verified-fields on every such refresh.
         registry = archive.load_json(Path(__file__).resolve().parents[1] / archive.REGISTRY_PATH)
         for group, page, day, lot, start, end, result in [
             ("FRUITS ZIPPER", p.ANNX_YOKOHAMA_PIA, "2027-01-23", "36115",
              "2026-11-10T00:00", "2026-11-24T01:00", "2026-11-27T18:00"),
             ("SWEET STEADY", p.SAKINA_BIRTHDAY_PIA, "2027-02-28", "49183",
              "2026-12-13T12:00", "2026-12-17T23:59", "2026-12-23T20:00"),
+            ("SWEET STEADY", p.SWEET_BUDOKAN_PIA, "2027-03-04", "53546",
+             "2026-12-12T18:00", "2026-12-21T23:59", "2026-12-24T20:00"),
+            ("SWEET STEADY", p.SWEET_BUDOKAN_PIA, "2027-03-04", "25190",
+             "2026-12-28T18:00", "2027-01-12T23:59", "2027-01-15T20:00"),
         ]:
             detail = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=" + lot
             with self.subTest(lot=lot):
@@ -26,7 +30,7 @@ class PiaParserTests(unittest.TestCase):
                             f'<a href="{url}">詳細はこちら</a></li></ul>')
                     response = SimpleNamespace(text=card, raise_for_status=lambda: None)
                     session = SimpleNamespace(get=lambda *_a, **_kw: response)
-                    row, = p.parse_event_page(session, group, page, "", [], date(2027, 1, 1))
+                    row, = p.parse_event_page(session, group, page, "", [], date(2027, 1, 16))
                     return row
 
                 row = collect(day, detail)
@@ -34,7 +38,7 @@ class PiaParserTests(unittest.TestCase):
                                  row["applyEnd"], row["resultDate"], row["applicationStatus"]))
                 self.assertEqual((detail, detail), (row.get("applicationWindowSource"), row.get("deadlineSource")))
                 live = {"events": [row]}
-                now = "2027-01-01T12:04:11+09:00"
+                now = "2027-01-16T12:04:11+09:00"
                 prior = archive.archive_payload(live, {}, registry, now)
                 entry, = archive.archive_payload(live, prior, registry, now)["entries"]
                 self.assertTrue(entry["publishable"] and entry["flowEligible"])

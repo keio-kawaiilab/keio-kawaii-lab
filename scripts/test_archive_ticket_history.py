@@ -5,6 +5,36 @@ import archive_ticket_history as mod
 
 
 class ArchiveTicketHistoryTests(unittest.TestCase):
+    def test_budokan_first_draw_deadline_only_alias_keeps_original_observation(self):
+        # The feature and Pia 53546 both show 12/12 18:00 to 12/21 23:59.
+        feature = "https://sweetsteady.asobisystem.com/feature/sweetsteady_3rdanniversarylive_NipponBudokan"
+        seller = "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=53546"
+        cutoff = "2026-12-21T23:59"
+        entry = dict(id="old", group="SWEET STEADY", eventDate="2027-03-04", startTime="18:30",
+                     eventTitle="『SWEET STEADY 3rd ANNIVERSARY LIVE』", venue="日本武道館",
+                     ticketType="プレリザーブ", ticketProvider="pia", applyStart=None, applyEnd=cutoff,
+                     windowCompleteness="end-only", sourceKey="group-official", sourceUrl=feature,
+                     observedWindows=[dict(applyStart=None, applyEnd=cutoff)], publishable=True, flowEligible=True)
+        direct = dict(entry, id="pia", sourceKey="pia", sourceUrl=seller, applyStart="2026-12-12T18:00",
+                      windowCompleteness="full")
+        registry = mod.load_json(Path(mod.__file__).resolve().parents[1] / mod.REGISTRY_PATH)
+        result = {"entries": [entry, direct]}
+        for _ in range(2):
+            result = mod.archive_payload({}, result, registry, "2027-01-01T13:00:00+09:00")
+            rows = {r["id"]: r for r in result["entries"]}
+            self.assertEqual(set(rows), {"old", "pia"})
+            old = rows["old"]
+            self.assertEqual(old["observedWindows"], entry["observedWindows"])
+            self.assertEqual((old["sourceUrl"], old["windowEvidenceUrl"]), (feature, seller))
+            self.assertEqual(old["windowCompleteness"], "full")
+            self.assertEqual({(r["ticketProvider"], r["ticketType"], r["applyStart"], r["applyEnd"])
+                              for r in rows.values()}, {("pia", "プレリザーブ", "2026-12-12T18:00", cutoff)})
+        for change in (dict(ticketType="2次プレリザーブ"), dict(eventDate="2027-03-05"),
+                       dict(ticketProvider="lawson"), dict(applyEnd="2027-01-12T23:59"),
+                       dict(sourceUrl=feature + "-other"), dict(startTime="12:00")):
+            other = dict(entry, **change)
+            self.assertEqual(mod.retract_known_upgrade_misclassification(other), other)
+
     def test_irc_organizer_feed_archives_all_rounds_without_evening_agestock(self):
         from apply_known_schedule_corrections import _upsert_irc_2027_spring
 

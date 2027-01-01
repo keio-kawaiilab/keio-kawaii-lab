@@ -337,6 +337,16 @@ def retract_known_upgrade_misclassification(entry: dict) -> dict:
             "reason": "Atsugi resale misattached to a December Snow Sparkle performance",
             "sourceUrl": source,
         })
+    # The official Budokan page originally contributed just the deadline.
+    # Keep its observation and ID; use the matching verified first window so
+    # the timeline groups it with Pia 53546, not the later 25190 draw.
+    if (entry.get("group") == "SWEET STEADY" and entry.get("eventDate") == "2027-03-04"
+            and entry.get("startTime") == "18:30" and entry.get("ticketType") == "プレリザーブ"
+            and entry.get("ticketProvider") == "pia" and window == (None, "2026-12-21T23:59")
+            and source == "https://sweetsteady.asobisystem.com/feature/sweetsteady_3rdanniversarylive_NipponBudokan"):
+        return dict(entry, applyStart="2026-12-12T18:00", windowCompleteness="full",
+                    windowEvidenceUrl="https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=53546",
+                    applicationStatus="ended", verificationLevel="verified-fields")
     # Retain the raw observedWindows and legacy IDs. Two title spellings of
     # this FC announcement exist, separately from the simultaneous Pia sale.
     if (entry.get("sourceUrl") == ANNX_FC_ARTICLE and entry.get("group") == "FRUITS ZIPPER"

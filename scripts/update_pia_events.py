@@ -116,7 +116,16 @@ VERIFIED_EVENT_PAGE_OVERRIDES = {
         "title": SWEET_BUDOKAN_TITLE,
         "detailOffers": {
             # Pia's exact detail and the official anniversary feature agree.
+            "25190": {
+                "verifiedDetail": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=25190",
+                "verifiedDay": "2027-03-04",
+                "ticketType": "2次プレリザーブ", "applyStart": "2026-12-28T18:00",
+                "applyEnd": "2027-01-12T23:59", "windowEvidenceUrl": SWEET_BUDOKAN_PIA,
+                "resultDate": "2027-01-15T20:00", "resultDeliveryNotice": "20:00頃から順次",
+            },
             "53546": {
+                "verifiedDetail": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=53546",
+                "verifiedDay": "2027-03-04",
                 "ticketType": "プレリザーブ", "applyStart": "2026-12-12T18:00",
                 "applyEnd": "2026-12-21T23:59", "windowEvidenceUrl": SWEET_BUDOKAN_PIA,
                 "resultDate": "2026-12-24T20:00", "resultDeliveryNotice": "20:00頃から順次",
