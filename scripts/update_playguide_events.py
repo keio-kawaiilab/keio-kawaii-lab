@@ -191,7 +191,18 @@ def eplus_performance_links(session: requests.Session, artist_html: str) -> list
             roots.add("https://eplus.jp" + root_match.group(2))
     for root_url in sorted(roots):
         response = session.get(root_url, timeout=20)
-        response.raise_for_status()
+        try:
+            response.raise_for_status()
+        except requests.HTTPError as exc:
+            # One transient failure at the shared event root otherwise loses
+            # the entire artist pass. Leave rate limits and explicit backoff
+            # for the next scheduled collection; never mask a second failure.
+            if (exc.response is None or exc.response.status_code != 503
+                    or "Retry-After" in exc.response.headers):
+                raise
+            time.sleep(2)
+            response = session.get(root_url, timeout=20)
+            response.raise_for_status()
         # A single eplus event root can contain performances with different
         # line-ups.  The artist page is the authority for which dates belong
         # to this artist; expanding every JSON-LD sibling can otherwise attach

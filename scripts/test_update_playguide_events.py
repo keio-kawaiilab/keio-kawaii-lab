@@ -29,6 +29,47 @@ class PlayguideEventTests(unittest.TestCase):
         self.assertEqual("18:30", rows[0]["startTime"])
         self.assertIn("iichiko", rows[0]["venue"])
 
+    def test_central_root_recovers_from_one_503_without_adding_april_four(self):
+        # On Jan 1 the independent archive received 503 on the shared CENTRAL
+        # root. Only Apr 3 is listed for SWEET STEADY, not its Apr 4 sibling.
+        root = "https://eplus.jp/sf/detail/4265910005"
+        detail = root + "-P0030010P021001"
+        artist = f'<a class="ticket-item--kouen" href="{detail}">2027/4/3(土)</a>'
+        other = root + "-P0030010P021002"
+        sibling = ('<script type="application/ld+json">[{"@type":"Event","url":"'
+                   + other + '","startDate":"2027-04-04T12:30"}]</script>')
+        responses = [self._http_error(503), SimpleNamespace(text=sibling, raise_for_status=lambda: None)]
+        calls = []
+
+        def get(url, timeout):
+            calls.append((url, timeout))
+            return responses.pop(0)
+
+        with patch.object(playguides.time, "sleep") as pause:
+            rows = playguides.eplus_performance_links(SimpleNamespace(get=get), artist)
+        self.assertEqual([(root, 20), (root, 20)], calls)
+        pause.assert_called_once()
+        self.assertEqual([("2027-04-03", detail)], [(r["day"], r["url"]) for r in rows])
+
+    @staticmethod
+    def _http_error(status, headers=None):
+        response = playguides.requests.Response()
+        response.status_code = status
+        response.headers.update(headers or {})
+        return response
+
+    def test_eplus_root_keeps_failures_visible_and_respects_backoff(self):
+        artist = '<a class="ticket-item--kouen" href="/sf/detail/4265910005-P0030010P021001">2027/4/3(土)</a>'
+        for status, headers, calls in [(503, {}, 2), (503, {"Retry-After": "120"}, 1),
+                                       (429, {}, 1), (403, {}, 1), (404, {}, 1)]:
+            with self.subTest(status=status, headers=headers), patch.object(playguides.time, "sleep") as pause:
+                session = playguides.requests.Session()
+                with patch.object(session, "get", return_value=self._http_error(status, headers)) as get:
+                    with self.assertRaises(playguides.requests.HTTPError):
+                        playguides.eplus_performance_links(session, artist)
+                    self.assertEqual(calls, get.call_count)
+                    self.assertEqual(calls - 1, pause.call_count)
+
     def test_eplus_root_does_not_add_a_sibling_day_missing_from_artist_page(self):
         artist_html = '''
         <a class="ticket-item--kouen" href="/sf/detail/4639060001-P0030001P021001">
