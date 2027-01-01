@@ -1209,6 +1209,10 @@ class PerformanceEntitiesTest(unittest.TestCase):
             {event["eventDate"] for event in fifth},
         )
         for event in fifth:
+            # KAWAII LAB. NEWS 92410 and Pia 58655: no SWEET STEADY
+            # in Fukuoka on Saturday only, even for all-tour receptions.
+            self.assertEqual(event["eventDate"] != "2027-04-03",
+                             "SWEET STEADY" in event["participants"], event["eventDate"])
             offers = [
                 offer for offer in event["offers"]
                 if offer.get("provider") == "pia"
@@ -1216,6 +1220,29 @@ class PerformanceEntitiesTest(unittest.TestCase):
             ]
             self.assertEqual(1, len(offers))
             self.assertEqual("2026-11-29T23:59", offers[0]["applyEnd"])
+
+    def test_fifth_tour_fukuoka_does_not_inherit_tour_wide_cast_or_miyagi_link(self):
+        source = "https://kawaiilab.asobisystem.com/news/detail/92410"
+        root = "https://kawaiilab.asobisystem.com/live_information/detail/"
+        miyagi = "https://candytune.asobisystem.com/live_information/detail/48733"
+        days = ["2027-04-03", "2027-04-04"]
+        row = dict(id="tour", group="KAWAII LAB.合同", eventScope="kawaii-lab",
+                   title="KAWAII LAB. 5th ANNIVERSARY TOUR", eventDate=days[0],
+                   schedule=[dict(date=d, venue="マリンメッセ福岡A館") for d in days],
+                   primarySource="official", url=source, officialScheduleUrl=miyagi,
+                   urls=[source, miyagi, root + "46245", root + "46246"],
+                   ticketType="現在受付なし")
+        events, _ = build_public_events([row])
+        self.assertEqual(days, [e["eventDate"] for e in events])
+        self.assertEqual([root + "46245", root + "46246"],
+                         [e["officialScheduleUrl"] for e in events])
+        self.assertEqual(["FRUITS ZIPPER", "CANDY TUNE", "CUTIE STREET", "MORE STAR"],
+                         events[0]["participants"])
+        self.assertIn("SWEET STEADY", events[1]["participants"])
+        for e in events:
+            self.assertIn(miyagi, e["urls"])
+            self.assertEqual(source, e["url"])
+        self.assertEqual(miyagi, row["officialScheduleUrl"])
 
     def test_miyagi_second_day_does_not_link_to_first_day_schedule(self):
         day1 = "https://fruitszipper.asobisystem.com/live_information/detail/46295"

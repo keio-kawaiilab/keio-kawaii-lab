@@ -317,6 +317,34 @@ def _reconcile_verified_fc_free_live(event: dict[str, Any]) -> None:
     ])
 
 
+_FIFTH_TOUR_NEWS = "https://kawaiilab.asobisystem.com/news/detail/92410"
+
+
+def _apply_fifth_tour_occurrence(base: dict[str, Any], day: str) -> None:
+    # The preferred record may be the ten-date Pia bundle or a two-day
+    # mirror. The cast and official schedule belong to the split show.
+    if (_FIFTH_TOUR_NEWS not in (base.get("performanceFactSources") or [])
+            or base.get("group") != "KAWAII LAB.合同"
+            or base.get("title") != "KAWAII LAB. 5th ANNIVERSARY TOUR"):
+        return
+    detail = {
+        "2027-01-30": "46237", "2027-01-31": "46238",
+        "2027-02-13": "46239", "2027-02-14": "46240",
+        "2027-02-20": "46241", "2027-02-21": "46242",
+        "2027-03-20": "46243", "2027-03-21": "46244",
+        "2027-04-03": "46245", "2027-04-04": "46246",
+    }.get(day)
+    if not detail:
+        return
+    cast = ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "MORE STAR"]
+    if day == "2027-04-03":
+        cast.remove("SWEET STEADY")
+    base["participants"] = cast
+    schedule = "https://kawaiilab.asobisystem.com/live_information/detail/" + detail
+    if schedule in (base.get("urls") or []):
+        base["officialScheduleUrl"] = schedule
+
+
 def _reconcile_verified_fifth_anniversary(event: dict[str, Any]) -> None:
     """Use official joint NEWS facts for the 2027 KAWAII LAB. fifth tour.
 
@@ -389,15 +417,8 @@ def _reconcile_verified_fifth_anniversary(event: dict[str, Any]) -> None:
     event["performanceMatchedToOfficial"] = True
 
     old_group = _text(event.get("group"))
-    source = "https://kawaiilab.asobisystem.com/news/detail/92410"
+    source = _FIFTH_TOUR_NEWS
     event["group"] = "KAWAII LAB.合同"
-    participants = [
-        "FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY",
-        "CUTIE STREET", "MORE STAR",
-    ]
-    if len(occurrences) == 1 and occurrences[0]["date"] == "2027-04-03":
-        participants.remove("SWEET STEADY")
-    event["participants"] = participants
     for field in ("title", "eventTitle", "displayTitle"):
         event[field] = "KAWAII LAB. 5th ANNIVERSARY TOUR"
     normalized = []
@@ -982,6 +1003,7 @@ def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]
             base["officialScheduleUrl"] = base["url"]
     # The preferred catalogue row may omit participants. At this point the
     # canonical performance has the combined source URLs for this date.
+    _apply_fifth_tour_occurrence(base, day)
     _reconcile_verified_christmas_session(base)
     return base
 
