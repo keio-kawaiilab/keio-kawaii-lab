@@ -313,6 +313,18 @@
       return Object.assign({},row,{sourceUrl:sources[0],ticketType:labels[0],ticketProvider:"official",
         sourceLabel:sources[0].startsWith(kl)?"KAWAII LAB.公式":"グループ公式サイト"});
     }
+    if(row.group==="CANDY TUNE"&&(day==="2027-06-26"||day==="2027-06-27")&&
+       windowKey==="2026-12-09T20:00|2026-12-21T23:59"&&row.ticketProvider==="official")
+      return phase(["https://candytune.asobisystem.com/news/detail/98744"],
+        ["年会費コース会員先行（同行者も年会費コース）","年会費コース会員先行","CANDY TUNE FC先行","FC先行"]);
+    // NEWS 93365 links to a single Pia official presale, not two vendors.
+    if(row.group==="KAWAII LAB.合同"&&day==="2027-01-19"&&
+       windowKey==="2026-10-19T20:00|2026-11-01T23:59"&&["pia","official"].includes(row.ticketProvider))
+      return phase([fzNews+"93365"],["オフィシャル先行（チケットぴあ）","チケット受付"]);
+    // Keep the structured evidence in history, but link to its public ticket section.
+    if(row.group==="KAWAII LAB.合同"&&day==="2027-03-07"&&
+       row.sourceUrl==="https://idolrunwaycollection.jp/assets/data/tickets.json")
+      return Object.assign({},row,{sourceUrl:"https://idolrunwaycollection.jp/#tickets"});
     if(row.group==="FRUITS ZIPPER"&&(day==="2027-01-16"||day==="2027-01-17")){
       if(windowKey==="2026-12-19T12:00|2026-12-20T23:59")
         return phase([fzNews+"99774"],["年会費コース会員先行","FC先行"]);

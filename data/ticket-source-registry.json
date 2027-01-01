@@ -146,6 +146,13 @@
       "authority": ["ticketbook-sale-window"],
       "baseUrl": "https://e-ticketbook.com/gene27-offwego/2611-tb/"
     },
+    "irc-2027-ss": {
+      "label": "IDOL RUNWAY COLLECTION 2027 S/S（主催者公式）",
+      "kind": "official",
+      "publishPolicy": "direct",
+      "authority": ["official-sale", "upgrade", "general-sale-window"],
+      "baseUrl": "https://idolrunwaycollection.jp/"
+    },
     "tgc-shizuoka-2027": {
       "label": "SDGs推進 TGC しずおか 2027（主催者公式）",
       "kind": "official",
@@ -201,6 +208,7 @@
     }
   },
   "exactUrlRules": {
+    "https://idolrunwaycollection.jp/assets/data/tickets.json": "irc-2027-ss",
     "https://ticket.bleague.jp/clubs/bl/events/zimKhgBF9leQiBNBn6As": "bleague-allstar-2027-day2",
     "https://e-ticketbook.com/gene27-offwego/2611-tb/": "ticketbook-offwego",
     "https://tgc.girlswalker.com/shizuoka/2027/ticket/": "tgc-shizuoka-2027",

@@ -5,6 +5,27 @@ import archive_ticket_history as mod
 
 
 class ArchiveTicketHistoryTests(unittest.TestCase):
+    def test_irc_organizer_feed_archives_all_rounds_without_evening_agestock(self):
+        from apply_known_schedule_corrections import _upsert_irc_2027_spring
+
+        # https://idolrunwaycollection.jp/#tickets, official IRC 2027 SS JSON.
+        source = "https://idolrunwaycollection.jp/assets/data/tickets.json"
+        registry = mod.load_json(Path(mod.__file__).resolve().parents[1] / mod.REGISTRY_PATH)
+        shows, _ = _upsert_irc_2027_spring([], include_missing=True)
+        now = "2027-01-01T12:00:00+09:00"
+        history = mod.archive_payload({"publicEvents": shows}, {}, registry, now)
+        rows = history["entries"]
+        self.assertEqual(len(rows), 8)
+        self.assertTrue(all(r["eventDate"] == "2027-03-07" and r["startTime"] == "12:00"
+                            and r["sourceUrl"] == source and r["publishable"] and r["flowEligible"]
+                            for r in rows))
+        self.assertEqual((rows[0]["ticketType"], rows[0]["applyStart"], rows[0]["applyEnd"]),
+                         ("YOAKE SPACE会員先行（抽選）", "2026-12-14T17:00", "2026-12-31T23:59"))
+        self.assertEqual(sum("アップグレード" in r["ticketType"] for r in rows), 4)
+        self.assertEqual(sum(r["applyEnd"] is None for r in rows), 1)
+        self.assertIsNone(mod.source_key_for_url(source.replace("tickets.json", "other.json"), registry))
+        self.assertEqual(len(mod.archive_payload({"publicEvents": shows}, history, registry, now)["entries"]), 8)
+
     def test_shizuoka_jan9_parallel_channels_and_sold_out_extra_sale(self):
         # Organizer: https://tgc.girlswalker.com/shizuoka/2027/ticket/
         # ticket board 16467: 追加販売＜先着＞, Sold out, until 1/8 23:59.

@@ -659,8 +659,8 @@ def ensure_verified_venue_member_link(page: str) -> str:
 
 def ensure_ticket_flow_loader(page: str) -> str:
     # Keep the direct loader ahead of indirect scripts, including cached pages.
-    current = "./ticket-flow.js?v=20270101-general-history"
-    for old in ("20261103-general-sale-dedupe", "20261231-annual-source", "20270101-verified-flow", "20270101-verified-window", "20270101-phase-aliases"):
+    current = "./ticket-flow.js?v=20270101-closed-rounds"
+    for old in ("20270101-general-history", "20261103-general-sale-dedupe", "20261231-annual-source", "20270101-verified-flow", "20270101-verified-window", "20270101-phase-aliases"):
         page = page.replace("./ticket-flow.js?v=" + old, current)
     if 'data-ticket-flow' not in page:
         page = page.replace('</body>', f'<script src="{current}" data-ticket-flow defer></script>\n</body>', 1)

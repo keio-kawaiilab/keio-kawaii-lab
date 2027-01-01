@@ -327,3 +327,38 @@ console.log('Historical FC, upgrade, general sale and tour resale sources verifi
   assert(sale('当日券').includes('受付終了')&&sale('当日券').includes('終了日時未取得'));
   assert(sale('配信券').includes('受付状況未確認'));
 }
+
+// The source article, day and exact closed window identify the allocation.
+// A different FC round, seller or offer on the same show must survive.
+{
+  const news='https://candytune.asobisystem.com/news/detail/98744';
+  const annual=['2026-12-09T20:00','2026-12-21T23:59'];
+  const aliases=['年会費コース会員先行','FC先行','CANDY TUNE FC先行','年会費コース会員先行（同行者も年会費コース）']
+    .map(label=>[label,news,...annual]);
+  for(const day of ['2027-06-26','2027-06-27']){
+    const show=rows=>pastSteps('CANDY TUNE',day,'CANDY TUNE 4th ANNIVERSARY LIVE 2027',rows);
+    const single=show(aliases);
+    assert.strictEqual(countSteps(single),1);
+    assert(single.includes('年会費コース会員先行（同行者も年会費コース）')&&single.includes(news));
+    assert.strictEqual(countSteps(show([...aliases,
+      ['CANDY TUNE FC先行',news.replace('98744','100379'),'2026-12-26T18:00','2027-01-07T23:59'],
+      ['KAWAII LAB. FC先行','https://kawaiilab.asobisystem.com/news/detail/100385','2026-12-26T18:00','2027-01-14T23:59'],
+      ['アップグレード',news,...annual]])),4);
+  }
+}
+{
+  const url='https://fruitszipper.asobisystem.com/news/detail/93365';
+  const phases=['official','pia'].map(provider=>['チケット受付',url,'2026-10-19T20:00','2026-11-01T23:59',provider]);
+  const show=rows=>pastSteps('KAWAII LAB.合同','2027-01-19','災害支援基金コンサート',rows);
+  const one=show(phases);
+  assert.strictEqual(countSteps(one),1);
+  assert(one.includes('オフィシャル先行')&&one.includes(url));
+  assert.strictEqual(countSteps(show([...phases,[...phases[1].slice(0,4),'eplus'],
+    ['別枠',url,...phases[0].slice(2)]])),3);
+}
+{
+  const feed='https://idolrunwaycollection.jp/assets/data/tickets.json';
+  const html=pastSteps('KAWAII LAB.合同','2027-03-07','第5回 IDOL RUNWAY COLLECTION 2027 SPRING/SUMMER Supported by TGC',[
+    ['YOAKE SPACE会員先行（抽選）',feed,'2026-12-14T17:00','2026-12-31T23:59','pia']]);
+  assert(html.includes('https://idolrunwaycollection.jp/#tickets')&&!html.includes(feed));
+}
