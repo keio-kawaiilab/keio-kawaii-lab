@@ -1,16 +1,14 @@
 {
   "status": "ok",
-  "generatedAt": "2027-01-01T12:06:37.243754+09:00",
-  "candidateUpdatedAt": "2027-01-01T12:06:36+09:00",
-  "previousEventCount": 192,
+  "generatedAt": "2027-01-01T12:16:50.096001+09:00",
+  "candidateUpdatedAt": "2027-01-01T12:16:49+09:00",
+  "previousEventCount": 188,
   "candidateEventCount": 188,
-  "protectedPreviousCount": 152,
+  "protectedPreviousCount": 148,
   "errorCount": 0,
-  "warningCount": 23,
+  "warningCount": 21,
   "errors": [],
   "warnings": [
-    "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
-    "residual row-scoped audit failure isolated after best-effort quarantine; unrelated updates remain publishable: protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
@@ -33,7 +31,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "a41ec65f925354cf7a4bd61acc5d899193b52393c2fa626dc7fff0830269557d",
+  "candidateSha256": "8b50f4ced0f8d61233e2851dc8293b5a465d8fa41cbc93dd27f35133561c172c",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48514",
@@ -131,8 +129,6 @@
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672984",
     "url:https://t.pia.jp/pia/event/event.do?eventCd=2640601",
-    "url:https://t.pia.jp/pia/event/event.do?eventCd=2643526",
-    "url:https://t.pia.jp/pia/event/event.do?eventCd=2643527",
     "url:https://t.pia.jp/pia/event/event.do?eventCd=2690200",
     "url:https://t.pia.jp/pia/event/event.do?eventCd=2691045",
     "url:https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=12458",
@@ -338,76 +334,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "residualLocalIsolationCount": 2,
-  "residualLocalIsolations": [
-    "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
-    "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行"
-  ],
-  "rowFailuresCanBlockRelease": false,
-  "quarantineCount": 6,
-  "quarantineActions": [
-    {
-      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027 / FC先行",
-      "action": "last-chance restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "protected future/active official FC offer disappeared: SWEET STEADY / SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027 / FC先行",
-      "action": "last-chance restored previous row",
-      "restoredPreviousRows": 1
-    }
-  ],
-  "officialIndexReconciledAfterQuarantine": {
-    "projectedJointParticipantCount": 0,
-    "reassignedCount": 0,
-    "hydratedCount": 0,
-    "restoredFromSourceSnapshotCount": 0,
-    "ambiguousCount": 0,
-    "unresolvedCount": 3,
-    "reassigned": [],
-    "hydrated": [],
-    "restoredFromSourceSnapshot": [],
-    "ambiguous": [],
-    "unresolved": [
-      {
-        "group": "FRUITS ZIPPER",
-        "date": "2027-03-07",
-        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48876",
-        "representedBy": "7779185b3346f24b"
-      },
-      {
-        "group": "CUTIE STREET",
-        "date": "2027-05-09",
-        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48080",
-        "representedBy": "0d0464decae0798b"
-      },
-      {
-        "group": "CUTIE STREET",
-        "date": "2027-05-22",
-        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48081",
-        "representedBy": "0d0464decae0798b"
-      }
-    ],
-    "duplicateOfficialResaleWindowsRemoved": 0
-  }
+  "quarantineCount": 0,
+  "quarantineActions": [],
+  "rowFailuresCanBlockRelease": false
 }
