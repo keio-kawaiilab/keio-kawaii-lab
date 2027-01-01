@@ -44,9 +44,9 @@ CUTIE_GENERATIONS_TICKETBOOK = "https://e-ticketbook.com/gene27-offwego/2611-tb/
 CUTIE_GENERATIONS_TICKETBOOK_DAY = "https://e-ticketbook.com/event/detail/30366/2611016-002/"
 CUTIE_GENERATIONS_LAWSON_KEYS = "20261207000002356035,20261207000002356034"
 CUTIE_ASIA_TOUR_PERFORMANCES = {
-    "2027-04-24": "神奈川県 ぴあアリーナMM",
-    "2027-05-09": "台湾 Zepp New Taipei",
-    "2027-05-22": "香港（会場後日発表）",
+    "2027-04-24": ("神奈川県 ぴあアリーナMM", "https://cutiestreet.asobisystem.com/live_information/detail/48079"),
+    "2027-05-09": ("台湾 Zepp New Taipei", "https://cutiestreet.asobisystem.com/live_information/detail/48080"),
+    "2027-05-22": ("香港（会場後日発表）", "https://cutiestreet.asobisystem.com/live_information/detail/48081"),
 }
 SWEET_FC_SECOND_ARTICLE = "https://sweetsteady.asobisystem.com/news/detail/89498"
 SWEETEST_STORY_DECEMBER_NEWS = "https://sweetsteady.asobisystem.com/news/detail/96557"
@@ -3343,9 +3343,15 @@ def _upsert_cutie_asia_tour(events: list[dict]) -> tuple[list[dict], int]:
             untouched.append(event)
 
     rebuilt = untouched
-    for day, venue in CUTIE_ASIA_TOUR_PERFORMANCES.items():
+    # The shared news page covers three cities, but each SCHEDULE URL
+    # describes one date. Do not carry the bundled row's last stop forward.
+    stops = {url for _, url in CUTIE_ASIA_TOUR_PERFORMANCES.values()}
+    for day, (venue, detail) in CUTIE_ASIA_TOUR_PERFORMANCES.items():
         matches = by_day[day]
         event = deepcopy(matches[0]) if matches else {}
+        other_urls = [u for u in _urls(event) if u not in stops]
+        if "venues" in event:
+            event["venues"] = [venue]
         event.update({
             "id": f"known-cutie-asia-tour-{day.replace('-', '')}",
             "group": "CUTIE STREET",
@@ -3361,9 +3367,10 @@ def _upsert_cutie_asia_tour(events: list[dict]) -> tuple[list[dict], int]:
             "sourcePublishedAt": "2026-11-29",
             "eventScope": "kawaii-lab",
             "discoverySourceUrl": CUTIE_ASIA_TOUR_NEWS,
-            "performanceFactSources": [CUTIE_ASIA_TOUR_NEWS],
+            "officialScheduleUrl": detail,
+            "performanceFactSources": [CUTIE_ASIA_TOUR_NEWS, detail],
+            "urls": list(dict.fromkeys([CUTIE_ASIA_TOUR_NEWS, detail, *other_urls])),
         })
-        event["urls"] = list(dict.fromkeys([CUTIE_ASIA_TOUR_NEWS, *_urls(event)]))
         schedule_row = {"date": day, "venue": venue}
         if event.get("openTime"):
             schedule_row["openTime"] = event["openTime"]
@@ -7518,6 +7525,7 @@ def _upsert_irc_2027_spring(events: list[dict], *, include_missing: bool) -> tup
     ticket_page = official + "#tickets"
     feed = official + "assets/data/tickets.json"
     cutie = "https://cutiestreet.asobisystem.com/live_information/detail/48719"
+    fruits = "https://fruitszipper.asobisystem.com/live_information/detail/48876"
     release = "https://prtimes.jp/main/html/rd/p/000000048.000135510.html"
     app = "https://yoake-space.jp/ja/presale-tickets-irc2027ss"
     title = "第5回 IDOL RUNWAY COLLECTION 2027 SPRING/SUMMER Supported by TGC"
@@ -7536,7 +7544,10 @@ def _upsert_irc_2027_spring(events: list[dict], *, include_missing: bool) -> tup
         if _day(row) != day or any(d != day for d in (row.get("eventDates") or [])):
             return False
         name = re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(row.get("eventTitle") or row.get("title") or ""))).lower()
-        return row.get("id") == ident or cutie in _urls(row) or "idolrunwaycollection2027" in name
+        if "agestock2027" in name:
+            return False
+        return (row.get("id") == ident or "idolrunwaycollection2027" in name
+                or any(url in (cutie, fruits) for url in _urls(row)))
 
     old = [r for r in events if same_show(r)]
     if not old and not include_missing:
@@ -7584,7 +7595,7 @@ def _upsert_irc_2027_spring(events: list[dict], *, include_missing: bool) -> tup
         "eventScope": "external", "eventScopeSourceUrl": official,
         "sourceType": "official-schedule", "primarySource": "official", "sourceChannel": "known-official-correction",
         "sourcePublishedAt": "2026-12-14", "ticketType": "現在受付なし",
-        "url": official, "urls": [official, cutie, release], "entityType": "performance",
+        "url": official, "urls": [official, cutie, fruits, release], "entityType": "performance",
         "performanceEntityVersion": 1, "applicationDisplayMode": "offers", "offers": offers,
     }
     if old == [row]:

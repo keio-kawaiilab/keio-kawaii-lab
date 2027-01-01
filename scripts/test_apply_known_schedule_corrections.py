@@ -1361,6 +1361,34 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertEqual(seller["url"], newer[-1]["offers"][2]["url"])
         self.assertEqual((newer, 0), fix(newer, include_missing=True))
 
+    def test_irc_both_artist_schedules_survive_canonical_merge(self):
+        from apply_known_schedule_corrections import _upsert_irc_2027_spring
+        from reconcile_official_schedule_index import reconcile
+        day = "2027-03-07"
+        fruit = "https://fruitszipper.asobisystem.com/live_information/detail/48876"
+        cutie = "https://cutiestreet.asobisystem.com/live_information/detail/48719"
+        sources = [("FRUITS ZIPPER", fruit), ("CUTIE STREET", cutie)]
+        rows = [dict(id=group, group=group, url=url, eventDate=day,
+                     title="第5回 IDOL RUNWAY COLLECTION 2027 SPRING/SUMMER Supported by TGC")
+                for group, url in sources]
+        index = {"entries": [dict(date=day, group=group, url=url, representedBy=group,
+                                  eventScope="external") for group, url in sources]}
+        merged, _ = _upsert_irc_2027_spring(rows, include_missing=False)
+        irc, = merged
+        self.assertEqual(1, irc["urls"].count(fruit))
+        self.assertEqual(1, irc["urls"].count(cutie))
+        self.assertEqual(8, len(irc["offers"]))
+        report = reconcile({"events": merged}, index, finalize=False)
+        self.assertEqual(0, report["unresolvedCount"])
+        self.assertEqual({irc["id"]}, {e["representedBy"] for e in index["entries"]})
+        self.assertEqual((merged, 0), _upsert_irc_2027_spring(merged, include_missing=False))
+        # A shared venue and a stale secondary URL must not swallow AGESTOCK.
+        evening = dict(id="age", eventDate=day, title="AGESTOCK2027", startTime="18:00",
+                       url="https://2027.agestock.jp/", urls=[fruit])
+        alias = dict(rows[0], title="IRC 2027 S/S")
+        combined, _ = _upsert_irc_2027_spring([evening, alias], include_missing=False)
+        self.assertEqual([evening, irc], combined)
+
     def test_repairs_published_agestock_irc_crosslink(self):
         day = "2027-03-07"
         age_url = "https://candytune.asobisystem.com/live_information/detail/48449"
@@ -4688,6 +4716,33 @@ class PiaNoticeAndSweetWinterUpgradeTests(unittest.TestCase):
         self.assertEqual(0, report["sweetWinterUpgradeOffersAdded"])
 
 
+
+    def test_cutie_asia_tour_reconnects_date_specific_schedule_links(self):
+        from apply_known_schedule_corrections import _upsert_cutie_asia_tour
+        from reconcile_official_schedule_index import reconcile
+        base = "https://cutiestreet.asobisystem.com/live_information/detail/"
+        news = "https://cutiestreet.asobisystem.com/news/detail/98036"
+        # A bundled collector row retained Hong Kong as Yokohama's detail.
+        dates = {"2027-04-24": base + "48079", "2027-05-09": base + "48080",
+                 "2027-05-22": base + "48081"}
+        seed = dict(id="bundle", group="CUTIE STREET", title="CUTIE STREET 1st ASIA TOUR 2027",
+                    eventDate="2027-04-24", eventDates=list(dates), url=news,
+                    urls=[news, *dates.values()], officialScheduleUrl=base + "48081",
+                    venues=["ぴあアリーナMM", "Zepp New Taipei", "香港 TBA"])
+        rows, _ = _upsert_cutie_asia_tour([seed])
+        self.assertEqual(3, len(rows))
+        index = {"entries": [dict(date=day, group="CUTIE STREET", url=url, representedBy="bundle")
+                             for day, url in dates.items()]}
+        for row in rows:
+            url = dates[row["eventDate"]]
+            self.assertEqual(url, row["officialScheduleUrl"])
+            self.assertEqual([news, url], row["urls"])
+            self.assertEqual([row["venue"]], row.get("venues", [row["venue"]]))
+            self.assertNotIn("applyStart", row)
+        report = reconcile({"events": rows}, index, finalize=False)
+        self.assertEqual(0, report["unresolvedCount"])
+        self.assertEqual([r["id"] for r in rows], [e["representedBy"] for e in index["entries"]])
+        self.assertEqual((rows, 0), _upsert_cutie_asia_tour(rows))
 
     def test_cutie_asia_tour_occurrences_are_added_once_without_guessed_times(self):
         seed = {
