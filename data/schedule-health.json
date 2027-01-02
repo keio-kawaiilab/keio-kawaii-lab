@@ -1,12 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2027-01-02T20:56:43.385756+09:00",
-  "candidateUpdatedAt": "2027-01-02T20:56:42+09:00",
+  "generatedAt": "2027-01-02T21:12:03.446075+09:00",
+  "candidateUpdatedAt": "2027-01-02T21:12:03+09:00",
   "previousEventCount": 256,
-  "candidateEventCount": 256,
+  "candidateEventCount": 249,
   "protectedPreviousCount": 216,
   "errorCount": 0,
-  "warningCount": 82,
+  "warningCount": 87,
   "errors": [],
   "warnings": [
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
@@ -90,9 +90,14 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
-    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
+    "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
+    "ended playguide row removed: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 2次先行",
+    "ended playguide row removed: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 最終先行",
+    "ended playguide row removed: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 3次先行",
+    "ended playguide row removed: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / 最速先行",
+    "ended playguide row removed: FRUITS ZIPPER / FRUITS ZIPPERのオールナイトニッポンX in 横浜アリーナ / プレミアム会員限定プレリザーブ"
   ],
-  "candidateSha256": "8c6901211632f4c995fbd63b475ee1088c26e2a60f57b3f16aedcb2762034a89",
+  "candidateSha256": "3d5ae6206aa5d3f8923d5116d47955d00d32a21ff1644370f5a8807c3b42ec7e",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48514",
@@ -189,7 +194,6 @@
     "url:https://sweetsteady.asobisystem.com/live_information/detail/47184",
     "url:https://sweetsteady.asobisystem.com/news/detail/93737",
     "url:https://t.pia.jp/",
-    "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670825",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
     "url:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672984",
@@ -294,7 +298,7 @@
     "url:https://x.com/FRUITS_ZIPPER/status/2137546307187417578"
   ],
   "reconciledBaseDateMessageCount": 0,
-  "downgradedFalsePositiveCount": 0,
+  "downgradedFalsePositiveCount": 5,
   "legacyProtectedErrorCount": 21,
   "legacyProtectedErrors": [
     {
