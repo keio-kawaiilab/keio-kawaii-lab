@@ -5,6 +5,23 @@ import install_performance_public_view as public_view
 
 
 class CurrentTicketOfferGuardTests(unittest.TestCase):
+    def test_harden_publisher_rebuilds_runtime_on_initial_pass_and_retry(self):
+        # The 1/24 NHK audience notice reached publicEvents and the HTML
+        # snapshot after hardening, but not the standalone runtime fallback.
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        path = root / ".github/workflows/harden-live-calendar-after-refresh.yml"
+        workflow = path.read_text(encoding="utf-8")
+        first, replay = workflow.split("rebuild_latest_main() {")
+        replay, publish = replay.split("for attempt in", 1)
+        for step in (first, replay):
+            self.assertIn("python scripts/install_performance_public_view.py", step)
+            self.assertGreater(step.rfind("python scripts/build_live_runtime_fallback.py"),
+                               step.rfind("python scripts/guard_candy_tune_tour_integrity.py"))
+        for command in ("git diff --quiet -- ", "git add "):
+            line, = [s.strip() for s in publish.splitlines() if command in s]
+            self.assertIn("live-runtime-fallback.js", line.split(command)[1].split(";")[0].split())
+
     def test_otoi_pia_sale_does_not_regress_to_prelaunch_review(self):
         from copy import deepcopy
         from verified_general_sales import apply_verified_general_sales
