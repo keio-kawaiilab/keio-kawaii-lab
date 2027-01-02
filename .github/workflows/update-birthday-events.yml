@@ -122,18 +122,19 @@ jobs:
           node --check /tmp/schedule-inline.js
           node scripts/test_schedule_band_grouping.js
           node scripts/test_schedule_scope_ui.js
+          python scripts/build_live_runtime_fallback.py
 
       - name: Publish audited birthday refresh
         if: steps.control.outputs.frozen != 'true'
         shell: bash
         run: |
-          if [ -z "$(git status --porcelain -- data/live-events.json data/schedule-health.json schedule.html)" ]; then
+          if [ -z "$(git status --porcelain -- data/live-events.json data/schedule-health.json schedule.html live-runtime-fallback.js)" ]; then
             echo "No birthday refresh changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/live-events.json data/schedule-health.json schedule.html
+          git add data/live-events.json data/schedule-health.json schedule.html live-runtime-fallback.js
           git commit -m "chore: publish birthday event fallback refresh"
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then exit 0; fi
@@ -171,7 +172,8 @@ jobs:
             node --check /tmp/schedule-inline.js
             node scripts/test_schedule_band_grouping.js
             node scripts/test_schedule_scope_ui.js
-            git add data/live-events.json data/schedule-health.json schedule.html
+            python scripts/build_live_runtime_fallback.py
+            git add data/live-events.json data/schedule-health.json schedule.html live-runtime-fallback.js
             if git diff --cached --quiet; then
               echo "Latest main already contains the audited birthday refresh."
               exit 0

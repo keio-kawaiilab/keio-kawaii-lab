@@ -6,6 +6,30 @@ import update_official_x_birthday_events as birthday
 
 
 class OfficialBirthdayNewsTests(unittest.TestCase):
+    def test_birthday_refresh_includes_runtime_fallback_on_first_publish_and_replay(self):
+        # The birthday pass restored SWEET STEADY FC windows (94087, 94088,
+        # 96996) in publicEvents, but the JS file still contained the prior run.
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github/workflows/update-birthday-events.yml").read_text(encoding="utf-8")
+        artifact = "live-runtime-fallback.js"
+        stages = 0
+        built = False
+        for line in map(str.strip, workflow.splitlines()):
+            if line == "python scripts/strip_schedule_explanations.py":
+                built = False
+            elif line == "python scripts/build_live_runtime_fallback.py":
+                built = True
+            elif "git status --porcelain" in line and "data/live-events.json" in line:
+                self.assertIn(artifact, line)
+            elif line.startswith("git add ") and "data/live-events.json" in line:
+                self.assertTrue(built, "Rebuild the fallback after finalizing publicEvents")
+                self.assertIn(artifact, line.split())
+                stages += 1
+                built = False
+        self.assertEqual(stages, 2)
+
     def test_resale_subject_beats_negative_upgrade_mention_and_repairs_same_notice(self):
         article_url = "https://cutiestreet.asobisystem.com/news/detail/94166"
         text = (
