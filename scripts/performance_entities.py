@@ -341,8 +341,10 @@ def _apply_fifth_tour_occurrence(base: dict[str, Any], day: str) -> None:
         cast.remove("SWEET STEADY")
     base["participants"] = cast
     schedule = "https://kawaiilab.asobisystem.com/live_information/detail/" + detail
-    if schedule in (base.get("urls") or []):
-        base["officialScheduleUrl"] = schedule
+    # The five artist feeds can omit the joint catalogue after a refresh.
+    # Keep the verified date-specific source without replacing a sale or mirror.
+    base["urls"] = _unique_strings([*(base.get("urls") or []), schedule])
+    base["officialScheduleUrl"] = schedule
 
 
 def _reconcile_verified_fifth_anniversary(event: dict[str, Any]) -> None:

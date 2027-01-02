@@ -1259,6 +1259,14 @@ class PerformanceEntitiesTest(unittest.TestCase):
         self.assertEqual(day2, by_day["2027-01-31"]["url"])
         self.assertIn(day1, by_day["2027-01-31"]["urls"])
         self.assertEqual("16:00", by_day["2027-01-31"]["startTime"])
+        # A refresh can retain only artist mirrors, without the two
+        # KAWAII LAB. schedule rows. Keep each verified date link too.
+        joint = "https://kawaiilab.asobisystem.com/live_information/detail/"
+        for day, detail in (("2027-01-30", "46237"), ("2027-01-31", "46238")):
+            event = by_day[day]
+            self.assertEqual(joint + detail, event.get("officialScheduleUrl"))
+            self.assertEqual([joint + detail], [u for u in event["urls"] if u.startswith(joint)])
+        self.assertEqual([day1, day2], row["urls"])
 
     def test_fifth_tour_other_performance_and_second_date_stay_distinct(self):
         base = {
