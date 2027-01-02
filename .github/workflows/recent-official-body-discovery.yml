@@ -112,6 +112,8 @@ jobs:
           python scripts/build_schedule_snapshot.py
           python scripts/fix_schedule_shell.py
           python scripts/strip_schedule_explanations.py
+          python scripts/build_live_runtime_fallback.py
+          node --check live-runtime-fallback.js
           node --check /tmp/schedule-inline.js
           node scripts/test_schedule_band_grouping.js
           node scripts/test_schedule_scope_ui.js
@@ -120,13 +122,13 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         shell: bash
         run: |
-          if [ -z "$(git status --porcelain -- data/live-events.json data/official-schedule-index.json data/schedule-health.json schedule.html)" ]; then
+          if [ -z "$(git status --porcelain -- data/live-events.json data/official-schedule-index.json data/schedule-health.json schedule.html live-runtime-fallback.js)" ]; then
             echo "No audited public changes after normalization."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/live-events.json data/official-schedule-index.json data/schedule-health.json schedule.html
+          git add data/live-events.json data/official-schedule-index.json data/schedule-health.json schedule.html live-runtime-fallback.js
           git commit -m "chore: publish autonomous official discoveries"
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then exit 0; fi
@@ -162,10 +164,12 @@ jobs:
               python scripts/build_schedule_snapshot.py
               python scripts/fix_schedule_shell.py
               python scripts/strip_schedule_explanations.py
+              python scripts/build_live_runtime_fallback.py
+              node --check live-runtime-fallback.js
               node --check /tmp/schedule-inline.js
               node scripts/test_schedule_band_grouping.js
               node scripts/test_schedule_scope_ui.js
-              git add data/live-events.json data/official-schedule-index.json data/schedule-health.json schedule.html
+              git add data/live-events.json data/official-schedule-index.json data/schedule-health.json schedule.html live-runtime-fallback.js
               if git diff --cached --quiet; then
                 echo "Latest main already contains the discovered official changes."
                 exit 0

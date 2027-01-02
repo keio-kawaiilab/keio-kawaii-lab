@@ -10,6 +10,34 @@ from update_official_schedule import OfficialRow
 
 
 class RecentOfficialBodyMergeTests(unittest.TestCase):
+    def test_body_discovery_publishes_runtime_fallback_on_initial_build_and_replay(self):
+        # The 2027-01-03 discovery published 73 publicEvents but the offline
+        # script still carried the preceding distributed run's 79 rows.
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github/workflows/recent-official-body-discovery.yml").read_text(encoding="utf-8")
+        artifact = "live-runtime-fallback.js"
+        rebuilt = False
+        staged = 0
+        checked = False
+        for line in map(str.strip, workflow.splitlines()):
+            if line == "python scripts/strip_schedule_explanations.py":
+                rebuilt = False
+            elif line == "python scripts/build_live_runtime_fallback.py":
+                rebuilt = True
+            elif "git status --porcelain" in line and "data/live-events.json" in line:
+                self.assertTrue(rebuilt)
+                self.assertIn(artifact, line)
+                checked = True
+            elif line.startswith("git add ") and "data/live-events.json" in line:
+                self.assertTrue(rebuilt, "Rebuild from the audited publicEvents before staging")
+                self.assertIn(artifact, line.split())
+                staged += 1
+                rebuilt = False
+        self.assertTrue(checked)
+        self.assertEqual(staged, 2)
+
     def test_upgrade_eligibility_does_not_create_an_annual_fc_reception(self):
         url = "https://cutiestreet.asobisystem.com/news/detail/92733"
         parsed = {"id": "new-parser-id", "group": "CUTIE STREET",
