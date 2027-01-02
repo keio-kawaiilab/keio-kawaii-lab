@@ -1,7 +1,7 @@
 {
   "date": "2027-01-02",
   "horizonDays": 7,
-  "generatedAt": "2027-01-02T10:35+09:00",
+  "generatedAt": "2027-01-02T18:32+09:00",
   "source": {
     "name": "気象庁",
     "url": "https://www.jma.go.jp/bosai/forecast/"
@@ -13,10 +13,10 @@
       "venueKey": "sgcホール有明",
       "eventIds": [
         "7bfcdc36460298ad",
-        "c00e3550941dc460",
         "okuda-birthday-pia",
         "okuda-birthday-pia-general",
-        "okuda-birthday-pia2"
+        "okuda-birthday-pia2",
+        "c00e3550941dc460"
       ],
       "areaCode": "130010",
       "areaName": "東京地方",
@@ -26,16 +26,56 @@
       "min": 2.0,
       "pop": "30",
       "popLabel": "1日",
-      "issuedAt": "2027-01-01T17:00:00+09:00",
+      "issuedAt": "2027-01-02T17:00:00+09:00",
+      "meshTime": null,
+      "meshTempBand": null,
+      "coordinates": null
+    },
+    {
+      "date": "2027-01-09",
+      "venue": "福岡県 キャナルシティ博多",
+      "venueKey": "キャナルシティ博多",
+      "eventIds": [
+        "42c5548a45826d05"
+      ],
+      "areaCode": "400010",
+      "areaName": "福岡県",
+      "precision": "area",
+      "label": "晴れ時々くもり",
+      "max": 11.0,
+      "min": 5.0,
+      "pop": "20",
+      "popLabel": "1日",
+      "issuedAt": "2027-01-02T17:00:00+09:00",
+      "meshTime": null,
+      "meshTempBand": null,
+      "coordinates": null
+    },
+    {
+      "date": "2027-01-09",
+      "venue": "静岡県 ツインメッセ静岡 北館大展示場",
+      "venueKey": "ツインメッセ静岡北館大展示場",
+      "eventIds": [
+        "f285b349e1d1db11"
+      ],
+      "areaCode": "220010",
+      "areaName": "静岡県",
+      "precision": "area",
+      "label": "晴れ時々くもり",
+      "max": 12.0,
+      "min": 2.0,
+      "pop": "20",
+      "popLabel": "1日",
+      "issuedAt": "2027-01-02T17:00:00+09:00",
       "meshTime": null,
       "meshTempBand": null,
       "coordinates": null
     }
   ],
   "stats": {
-    "occurrencesInRange": 6,
-    "uniqueVenueDates": 2,
-    "weatherEntries": 1,
+    "occurrencesInRange": 8,
+    "uniqueVenueDates": 4,
+    "weatherEntries": 3,
     "meshEntries": 0,
     "failures": 1,
     "meshTimelineEntries": 0,
@@ -44,9 +84,9 @@
   },
   "failures": [
     {
-      "date": "2027-01-09",
-      "venue": "静岡県 ツインメッセ静岡 北館大展示場",
-      "reason": "開催日の予報がまだありません"
+      "date": "2027-01-06",
+      "venue": "オンライン（SUKISUKI）",
+      "reason": "都道府県を解決できません"
     }
   ]
 }
