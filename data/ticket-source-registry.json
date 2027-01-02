@@ -154,6 +154,34 @@
       "authority": ["ticketbook-sale-window"],
       "baseUrl": "https://e-ticketbook.com/gene27-offwego/2611-tb/"
     },
+    "central-2027-nuro": {
+      "label": "CENTRAL 2027（会員限定先行）",
+      "kind": "official",
+      "publishPolicy": "direct",
+      "authority": ["official-sale"],
+      "baseUrl": "https://central-fest.com/s/cnt2027/news/detail/c27n1208"
+    },
+    "kawacolle-2027-general": {
+      "label": "カワコレ静岡（主催者発表）",
+      "kind": "official",
+      "publishPolicy": "direct",
+      "authority": ["official-sale"],
+      "baseUrl": "https://prtimes.jp/main/html/rd/p/000001082.000007466.html"
+    },
+    "cutie-korea-20270117": {
+      "label": "Apple Music 韓国（イベント案内）",
+      "kind": "official",
+      "publishPolicy": "direct",
+      "authority": ["official-sale"],
+      "baseUrl": "https://apple01.jpg3.kr/EVENT/CUTIESTREET-1stSingle-SIGN20270117.jpg"
+    },
+    "nhk-takasaki-audience-2027": {
+      "label": "NHK（高崎・観覧申込）",
+      "kind": "official",
+      "publishPolicy": "direct",
+      "authority": ["official-sale"],
+      "baseUrl": "https://www.event.nhk.or.jp/e-portal/detail.html?id=4759"
+    },
     "japan-jam-2027": {
       "label": "JAPAN JAM 2027（主催者公式）",
       "kind": "official",
@@ -223,6 +251,10 @@
     }
   },
   "exactUrlRules": {
+    "https://apple01.jpg3.kr/EVENT/CUTIESTREET-1stSingle-SIGN20270117.jpg": "cutie-korea-20270117",
+    "https://prtimes.jp/main/html/rd/p/000001082.000007466.html": "kawacolle-2027-general",
+    "https://central-fest.com/s/cnt2027/news/detail/c27n1208": "central-2027-nuro",
+    "https://www.event.nhk.or.jp/e-portal/detail.html?id=4759": "nhk-takasaki-audience-2027",
     "https://japanjam.jp/2027/ticket/": "japan-jam-2027",
     "https://www.jtb.co.jp/entertainment/tour/2027/asobiexpo27/first.php": "jtb-asobiexpo-hawaii-2027",
     "https://www.jtb.co.jp/entertainment/tour/2027/asobiexpo27_kr/first.php": "jtb-asobiexpo-hawaii-2027",

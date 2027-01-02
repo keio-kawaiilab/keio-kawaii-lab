@@ -74,7 +74,7 @@
 
   if(!document.querySelector('script[data-ticket-flow-sync]')){
     var sync=document.createElement("script");
-    sync.src="./ticket-flow-sync.js?v=20270101-tgc-phases";
+    sync.src="./ticket-flow-sync.js?v=20270102-organizer-windows";
     sync.defer=true;
     sync.setAttribute("data-ticket-flow-sync","");
     document.body.appendChild(sync);

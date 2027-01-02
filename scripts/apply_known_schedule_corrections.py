@@ -621,10 +621,26 @@ def _reconcile_candy_external_admission(events: list[dict]) -> tuple[list[dict],
             resale = dict(offer, sourceRowId=ident + "-resale", applyStart="2026-12-02T20:00",
                           ticketType="公式リセール（DAY2・出品時のみ購入可）")
             offers.append(resale)
+        elif ident == "known-candy-nhk-takasaki-20270124":
+            # NHK 4759: winning passes are mailed around Jan 6, not a
+            # uniform draw announcement. Only rejection emails have a
+            # lower time bound. Never turn either into a sale/result band.
+            delivery = "当選者には1/6頃に入場整理券を発送。落選者には1/7 15:00以降にメールで通知。"
+            offer["resultDeliveryNotice"] = delivery
+            offers.append({
+                "sourceRowId": ident + "-delivery", "ticketType": "観覧抽選の結果通知",
+                "provider": "official", "url": apply, "urls": [apply],
+                "sourceType": "official", "primarySource": "official",
+                "sourceChannel": "known-official-correction",
+                "applicationDisplayMode": "notice-only", "applicationStatus": "observed",
+                "ticketNotice": delivery,
+            })
         for r in old:
             for entry in (r.get("offers") or ([r] if r.get("applyStart") or r.get("applyEnd") else [])):
                 if not isinstance(entry, dict) or not entry.get("url"):
                     continue
+                if entry.get("sourceRowId") == ident + "-delivery" and not day2:
+                    continue  # Same NHK URL, but this is information only.
                 target = None
                 if day2 and entry.get("sourceRowId") == resale["sourceRowId"]:
                     target = resale

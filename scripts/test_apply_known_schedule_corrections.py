@@ -1443,6 +1443,69 @@ class KnownScheduleCorrectionsTest(unittest.TestCase):
         self.assertNotIn("applyEnd", ball["offers"][0])
         self.assertEqual(fix(rows), (rows, 0))
 
+    def test_nhk_takasaki_audience_history_and_result_delivery(self):
+        from apply_known_schedule_corrections import _reconcile_candy_external_admission as fix
+        import archive_ticket_history as history
+        from pathlib import Path
+        registry = history.load_json(Path(history.__file__).resolve().parents[1] / history.REGISTRY_PATH)
+        # NHK 4756 is the show, 4759 is the audience form. The Jan 23
+        # preliminary round and the Feb 28 broadcast are not the recording.
+        url = "https://www.event.nhk.or.jp/e-portal/detail.html?id=4759"
+        self.assertIsNone(history.source_key_for_url(url.replace("4759", "4756"), registry))
+        self.assertIsNone(history.source_key_for_url(url + "0", registry))
+        rows, _ = fix([])
+        show, = [r for r in rows if r["eventDate"] == "2027-01-24"]
+        self.assertEqual("https://www.event.nhk.or.jp/e-portal/detail.html?id=4756", show["url"])
+        public, _ = build_public_events([show])
+        self.assertEqual(1, len(public))
+        now = "2027-01-02T15:00:00+09:00"
+        live = {"events": [show], "publicEvents": public}
+        archive = history.archive_payload(live, {"entries": []}, registry, now)
+        entry, = archive["entries"]
+        self.assertEqual((url, "end-only", "2026-12-15T23:59"),
+                         (entry["sourceUrl"], entry["windowCompleteness"], entry["applyEnd"]))
+        self.assertTrue(entry["publishable"] and entry["flowEligible"])
+        self.assertFalse(entry["applyStart"] or entry["resultDate"] or entry["paymentEnd"])
+        admission, = [o for o in public[0]["offers"] if o.get("applyEnd")]
+        info, = [o for o in public[0]["offers"] if o.get("applicationDisplayMode") == "notice-only"]
+        self.assertEqual(url, info["url"])
+        self.assertEqual(admission["resultDeliveryNotice"], info["ticketNotice"])
+        self.assertIn("1/6頃", info["ticketNotice"])
+        self.assertIn("1/7 15:00以降", info["ticketNotice"])
+        self.assertFalse(any(info.get(k) for k in ("applyStart", "applyEnd", "resultDate", "paymentEnd")))
+        self.assertEqual((rows, 0), fix(rows))
+        self.assertEqual(1, len(history.archive_payload(live, archive, registry, now)["entries"]))
+
+    def test_organizer_windows_survive_after_live_application_buttons_expire(self):
+        from apply_known_schedule_corrections import (
+            _attach_cutie_korea_meet_greet, _kawacolle_shizuoka_offers, _upsert_central27_sweet_day_one,
+        )
+        import archive_ticket_history as history
+        from pathlib import Path
+        registry = history.load_json(Path(history.__file__).resolve().parents[1] / history.REGISTRY_PATH)
+        meet = dict(group="CUTIE STREET", title="『MEET & GREET in Korea』", eventDate="2027-01-17",
+                    url="https://cutiestreet.asobisystem.com/live_information/detail/49103")
+        _attach_cutie_korea_meet_greet([meet])
+        shizuoka = dict(group="KAWAII LAB.合同", eventDate="2027-01-10", title="KAWAII LAB. COLLECTION SHIZUOKA 2027",
+                        offers=_kawacolle_shizuoka_offers())
+        central, _ = _upsert_central27_sweet_day_one([], include_missing=True)
+        live = {"publicEvents": [meet, shizuoka, *central]}
+        now = "2027-01-12T08:00:00+09:00"
+        result = history.archive_payload(live, {}, registry, now)
+        repeated = history.archive_payload(live, result, registry, now)
+        for key, day, deadline, count in (
+            ("kawacolle-2027-general", "2027-01-10", "2027-01-09T23:59", 1),
+            ("cutie-korea-20270117", "2027-01-17", "2027-01-09T23:59", 2),
+            ("central-2027-nuro", "2027-04-03", "2027-01-11T23:59", 1),
+        ):
+            rows = [r for r in repeated["entries"] if r["sourceKey"] == key]
+            self.assertEqual(count, len(rows), key)
+            self.assertEqual(count, len({r["ticketType"] for r in rows}))
+            for row in rows:
+                self.assertTrue(row["publishable"] and row["flowEligible"])
+                self.assertEqual((day, deadline), (row["eventDate"], row["applyEnd"]))
+                self.assertIsNone(history.source_key_for_url(row["sourceUrl"] + "0", registry))
+
     def test_bleague_day2_sale_and_resale_share_a_page_not_a_status(self):
         from apply_known_schedule_corrections import _reconcile_candy_external_admission as fix
         from datetime import datetime, timedelta

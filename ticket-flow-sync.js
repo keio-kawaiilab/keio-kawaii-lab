@@ -60,6 +60,18 @@
     var vendor=clean(title).match(/^(ticket board|d ticket) 一般販売\(先着\)$/i);
     // Shizuoka lists parallel member and vendor sales on one page.
     // Match the named phase as well as its source and period.
+    // Compare only verified notice/booking pairs. Keep the evidence
+    // link after sales end and the live booking link while available.
+    // The two Korean draws share the same notice and application period.
+    if(url==="https://apple01.jpg3.kr/EVENT/CUTIESTREET-1stSingle-SIGN20270117.jpg"){
+      if(clean(title)==="第1部 15:00 メンバー別1対1ビデオ通話(Apple Music対象CD購入抽選)")
+        url="https://jp.applemusic.co.kr/Search/Product/result/keyword/CUTIE+STREET";
+      else if(clean(title)==="第2部 16:15 対面サイン会(Apple Music対象CD購入抽選)")
+        url="https://jp.applemusic.co.kr/Product/Detail/view/pid/126935/cid/564";
+    }
+    if(url==="https://prtimes.jp/main/html/rd/p/000001082.000007466.html"&&
+       clean(title)==="一般発売(先着・ticket board)")
+      url="https://ticket.tickebo.jp/sn/kawacolle-shizuoka2027_ip";
     var source=sourceKey(url);
     var channel=club||vendor;
     // The spring show's venue, CARD and LINE draws share one page,

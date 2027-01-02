@@ -227,3 +227,26 @@ for(const [title,href] of [
   assert.strictEqual(key(title,'公式／FC',period,href),key(title,'',period,href),
     'an official badge must not cause the step to be removed and added forever');
 }
+
+// A notice and its application link describe one window, but the two
+// member/video and in-person lotteries on the same notice remain distinct.
+{
+  const notice='https://apple01.jpg3.kr/EVENT/CUTIESTREET-1stSingle-SIGN20270117.jpg';
+  const video='https://jp.applemusic.co.kr/Search/Product/result/keyword/CUTIE+STREET';
+  const sign='https://jp.applemusic.co.kr/Product/Detail/view/pid/126935/cid/564';
+  const one='第1部 15:00 メンバー別1対1ビデオ通話（Apple Music対象CD購入抽選）';
+  const two='第2部 16:15 対面サイン会（Apple Music対象CD購入抽選）';
+  const dates='12/28 11:00 〜 1/9 23:59';
+  const active='2026/12/28 11:00 〜 2027/1/9 23:59';
+  assert.strictEqual(dedupe([step(one,dates,notice),step(two,dates,notice)]).length,2);
+  assert.strictEqual(dedupe([step(one,dates,notice),step(two,dates,notice),
+    step(one,active,video,true),step(two,active,sign,true)]).length,2);
+  assert.notStrictEqual(key(one,'',dates,notice),key(one,'',dates,sign));
+  assert.notStrictEqual(key(one,'',dates,notice),key(one,'',period,video));
+
+  const press='https://prtimes.jp/main/html/rd/p/000001082.000007466.html';
+  const seller='https://ticket.tickebo.jp/sn/kawacolle-shizuoka2027_ip';
+  const sale='一般発売（先着・ticket board）', window='12/9 18:00 〜 1/9 23:59';
+  assert.strictEqual(key(sale,'',window,press),key(sale,'公式／FC',window,seller));
+  assert.notStrictEqual(key(sale,'',window,press),key(sale,'公式／FC',window,seller+'2'));
+}
