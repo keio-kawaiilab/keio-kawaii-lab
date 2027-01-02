@@ -8,6 +8,35 @@ from normalize_special_event_entities import normalize_payload, validate
 
 
 class SpecialEventEntityTests(unittest.TestCase):
+    def test_more_star_second_lottery_details_do_not_point_to_the_first_deadline(self):
+        # https://x.com/MORE_STAR_/status/2139285578214744433
+        base = dict(group="MORE STAR", title="MORE STAR オンライン特典会",
+                    eventCategory="online-benefit", eventDate="2027-01-06",
+                    venue="オンライン（SUKISUKI）", startTime="12:00", sourceType="sukisuki")
+        first = dict(base, id="first", ticketType="オンライン特典会・抽選販売",
+                     applyStart="2026-12-28T18:00", applyEnd="2026-12-29T23:59",
+                     url="https://sukisuki-shop.com/goods/6500000006741")
+        second = dict(base, id="second", ticketType="オンライン特典会・2次抽選販売",
+                      applyStart="2027-01-02T18:00", applyEnd="2027-01-03T23:59",
+                      resultDate="2027-01-04", paymentEnd="2027-01-05T23:59",
+                      url="https://sukisuki-shop.com/goods/6500000006742")
+        out, _ = normalize_payload({"events": [first, second], "publicEvents": [second, first]})
+        for key in ("events", "publicEvents"):
+            event, = out[key]
+            self.assertEqual(second["url"], event["url"])
+            self.assertEqual({first["url"]: first["applyEnd"], second["url"]: second["applyEnd"]},
+                             {o["url"]: o["applyEnd"] for o in event["offers"]})
+        stale = dict(out["events"][0], url=first["url"])
+        replay, _ = normalize_payload({"events": [stale]})
+        self.assertEqual(out["events"], replay["events"])
+        for other in (dict(second, applyStart="2026-12-29T10:00"),
+                      dict(second, ticketType="ビンゴ先着販売")):
+            unchanged, _ = normalize_payload({"events": [first, other]})
+            self.assertEqual(first["url"], unchanged["events"][0]["url"])
+        official = "https://morestar.asobisystem.com/live_information/detail/example"
+        keep, _ = normalize_payload({"events": [dict(stale, url=official)]})
+        self.assertEqual(official, keep["events"][0]["url"])
+
     def test_fivever_joint_umbrella_floor_and_separate_rakuten_editions(self):
         from normalize_special_event_entities import FIVEVER_JOINT_SALES
 

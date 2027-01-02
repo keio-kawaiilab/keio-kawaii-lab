@@ -869,6 +869,24 @@ def reconcile_fivever_joint_offers(entity: dict, offers: list[dict]) -> list[dic
     return result
 
 
+def prefer_second_lottery_details(event: dict) -> None:
+    """Keep both offers, but don't use the superseded lottery for stream details."""
+    offers = event.get("offers") or []
+    if len(offers) != 2 or not all(isinstance(o, dict) for o in offers):
+        return
+    first, second = sorted(offers, key=lambda o: text(o.get("applyStart")))
+    if (event.get("url") != first.get("url")
+            or first.get("ticketType") != "オンライン特典会・抽選販売"
+            or second.get("ticketType") != "オンライン特典会・2次抽選販売"
+            or not all(re.fullmatch(r"https://sukisuki-shop\.com/goods/\d+", text(o.get("url")))
+                       for o in offers)):
+        return
+    times = [text(o.get(k)) for o in (first, second) for k in ("applyStart", "applyEnd")]
+    if (all(re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", v) for v in times)
+            and times[0] < times[1] < times[2] < times[3]):
+        event["url"] = second["url"]
+
+
 def normalize_events(events: list[dict]) -> tuple[list[dict], dict]:
     ordinary = []
     releases = []
@@ -905,6 +923,8 @@ def normalize_events(events: list[dict]) -> tuple[list[dict], dict]:
         make_entity(component) if len(component) > 1 else component[0]
         for component in online_components
     ]
+    for stream in online_entities:
+        prefer_second_lottery_details(stream)
     # Official index reconciliation may reinsert a time-less copy of this
     # exact stream after the goods rows have already been consolidated.
     official_cutie = "https://cutiestreet.asobisystem.com/live_information/detail/48776"
