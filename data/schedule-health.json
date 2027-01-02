@@ -1,21 +1,14 @@
 {
   "status": "ok",
-  "generatedAt": "2027-01-02T10:21:54.798777+09:00",
-  "candidateUpdatedAt": "2027-01-02T10:21:54+09:00",
+  "generatedAt": "2027-01-02T10:38:00.695953+09:00",
+  "candidateUpdatedAt": "2027-01-02T10:38:00+09:00",
   "previousEventCount": 192,
   "candidateEventCount": 192,
   "protectedPreviousCount": 152,
   "errorCount": 0,
-  "warningCount": 28,
+  "warningCount": 21,
   "errors": [],
   "warnings": [
-    "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-    "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
-    "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
-    "quarantined one event/source update and kept the previous known-good data: deadline moved earlier for id:7bfcdc36460298ad: 2027-01-06T23:59 -> 2026-12-19T10:00 (manual review required)",
-    "quarantined one event/source update and kept the previous known-good data: deadline moved earlier for id:5edbeb1e9b16eb2f: 2027-01-13T23:59 -> 2026-12-26T10:00 (manual review required)",
-    "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://candytune.asobisystem.com/news/detail/93735 [KAWAII LAB.合同]: 2027-01-30, 2027-01-31, 2027-02-13, 2027-02-14, 2027-02-20, 2027-02-21, 2027-03-20, 2027-03-21, 2027-04-04",
-    "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://sweetsteady.asobisystem.com/news/detail/93737 [KAWAII LAB.合同]: 2027-01-30, 2027-01-31, 2027-02-13, 2027-02-14, 2027-02-20, 2027-02-21, 2027-03-20, 2027-03-21, 2027-04-03, 2027-04-04",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: Pia deadline claims verified without detail-page evidence: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY JAPAN TOUR 2026 -WINTER- Snow Sparkle / プレリザーブ2次",
@@ -38,7 +31,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "613a2e7fe6983a25fc296c36965675272fed7c6910d33d2d864c75e2cbdf2a6e",
+  "candidateSha256": "a596d3984fb63c485a03a2f1ddd99da45907c5a364d8f027e845cc900ed50e13",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/live_information/detail/48513",
     "url:https://candytune.asobisystem.com/live_information/detail/48514",
@@ -337,57 +330,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 7,
-  "quarantineActions": [
-    {
-      "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
-      "action": "restored previous row",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:7bfcdc36460298ad: 2027-01-06T23:59 -> 2026-12-19T10:00 (manual review required)",
-      "action": "restored previous rows for id:7bfcdc36460298ad",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "deadline moved earlier for id:5edbeb1e9b16eb2f: 2027-01-13T23:59 -> 2026-12-26T10:00 (manual review required)",
-      "action": "restored previous rows for id:5edbeb1e9b16eb2f",
-      "restoredPreviousRows": 1
-    },
-    {
-      "error": "future performance dates disappeared for url:https://candytune.asobisystem.com/news/detail/93735 [KAWAII LAB.合同]: 2027-01-30, 2027-01-31, 2027-02-13, 2027-02-14, 2027-02-20, 2027-02-21, 2027-03-20, 2027-03-21, 2027-04-04",
-      "action": "restored previous rows for url:https://candytune.asobisystem.com/news/detail/93735",
-      "restoredPreviousRows": 2
-    },
-    {
-      "error": "future performance dates disappeared for url:https://sweetsteady.asobisystem.com/news/detail/93737 [KAWAII LAB.合同]: 2027-01-30, 2027-01-31, 2027-02-13, 2027-02-14, 2027-02-20, 2027-02-21, 2027-03-20, 2027-03-21, 2027-04-03, 2027-04-04",
-      "action": "restored previous rows for url:https://sweetsteady.asobisystem.com/news/detail/93737",
-      "restoredPreviousRows": 2
-    }
-  ],
-  "rowFailuresCanBlockRelease": false,
-  "officialIndexReconciledAfterQuarantine": {
-    "projectedJointParticipantCount": 0,
-    "reassignedCount": 0,
-    "hydratedCount": 0,
-    "restoredFromSourceSnapshotCount": 0,
-    "ambiguousCount": 0,
-    "unresolvedCount": 0,
-    "reassigned": [],
-    "hydrated": [],
-    "restoredFromSourceSnapshot": [],
-    "ambiguous": [],
-    "unresolved": [],
-    "duplicateOfficialResaleWindowsRemoved": 0
-  }
+  "quarantineCount": 0,
+  "quarantineActions": [],
+  "rowFailuresCanBlockRelease": false
 }
