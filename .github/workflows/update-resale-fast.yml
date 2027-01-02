@@ -125,6 +125,8 @@ jobs:
           python scripts/build_schedule_snapshot.py
           python scripts/fix_schedule_shell.py
           python scripts/strip_schedule_explanations.py
+          python scripts/build_live_runtime_fallback.py
+          node --check live-runtime-fallback.js
           node --check /tmp/schedule-inline.js
           BASH
           bash /tmp/rebuild-resale-release.sh
@@ -143,6 +145,7 @@ jobs:
             data/live-events.json \
             data/ticket-history.json \
             data/schedule-health.json \
+            live-runtime-fallback.js \
             schedule.html
           if git diff --cached --quiet; then
             echo "No resale changes."
@@ -157,7 +160,7 @@ jobs:
             git fetch origin main
             git reset --hard FETCH_HEAD
             bash /tmp/rebuild-resale-release.sh
-            git add data/live-events.json data/ticket-history.json data/schedule-health.json schedule.html
+            git add data/live-events.json data/ticket-history.json data/schedule-health.json schedule.html live-runtime-fallback.js
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "chore: publish official resale tickets from latest main"
           done

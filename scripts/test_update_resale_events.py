@@ -4,6 +4,25 @@ from datetime import date
 import update_resale_events as resale
 
 
+class ResalePublisherTests(unittest.TestCase):
+    def test_snapshot_and_standalone_fallback_ship_together_on_retry_too(self):
+        # The Jan 2 resale release updated the 12/18 Snow Sparkle offer's
+        # source link in publicEvents, leaving the previous link in the JS.
+        from pathlib import Path
+        workflow = Path(__file__).resolve().parents[1] / ".github/workflows/update-resale-fast.yml"
+        text = workflow.read_text(encoding="utf-8")
+        rebuild, publish = text.split("<<'BASH'", 1)[1].split("\n          BASH\n", 1)
+        self.assertIn("python scripts/build_schedule_snapshot.py", rebuild)
+        self.assertGreater(rebuild.find("python scripts/build_live_runtime_fallback.py"),
+                           rebuild.index("python scripts/build_schedule_snapshot.py"))
+        attempts = publish.replace("\\\n", " ").split("bash /tmp/rebuild-resale-release.sh")[1:]
+        self.assertEqual(2, len(attempts))
+        for attempt in attempts:
+            staged = attempt.split("git add ", 1)[1].splitlines()[0].split()
+            for asset in ("data/live-events.json", "schedule.html", "live-runtime-fallback.js"):
+                self.assertIn(asset, staged)
+
+
 class ResaleParserTests(unittest.TestCase):
     def setUp(self):
         self.existing = [{
