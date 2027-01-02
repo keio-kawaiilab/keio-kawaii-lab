@@ -36,6 +36,8 @@ OFFICIALLY_ANNOUNCED_GOODS = {
     "https://sukisuki-shop.com/goods/6500000006011": "2026-12-18",
     # https://x.com/CUTIE_STREET_/status/2132733361508778441 — Dec22 birthday stream.
     "https://sukisuki-shop.com/goods/6500000006322": "2026-12-22",
+    # https://x.com/SWEET_STEADY/status/2139270472529522792 — Okuda birthday stream.
+    "https://sukisuki-shop.com/goods/6500000006745": "2027-01-11",
 }
 GROUPS = (
     "FRUITS ZIPPER",

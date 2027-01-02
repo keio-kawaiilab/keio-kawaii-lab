@@ -166,16 +166,37 @@ class SukisukiParserTests(unittest.TestCase):
         furusawa_birthday = "https://sukisuki-shop.com/goods/6500000005987"
         arai_second = "https://sukisuki-shop.com/goods/6500000006011"
         sano_birthday = "https://sukisuki-shop.com/goods/6500000006322"
+        okuda_birthday = "https://sukisuki-shop.com/goods/6500000006745"
         listed = "https://sukisuki-shop.com/goods/6500000005934"
-        self.assertEqual([announced, christmas, fruits_christmas, cutie_christmas, furusawa_birthday, arai_second, sano_birthday, listed],
+        self.assertEqual([announced, christmas, fruits_christmas, cutie_christmas, furusawa_birthday, arai_second, sano_birthday, okuda_birthday, listed],
                          s.announced_goods_urls([listed], date(2026, 12, 5)))
-        self.assertEqual([announced, christmas, fruits_christmas, cutie_christmas, furusawa_birthday, arai_second, sano_birthday, listed],
+        self.assertEqual([announced, christmas, fruits_christmas, cutie_christmas, furusawa_birthday, arai_second, sano_birthday, okuda_birthday, listed],
                          s.announced_goods_urls([christmas, announced, listed], date(2026, 12, 10)))
-        self.assertEqual([christmas, fruits_christmas, cutie_christmas, furusawa_birthday, arai_second, sano_birthday, listed],
+        self.assertEqual([christmas, fruits_christmas, cutie_christmas, furusawa_birthday, arai_second, sano_birthday, okuda_birthday, listed],
                          s.announced_goods_urls([listed], date(2026, 12, 15)))
-        self.assertEqual([fruits_christmas, arai_second, sano_birthday, listed], s.announced_goods_urls([listed], date(2026, 12, 18)))
-        self.assertEqual([sano_birthday, listed], s.announced_goods_urls([listed], date(2026, 12, 19)))
-        self.assertEqual([listed], s.announced_goods_urls([listed], date(2026, 12, 23)))
+        self.assertEqual([fruits_christmas, arai_second, sano_birthday, okuda_birthday, listed], s.announced_goods_urls([listed], date(2026, 12, 18)))
+        self.assertEqual([sano_birthday, okuda_birthday, listed], s.announced_goods_urls([listed], date(2026, 12, 19)))
+        self.assertEqual([okuda_birthday, listed], s.announced_goods_urls([listed], date(2026, 12, 23)))
+        self.assertEqual([listed], s.announced_goods_urls([listed], date(2027, 1, 12)))
+
+    def test_okuda_birthday_uses_announced_detail_during_index_lag(self):
+        url = "https://sukisuki-shop.com/goods/6500000006745"
+        day = date(2027, 1, 2)
+        self.assertEqual([url], s.announced_goods_urls([], day))
+        self.assertEqual([url], s.announced_goods_urls([url], day))
+        self.assertIn(url, s.announced_goods_urls([], date(2027, 1, 11)))
+        self.assertNotIn(url, s.announced_goods_urls([], date(2027, 1, 12)))
+        self.assertIsNone(s.parse_goods(FakeSession({}), url, day))
+        html = """<h1>【抽選販売】2027年1月11日 奥田彩友 生誕 オンライン特典会</h1>
+        <p>SWEET STEADY 有料FC会員限定</p>
+        <p>抽選申込期間 2027年1月2日 17:00〜2027年1月3日 23:59</p>
+        <p>当落発表日 2027年1月4日中</p><p>入金期限 当落発表〜2027年1月5日 23:59</p>
+        <p>配信予定日 2027年1月11日 15:00</p>"""
+        row = s.parse_goods(FakeSession({url: html}), url, day)
+        self.assertEqual((row["group"], row["eventDate"], row["startTime"]),
+                         ("SWEET STEADY", "2027-01-11", "15:00"))
+        self.assertEqual([row[k] for k in ("applyStart", "applyEnd", "resultDate", "paymentEnd")],
+                         ["2027-01-02T17:00", "2027-01-03T23:59", "2027-01-04", "2027-01-05T23:59"])
 
     def test_unindexed_sano_birthday_uses_exact_product_and_labeled_times(self):
         url = "https://sukisuki-shop.com/goods/6500000006322"
