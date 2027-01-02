@@ -10,6 +10,7 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 from zoneinfo import ZoneInfo
 from apply_known_schedule_corrections import (
     ANNX_EARLY_PIA, ANNX_FC_ARTICLE, ANNX_FC_EVIDENCE, ANNX_FC_WINDOW,
+    FRUITS_STADIUM_NEWS, FRUITS_STADIUM_SHOWS, FRUITS_STADIUM_WINDOW,
     _reconcile_tgc_spring_runway,
     repair_candy_oita_eplus_link,
     repair_cutie_upgrade_reception,
@@ -204,9 +205,25 @@ def snapshot_window(event: dict) -> dict:
     }
 
 
+def _stadium_annual_show(event: dict, source_url: str, day: str) -> tuple[str, str, str] | None:
+    if (source_url == FRUITS_STADIUM_NEWS and event.get("group") == "FRUITS ZIPPER"
+            and (event.get("ticketProvider") or event.get("primarySource")) == "official"
+            and event.get("ticketType") in {"FC先行", "年会費コース会員先行"}
+            and (event.get("applyStart"), event.get("applyEnd")) == FRUITS_STADIUM_WINDOW):
+        return FRUITS_STADIUM_SHOWS.get(day)
+    return None
+
+
 def make_entry(event: dict, source_url: str, source_key: str, day: str, registry: dict, now: str) -> dict:
     source_url = canonical_source_url(source_url)
     config = source_config(source_key, registry)
+    # The bundled observation carries Kobe Day 1's title and start time.
+    # Project before keying: both fields participate in history_identity.
+    show = _stadium_annual_show(event, source_url, day)
+    if show and len(event_dates(event)) > 1:
+        _, venue, start = show
+        event = dict(event, eventTitle="5周年スタジアムツアー@" + venue,
+                     venue=venue, startTime=start)
     return {
         "id": history_identity(event, source_url, source_key, day),
         "group": event.get("group"),
@@ -290,6 +307,13 @@ _TOUR_WINDOW_ERRORS = {
 def retract_known_upgrade_misclassification(entry: dict) -> dict:
     source = entry.get("sourceUrl")
     window = (entry.get("applyStart"), entry.get("applyEnd"))
+    # Keep incorrect bundle observations for audit, not as additional sales.
+    show = _stadium_annual_show(entry, source, entry.get("eventDate"))
+    if show and ((entry.get("startTime") == "18:00" and show[2] == "17:30")
+                 or ("神戸" in title_for(entry) and "MUFG" in show[1])):
+        return dict(entry, publishable=False, flowEligible=False, classificationCorrection={
+            "reason": "Stadium bundle inherited Kobe Day 1 metadata for another show", "sourceUrl": show[0],
+        })
     # The old parser used the performance year for undated month/day
     # presales. The MORE STAR index even joined the Dec cutoff to the first
     # show in the list. Do not hide legitimate post-show archive/PPV sales.

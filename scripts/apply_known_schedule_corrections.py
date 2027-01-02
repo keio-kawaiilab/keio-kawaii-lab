@@ -99,12 +99,16 @@ MORE_STAR_DREAMY_RESCHEDULE_DAY = "2026-12-07"
 MORE_STAR_DREAMY_RESCHEDULE_NOTICE = "https://x.com/MORE_STAR_/status/2129201379101250019"
 MORE_STAR_DREAMY_BROADCAST_NOTICE = "https://x.com/MORE_STAR_/status/2129805827297132786"
 FRUITS_ROLLING_TICKET_SUMMARY = "https://fruitszipper.asobisystem.com/news/detail/43696"
-FRUITS_STADIUM_SCHEDULE_URLS = {
-    "https://fruitszipper.asobisystem.com/live_information/detail/47569",
-    "https://fruitszipper.asobisystem.com/live_information/detail/47570",
-    "https://fruitszipper.asobisystem.com/live_information/detail/47571",
-    "https://fruitszipper.asobisystem.com/live_information/detail/47572",
+# One annual-course lottery, four separately dated official SCHEDULE pages.
+FRUITS_STADIUM_NEWS = "https://fruitszipper.asobisystem.com/news/detail/100377"
+FRUITS_STADIUM_WINDOW = ("2026-12-25T12:00", "2027-02-01T23:59")
+FRUITS_STADIUM_SHOWS = {
+    "2027-06-12": ("https://fruitszipper.asobisystem.com/live_information/detail/47569", "ノエビアスタジアム神戸", "18:00"),
+    "2027-06-13": ("https://fruitszipper.asobisystem.com/live_information/detail/47570", "ノエビアスタジアム神戸", "17:30"),
+    "2027-07-10": ("https://fruitszipper.asobisystem.com/live_information/detail/47571", "MUFGスタジアム(国立競技場)", "18:00"),
+    "2027-07-11": ("https://fruitszipper.asobisystem.com/live_information/detail/47572", "MUFGスタジアム(国立競技場)", "18:00"),
 }
+FRUITS_STADIUM_SCHEDULE_URLS = {show[0] for show in FRUITS_STADIUM_SHOWS.values()}
 FRUITS_CHRISTMAS_SESSION_SHADOW = {
     "eventDate": "2026-12-13",
     "venue": "有明アリーナ",

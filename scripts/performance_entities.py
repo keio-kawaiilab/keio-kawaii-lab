@@ -7,7 +7,10 @@ from typing import Any
 from urllib.parse import urlparse
 
 from schedule_scope import HOSTED, infer_event_scope, is_verified_more_star_first_tour
-from apply_known_schedule_corrections import _reconcile_fruits_new_year_2027, repair_candy_oita_eplus_link
+from apply_known_schedule_corrections import (
+    FRUITS_STADIUM_NEWS, FRUITS_STADIUM_SHOWS, FRUITS_STADIUM_WINDOW,
+    _reconcile_fruits_new_year_2027, repair_candy_oita_eplus_link,
+)
 
 
 SPECIAL_CATEGORIES = {"release-event", "large-benefit"}
@@ -706,16 +709,16 @@ def _collapse_fruits_stadium_annual_reception(
     offers: list[dict[str, Any]], group: Any, day: str,
 ) -> list[dict[str, Any]]:
     """NEWS 100377 describes one annual-course lottery across four shows."""
-    news = "https://fruitszipper.asobisystem.com/news/detail/100377"
+    news = FRUITS_STADIUM_NEWS
     direct = "https://fruitszipper.asobisystem.com/feature/299a402094c20d8fc70a07150cc2b08e?_normalbrowse_=1"
     label = "年会費コース会員先行（同行者も年会費コース）"
-    if group != "FRUITS ZIPPER" or day not in {"2027-06-12", "2027-06-13", "2027-07-10", "2027-07-11"}:
+    if group != "FRUITS ZIPPER" or day not in FRUITS_STADIUM_SHOWS:
         return offers
     matches = [offer for offer in offers if (
         offer.get("provider") == "official" and offer.get("url") in {news, direct}
         and news in _event_urls(offer)
         and offer.get("ticketType") in {"FC先行", "年会費コース会員先行", label}
-        and (offer.get("applyStart"), offer.get("applyEnd")) == ("2026-12-25T12:00", "2027-02-01T23:59")
+        and (offer.get("applyStart"), offer.get("applyEnd")) == FRUITS_STADIUM_WINDOW
     )]
     if not matches:
         return offers
@@ -994,6 +997,11 @@ def _canonical_entity(key: str, records: list[dict[str, Any]]) -> dict[str, Any]
         base["url"] = _public_detail_url(official_urls[0], records) if official_urls else all_urls[0]
     if official_urls:
         base["primarySource"] = "official"
+    # The first link in a multi-show bundle may point to a different day.
+    stadium = FRUITS_STADIUM_SHOWS.get(day)
+    if (base.get("group") == "FRUITS ZIPPER" and stadium
+            and FRUITS_STADIUM_NEWS in all_urls and stadium[0] in all_urls):
+        base["url"] = base["officialScheduleUrl"] = stadium[0]
     # A two-day Miyagi source row carries Day 1's link even for Day 2.
     # Pick the confirmed mirror for this occurrence, not the first URL.
     miyagi = "https://fruitszipper.asobisystem.com/live_information/detail/"

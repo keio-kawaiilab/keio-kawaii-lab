@@ -374,6 +374,40 @@ class ArchiveTicketHistoryTests(unittest.TestCase):
             self.assertFalse(saved["flowEligible"])
             self.assertIn("96032", saved["classificationCorrection"]["sourceUrl"])
 
+    def test_stadium_history_uses_each_show_before_computing_identity(self):
+        news = "https://fruitszipper.asobisystem.com/news/detail/100377"
+        self.registry["hostRules"]["fruitszipper.asobisystem.com"] = "group-official"
+        dates = ["2027-06-12", "2027-06-13", "2027-07-10", "2027-07-11"]
+        bundle = dict(group="FRUITS ZIPPER", url=news, eventDate=dates[0], eventDates=dates,
+                      eventTitle="5周年スタジアムツアー@ノエビアスタジアム神戸",
+                      venue="複数会場（全4公演）", startTime="18:00", primarySource="official",
+                      ticketType="年会費コース会員先行", applyStart="2026-12-25T12:00",
+                      applyEnd="2027-02-01T23:59")
+        legacy = dict(bundle, id="legacy", eventDate=dates[1], sourceUrl=news, sourceKey="group-official",
+                      ticketProvider="official", observedWindows=[mod.snapshot_window(bundle)],
+                      firstSeenAt="2026-12-25T12:05:00+09:00", publishable=True, flowEligible=True)
+        history = {"entries": [legacy, dict(legacy, id="tokyo", eventDate=dates[2])]}
+        for _ in range(2):
+            history = mod.archive_payload({"events": [bundle]}, history, self.registry, "2027-01-02T11:00:00+09:00")
+            rows = {r["id"]: r for r in history["entries"]}
+            for key in ("legacy", "tokyo"):
+                self.assertFalse(rows[key]["publishable"])
+                self.assertFalse(rows[key]["flowEligible"])
+                self.assertEqual(legacy["observedWindows"], rows[key]["observedWindows"])
+                self.assertEqual(legacy["firstSeenAt"], rows[key]["firstSeenAt"])
+            live = [r for r in rows.values() if r["flowEligible"]]
+            self.assertEqual(4, len(live))
+            for row in live:
+                day = row["eventDate"]
+                self.assertEqual("17:30" if day == dates[1] else "18:00", row["startTime"])
+                self.assertIn("神戸" if day in dates[:2] else "MUFG", row["venue"])
+                self.assertEqual(day in dates[:2], "神戸" in row["eventTitle"])
+                self.assertEqual(bundle["applyEnd"], row["applyEnd"])
+        self.assertEqual("18:00", bundle["startTime"])
+        for other in (dict(legacy, applyStart="2027-02-02T12:00"), dict(legacy, sourceUrl=news+"0"),
+                      dict(legacy, ticketProvider="pia"), dict(legacy, ticketType="一般発売")):
+            self.assertEqual(other, mod.retract_known_upgrade_misclassification(other))
+
     def test_rolling_summary_first_tour_date_is_not_an_fc_deadline(self):
         summary = "https://fruitszipper.asobisystem.com/news/detail/43696"
         row = dict(id="false", group="FRUITS ZIPPER", eventDate="2027-06-12",

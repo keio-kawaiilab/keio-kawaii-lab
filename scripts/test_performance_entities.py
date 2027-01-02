@@ -245,6 +245,23 @@ class PerformanceEntitiesTest(unittest.TestCase):
         other, _ = build_public_events([unverified])
         self.assertEqual("FC先行", other[0]["offers"][0]["ticketType"])
 
+    def test_fruits_stadium_detail_follows_the_performance_not_the_bundle(self):
+        root = "https://fruitszipper.asobisystem.com/live_information/detail/"
+        news = "https://fruitszipper.asobisystem.com/news/detail/100377"
+        days = ["2027-06-12", "2027-06-13", "2027-07-10", "2027-07-11"]
+        pages = [root + n for n in ("47569", "47570", "47571", "47572")]
+        schedule = [dict(date=day, startTime="17:30" if day == "2027-06-13" else "18:00",
+                         venue="ノエビアスタジアム神戸" if day < "2027-07" else "MUFGスタジアム(国立競技場)")
+                    for day in days]
+        bundle = dict(id="stadium", group="FRUITS ZIPPER", eventScope="kawaii-lab",
+                      eventDate=days[0], title="5周年スタジアムツアー", schedule=schedule,
+                      url=pages[0], urls=[*pages, news], primarySource="official", ticketType="現在受付なし")
+        events, _ = build_public_events([bundle])
+        self.assertEqual(dict(zip(days, pages)), {e["eventDate"]: e["url"] for e in events})
+        self.assertEqual(pages, [e["officialScheduleUrl"] for e in events])
+        self.assertTrue(all(news in e["urls"] for e in events))
+        self.assertEqual(pages[0], bundle["url"])
+
     def test_fruits_stadium_annual_course_one_reception_per_show(self):
         from performance_entities import _collapse_fruits_stadium_annual_reception as collapse
         news = "https://fruitszipper.asobisystem.com/news/detail/100377"
