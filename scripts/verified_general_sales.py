@@ -63,13 +63,27 @@ def apply_verified_general_sales(events, observations=None):
         if existing is None:
             offers.append(review)
         else:
+            # Pia rows can carry a verified deadline without an observation
+            # timestamp. A pre-sale review must not reset this same sale to
+            # "upcoming" or supply its old timestamp as the seller's evidence.
+            keep_pia_status = (
+                bool(exact) and existing.get('sourceType') == 'pia'
+                and review['provider'] == 'pia' and review['applicationStatus'] == 'upcoming'
+                and not existing.get('sourceObservedAt')
+                and existing.get('applyStart') == review.get('applyStart')
+                and existing.get('applicationStatus') in {'open', 'sold_out', 'ended', 'closed'}
+                and existing.get('deadlineVerified') and existing.get('applyEnd')
+                and ticket_key(existing.get('deadlineSource')) == ticket_key(review['url'])
+            )
             for key, value in review.items():
+                if keep_pia_status and key in {'sourceObservedAt', 'sourceChannel'}:
+                    continue
                 if not existing.get(key) and value is not None:
                     existing[key] = value
             if existing.get('sourceChannel') == 'promoter-general-sale':
                 existing['url'] = review['url']
                 existing['ticketType'] = review['ticketType']
-            if str(existing.get('sourceObservedAt') or '') <= review['sourceObservedAt']:
+            if not keep_pia_status and str(existing.get('sourceObservedAt') or '') <= review['sourceObservedAt']:
                 existing['applicationStatus'] = review['applicationStatus']
                 existing['sourceObservedAt'] = review['sourceObservedAt']
             existing['urls'] = list(dict.fromkeys(u for u in [

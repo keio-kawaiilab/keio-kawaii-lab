@@ -5,6 +5,32 @@ import install_performance_public_view as public_view
 
 
 class CurrentTicketOfferGuardTests(unittest.TestCase):
+    def test_otoi_pia_sale_does_not_regress_to_prelaunch_review(self):
+        from copy import deepcopy
+        from verified_general_sales import apply_verified_general_sales
+
+        url = "https://t.pia.jp/pia/ticketInformation.do?eventCd=2643527&rlsCd=001"
+        # The 12/21 promoter review predates Pia's 12/26 launch. A direct
+        # collection carries the exact deadline but no sourceObservedAt.
+        raw = dict(id="otoi-general", group="SWEET STEADY", eventDate="2027-01-18",
+                   title="SWEET STEADY 音井結衣 BIRTHDAY LIVE 2027", venue="SGCホール有明",
+                   startTime="19:00", eventScope="kawaii-lab", ticketType="一般発売",
+                   sourceType="pia", url=url, applyStart="2026-12-26T10:00",
+                   applyEnd="2027-01-13T23:59", deadlineVerified=True, deadlineSource=url)
+        for status in ("open", "sold_out", "ended", "closed", "upcoming"):
+            with self.subTest(status=status):
+                public, _ = public_view.build_public_events([dict(raw, applicationStatus=status)])
+                apply_verified_general_sales(public)
+                offer, = public[0]["offers"]
+                self.assertEqual(status, offer["applicationStatus"])
+                self.assertEqual(raw["applyEnd"], offer["applyEnd"])
+                self.assertEqual(url, offer["url"])
+                if status != "upcoming":
+                    self.assertFalse(offer.get("sourceObservedAt"))
+                once = deepcopy(public)
+                apply_verified_general_sales(public)
+                self.assertEqual(once, public)
+
     def test_verified_viewing_link_install_is_idempotent_on_merged_cards(self):
         from pathlib import Path
         from fix_schedule_shell import install_archive_purchase_visibility
