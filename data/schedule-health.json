@@ -1,17 +1,18 @@
 {
   "status": "ok",
-  "generatedAt": "2027-01-02T14:02:31.864433+09:00",
-  "candidateUpdatedAt": "2027-01-02T14:02:31+09:00",
+  "generatedAt": "2027-01-02T14:18:01.658601+09:00",
+  "candidateUpdatedAt": "2027-01-02T14:18:01+09:00",
   "previousEventCount": 268,
   "candidateEventCount": 268,
   "protectedPreviousCount": 228,
   "errorCount": 0,
-  "warningCount": 38,
+  "warningCount": 39,
   "errors": [],
   "warnings": [
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "quarantined one event/source update and kept the previous known-good data: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
+    "quarantined one event/source update and kept the previous known-good data: deadline moved earlier for pia:event:2643527:001: 2027-01-13T23:59 -> 2026-12-26T10:00 (manual review required)",
     "quarantined one event/source update and kept the previous known-good data: protected future/active item disappeared: SWEET STEADY / 2026.10.16 2027年3月4日(木)「SWEET STEADY 3rd ANNIVERSARY LIVE」@日本武道館 開催決定！FC先行スタート！ / FC先行",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1 [CANDY TUNE]: 2027-06-26",
     "quarantined one event/source update and kept the previous known-good data: future performance dates disappeared for url:https://candytune.asobisystem.com/news/detail/93735 [KAWAII LAB.合同]: 2027-01-30, 2027-01-31, 2027-02-13, 2027-02-14, 2027-02-20, 2027-02-21, 2027-03-20, 2027-03-21, 2027-04-04",
@@ -48,7 +49,7 @@
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: CUTIE STREET / CUTIE STREET 桜庭遥花 生誕祭 2027 / 一般発売",
     "protected unchanged last-good row still fails newer completeness checks; retained without blocking unrelated updates: active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売"
   ],
-  "candidateSha256": "8210482cebef47a80abc845063ecab9e96b89173b454f8c9c7e8f9ff33d653fc",
+  "candidateSha256": "5f577ed96abf9147baa30af96b1fd9fec5720712985029460ae54352492ae5c0",
   "sharedSourceDateSetsReconciled": [
     "url:https://candytune.asobisystem.com/feature/222b2401becac2e7bada57ebc3108533?_normalbrowse_=1",
     "url:https://candytune.asobisystem.com/feature/9af710edb17d8725f4a25c22a0134dbc?_normalbrowse_=1",
@@ -383,7 +384,7 @@
       "action": "retained unchanged previous row; validator regression downgraded to warning"
     }
   ],
-  "quarantineCount": 17,
+  "quarantineCount": 18,
   "quarantineActions": [
     {
       "error": "active Pia row has no sale-detail URL: KAWAII LAB.合同 / 災害支援基金コンサート / 一般発売",
@@ -398,6 +399,11 @@
     {
       "error": "active Pia row has no sale-detail URL: SWEET STEADY / SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027 / 一般発売",
       "action": "restored previous row",
+      "restoredPreviousRows": 1
+    },
+    {
+      "error": "deadline moved earlier for pia:event:2643527:001: 2027-01-13T23:59 -> 2026-12-26T10:00 (manual review required)",
+      "action": "restored previous rows for pia:event:2643527:001",
       "restoredPreviousRows": 1
     },
     {
@@ -500,9 +506,9 @@
         "date": "2027-01-18",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/47117",
         "candidateIds": [
-          "5edbeb1e9b16eb2f",
           "otoi-birthday-pia",
           "otoi-birthday-pia2",
+          "5edbeb1e9b16eb2f",
           "9809f872c79c6cf0"
         ]
       }
